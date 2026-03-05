@@ -1,0 +1,37 @@
+\doxysection{\texorpdfstring{$<$}{<}avr/cpufunc.\+h\texorpdfstring{$>$}{>}\+: Special AVR CPU functions }
+\hypertarget{group__avr__cpufunc}{}\label{group__avr__cpufunc}\index{$<$avr/cpufunc.h$>$: Special AVR CPU functions@{$<$avr/cpufunc.h$>$: Special AVR CPU functions}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{group__avr__cpufunc_ga89d819c032df8d8ec04c5b4e2431ec0d}{ccp\+\_\+write\+\_\+io}} (volatile uint8\+\_\+t \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+ioaddr, uint8\+\_\+t \+\_\+\+\_\+value)
+\item 
+void \mbox{\hyperlink{group__avr__cpufunc_ga116f0aa57ac1b8db9a22d24469aa2624}{ccp\+\_\+write\+\_\+spm}} (volatile uint8\+\_\+t \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+ioaddr, uint8\+\_\+t \+\_\+\+\_\+value)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{cpufunc_8h}{avr/cpufunc.h}}>}\ }
+
+\end{DoxyCode}
+
+
+This header file contains macros that access special functions of the AVR CPU which do not fit into any of the other header files. 
+
+\label{doc-func-members}
+\Hypertarget{group__avr__cpufunc_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group__avr__cpufunc_ga89d819c032df8d8ec04c5b4e2431ec0d}\index{$<$avr/cpufunc.h$>$: Special AVR CPU functions@{$<$avr/cpufunc.h$>$: Special AVR CPU functions}!ccp\_write\_io@{ccp\_write\_io}}
+\index{ccp\_write\_io@{ccp\_write\_io}!$<$avr/cpufunc.h$>$: Special AVR CPU functions@{$<$avr/cpufunc.h$>$: Special AVR CPU functions}}
+\doxysubsubsection{\texorpdfstring{ccp\_write\_io()}{ccp\_write\_io()}}
+{\footnotesize\ttfamily \label{group__avr__cpufunc_ga89d819c032df8d8ec04c5b4e2431ec0d} 
+void ccp\+\_\+write\+\_\+io (\begin{DoxyParamCaption}\item[{volatile uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+ioaddr}{, }\item[{uint8\+\_\+t}]{\+\_\+\+\_\+value}{}\end{DoxyParamCaption})}
+
+Write {\itshape \+\_\+\+\_\+value} to IO Register Protected (CCP) IO register at {\itshape \+\_\+\+\_\+ioaddr}. . See also {\ttfamily \+\_\+\+PROTECTED\+\_\+\+WRITE()}. \Hypertarget{group__avr__cpufunc_ga116f0aa57ac1b8db9a22d24469aa2624}\index{$<$avr/cpufunc.h$>$: Special AVR CPU functions@{$<$avr/cpufunc.h$>$: Special AVR CPU functions}!ccp\_write\_spm@{ccp\_write\_spm}}
+\index{ccp\_write\_spm@{ccp\_write\_spm}!$<$avr/cpufunc.h$>$: Special AVR CPU functions@{$<$avr/cpufunc.h$>$: Special AVR CPU functions}}
+\doxysubsubsection{\texorpdfstring{ccp\_write\_spm()}{ccp\_write\_spm()}}
+{\footnotesize\ttfamily \label{group__avr__cpufunc_ga116f0aa57ac1b8db9a22d24469aa2624} 
+void ccp\+\_\+write\+\_\+spm (\begin{DoxyParamCaption}\item[{volatile uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+ioaddr}{, }\item[{uint8\+\_\+t}]{\+\_\+\+\_\+value}{}\end{DoxyParamCaption})}
+
+Write {\itshape \+\_\+\+\_\+value} to SPM Instruction Protected (CCP) IO register at {\itshape \+\_\+\+\_\+ioaddr}. See also {\ttfamily \+\_\+\+PROTECTED\+\_\+\+WRITE\+\_\+\+SPM()}. 

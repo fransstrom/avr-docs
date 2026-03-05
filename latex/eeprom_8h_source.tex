@@ -1,0 +1,201 @@
+\doxysection{eeprom.\+h}
+\hypertarget{eeprom_8h_source}{}\label{eeprom_8h_source}\index{/usr/avr/include/avr/eeprom.h@{/usr/avr/include/avr/eeprom.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2002,\ 2003,\ 2004,\ 2007\ Marek\ Michalkiewicz}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2005,\ 2006\ Bjoern\ Haase}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2008\ Atmel\ Corporation}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2008\ Wouter\ van\ Gulik}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2009\ Dmitry\ Xmelkov}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00010\ \textcolor{comment}{}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00020\ \textcolor{comment}{}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#ifndef\ \_AVR\_EEPROM\_H\_}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ \_AVR\_EEPROM\_H\_\ 1}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{io_8h}{avr/io.h}}>}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#if\ !E2END\ \&\&\ !defined(\_\_DOXYGEN\_\_)\ \&\&\ !defined(\_\_COMPILING\_AVR\_LIBC\_\_)}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#\ warning\ "{}Device\ does\ not\ have\ EEPROM\ available."{}}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#if\ defined\ (EEAR)\ \&\&\ !defined\ (EEARL)\ \&\&\ !defined\ (EEARH)}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ EEARL\ EEAR}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#ifndef\ \_\_ASSEMBLER\_\_}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#include\ <stddef.h>}\ \textcolor{comment}{/*\ size\_t\ */}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{stdint_8h}{stdint.h}}>}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00092\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#ifndef\ \_\_ATTR\_PURE\_\_}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#\ ifdef\ \ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#\ \ define\ \_\_ATTR\_PURE\_\_}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#\ else}}
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#\ \ define\ \_\_ATTR\_PURE\_\_\ \ \_\_attribute\_\_((\_\_pure\_\_))}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#\ endif}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\#define\ EEMEM\ \_\_attribute\_\_((\_\_section\_\_("{}.eeprom"{})))}}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#if\ defined\ (\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#\ define\ eeprom\_is\_ready()}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#elif\ \ \ defined\ (NVM\_STATUS)}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#\ define\ eeprom\_is\_ready()\ \ bit\_is\_clear\ (NVM\_STATUS,\ NVM\_NVMBUSY\_bp)}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#elif\ \ \ defined\ (NVMCTRL\_STATUS)}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#\ define\ eeprom\_is\_ready()\ \ bit\_is\_clear\ (NVMCTRL\_STATUS,\ NVMCTRL\_EEBUSY\_bp)}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#elif\ \ \ defined\ (DEECR)}}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#\ define\ eeprom\_is\_ready()\ \ bit\_is\_clear\ (DEECR,\ BSY)}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#elif\ \ \ defined\ (EEPE)}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#\ define\ eeprom\_is\_ready()\ \ bit\_is\_clear\ (EECR,\ EEPE)}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#\ define\ eeprom\_is\_ready()\ \ bit\_is\_clear\ (EECR,\ EEWE)}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#define\ eeprom\_busy\_wait()\ do\ \{\}\ while\ (!eeprom\_is\_ready())}}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00139\ uint8\_t\ eeprom\_read\_byte\ (\textcolor{keyword}{const}\ uint8\_t\ *\_\_p)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00144\ uint16\_t\ eeprom\_read\_word\ (\textcolor{keyword}{const}\ uint16\_t\ *\_\_p)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00149\ uint32\_t\ eeprom\_read\_dword\ (\textcolor{keyword}{const}\ uint32\_t\ *\_\_p)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)\ ||\ \_\_SIZEOF\_LONG\_LONG\_\_\ ==\ 8}}
+\DoxyCodeLine{00155\ uint64\_t\ eeprom\_read\_qword\ (\textcolor{keyword}{const}\ uint64\_t\ *\_\_p)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00161\ \textcolor{keywordtype}{float}\ eeprom\_read\_float\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ *\_\_p)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00167\ \textcolor{keywordtype}{double}\ eeprom\_read\_double\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ *\_\_p);}
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#elif\ \_\_SIZEOF\_DOUBLE\_\_\ ==\ 4}}
+\DoxyCodeLine{00169\ \textcolor{keywordtype}{double}\ eeprom\_read\_double\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ *\_\_p)\ \_\_asm(\textcolor{stringliteral}{"{}eeprom\_read\_dword"{}});}
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#elif\ \_\_SIZEOF\_DOUBLE\_\_\ ==\ 8}}
+\DoxyCodeLine{00171\ \textcolor{keywordtype}{double}\ eeprom\_read\_double\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ *\_\_p)\ \_\_asm(\textcolor{stringliteral}{"{}eeprom\_read\_qword"{}});}
+\DoxyCodeLine{00172\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00178\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ eeprom\_read\_long\_double\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ *\_\_p);}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#elif\ \_\_SIZEOF\_LONG\_DOUBLE\_\_\ ==\ 4}}
+\DoxyCodeLine{00180\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ eeprom\_read\_long\_double\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ *\_\_p)\ \_\_asm(\textcolor{stringliteral}{"{}eeprom\_read\_dword"{}});}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#elif\ \_\_SIZEOF\_LONG\_DOUBLE\_\_\ ==\ 8}}
+\DoxyCodeLine{00182\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ eeprom\_read\_long\_double\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ *\_\_p)\ \_\_asm(\textcolor{stringliteral}{"{}eeprom\_read\_qword"{}});}
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00189\ \textcolor{keywordtype}{void}\ eeprom\_read\_block\ (\textcolor{keywordtype}{void}\ *\_\_dst,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\_\_src,\ \textcolor{keywordtype}{size\_t}\ \_\_n);}
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00195\ \textcolor{keywordtype}{void}\ eeprom\_write\_byte\ (uint8\_t\ *\_\_p,\ uint8\_t\ \_\_value);}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00200\ \textcolor{keywordtype}{void}\ eeprom\_write\_word\ (uint16\_t\ *\_\_p,\ uint16\_t\ \_\_value);}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00205\ \textcolor{keywordtype}{void}\ eeprom\_write\_dword\ (uint32\_t\ *\_\_p,\ uint32\_t\ \_\_value);}
+\DoxyCodeLine{00206\ }
+\DoxyCodeLine{00210\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)\ ||\ \_\_SIZEOF\_LONG\_LONG\_\_\ ==\ 8}}
+\DoxyCodeLine{00211\ \textcolor{keywordtype}{void}\ eeprom\_write\_qword\ (uint64\_t\ *\_\_p,\ uint64\_t\ \_\_value);}
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00213\ }
+\DoxyCodeLine{00217\ \textcolor{keywordtype}{void}\ eeprom\_write\_float\ (\textcolor{keywordtype}{float}\ *\_\_p,\ \textcolor{keywordtype}{float}\ \_\_value);}
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00222\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00223\ \textcolor{keywordtype}{void}\ eeprom\_write\_double\ (\textcolor{keywordtype}{double}\ *\_\_p,\ \textcolor{keywordtype}{double}\ \_\_value);}
+\DoxyCodeLine{00224\ \textcolor{preprocessor}{\#elif\ \_\_SIZEOF\_DOUBLE\_\_\ ==\ 4}}
+\DoxyCodeLine{00225\ \textcolor{keywordtype}{void}\ eeprom\_write\_double\ (\textcolor{keywordtype}{double}\ *\_\_p,\ \textcolor{keywordtype}{double}\ \_\_value)\ \_\_asm(\textcolor{stringliteral}{"{}eeprom\_write\_dword"{}});}
+\DoxyCodeLine{00226\ \textcolor{preprocessor}{\#elif\ \_\_SIZEOF\_DOUBLE\_\_\ ==\ 8}}
+\DoxyCodeLine{00227\ \textcolor{keywordtype}{void}\ eeprom\_write\_double\ (\textcolor{keywordtype}{double}\ *\_\_p,\ \textcolor{keywordtype}{double}\ \_\_value)\ \_\_asm(\textcolor{stringliteral}{"{}eeprom\_write\_qword"{}});}
+\DoxyCodeLine{00228\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00233\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00234\ \textcolor{keywordtype}{void}\ eeprom\_write\_long\_double\ (\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ *\_\_p,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ \_\_value);}
+\DoxyCodeLine{00235\ \textcolor{preprocessor}{\#elif\ \_\_SIZEOF\_LONG\_DOUBLE\_\_\ ==\ 4}}
+\DoxyCodeLine{00236\ \textcolor{keywordtype}{void}\ eeprom\_write\_long\_double\ (\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ *\_\_p,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ \_\_value)\ \_\_asm(\textcolor{stringliteral}{"{}eeprom\_write\_dword"{}});}
+\DoxyCodeLine{00237\ \textcolor{preprocessor}{\#elif\ \_\_SIZEOF\_LONG\_DOUBLE\_\_\ ==\ 8}}
+\DoxyCodeLine{00238\ \textcolor{keywordtype}{void}\ eeprom\_write\_long\_double\ (\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ *\_\_p,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ \_\_value)\ \_\_asm(\textcolor{stringliteral}{"{}eeprom\_write\_qword"{}});}
+\DoxyCodeLine{00239\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00245\ \textcolor{keywordtype}{void}\ eeprom\_write\_block\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\_\_src,\ \textcolor{keywordtype}{void}\ *\_\_dst,\ \textcolor{keywordtype}{size\_t}\ \_\_n);}
+\DoxyCodeLine{00246\ }
+\DoxyCodeLine{00247\ }
+\DoxyCodeLine{00251\ \textcolor{keywordtype}{void}\ eeprom\_update\_byte\ (uint8\_t\ *\_\_p,\ uint8\_t\ \_\_value);}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00256\ \textcolor{keywordtype}{void}\ eeprom\_update\_word\ (uint16\_t\ *\_\_p,\ uint16\_t\ \_\_value);}
+\DoxyCodeLine{00257\ }
+\DoxyCodeLine{00261\ \textcolor{keywordtype}{void}\ eeprom\_update\_dword\ (uint32\_t\ *\_\_p,\ uint32\_t\ \_\_value);}
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00266\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)\ ||\ \_\_SIZEOF\_LONG\_LONG\_\_\ ==\ 8}}
+\DoxyCodeLine{00267\ \textcolor{keywordtype}{void}\ eeprom\_update\_qword\ (uint64\_t\ *\_\_p,\ uint64\_t\ \_\_value);}
+\DoxyCodeLine{00268\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00273\ \textcolor{keywordtype}{void}\ eeprom\_update\_float\ (\textcolor{keywordtype}{float}\ *\_\_p,\ \textcolor{keywordtype}{float}\ \_\_value);}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00278\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00279\ \textcolor{keywordtype}{void}\ eeprom\_update\_double\ (\textcolor{keywordtype}{double}\ *\_\_p,\ \textcolor{keywordtype}{double}\ \_\_value);}
+\DoxyCodeLine{00280\ \textcolor{preprocessor}{\#elif\ \_\_SIZEOF\_DOUBLE\_\_\ ==\ 4}}
+\DoxyCodeLine{00281\ \textcolor{keywordtype}{void}\ eeprom\_update\_double\ (\textcolor{keywordtype}{double}\ *\_\_p,\ \textcolor{keywordtype}{double}\ \_\_value)\ \_\_asm(\textcolor{stringliteral}{"{}eeprom\_update\_dword"{}});}
+\DoxyCodeLine{00282\ \textcolor{preprocessor}{\#elif\ \_\_SIZEOF\_DOUBLE\_\_\ ==\ 8}}
+\DoxyCodeLine{00283\ \textcolor{keywordtype}{void}\ eeprom\_update\_double\ (\textcolor{keywordtype}{double}\ *\_\_p,\ \textcolor{keywordtype}{double}\ \_\_value)\ \_\_asm(\textcolor{stringliteral}{"{}eeprom\_update\_qword"{}});}
+\DoxyCodeLine{00284\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00290\ \textcolor{keywordtype}{void}\ eeprom\_update\_long\_double\ (\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ *\_\_p,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ \_\_value);}
+\DoxyCodeLine{00291\ \textcolor{preprocessor}{\#elif\ \_\_SIZEOF\_LONG\_DOUBLE\_\_\ ==\ 4}}
+\DoxyCodeLine{00292\ \textcolor{keywordtype}{void}\ eeprom\_update\_long\_double\ (\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ *\_\_p,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ \_\_value)\ \_\_asm(\textcolor{stringliteral}{"{}eeprom\_update\_dword"{}});}
+\DoxyCodeLine{00293\ \textcolor{preprocessor}{\#elif\ \_\_SIZEOF\_LONG\_DOUBLE\_\_\ ==\ 8}}
+\DoxyCodeLine{00294\ \textcolor{keywordtype}{void}\ eeprom\_update\_long\_double\ (\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ *\_\_p,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ \_\_value)\ \_\_asm(\textcolor{stringliteral}{"{}eeprom\_update\_qword"{}});}
+\DoxyCodeLine{00295\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00296\ }
+\DoxyCodeLine{00301\ \textcolor{keywordtype}{void}\ eeprom\_update\_block\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\_\_src,\ \textcolor{keywordtype}{void}\ *\_\_dst,\ \textcolor{keywordtype}{size\_t}\ \_\_n);}
+\DoxyCodeLine{00302\ }
+\DoxyCodeLine{00303\ }
+\DoxyCodeLine{00306\ }
+\DoxyCodeLine{00310\ \textcolor{preprocessor}{\#define\ \_EEPUT(addr,\ val)\ eeprom\_write\_byte\ ((uint8\_t\ *)(addr),\ (uint8\_t)(val))}}
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00315\ \textcolor{preprocessor}{\#define\ \_\_EEPUT(addr,\ val)\ eeprom\_write\_byte\ ((uint8\_t\ *)(addr),\ (uint8\_t)(val))}}
+\DoxyCodeLine{00316\ }
+\DoxyCodeLine{00320\ \textcolor{preprocessor}{\#define\ \_EEGET(var,\ addr)\ (var)\ =\ eeprom\_read\_byte\ ((const\ uint8\_t\ *)(addr))}}
+\DoxyCodeLine{00321\ }
+\DoxyCodeLine{00325\ \textcolor{preprocessor}{\#define\ \_\_EEGET(var,\ addr)\ (var)\ =\ eeprom\_read\_byte\ ((const\ uint8\_t\ *)(addr))}}
+\DoxyCodeLine{00326\ }
+\DoxyCodeLine{00328\ }
+\DoxyCodeLine{00329\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00330\ \}}
+\DoxyCodeLine{00331\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00332\ }
+\DoxyCodeLine{00333\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ !\_\_ASSEMBLER\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00334\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ E2END\ ||\ defined(\_\_DOXYGEN\_\_)\ ||\ defined(\_\_COMPILING\_AVR\_LIBC\_\_)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00335\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ !\_AVR\_EEPROM\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

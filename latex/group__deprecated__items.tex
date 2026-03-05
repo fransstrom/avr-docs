@@ -1,0 +1,172 @@
+\doxysection{\texorpdfstring{$<$}{<}compat/deprecated.\+h\texorpdfstring{$>$}{>}\+: Deprecated items }
+\hypertarget{group__deprecated__items}{}\label{group__deprecated__items}\index{$<$compat/deprecated.h$>$: Deprecated items@{$<$compat/deprecated.h$>$: Deprecated items}}
+\doxysubsubsection*{Allowing specific system-\/wide interrupts}
+In addition to globally enabling interrupts, each device\textquotesingle{}s particular interrupt needs to be enabled separately if interrupts for this device are desired. While some devices maintain their interrupt enable bit inside the device\textquotesingle{}s register set, external and timer interrupts have system-\/wide configuration registers.
+
+Example\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{//\ Enable\ timer\ 1\ overflow\ interrupts.}}
+\DoxyCodeLine{timer\_enable\_int(\_BV(TOIE1));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{//\ Do\ some\ work...}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{//\ Disable\ all\ timer\ interrupts.}}
+\DoxyCodeLine{timer\_enable\_int(0);}
+
+\end{DoxyCode}
+
+
+\begin{DoxyNote}{Note}
+Be careful when you use these functions. If you already have a different interrupt enabled, you could inadvertantly disable it by enabling another intterupt. 
+\end{DoxyNote}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__deprecated__items_gaa0b2d3a87492967c01615f32f30d06d5}{INTERRUPT}}(signame)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Obsolete IO macros}
+Back in a time when AVR-\/\+GCC and AVR-\/\+LibC could not handle IO port access in the direct assignment form as they are handled now, all IO port access had to be done through specific macros that eventually resulted in inline assembly instructions performing the desired action.
+
+These macros became obsolete, as reading and writing IO ports can be done by simply using the IO port name in an expression, and all bit manipulation (including those on IO ports) can be done using generic C bit manipulation operators.
+
+The macros in this group simulate the historical behaviour. While they are supposed to be applied to IO ports, the emulation actually uses standard C methods, so they could be applied to arbitrary memory locations as well. \begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__deprecated__items_ga5cfa4750a0633c34c7a361d8fd62c042}{inp}}(port)
+\item 
+\#define \mbox{\hyperlink{group__deprecated__items_gaab324bd721e821e275f00c3478e240c9}{outp}}(val,  port)
+\item 
+\#define \mbox{\hyperlink{group__deprecated__items_gad6488a48837d179b1833e2f48dac9665}{inb}}(port)
+\item 
+\#define \mbox{\hyperlink{group__deprecated__items_ga3a3b4c1ddf0c05701f933d70de330f08}{outb}}(port,  val)
+\item 
+\#define \mbox{\hyperlink{group__deprecated__items_ga014ef751e83f97569c06f3cdd888f3f7}{sbi}}(port,  bit)
+\item 
+\#define \mbox{\hyperlink{group__deprecated__items_ga08ee265dc07048dbb5a8b6c84551d520}{cbi}}(port,  bit)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+This header file contains several items that used to be available in previous versions of this library, but have eventually been deprecated over time.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <compat/deprecated.h>}\ }
+
+\end{DoxyCode}
+
+
+These items are supplied within that header file for backward compatibility reasons only, so old source code that has been written for previous library versions could easily be maintained until its end-\/of-\/life. Use of any of these items in new code is strongly discouraged. 
+
+\label{doc-define-members}
+\Hypertarget{group__deprecated__items_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{group__deprecated__items_ga08ee265dc07048dbb5a8b6c84551d520}\index{$<$compat/deprecated.h$>$: Deprecated items@{$<$compat/deprecated.h$>$: Deprecated items}!cbi@{cbi}}
+\index{cbi@{cbi}!$<$compat/deprecated.h$>$: Deprecated items@{$<$compat/deprecated.h$>$: Deprecated items}}
+\doxysubsubsection{\texorpdfstring{cbi}{cbi}}
+{\footnotesize\ttfamily \label{group__deprecated__items_ga08ee265dc07048dbb5a8b6c84551d520} 
+\#define cbi(\begin{DoxyParamCaption}\item[{}]{port}{, }\item[{}]{bit}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(port)\ \&=\ \string~(1\ <<\ (bit))}
+
+\end{DoxyCode}
+\begin{DoxyRefDesc}{Deprecated}
+\item[\mbox{\hyperlink{deprecated__deprecated000009}{Deprecated}}]\end{DoxyRefDesc}
+
+
+Clear {\ttfamily bit} in IO port {\ttfamily port}. \Hypertarget{group__deprecated__items_gad6488a48837d179b1833e2f48dac9665}\index{$<$compat/deprecated.h$>$: Deprecated items@{$<$compat/deprecated.h$>$: Deprecated items}!inb@{inb}}
+\index{inb@{inb}!$<$compat/deprecated.h$>$: Deprecated items@{$<$compat/deprecated.h$>$: Deprecated items}}
+\doxysubsubsection{\texorpdfstring{inb}{inb}}
+{\footnotesize\ttfamily \label{group__deprecated__items_gad6488a48837d179b1833e2f48dac9665} 
+\#define inb(\begin{DoxyParamCaption}\item[{}]{port}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(port)}
+
+\end{DoxyCode}
+\begin{DoxyRefDesc}{Deprecated}
+\item[\mbox{\hyperlink{deprecated__deprecated000006}{Deprecated}}]\end{DoxyRefDesc}
+
+
+Read a value from an IO port {\ttfamily port}. \Hypertarget{group__deprecated__items_ga5cfa4750a0633c34c7a361d8fd62c042}\index{$<$compat/deprecated.h$>$: Deprecated items@{$<$compat/deprecated.h$>$: Deprecated items}!inp@{inp}}
+\index{inp@{inp}!$<$compat/deprecated.h$>$: Deprecated items@{$<$compat/deprecated.h$>$: Deprecated items}}
+\doxysubsubsection{\texorpdfstring{inp}{inp}}
+{\footnotesize\ttfamily \label{group__deprecated__items_ga5cfa4750a0633c34c7a361d8fd62c042} 
+\#define inp(\begin{DoxyParamCaption}\item[{}]{port}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(port)}
+
+\end{DoxyCode}
+\begin{DoxyRefDesc}{Deprecated}
+\item[\mbox{\hyperlink{deprecated__deprecated000004}{Deprecated}}]\end{DoxyRefDesc}
+
+
+Read a value from an IO port {\ttfamily port}. \Hypertarget{group__deprecated__items_gaa0b2d3a87492967c01615f32f30d06d5}\index{$<$compat/deprecated.h$>$: Deprecated items@{$<$compat/deprecated.h$>$: Deprecated items}!INTERRUPT@{INTERRUPT}}
+\index{INTERRUPT@{INTERRUPT}!$<$compat/deprecated.h$>$: Deprecated items@{$<$compat/deprecated.h$>$: Deprecated items}}
+\doxysubsubsection{\texorpdfstring{INTERRUPT}{INTERRUPT}}
+{\footnotesize\ttfamily \label{group__deprecated__items_gaa0b2d3a87492967c01615f32f30d06d5} 
+\#define INTERRUPT(\begin{DoxyParamCaption}\item[{}]{signame}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ signame\ (\textcolor{keywordtype}{void})\ \_\_attribute\_\_\ ((\_\_interrupt\_\_,\_\_INTR\_ATTRS));\ \ \ \(\backslash\)}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ signame\ (\textcolor{keywordtype}{void})}
+
+\end{DoxyCode}
+\begin{DoxyRefDesc}{Deprecated}
+\item[\mbox{\hyperlink{deprecated__deprecated000003}{Deprecated}}]\end{DoxyRefDesc}
+
+
+Introduces an interrupt handler function that runs with global interrupts initially enabled. This allows interrupt handlers to be interrupted.
+
+As this macro has been used by too many unsuspecting people in the past, it has been deprecated, and will be removed in a future version of the library. Users who want to legitimately re-\/enable interrupts in their interrupt handlers as quickly as possible are encouraged to explicitly declare their handlers as described above. \Hypertarget{group__deprecated__items_ga3a3b4c1ddf0c05701f933d70de330f08}\index{$<$compat/deprecated.h$>$: Deprecated items@{$<$compat/deprecated.h$>$: Deprecated items}!outb@{outb}}
+\index{outb@{outb}!$<$compat/deprecated.h$>$: Deprecated items@{$<$compat/deprecated.h$>$: Deprecated items}}
+\doxysubsubsection{\texorpdfstring{outb}{outb}}
+{\footnotesize\ttfamily \label{group__deprecated__items_ga3a3b4c1ddf0c05701f933d70de330f08} 
+\#define outb(\begin{DoxyParamCaption}\item[{}]{port}{, }\item[{}]{val}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(port)\ =\ (val)}
+
+\end{DoxyCode}
+\begin{DoxyRefDesc}{Deprecated}
+\item[\mbox{\hyperlink{deprecated__deprecated000007}{Deprecated}}]\end{DoxyRefDesc}
+
+
+Write {\ttfamily val} to IO port {\ttfamily port}. \Hypertarget{group__deprecated__items_gaab324bd721e821e275f00c3478e240c9}\index{$<$compat/deprecated.h$>$: Deprecated items@{$<$compat/deprecated.h$>$: Deprecated items}!outp@{outp}}
+\index{outp@{outp}!$<$compat/deprecated.h$>$: Deprecated items@{$<$compat/deprecated.h$>$: Deprecated items}}
+\doxysubsubsection{\texorpdfstring{outp}{outp}}
+{\footnotesize\ttfamily \label{group__deprecated__items_gaab324bd721e821e275f00c3478e240c9} 
+\#define outp(\begin{DoxyParamCaption}\item[{}]{val}{, }\item[{}]{port}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(port)\ =\ (val)}
+
+\end{DoxyCode}
+\begin{DoxyRefDesc}{Deprecated}
+\item[\mbox{\hyperlink{deprecated__deprecated000005}{Deprecated}}]\end{DoxyRefDesc}
+
+
+Write {\ttfamily val} to IO port {\ttfamily port}. \Hypertarget{group__deprecated__items_ga014ef751e83f97569c06f3cdd888f3f7}\index{$<$compat/deprecated.h$>$: Deprecated items@{$<$compat/deprecated.h$>$: Deprecated items}!sbi@{sbi}}
+\index{sbi@{sbi}!$<$compat/deprecated.h$>$: Deprecated items@{$<$compat/deprecated.h$>$: Deprecated items}}
+\doxysubsubsection{\texorpdfstring{sbi}{sbi}}
+{\footnotesize\ttfamily \label{group__deprecated__items_ga014ef751e83f97569c06f3cdd888f3f7} 
+\#define sbi(\begin{DoxyParamCaption}\item[{}]{port}{, }\item[{}]{bit}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(port)\ |=\ (1\ <<\ (bit))}
+
+\end{DoxyCode}
+\begin{DoxyRefDesc}{Deprecated}
+\item[\mbox{\hyperlink{deprecated__deprecated000008}{Deprecated}}]\end{DoxyRefDesc}
+
+
+Set {\ttfamily bit} in IO port {\ttfamily port}. 

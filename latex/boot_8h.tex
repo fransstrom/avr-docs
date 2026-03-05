@@ -1,0 +1,455 @@
+\doxysection{/usr/avr/include/avr/boot.h File Reference}
+\hypertarget{boot_8h}{}\label{boot_8h}\index{/usr/avr/include/avr/boot.h@{/usr/avr/include/avr/boot.h}}
+{\ttfamily \#include $<$avr/eeprom.\+h$>$}\newline
+{\ttfamily \#include $<$avr/io.\+h$>$}\newline
+{\ttfamily \#include $<$inttypes.\+h$>$}\newline
+{\ttfamily \#include $<$limits.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_ga8a60eb0985d40ff71c42bb18f0f5789e}{BOOTLOADER\+\_\+\+SECTION}}~\+\_\+\+\_\+attribute\+\_\+\+\_\+ ((\+\_\+\+\_\+section\+\_\+\+\_\+("{}.bootloader"{})))
+\item 
+\Hypertarget{boot_8h_a417fdfe10bd6f57a586226a4d70bdfd7}\label{boot_8h_a417fdfe10bd6f57a586226a4d70bdfd7} 
+\#define {\bfseries \+\_\+\+\_\+\+COMMON\+\_\+\+ASB}~RWWSB
+\item 
+\Hypertarget{boot_8h_ada1dd04496c0be43e587298ce0125a17}\label{boot_8h_ada1dd04496c0be43e587298ce0125a17} 
+\#define {\bfseries \+\_\+\+\_\+\+COMMON\+\_\+\+ASRE}~RWWSRE
+\item 
+\Hypertarget{boot_8h_aab4f27d4987cc0270f6bfeb92c1d14ae}\label{boot_8h_aab4f27d4987cc0270f6bfeb92c1d14ae} 
+\#define {\bfseries BLB12}~5
+\item 
+\Hypertarget{boot_8h_a50edc371d0af8d259ea023b633925113}\label{boot_8h_a50edc371d0af8d259ea023b633925113} 
+\#define {\bfseries BLB11}~4
+\item 
+\Hypertarget{boot_8h_ac0f9afa7cbd77075ce25ad1725a29a2d}\label{boot_8h_ac0f9afa7cbd77075ce25ad1725a29a2d} 
+\#define {\bfseries BLB02}~3
+\item 
+\Hypertarget{boot_8h_a04ae036a5a8fbdd5a8fc5a6ec2c7339a}\label{boot_8h_a04ae036a5a8fbdd5a8fc5a6ec2c7339a} 
+\#define {\bfseries BLB01}~2
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_ga072040fce54f112355cb9ebf9ce41dd7}{boot\+\_\+spm\+\_\+interrupt\+\_\+enable}}()
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_gaf1e01d09c839793a6c0c990b1c5ae8b3}{boot\+\_\+spm\+\_\+interrupt\+\_\+disable}}()
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_gacd6843d51a4fa7d68f3c4bc5aa393a3e}{boot\+\_\+is\+\_\+spm\+\_\+interrupt}}()
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_gaaba5a29359af671a37bccaa6a77bca7c}{boot\+\_\+rww\+\_\+busy}}()
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_gae50dc01180110f30093a92fe64fe1565}{boot\+\_\+spm\+\_\+busy}}()
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_ga24900c15109e8b419736d4b81b093fb8}{boot\+\_\+spm\+\_\+busy\+\_\+wait}}()
+\item 
+\Hypertarget{boot_8h_a21c0241a6cb8118cded320e66cc90560}\label{boot_8h_a21c0241a6cb8118cded320e66cc90560} 
+\#define {\bfseries \+\_\+\+\_\+\+BOOT\+\_\+\+PAGE\+\_\+\+ERASE}~(\+\_\+\+BV(\+\_\+\+\_\+\+SPM\+\_\+\+ENABLE) \texorpdfstring{$\vert$}{|} \+\_\+\+BV(PGERS))
+\item 
+\Hypertarget{boot_8h_a4c8e46cf66a0d11d769d19a2bed8b629}\label{boot_8h_a4c8e46cf66a0d11d769d19a2bed8b629} 
+\#define {\bfseries \+\_\+\+\_\+\+BOOT\+\_\+\+PAGE\+\_\+\+WRITE}~(\+\_\+\+BV(\+\_\+\+\_\+\+SPM\+\_\+\+ENABLE) \texorpdfstring{$\vert$}{|} \+\_\+\+BV(PGWRT))
+\item 
+\Hypertarget{boot_8h_a0188e67d3acdcd85622f5b76030af293}\label{boot_8h_a0188e67d3acdcd85622f5b76030af293} 
+\#define {\bfseries \+\_\+\+\_\+\+BOOT\+\_\+\+PAGE\+\_\+\+FILL}~\+\_\+\+BV(\+\_\+\+\_\+\+SPM\+\_\+\+ENABLE)
+\item 
+\Hypertarget{boot_8h_af377d8a2a7d70cc3706792c5ee1fb050}\label{boot_8h_af377d8a2a7d70cc3706792c5ee1fb050} 
+\#define {\bfseries \+\_\+\+\_\+\+BOOT\+\_\+\+RWW\+\_\+\+ENABLE}~(\+\_\+\+BV(\+\_\+\+\_\+\+SPM\+\_\+\+ENABLE) \texorpdfstring{$\vert$}{|} \+\_\+\+BV(\+\_\+\+\_\+\+COMMON\+\_\+\+ASRE))
+\item 
+\#define \mbox{\hyperlink{boot_8h_a26dd86a7f6a2188d5b3a9bf4e82e4858}{\+\_\+\+\_\+boot\+\_\+page\+\_\+fill\+\_\+normal}}(address,  data)
+\item 
+\#define \mbox{\hyperlink{boot_8h_a5812a8505962f2ef5ef7a2ed6e6e8817}{\+\_\+\+\_\+boot\+\_\+page\+\_\+fill\+\_\+alternate}}(address,  data)
+\item 
+\#define \mbox{\hyperlink{boot_8h_af185608898c0e67c913fd900d9d5b1bd}{\+\_\+\+\_\+boot\+\_\+page\+\_\+fill\+\_\+extended}}(address,  data)
+\item 
+\#define \mbox{\hyperlink{boot_8h_ae7acb437e564500a9fa900ca9d52b976}{\+\_\+\+\_\+boot\+\_\+page\+\_\+erase\+\_\+normal}}(address)
+\item 
+\#define \mbox{\hyperlink{boot_8h_a3e55b284bd76afd73af1616de8df7b12}{\+\_\+\+\_\+boot\+\_\+page\+\_\+erase\+\_\+alternate}}(address)
+\item 
+\#define \mbox{\hyperlink{boot_8h_a93a9fe1407566a32fea1fb37277f7c46}{\+\_\+\+\_\+boot\+\_\+page\+\_\+erase\+\_\+extended}}(address)
+\item 
+\#define \mbox{\hyperlink{boot_8h_a86207caca9e59b3f75a9fa35cdc1db69}{\+\_\+\+\_\+boot\+\_\+page\+\_\+write\+\_\+normal}}(address)
+\item 
+\#define \mbox{\hyperlink{boot_8h_a187759514e2cca302aeb49218197f942}{\+\_\+\+\_\+boot\+\_\+page\+\_\+write\+\_\+alternate}}(address)
+\item 
+\#define \mbox{\hyperlink{boot_8h_a914c8d5a7da95cdc8349978bb16bb6b3}{\+\_\+\+\_\+boot\+\_\+page\+\_\+write\+\_\+extended}}(address)
+\item 
+\#define \mbox{\hyperlink{boot_8h_a40eea0e0df507db61a60989581ac1064}{\+\_\+\+\_\+boot\+\_\+rww\+\_\+enable}}()
+\item 
+\#define \mbox{\hyperlink{boot_8h_ad5bbc23219154d8bb707dc83adeda97b}{\+\_\+\+\_\+boot\+\_\+rww\+\_\+enable\+\_\+alternate}}()
+\item 
+\#define \mbox{\hyperlink{boot_8h_a7c8625ea47a1bd97442cc882d09c0ed8}{\+\_\+\+\_\+boot\+\_\+lock\+\_\+bits\+\_\+set}}(lock\+\_\+bits)
+\item 
+\#define \mbox{\hyperlink{boot_8h_a8832a715caf71cd7ef5fb1a944934f25}{\+\_\+\+\_\+boot\+\_\+lock\+\_\+bits\+\_\+set\+\_\+alternate}}(lock\+\_\+bits)
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_gac68c37ecf2354ba2af6e08379d65899f}{GET\+\_\+\+LOW\+\_\+\+FUSE\+\_\+\+BITS}}~(0x0000)
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_gae12d288a22cfbfa9d0cde12b1a779bfe}{GET\+\_\+\+LOCK\+\_\+\+BITS}}~(0x0001)
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_gaf08aabaebbd69da659357f402d4d28ce}{GET\+\_\+\+EXTENDED\+\_\+\+FUSE\+\_\+\+BITS}}~(0x0002)
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_ga44e70c9662e7ac06484144c15bc69aea}{GET\+\_\+\+HIGH\+\_\+\+FUSE\+\_\+\+BITS}}~(0x0003)
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_gad2cbdea59ffec2e77ee2e63106459797}{boot\+\_\+lock\+\_\+fuse\+\_\+bits\+\_\+get}}(address)
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_gaf375d2543ba38dc56697b4f4bc37a717}{boot\+\_\+signature\+\_\+byte\+\_\+get}}(addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_ga61add108c778273ff68233d044c3acca}{boot\+\_\+page\+\_\+fill}}(address,  data)
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_ga7249d12e06789cd306583abf7def8176}{boot\+\_\+page\+\_\+erase}}(address)
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_ga013d6d8c679ebdbc0e5fac179c38c9aa}{boot\+\_\+page\+\_\+write}}(address)
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_ga8d2baaca2991318e0b06fdf9a5264923}{boot\+\_\+rww\+\_\+enable}}()
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_gadaa352690ac1c82c535da9d8faf77590}{boot\+\_\+lock\+\_\+bits\+\_\+set}}(lock\+\_\+bits)
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_ga3f549e2ef9ca0f119a7070064c4dc372}{boot\+\_\+page\+\_\+fill\+\_\+safe}}(address,  data)
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_ga5c345350a2fb349619b859dcf0dc0466}{boot\+\_\+page\+\_\+erase\+\_\+safe}}(address)
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_ga107ad4c789e5c498062947d394ed98d5}{boot\+\_\+page\+\_\+write\+\_\+safe}}(address)
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_gaeb0dba1dd9d338516a94c0bd8a8db78a}{boot\+\_\+rww\+\_\+enable\+\_\+safe}}()
+\item 
+\#define \mbox{\hyperlink{group__avr__boot_gac80bd4f863ff7645204adb0eda3556ea}{boot\+\_\+lock\+\_\+bits\+\_\+set\+\_\+safe}}(lock\+\_\+bits)
+\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{boot_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{boot_8h_a7c8625ea47a1bd97442cc882d09c0ed8}\index{boot.h@{boot.h}!\_\_boot\_lock\_bits\_set@{\_\_boot\_lock\_bits\_set}}
+\index{\_\_boot\_lock\_bits\_set@{\_\_boot\_lock\_bits\_set}!boot.h@{boot.h}}
+\doxysubsubsection{\texorpdfstring{\_\_boot\_lock\_bits\_set}{\_\_boot\_lock\_bits\_set}}
+{\footnotesize\ttfamily \label{boot_8h_a7c8625ea47a1bd97442cc882d09c0ed8} 
+\#define \+\_\+\+\_\+boot\+\_\+lock\+\_\+bits\+\_\+set(\begin{DoxyParamCaption}\item[{}]{lock\+\_\+bits}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ uint8\_t\ value\ =\ (uint8\_t)(\string~(lock\_bits));\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ldi\ r30,\ 1"{}}\ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ldi\ r31,\ 0"{}}\ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mov\ r0,\ \%2"{}}\ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \%0,\ \%1"{}}\ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}spm"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_MEM\_ADDR(\_\_SPM\_REG)),\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)(\_\_BOOT\_LOCK\_BITS\_SET)),\ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ (value)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}},\ \textcolor{stringliteral}{"{}r30"{}},\ \textcolor{stringliteral}{"{}r31"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{boot_8h_a8832a715caf71cd7ef5fb1a944934f25}\index{boot.h@{boot.h}!\_\_boot\_lock\_bits\_set\_alternate@{\_\_boot\_lock\_bits\_set\_alternate}}
+\index{\_\_boot\_lock\_bits\_set\_alternate@{\_\_boot\_lock\_bits\_set\_alternate}!boot.h@{boot.h}}
+\doxysubsubsection{\texorpdfstring{\_\_boot\_lock\_bits\_set\_alternate}{\_\_boot\_lock\_bits\_set\_alternate}}
+{\footnotesize\ttfamily \label{boot_8h_a8832a715caf71cd7ef5fb1a944934f25} 
+\#define \+\_\+\+\_\+boot\+\_\+lock\+\_\+bits\+\_\+set\+\_\+alternate(\begin{DoxyParamCaption}\item[{}]{lock\+\_\+bits}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ uint8\_t\ value\ =\ (uint8\_t)(\string~(lock\_bits));\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ldi\ r30,\ 1"{}}\ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ldi\ r31,\ 0"{}}\ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mov\ r0,\ \%2"{}}\ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \%0,\ \%1"{}}\ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}spm"{}}\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}.word\ 0xffff"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_MEM\_ADDR(\_\_SPM\_REG)),\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)(\_\_BOOT\_LOCK\_BITS\_SET)),\ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ (value)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}},\ \textcolor{stringliteral}{"{}r30"{}},\ \textcolor{stringliteral}{"{}r31"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{boot_8h_a3e55b284bd76afd73af1616de8df7b12}\index{boot.h@{boot.h}!\_\_boot\_page\_erase\_alternate@{\_\_boot\_page\_erase\_alternate}}
+\index{\_\_boot\_page\_erase\_alternate@{\_\_boot\_page\_erase\_alternate}!boot.h@{boot.h}}
+\doxysubsubsection{\texorpdfstring{\_\_boot\_page\_erase\_alternate}{\_\_boot\_page\_erase\_alternate}}
+{\footnotesize\ttfamily \label{boot_8h_a3e55b284bd76afd73af1616de8df7b12} 
+\#define \+\_\+\+\_\+boot\+\_\+page\+\_\+erase\+\_\+alternate(\begin{DoxyParamCaption}\item[{}]{address}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \%0,\ \%1"{}}\ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}spm"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}.word\ 0xffff"{}}\ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_MEM\_ADDR(\_\_SPM\_REG)),\ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)(\_\_BOOT\_PAGE\_ERASE)),\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}z"{}}\ ((uint16\_t)(address))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{boot_8h_a93a9fe1407566a32fea1fb37277f7c46}\index{boot.h@{boot.h}!\_\_boot\_page\_erase\_extended@{\_\_boot\_page\_erase\_extended}}
+\index{\_\_boot\_page\_erase\_extended@{\_\_boot\_page\_erase\_extended}!boot.h@{boot.h}}
+\doxysubsubsection{\texorpdfstring{\_\_boot\_page\_erase\_extended}{\_\_boot\_page\_erase\_extended}}
+{\footnotesize\ttfamily \label{boot_8h_a93a9fe1407566a32fea1fb37277f7c46} 
+\#define \+\_\+\+\_\+boot\+\_\+page\+\_\+erase\+\_\+extended(\begin{DoxyParamCaption}\item[{}]{address}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}movw\ r30,\ \%A3"{}}\ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \ \%1,\ \%C3"{}}\ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \ \%0,\ \%2"{}}\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}spm"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_MEM\_ADDR(\_\_SPM\_REG)),\ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_IO\_ADDR(RAMPZ)),\ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)(\_\_BOOT\_PAGE\_ERASE)),\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint32\_t)(address))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r30"{}},\ \textcolor{stringliteral}{"{}r31"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{boot_8h_ae7acb437e564500a9fa900ca9d52b976}\index{boot.h@{boot.h}!\_\_boot\_page\_erase\_normal@{\_\_boot\_page\_erase\_normal}}
+\index{\_\_boot\_page\_erase\_normal@{\_\_boot\_page\_erase\_normal}!boot.h@{boot.h}}
+\doxysubsubsection{\texorpdfstring{\_\_boot\_page\_erase\_normal}{\_\_boot\_page\_erase\_normal}}
+{\footnotesize\ttfamily \label{boot_8h_ae7acb437e564500a9fa900ca9d52b976} 
+\#define \+\_\+\+\_\+boot\+\_\+page\+\_\+erase\+\_\+normal(\begin{DoxyParamCaption}\item[{}]{address}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ if\ (\_SFR\_IO\_REG\_P(\_\_SPM\_REG))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \%0,\ \%1"{}}\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}spm"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_IO\_ADDR(\_\_SPM\_REG)),\ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)(\_\_BOOT\_PAGE\_ERASE)),\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}z"{}}\ ((uint16\_t)(address)));\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ else\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \%0,\ \%1"{}}\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}spm"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_MEM\_ADDR(\_\_SPM\_REG)),\ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)(\_\_BOOT\_PAGE\_ERASE)),\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}z"{}}\ ((uint16\_t)(address)));\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{boot_8h_a5812a8505962f2ef5ef7a2ed6e6e8817}\index{boot.h@{boot.h}!\_\_boot\_page\_fill\_alternate@{\_\_boot\_page\_fill\_alternate}}
+\index{\_\_boot\_page\_fill\_alternate@{\_\_boot\_page\_fill\_alternate}!boot.h@{boot.h}}
+\doxysubsubsection{\texorpdfstring{\_\_boot\_page\_fill\_alternate}{\_\_boot\_page\_fill\_alternate}}
+{\footnotesize\ttfamily \label{boot_8h_a5812a8505962f2ef5ef7a2ed6e6e8817} 
+\#define \+\_\+\+\_\+boot\+\_\+page\+\_\+fill\+\_\+alternate(\begin{DoxyParamCaption}\item[{}]{address}{, }\item[{}]{data}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}movw\ r0,\ \%3"{}}\ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \ \%0,\ \%1"{}}\ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}spm"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}.word\ 0xffff"{}}\ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}clr\ \ \_\_zero\_reg\_\_"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_MEM\_ADDR(\_\_SPM\_REG)),\ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)(\_\_BOOT\_PAGE\_FILL)),\ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}z"{}}\ ((uint16\_t)(address)),\ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint16\_t)(data))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{boot_8h_af185608898c0e67c913fd900d9d5b1bd}\index{boot.h@{boot.h}!\_\_boot\_page\_fill\_extended@{\_\_boot\_page\_fill\_extended}}
+\index{\_\_boot\_page\_fill\_extended@{\_\_boot\_page\_fill\_extended}!boot.h@{boot.h}}
+\doxysubsubsection{\texorpdfstring{\_\_boot\_page\_fill\_extended}{\_\_boot\_page\_fill\_extended}}
+{\footnotesize\ttfamily \label{boot_8h_af185608898c0e67c913fd900d9d5b1bd} 
+\#define \+\_\+\+\_\+boot\+\_\+page\+\_\+fill\+\_\+extended(\begin{DoxyParamCaption}\item[{}]{address}{, }\item[{}]{data}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}movw\ r0,\ \%4"{}}\ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}movw\ r30,\ \%A3"{}}\ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \ \%1,\ \%C3"{}}\ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \ \%0,\ \%2"{}}\ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}spm"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}clr\ \_\_zero\_reg\_\_"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_MEM\_ADDR(\_\_SPM\_REG)),\ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_IO\_ADDR(RAMPZ)),\ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)(\_\_BOOT\_PAGE\_FILL)),\ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint32\_t)(address)),\ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint16\_t)(data))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}},\ \textcolor{stringliteral}{"{}r30"{}},\ \textcolor{stringliteral}{"{}r31"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{boot_8h_a26dd86a7f6a2188d5b3a9bf4e82e4858}\index{boot.h@{boot.h}!\_\_boot\_page\_fill\_normal@{\_\_boot\_page\_fill\_normal}}
+\index{\_\_boot\_page\_fill\_normal@{\_\_boot\_page\_fill\_normal}!boot.h@{boot.h}}
+\doxysubsubsection{\texorpdfstring{\_\_boot\_page\_fill\_normal}{\_\_boot\_page\_fill\_normal}}
+{\footnotesize\ttfamily \label{boot_8h_a26dd86a7f6a2188d5b3a9bf4e82e4858} 
+\#define \+\_\+\+\_\+boot\+\_\+page\+\_\+fill\+\_\+normal(\begin{DoxyParamCaption}\item[{}]{address}{, }\item[{}]{data}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ if\ (\_SFR\_IO\_REG\_P(\_\_SPM\_REG))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}movw\ r0,\ \%3"{}}\ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \ \%0,\ \%1"{}}\ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}spm"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}clr\ \ \_\_zero\_reg\_\_"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_IO\_ADDR(\_\_SPM\_REG)),\ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)(\_\_BOOT\_PAGE\_FILL)),\ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}z"{}}\ ((uint16\_t)(address)),\ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint16\_t)(data))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}});\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ else\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}movw\ r0,\ \%3"{}}\ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \ \%0,\ \%1"{}}\ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}spm"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}clr\ \ \_\_zero\_reg\_\_"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_MEM\_ADDR(\_\_SPM\_REG)),\ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)(\_\_BOOT\_PAGE\_FILL)),\ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}z"{}}\ ((uint16\_t)(address)),\ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint16\_t)(data))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}});\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{boot_8h_a187759514e2cca302aeb49218197f942}\index{boot.h@{boot.h}!\_\_boot\_page\_write\_alternate@{\_\_boot\_page\_write\_alternate}}
+\index{\_\_boot\_page\_write\_alternate@{\_\_boot\_page\_write\_alternate}!boot.h@{boot.h}}
+\doxysubsubsection{\texorpdfstring{\_\_boot\_page\_write\_alternate}{\_\_boot\_page\_write\_alternate}}
+{\footnotesize\ttfamily \label{boot_8h_a187759514e2cca302aeb49218197f942} 
+\#define \+\_\+\+\_\+boot\+\_\+page\+\_\+write\+\_\+alternate(\begin{DoxyParamCaption}\item[{}]{address}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \%0,\ \%1"{}}\ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}spm"{}}\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}.word\ 0xffff"{}}\ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_MEM\_ADDR(\_\_SPM\_REG)),\ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)(\_\_BOOT\_PAGE\_WRITE)),\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}z"{}}\ ((uint16\_t)(address))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{boot_8h_a914c8d5a7da95cdc8349978bb16bb6b3}\index{boot.h@{boot.h}!\_\_boot\_page\_write\_extended@{\_\_boot\_page\_write\_extended}}
+\index{\_\_boot\_page\_write\_extended@{\_\_boot\_page\_write\_extended}!boot.h@{boot.h}}
+\doxysubsubsection{\texorpdfstring{\_\_boot\_page\_write\_extended}{\_\_boot\_page\_write\_extended}}
+{\footnotesize\ttfamily \label{boot_8h_a914c8d5a7da95cdc8349978bb16bb6b3} 
+\#define \+\_\+\+\_\+boot\+\_\+page\+\_\+write\+\_\+extended(\begin{DoxyParamCaption}\item[{}]{address}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}movw\ r30,\ \%A3"{}}\ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \ \%1,\ \%C3"{}}\ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \ \%0,\ \%2"{}}\ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}spm"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_MEM\_ADDR(\_\_SPM\_REG)),\ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_IO\_ADDR(RAMPZ)),\ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)(\_\_BOOT\_PAGE\_WRITE)),\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint32\_t)(address))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r30"{}},\ \textcolor{stringliteral}{"{}r31"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{boot_8h_a86207caca9e59b3f75a9fa35cdc1db69}\index{boot.h@{boot.h}!\_\_boot\_page\_write\_normal@{\_\_boot\_page\_write\_normal}}
+\index{\_\_boot\_page\_write\_normal@{\_\_boot\_page\_write\_normal}!boot.h@{boot.h}}
+\doxysubsubsection{\texorpdfstring{\_\_boot\_page\_write\_normal}{\_\_boot\_page\_write\_normal}}
+{\footnotesize\ttfamily \label{boot_8h_a86207caca9e59b3f75a9fa35cdc1db69} 
+\#define \+\_\+\+\_\+boot\+\_\+page\+\_\+write\+\_\+normal(\begin{DoxyParamCaption}\item[{}]{address}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ if\ (\_SFR\_IO\_REG\_P(\_\_SPM\_REG))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \%0,\ \%1"{}}\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}spm"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_IO\_ADDR(\_\_SPM\_REG)),\ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)(\_\_BOOT\_PAGE\_WRITE)),\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}z"{}}\ ((uint16\_t)(address)));\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ else\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \%0,\ \%1"{}}\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}spm"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_MEM\_ADDR(\_\_SPM\_REG)),\ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)(\_\_BOOT\_PAGE\_WRITE)),\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}z"{}}\ ((uint16\_t)(address)));\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{boot_8h_a40eea0e0df507db61a60989581ac1064}\index{boot.h@{boot.h}!\_\_boot\_rww\_enable@{\_\_boot\_rww\_enable}}
+\index{\_\_boot\_rww\_enable@{\_\_boot\_rww\_enable}!boot.h@{boot.h}}
+\doxysubsubsection{\texorpdfstring{\_\_boot\_rww\_enable}{\_\_boot\_rww\_enable}}
+{\footnotesize\ttfamily \label{boot_8h_a40eea0e0df507db61a60989581ac1064} 
+\#define \+\_\+\+\_\+boot\+\_\+rww\+\_\+enable(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \%0,\ \%1"{}}\ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}spm"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_MEM\_ADDR(\_\_SPM\_REG)),\ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)(\_\_BOOT\_RWW\_ENABLE))\ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{boot_8h_ad5bbc23219154d8bb707dc83adeda97b}\index{boot.h@{boot.h}!\_\_boot\_rww\_enable\_alternate@{\_\_boot\_rww\_enable\_alternate}}
+\index{\_\_boot\_rww\_enable\_alternate@{\_\_boot\_rww\_enable\_alternate}!boot.h@{boot.h}}
+\doxysubsubsection{\texorpdfstring{\_\_boot\_rww\_enable\_alternate}{\_\_boot\_rww\_enable\_alternate}}
+{\footnotesize\ttfamily \label{boot_8h_ad5bbc23219154d8bb707dc83adeda97b} 
+\#define \+\_\+\+\_\+boot\+\_\+rww\+\_\+enable\+\_\+alternate(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \%0,\ \%1"{}}\ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}spm"{}}\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}.word\ 0xffff"{}}\ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}i"{}}\ (\_SFR\_MEM\_ADDR(\_\_SPM\_REG)),\ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)(\_\_BOOT\_RWW\_ENABLE))\ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}

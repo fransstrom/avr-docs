@@ -1,0 +1,290 @@
+\doxysection{\texorpdfstring{$<$}{<}util/twi.\+h\texorpdfstring{$>$}{>}\+: TWI bit mask definitions }
+\hypertarget{group__util__twi}{}\label{group__util__twi}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection*{TWSR values}
+Mnemonics\+: ~\newline
+TW\+\_\+\+MT\+\_\+xxx -\/ master transmitter ~\newline
+TW\+\_\+\+MR\+\_\+xxx -\/ master receiver ~\newline
+TW\+\_\+\+ST\+\_\+xxx -\/ slave transmitter ~\newline
+TW\+\_\+\+SR\+\_\+xxx -\/ slave receiver \begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga8ec630c2063d0353c53d140b99382d80}{TW\+\_\+\+START}}~0x08
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga8dce3e4b7e35355a8add9ed63d1fa3ab}{TW\+\_\+\+REP\+\_\+\+START}}~0x10
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga85cae14b4190042335d25ed9a1b72369}{TW\+\_\+\+MT\+\_\+\+SLA\+\_\+\+ACK}}~0x18
+\item 
+\#define \mbox{\hyperlink{group__util__twi_gaca64b973c51d6548a962c1d7cae0663e}{TW\+\_\+\+MT\+\_\+\+SLA\+\_\+\+NACK}}~0x20
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga4c28186053b5298305b131ad3e1111f7}{TW\+\_\+\+MT\+\_\+\+DATA\+\_\+\+ACK}}~0x28
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga91c107a74d268f8578d866ed1bbbd4f3}{TW\+\_\+\+MT\+\_\+\+DATA\+\_\+\+NACK}}~0x30
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga5959251c4bd80f48b5a029447d86adb3}{TW\+\_\+\+MT\+\_\+\+ARB\+\_\+\+LOST}}~0x38
+\item 
+\#define \mbox{\hyperlink{group__util__twi_gad85222308836bfbe099255662ffb510c}{TW\+\_\+\+MR\+\_\+\+ARB\+\_\+\+LOST}}~0x38
+\item 
+\#define \mbox{\hyperlink{group__util__twi_gac16504b87d15d83b97bb0ce61577bb40}{TW\+\_\+\+MR\+\_\+\+SLA\+\_\+\+ACK}}~0x40
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga655325b6f8a1818103b126cc3774d8e8}{TW\+\_\+\+MR\+\_\+\+SLA\+\_\+\+NACK}}~0x48
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga3c8c79b2ecb8d22358839890161cc33b}{TW\+\_\+\+MR\+\_\+\+DATA\+\_\+\+ACK}}~0x50
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga532f0ffa12f684346c74a5cbec15950e}{TW\+\_\+\+MR\+\_\+\+DATA\+\_\+\+NACK}}~0x58
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga0ecd2ca38d00279194460e65028a0533}{TW\+\_\+\+ST\+\_\+\+SLA\+\_\+\+ACK}}~0x\+A8
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga1064659d0758206d43d69cd582d1f5da}{TW\+\_\+\+ST\+\_\+\+ARB\+\_\+\+LOST\+\_\+\+SLA\+\_\+\+ACK}}~0x\+B0
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga2de84bf7cbf1cd7ae43a6e0f0eeca719}{TW\+\_\+\+ST\+\_\+\+DATA\+\_\+\+ACK}}~0x\+B8
+\item 
+\#define \mbox{\hyperlink{group__util__twi_gacc1837317b1d45e9bb49b8e83cfe6d42}{TW\+\_\+\+ST\+\_\+\+DATA\+\_\+\+NACK}}~0x\+C0
+\item 
+\#define \mbox{\hyperlink{group__util__twi_gaf92d03d0051d47f5b9375f0ef9293d64}{TW\+\_\+\+ST\+\_\+\+LAST\+\_\+\+DATA}}~0x\+C8
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga9e9e761d674793772e6b3f77fc9d7fab}{TW\+\_\+\+SR\+\_\+\+SLA\+\_\+\+ACK}}~0x60
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga1c3ed5ed345d17972002b9fd07f4f829}{TW\+\_\+\+SR\+\_\+\+ARB\+\_\+\+LOST\+\_\+\+SLA\+\_\+\+ACK}}~0x68
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga6eb3b4230887a8b73d7787ff231ea911}{TW\+\_\+\+SR\+\_\+\+GCALL\+\_\+\+ACK}}~0x70
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga4756103341a65e0e3889996cdf15b2fa}{TW\+\_\+\+SR\+\_\+\+ARB\+\_\+\+LOST\+\_\+\+GCALL\+\_\+\+ACK}}~0x78
+\item 
+\#define \mbox{\hyperlink{group__util__twi_gac50f1a59c74c3109d4913dbecfb472c1}{TW\+\_\+\+SR\+\_\+\+DATA\+\_\+\+ACK}}~0x80
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga6c0fa701fe9d96b0b7df29e8af154f94}{TW\+\_\+\+SR\+\_\+\+DATA\+\_\+\+NACK}}~0x88
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga4abaad098fd92bed63719ffb01802c8d}{TW\+\_\+\+SR\+\_\+\+GCALL\+\_\+\+DATA\+\_\+\+ACK}}~0x90
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga42234278f9b01b9af75dbbc617b97890}{TW\+\_\+\+SR\+\_\+\+GCALL\+\_\+\+DATA\+\_\+\+NACK}}~0x98
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga98d2570f965790884cf1774e716ec629}{TW\+\_\+\+SR\+\_\+\+STOP}}~0x\+A0
+\item 
+\#define \mbox{\hyperlink{group__util__twi_gabcff70642634cb53e9d8e93872f70c90}{TW\+\_\+\+NO\+\_\+\+INFO}}~0x\+F8
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga90d373160b1d0a3f0c454af83c57df71}{TW\+\_\+\+BUS\+\_\+\+ERROR}}~0x00
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga8d3aca0acc182f459a51797321728168}{TW\+\_\+\+STATUS\+\_\+\+MASK}}
+\item 
+\#define \mbox{\hyperlink{group__util__twi_ga4440385d1818b4fe89b20341ea47b75a}{TW\+\_\+\+STATUS}}~(TWSR \& \mbox{\hyperlink{group__util__twi_ga8d3aca0acc182f459a51797321728168}{TW\+\_\+\+STATUS\+\_\+\+MASK}})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{R/\texorpdfstring{$\sim$}{\string~}W bit in SLA+\+R/W address field.}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__util__twi_gaf40f13cadca25e0a83dc096858907819}{TW\+\_\+\+READ}}~1
+\item 
+\#define \mbox{\hyperlink{group__util__twi_gac8a7cb1a91946c6e3955608a91371148}{TW\+\_\+\+WRITE}}~0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{util_2twi_8h}{util/twi.h}}>}\ }
+
+\end{DoxyCode}
+
+
+This header file contains bit mask definitions for use with the AVR TWI interface. 
+
+\label{doc-define-members}
+\Hypertarget{group__util__twi_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{group__util__twi_ga90d373160b1d0a3f0c454af83c57df71}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_BUS\_ERROR@{TW\_BUS\_ERROR}}
+\index{TW\_BUS\_ERROR@{TW\_BUS\_ERROR}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_BUS\_ERROR}{TW\_BUS\_ERROR}}
+{\footnotesize\ttfamily \label{group__util__twi_ga90d373160b1d0a3f0c454af83c57df71} 
+\#define TW\+\_\+\+BUS\+\_\+\+ERROR~0x00}
+
+illegal start or stop condition \Hypertarget{group__util__twi_gad85222308836bfbe099255662ffb510c}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_MR\_ARB\_LOST@{TW\_MR\_ARB\_LOST}}
+\index{TW\_MR\_ARB\_LOST@{TW\_MR\_ARB\_LOST}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_MR\_ARB\_LOST}{TW\_MR\_ARB\_LOST}}
+{\footnotesize\ttfamily \label{group__util__twi_gad85222308836bfbe099255662ffb510c} 
+\#define TW\+\_\+\+MR\+\_\+\+ARB\+\_\+\+LOST~0x38}
+
+arbitration lost in SLA+R or NACK \Hypertarget{group__util__twi_ga3c8c79b2ecb8d22358839890161cc33b}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_MR\_DATA\_ACK@{TW\_MR\_DATA\_ACK}}
+\index{TW\_MR\_DATA\_ACK@{TW\_MR\_DATA\_ACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_MR\_DATA\_ACK}{TW\_MR\_DATA\_ACK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga3c8c79b2ecb8d22358839890161cc33b} 
+\#define TW\+\_\+\+MR\+\_\+\+DATA\+\_\+\+ACK~0x50}
+
+data received, ACK returned \Hypertarget{group__util__twi_ga532f0ffa12f684346c74a5cbec15950e}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_MR\_DATA\_NACK@{TW\_MR\_DATA\_NACK}}
+\index{TW\_MR\_DATA\_NACK@{TW\_MR\_DATA\_NACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_MR\_DATA\_NACK}{TW\_MR\_DATA\_NACK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga532f0ffa12f684346c74a5cbec15950e} 
+\#define TW\+\_\+\+MR\+\_\+\+DATA\+\_\+\+NACK~0x58}
+
+data received, NACK returned \Hypertarget{group__util__twi_gac16504b87d15d83b97bb0ce61577bb40}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_MR\_SLA\_ACK@{TW\_MR\_SLA\_ACK}}
+\index{TW\_MR\_SLA\_ACK@{TW\_MR\_SLA\_ACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_MR\_SLA\_ACK}{TW\_MR\_SLA\_ACK}}
+{\footnotesize\ttfamily \label{group__util__twi_gac16504b87d15d83b97bb0ce61577bb40} 
+\#define TW\+\_\+\+MR\+\_\+\+SLA\+\_\+\+ACK~0x40}
+
+SLA+R transmitted, ACK received \Hypertarget{group__util__twi_ga655325b6f8a1818103b126cc3774d8e8}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_MR\_SLA\_NACK@{TW\_MR\_SLA\_NACK}}
+\index{TW\_MR\_SLA\_NACK@{TW\_MR\_SLA\_NACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_MR\_SLA\_NACK}{TW\_MR\_SLA\_NACK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga655325b6f8a1818103b126cc3774d8e8} 
+\#define TW\+\_\+\+MR\+\_\+\+SLA\+\_\+\+NACK~0x48}
+
+SLA+R transmitted, NACK received \Hypertarget{group__util__twi_ga5959251c4bd80f48b5a029447d86adb3}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_MT\_ARB\_LOST@{TW\_MT\_ARB\_LOST}}
+\index{TW\_MT\_ARB\_LOST@{TW\_MT\_ARB\_LOST}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_MT\_ARB\_LOST}{TW\_MT\_ARB\_LOST}}
+{\footnotesize\ttfamily \label{group__util__twi_ga5959251c4bd80f48b5a029447d86adb3} 
+\#define TW\+\_\+\+MT\+\_\+\+ARB\+\_\+\+LOST~0x38}
+
+arbitration lost in SLA+W or data \Hypertarget{group__util__twi_ga4c28186053b5298305b131ad3e1111f7}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_MT\_DATA\_ACK@{TW\_MT\_DATA\_ACK}}
+\index{TW\_MT\_DATA\_ACK@{TW\_MT\_DATA\_ACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_MT\_DATA\_ACK}{TW\_MT\_DATA\_ACK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga4c28186053b5298305b131ad3e1111f7} 
+\#define TW\+\_\+\+MT\+\_\+\+DATA\+\_\+\+ACK~0x28}
+
+data transmitted, ACK received \Hypertarget{group__util__twi_ga91c107a74d268f8578d866ed1bbbd4f3}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_MT\_DATA\_NACK@{TW\_MT\_DATA\_NACK}}
+\index{TW\_MT\_DATA\_NACK@{TW\_MT\_DATA\_NACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_MT\_DATA\_NACK}{TW\_MT\_DATA\_NACK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga91c107a74d268f8578d866ed1bbbd4f3} 
+\#define TW\+\_\+\+MT\+\_\+\+DATA\+\_\+\+NACK~0x30}
+
+data transmitted, NACK received \Hypertarget{group__util__twi_ga85cae14b4190042335d25ed9a1b72369}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_MT\_SLA\_ACK@{TW\_MT\_SLA\_ACK}}
+\index{TW\_MT\_SLA\_ACK@{TW\_MT\_SLA\_ACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_MT\_SLA\_ACK}{TW\_MT\_SLA\_ACK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga85cae14b4190042335d25ed9a1b72369} 
+\#define TW\+\_\+\+MT\+\_\+\+SLA\+\_\+\+ACK~0x18}
+
+SLA+W transmitted, ACK received \Hypertarget{group__util__twi_gaca64b973c51d6548a962c1d7cae0663e}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_MT\_SLA\_NACK@{TW\_MT\_SLA\_NACK}}
+\index{TW\_MT\_SLA\_NACK@{TW\_MT\_SLA\_NACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_MT\_SLA\_NACK}{TW\_MT\_SLA\_NACK}}
+{\footnotesize\ttfamily \label{group__util__twi_gaca64b973c51d6548a962c1d7cae0663e} 
+\#define TW\+\_\+\+MT\+\_\+\+SLA\+\_\+\+NACK~0x20}
+
+SLA+W transmitted, NACK received \Hypertarget{group__util__twi_gabcff70642634cb53e9d8e93872f70c90}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_NO\_INFO@{TW\_NO\_INFO}}
+\index{TW\_NO\_INFO@{TW\_NO\_INFO}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_NO\_INFO}{TW\_NO\_INFO}}
+{\footnotesize\ttfamily \label{group__util__twi_gabcff70642634cb53e9d8e93872f70c90} 
+\#define TW\+\_\+\+NO\+\_\+\+INFO~0x\+F8}
+
+no state information available \Hypertarget{group__util__twi_gaf40f13cadca25e0a83dc096858907819}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_READ@{TW\_READ}}
+\index{TW\_READ@{TW\_READ}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_READ}{TW\_READ}}
+{\footnotesize\ttfamily \label{group__util__twi_gaf40f13cadca25e0a83dc096858907819} 
+\#define TW\+\_\+\+READ~1}
+
+SLA+R address \Hypertarget{group__util__twi_ga8dce3e4b7e35355a8add9ed63d1fa3ab}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_REP\_START@{TW\_REP\_START}}
+\index{TW\_REP\_START@{TW\_REP\_START}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_REP\_START}{TW\_REP\_START}}
+{\footnotesize\ttfamily \label{group__util__twi_ga8dce3e4b7e35355a8add9ed63d1fa3ab} 
+\#define TW\+\_\+\+REP\+\_\+\+START~0x10}
+
+repeated start condition transmitted \Hypertarget{group__util__twi_ga4756103341a65e0e3889996cdf15b2fa}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_SR\_ARB\_LOST\_GCALL\_ACK@{TW\_SR\_ARB\_LOST\_GCALL\_ACK}}
+\index{TW\_SR\_ARB\_LOST\_GCALL\_ACK@{TW\_SR\_ARB\_LOST\_GCALL\_ACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_SR\_ARB\_LOST\_GCALL\_ACK}{TW\_SR\_ARB\_LOST\_GCALL\_ACK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga4756103341a65e0e3889996cdf15b2fa} 
+\#define TW\+\_\+\+SR\+\_\+\+ARB\+\_\+\+LOST\+\_\+\+GCALL\+\_\+\+ACK~0x78}
+
+arbitration lost in SLA+\+RW, general call received, ACK returned \Hypertarget{group__util__twi_ga1c3ed5ed345d17972002b9fd07f4f829}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_SR\_ARB\_LOST\_SLA\_ACK@{TW\_SR\_ARB\_LOST\_SLA\_ACK}}
+\index{TW\_SR\_ARB\_LOST\_SLA\_ACK@{TW\_SR\_ARB\_LOST\_SLA\_ACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_SR\_ARB\_LOST\_SLA\_ACK}{TW\_SR\_ARB\_LOST\_SLA\_ACK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga1c3ed5ed345d17972002b9fd07f4f829} 
+\#define TW\+\_\+\+SR\+\_\+\+ARB\+\_\+\+LOST\+\_\+\+SLA\+\_\+\+ACK~0x68}
+
+arbitration lost in SLA+\+RW, SLA+W received, ACK returned \Hypertarget{group__util__twi_gac50f1a59c74c3109d4913dbecfb472c1}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_SR\_DATA\_ACK@{TW\_SR\_DATA\_ACK}}
+\index{TW\_SR\_DATA\_ACK@{TW\_SR\_DATA\_ACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_SR\_DATA\_ACK}{TW\_SR\_DATA\_ACK}}
+{\footnotesize\ttfamily \label{group__util__twi_gac50f1a59c74c3109d4913dbecfb472c1} 
+\#define TW\+\_\+\+SR\+\_\+\+DATA\+\_\+\+ACK~0x80}
+
+data received, ACK returned \Hypertarget{group__util__twi_ga6c0fa701fe9d96b0b7df29e8af154f94}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_SR\_DATA\_NACK@{TW\_SR\_DATA\_NACK}}
+\index{TW\_SR\_DATA\_NACK@{TW\_SR\_DATA\_NACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_SR\_DATA\_NACK}{TW\_SR\_DATA\_NACK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga6c0fa701fe9d96b0b7df29e8af154f94} 
+\#define TW\+\_\+\+SR\+\_\+\+DATA\+\_\+\+NACK~0x88}
+
+data received, NACK returned \Hypertarget{group__util__twi_ga6eb3b4230887a8b73d7787ff231ea911}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_SR\_GCALL\_ACK@{TW\_SR\_GCALL\_ACK}}
+\index{TW\_SR\_GCALL\_ACK@{TW\_SR\_GCALL\_ACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_SR\_GCALL\_ACK}{TW\_SR\_GCALL\_ACK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga6eb3b4230887a8b73d7787ff231ea911} 
+\#define TW\+\_\+\+SR\+\_\+\+GCALL\+\_\+\+ACK~0x70}
+
+general call received, ACK returned \Hypertarget{group__util__twi_ga4abaad098fd92bed63719ffb01802c8d}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_SR\_GCALL\_DATA\_ACK@{TW\_SR\_GCALL\_DATA\_ACK}}
+\index{TW\_SR\_GCALL\_DATA\_ACK@{TW\_SR\_GCALL\_DATA\_ACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_SR\_GCALL\_DATA\_ACK}{TW\_SR\_GCALL\_DATA\_ACK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga4abaad098fd92bed63719ffb01802c8d} 
+\#define TW\+\_\+\+SR\+\_\+\+GCALL\+\_\+\+DATA\+\_\+\+ACK~0x90}
+
+general call data received, ACK returned \Hypertarget{group__util__twi_ga42234278f9b01b9af75dbbc617b97890}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_SR\_GCALL\_DATA\_NACK@{TW\_SR\_GCALL\_DATA\_NACK}}
+\index{TW\_SR\_GCALL\_DATA\_NACK@{TW\_SR\_GCALL\_DATA\_NACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_SR\_GCALL\_DATA\_NACK}{TW\_SR\_GCALL\_DATA\_NACK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga42234278f9b01b9af75dbbc617b97890} 
+\#define TW\+\_\+\+SR\+\_\+\+GCALL\+\_\+\+DATA\+\_\+\+NACK~0x98}
+
+general call data received, NACK returned \Hypertarget{group__util__twi_ga9e9e761d674793772e6b3f77fc9d7fab}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_SR\_SLA\_ACK@{TW\_SR\_SLA\_ACK}}
+\index{TW\_SR\_SLA\_ACK@{TW\_SR\_SLA\_ACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_SR\_SLA\_ACK}{TW\_SR\_SLA\_ACK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga9e9e761d674793772e6b3f77fc9d7fab} 
+\#define TW\+\_\+\+SR\+\_\+\+SLA\+\_\+\+ACK~0x60}
+
+SLA+W received, ACK returned \Hypertarget{group__util__twi_ga98d2570f965790884cf1774e716ec629}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_SR\_STOP@{TW\_SR\_STOP}}
+\index{TW\_SR\_STOP@{TW\_SR\_STOP}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_SR\_STOP}{TW\_SR\_STOP}}
+{\footnotesize\ttfamily \label{group__util__twi_ga98d2570f965790884cf1774e716ec629} 
+\#define TW\+\_\+\+SR\+\_\+\+STOP~0x\+A0}
+
+stop or repeated start condition received while selected \Hypertarget{group__util__twi_ga1064659d0758206d43d69cd582d1f5da}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_ST\_ARB\_LOST\_SLA\_ACK@{TW\_ST\_ARB\_LOST\_SLA\_ACK}}
+\index{TW\_ST\_ARB\_LOST\_SLA\_ACK@{TW\_ST\_ARB\_LOST\_SLA\_ACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_ST\_ARB\_LOST\_SLA\_ACK}{TW\_ST\_ARB\_LOST\_SLA\_ACK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga1064659d0758206d43d69cd582d1f5da} 
+\#define TW\+\_\+\+ST\+\_\+\+ARB\+\_\+\+LOST\+\_\+\+SLA\+\_\+\+ACK~0x\+B0}
+
+arbitration lost in SLA+\+RW, SLA+R received, ACK returned \Hypertarget{group__util__twi_ga2de84bf7cbf1cd7ae43a6e0f0eeca719}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_ST\_DATA\_ACK@{TW\_ST\_DATA\_ACK}}
+\index{TW\_ST\_DATA\_ACK@{TW\_ST\_DATA\_ACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_ST\_DATA\_ACK}{TW\_ST\_DATA\_ACK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga2de84bf7cbf1cd7ae43a6e0f0eeca719} 
+\#define TW\+\_\+\+ST\+\_\+\+DATA\+\_\+\+ACK~0x\+B8}
+
+data transmitted, ACK received \Hypertarget{group__util__twi_gacc1837317b1d45e9bb49b8e83cfe6d42}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_ST\_DATA\_NACK@{TW\_ST\_DATA\_NACK}}
+\index{TW\_ST\_DATA\_NACK@{TW\_ST\_DATA\_NACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_ST\_DATA\_NACK}{TW\_ST\_DATA\_NACK}}
+{\footnotesize\ttfamily \label{group__util__twi_gacc1837317b1d45e9bb49b8e83cfe6d42} 
+\#define TW\+\_\+\+ST\+\_\+\+DATA\+\_\+\+NACK~0x\+C0}
+
+data transmitted, NACK received \Hypertarget{group__util__twi_gaf92d03d0051d47f5b9375f0ef9293d64}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_ST\_LAST\_DATA@{TW\_ST\_LAST\_DATA}}
+\index{TW\_ST\_LAST\_DATA@{TW\_ST\_LAST\_DATA}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_ST\_LAST\_DATA}{TW\_ST\_LAST\_DATA}}
+{\footnotesize\ttfamily \label{group__util__twi_gaf92d03d0051d47f5b9375f0ef9293d64} 
+\#define TW\+\_\+\+ST\+\_\+\+LAST\+\_\+\+DATA~0x\+C8}
+
+last data byte transmitted, ACK received \Hypertarget{group__util__twi_ga0ecd2ca38d00279194460e65028a0533}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_ST\_SLA\_ACK@{TW\_ST\_SLA\_ACK}}
+\index{TW\_ST\_SLA\_ACK@{TW\_ST\_SLA\_ACK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_ST\_SLA\_ACK}{TW\_ST\_SLA\_ACK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga0ecd2ca38d00279194460e65028a0533} 
+\#define TW\+\_\+\+ST\+\_\+\+SLA\+\_\+\+ACK~0x\+A8}
+
+SLA+R received, ACK returned \Hypertarget{group__util__twi_ga8ec630c2063d0353c53d140b99382d80}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_START@{TW\_START}}
+\index{TW\_START@{TW\_START}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_START}{TW\_START}}
+{\footnotesize\ttfamily \label{group__util__twi_ga8ec630c2063d0353c53d140b99382d80} 
+\#define TW\+\_\+\+START~0x08}
+
+start condition transmitted \Hypertarget{group__util__twi_ga4440385d1818b4fe89b20341ea47b75a}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_STATUS@{TW\_STATUS}}
+\index{TW\_STATUS@{TW\_STATUS}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_STATUS}{TW\_STATUS}}
+{\footnotesize\ttfamily \label{group__util__twi_ga4440385d1818b4fe89b20341ea47b75a} 
+\#define TW\+\_\+\+STATUS~(TWSR \& \mbox{\hyperlink{group__util__twi_ga8d3aca0acc182f459a51797321728168}{TW\+\_\+\+STATUS\+\_\+\+MASK}})}
+
+TWSR, masked by TW\+\_\+\+STATUS\+\_\+\+MASK \Hypertarget{group__util__twi_ga8d3aca0acc182f459a51797321728168}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_STATUS\_MASK@{TW\_STATUS\_MASK}}
+\index{TW\_STATUS\_MASK@{TW\_STATUS\_MASK}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_STATUS\_MASK}{TW\_STATUS\_MASK}}
+{\footnotesize\ttfamily \label{group__util__twi_ga8d3aca0acc182f459a51797321728168} 
+\#define TW\+\_\+\+STATUS\+\_\+\+MASK}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\_BV(TWS7)|\_BV(TWS6)|\_BV(TWS5)|\_BV(TWS4)|\(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_BV(TWS3))}
+
+\end{DoxyCode}
+The lower 3 bits of TWSR are reserved on the ATmega163. The 2 LSB carry the prescaler bits on the newer ATmegas. \Hypertarget{group__util__twi_gac8a7cb1a91946c6e3955608a91371148}\index{$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}!TW\_WRITE@{TW\_WRITE}}
+\index{TW\_WRITE@{TW\_WRITE}!$<$util/twi.h$>$: TWI bit mask definitions@{$<$util/twi.h$>$: TWI bit mask definitions}}
+\doxysubsubsection{\texorpdfstring{TW\_WRITE}{TW\_WRITE}}
+{\footnotesize\ttfamily \label{group__util__twi_gac8a7cb1a91946c6e3955608a91371148} 
+\#define TW\+\_\+\+WRITE~0}
+
+SLA+W address 

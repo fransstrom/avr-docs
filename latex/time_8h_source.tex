@@ -1,0 +1,202 @@
+\doxysection{time.\+h}
+\hypertarget{time_8h_source}{}\label{time_8h_source}\index{/usr/avr/include/time.h@{/usr/avr/include/time.h}}
+\mbox{\hyperlink{time_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ (C)2012\ Michael\ Duane\ Rice\ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright\ notice,\ this}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ list\ of\ conditions\ and\ the\ following\ disclaimer.\ Redistributions\ in\ binary}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ form\ must\ reproduce\ the\ above\ copyright\ notice,\ this\ list\ of\ conditions}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ and\ the\ following\ disclaimer\ in\ the\ documentation\ and/or\ other\ materials}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ provided\ with\ the\ distribution.\ Neither\ the\ name\ of\ the\ copyright\ holders}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ nor\ the\ names\ of\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ derived\ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#ifndef\ TIME\_H}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ TIME\_H}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00035\ \textcolor{keyword}{extern}\ \ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{stdint_8h}{stdint.h}}>}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{stdlib_8h}{stdlib.h}}>}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00114\ \textcolor{keyword}{typedef}\ uint32\_t\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}};}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00120\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ \mbox{\hyperlink{group__avr__time_ga26c7d1dbf93fa8c23c5effbacec91f8c}{time}}(\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *timer);}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00126\ int32\_t\ \mbox{\hyperlink{group__avr__time_ga1732c46d47837951d399755899af5240}{difftime}}(\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ time1,\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ time0);}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00141\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structtm}{tm}}\ \{}
+\DoxyCodeLine{00142\ \ \ \ \ int8\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtm_ade8f02c5eb80f4d4d1ccf49fb2fcfb3d}{tm\_sec}};\ }
+\DoxyCodeLine{00143\ \ \ \ \ int8\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtm_ad4d915eb54b73168ff88c571dd694b58}{tm\_min}};\ }
+\DoxyCodeLine{00144\ \ \ \ \ int8\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtm_abf64a483b8212f2b39af13c6dd34d9aa}{tm\_hour}};\ }
+\DoxyCodeLine{00145\ \ \ \ \ int8\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtm_a1e7dd5d99e96bf4f4020533f31d682db}{tm\_mday}};\ }
+\DoxyCodeLine{00146\ \ \ \ \ int8\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtm_a1af9e9e3a8549405149f606b3816e326}{tm\_wday}};\ }
+\DoxyCodeLine{00147\ \ \ \ \ int8\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtm_a2374030ea1f1258af15511202b0b4573}{tm\_mon}};\ }
+\DoxyCodeLine{00148\ \ \ \ \ int16\_t\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtm_a933e733942822b2def4aa966ee811293}{tm\_year}};\ }
+\DoxyCodeLine{00149\ \ \ \ \ int16\_t\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtm_afb378252c915ea4bcf888ff2c5c7f05c}{tm\_yday}};\ }
+\DoxyCodeLine{00150\ \ \ \ \ int16\_t\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtm_a80da4505676f51d0c484412698284ae0}{tm\_isdst}};\ }
+\DoxyCodeLine{00151\ \};}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#ifndef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{00154\ \textcolor{comment}{/*\ We\ have\ to\ provide\ clock\_t\ /\ CLOCKS\_PER\_SEC\ so\ that\ libstdc++-\/v3\ can}}
+\DoxyCodeLine{00155\ \textcolor{comment}{\ \ \ be\ built.\ \ We\ define\ CLOCKS\_PER\_SEC\ via\ a\ symbol\ \_CLOCKS\_PER\_SEC\_}}
+\DoxyCodeLine{00156\ \textcolor{comment}{\ \ \ so\ that\ the\ user\ can\ provide\ the\ value\ on\ the\ link\ line,\ which\ should}}
+\DoxyCodeLine{00157\ \textcolor{comment}{\ \ \ result\ in\ little\ or\ no\ run-\/time\ overhead\ compared\ with\ a\ constant.\ \ */}}
+\DoxyCodeLine{00158\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ clock\_t;}
+\DoxyCodeLine{00159\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\_CLOCKS\_PER\_SEC\_;}
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#define\ CLOCKS\_PER\_SEC\ ((clock\_t)\ \_CLOCKS\_PER\_SEC\_)}}
+\DoxyCodeLine{00161\ \textcolor{keyword}{extern}\ clock\_t\ clock(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ !\_\_DOXYGEN\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00178\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_gae114b9ba0fce4e2d6297e0e66768bb75}{mktime}}(\textcolor{keyword}{struct}\ \mbox{\hyperlink{structtm}{tm}}\ *\ timeptr);}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00189\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_gab687d0e66f0c74b9723ff9c718ea57da}{mk\_gmtime}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structtm}{tm}}\ *\ timeptr);}
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00195\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structtm}{tm}}\ \ \ \ \ \ *\mbox{\hyperlink{group__avr__time_ga64cbbf5280dc774497e8254b1a3bad10}{gmtime}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer);}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00200\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_ga7cb461118a6aeebeaacd48ee127b952a}{gmtime\_r}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer,\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structtm}{tm}}\ *\ timeptr);}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00206\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structtm}{tm}}\ \ \ \ \ \ *\mbox{\hyperlink{group__avr__time_ga47dad42d50a51f3ba4033320084c833b}{localtime}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer);}
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00211\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_gacd9715002deaf28b432a8f2b54dd9aa5}{localtime\_r}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer,\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structtm}{tm}}\ *\ timeptr);}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00218\ \textcolor{keywordtype}{char}\ \ \ \ \ \ \ \ \ \ \ *\mbox{\hyperlink{group__avr__time_ga068d11e0d50eab73920a3162d2ac9202}{asctime}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structtm}{tm}}\ *\ timeptr);}
+\DoxyCodeLine{00219\ }
+\DoxyCodeLine{00223\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_gaa1128e048925e3b208213febb8573b88}{asctime\_r}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structtm}{tm}}\ *\ timeptr,\ \textcolor{keywordtype}{char}\ *buf);}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00228\ \textcolor{keywordtype}{char}\ \ \ \ \ \ \ \ \ \ \ *\mbox{\hyperlink{group__avr__time_gade979a7ee138738acbce0774bbc95ddf}{ctime}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer);}
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00233\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_ga34fa7766f6b0a8a74a41683693eabad9}{ctime\_r}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer,\ \textcolor{keywordtype}{char}\ *buf);}
+\DoxyCodeLine{00234\ }
+\DoxyCodeLine{00239\ \textcolor{keywordtype}{char}\ \ \ \ \ \ \ \ \ \ \ *\mbox{\hyperlink{group__avr__time_ga0c3fab7e6c27b0bcc7a5826fdc6d1ce2}{isotime}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structtm}{tm}}\ *\ tmptr);}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00244\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_gae200cfc8cc7309d0ce5fef3ee490dc47}{isotime\_r}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structtm}{tm}}\ *,\ \textcolor{keywordtype}{char}\ *);}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00253\ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_gaa0344a18cbf5cfc45ffdf43890eac51c}{strftime}}(\textcolor{keywordtype}{char}\ *s,\ \textcolor{keywordtype}{size\_t}\ maxsize,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *format,\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structtm}{tm}}\ *\ timeptr);}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00270\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_ga3b0c7666163850cc95f0f231f388eb2c}{set\_dst}}(\textcolor{keywordtype}{int}\ (*)\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *,\ int32\_t\ *));}
+\DoxyCodeLine{00271\ }
+\DoxyCodeLine{00279\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_gab4c127c1405b775b6d25a610d3fc26c3}{set\_zone}}(int32\_t);}
+\DoxyCodeLine{00280\ }
+\DoxyCodeLine{00304\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_ga02663b926feab893c0e0ec1f29b3c315}{set\_system\_time}}(\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ timestamp);}
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00323\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_ga15aea81a8985a4c3cc9c8b00a06f5d31}{system\_tick}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00324\ }
+\DoxyCodeLine{00328\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{group__avr__time_gae6535271b8e2884a9ed9fe92ecfd87e1}{\_WEEK\_DAYS\_}}\ \{}
+\DoxyCodeLine{00329\ \ \ \ \ SUNDAY,}
+\DoxyCodeLine{00330\ \ \ \ \ MONDAY,}
+\DoxyCodeLine{00331\ \ \ \ \ TUESDAY,}
+\DoxyCodeLine{00332\ \ \ \ \ WEDNESDAY,}
+\DoxyCodeLine{00333\ \ \ \ \ THURSDAY,}
+\DoxyCodeLine{00334\ \ \ \ \ FRIDAY,}
+\DoxyCodeLine{00335\ \ \ \ \ SATURDAY}
+\DoxyCodeLine{00336\ \};}
+\DoxyCodeLine{00337\ }
+\DoxyCodeLine{00341\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{group__avr__time_ga9ea260b185fe2c5bb23c64f5954c28aa}{\_MONTHS\_}}\ \{}
+\DoxyCodeLine{00342\ \ \ \ \ JANUARY,}
+\DoxyCodeLine{00343\ \ \ \ \ FEBRUARY,}
+\DoxyCodeLine{00344\ \ \ \ \ MARCH,}
+\DoxyCodeLine{00345\ \ \ \ \ APRIL,}
+\DoxyCodeLine{00346\ \ \ \ \ MAY,}
+\DoxyCodeLine{00347\ \ \ \ \ JUNE,}
+\DoxyCodeLine{00348\ \ \ \ \ JULY,}
+\DoxyCodeLine{00349\ \ \ \ \ AUGUST,}
+\DoxyCodeLine{00350\ \ \ \ \ SEPTEMBER,}
+\DoxyCodeLine{00351\ \ \ \ \ OCTOBER,}
+\DoxyCodeLine{00352\ \ \ \ \ NOVEMBER,}
+\DoxyCodeLine{00353\ \ \ \ \ DECEMBER}
+\DoxyCodeLine{00354\ \};}
+\DoxyCodeLine{00355\ }
+\DoxyCodeLine{00359\ uint8\_t\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_ga70762b48818b0b5bfde86973cbdd6c86}{is\_leap\_year}}(int16\_t\ year);}
+\DoxyCodeLine{00360\ }
+\DoxyCodeLine{00364\ uint8\_t\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_gaa743162fd5cbcbaf67371785e812436a}{month\_length}}(int16\_t\ year,\ uint8\_t\ month);}
+\DoxyCodeLine{00365\ }
+\DoxyCodeLine{00370\ uint8\_t\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_ga6e351ab03dbd6cb078dd48d1f40b9133}{week\_of\_year}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structtm}{tm}}\ *\ timeptr,\ uint8\_t\ start);}
+\DoxyCodeLine{00371\ }
+\DoxyCodeLine{00376\ uint8\_t\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_ga53e37af6d547a0afa624fc2230c8db7a}{week\_of\_month}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structtm}{tm}}\ *\ timeptr,\ uint8\_t\ start);}
+\DoxyCodeLine{00377\ }
+\DoxyCodeLine{00382\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structweek__date}{week\_date}}\ \{}
+\DoxyCodeLine{00383\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structweek__date_a678eb6d982a51d7d398bbad118039850}{year}};\ }
+\DoxyCodeLine{00384\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structweek__date_a6d4c72e158cf8bf308b268c49759b948}{week}};\ }
+\DoxyCodeLine{00385\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structweek__date_af5099315e3a2e5afb43701de953d712e}{day}};\ }
+\DoxyCodeLine{00386\ \};}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00393\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structweek__date}{week\_date}}\ *\ \mbox{\hyperlink{group__avr__time_ga22b9fc38c4b61ceb73b14df0a2e1c41a}{iso\_week\_date}}(\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structweek__date_a678eb6d982a51d7d398bbad118039850}{year}},\ \textcolor{keywordtype}{int}\ yday);}
+\DoxyCodeLine{00394\ }
+\DoxyCodeLine{00398\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__avr__time_ga8a4fd6a03c19f96f656316eba80b9c9a}{iso\_week\_date\_r}}(\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structweek__date_a678eb6d982a51d7d398bbad118039850}{year}},\ \textcolor{keywordtype}{int}\ yday,\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structweek__date}{week\_date}}\ *);}
+\DoxyCodeLine{00399\ }
+\DoxyCodeLine{00403\ uint32\_t\ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_ga0e2cda2d867a784b4dfc938ad56bb94f}{fatfs\_time}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structtm}{tm}}\ *\ timeptr);}
+\DoxyCodeLine{00404\ }
+\DoxyCodeLine{00406\ \textcolor{preprocessor}{\#define\ ONE\_HOUR\ 3600}}
+\DoxyCodeLine{00407\ }
+\DoxyCodeLine{00409\ \textcolor{preprocessor}{\#define\ ONE\_DEGREE\ 3600}}
+\DoxyCodeLine{00410\ }
+\DoxyCodeLine{00412\ \textcolor{preprocessor}{\#define\ ONE\_DAY\ 86400}}
+\DoxyCodeLine{00413\ }
+\DoxyCodeLine{00424\ \textcolor{preprocessor}{\#define\ UNIX\_OFFSET\ 946684800}}
+\DoxyCodeLine{00425\ }
+\DoxyCodeLine{00436\ \textcolor{preprocessor}{\#define\ NTP\_OFFSET\ 3155673600}}
+\DoxyCodeLine{00437\ }
+\DoxyCodeLine{00438\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00439\ \textcolor{comment}{\ *\ ===================================================================}}
+\DoxyCodeLine{00440\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Ephemera}}
+\DoxyCodeLine{00441\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00442\ }
+\DoxyCodeLine{00451\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__avr__time_ga90f87ccc97456fe3dcd867ccf71538ee}{set\_position}}(int32\_t\ latitude,\ int32\_t\ longitude);}
+\DoxyCodeLine{00452\ }
+\DoxyCodeLine{00457\ int16\_t\ \mbox{\hyperlink{group__avr__time_ga633438d79d5dd6f946c8b6ca4ee32111}{equation\_of\_time}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer);}
+\DoxyCodeLine{00458\ }
+\DoxyCodeLine{00467\ int32\_t\ \mbox{\hyperlink{group__avr__time_ga71762e360eaab527a334d9114f68aa21}{daylight\_seconds}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer);}
+\DoxyCodeLine{00468\ }
+\DoxyCodeLine{00472\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ \mbox{\hyperlink{group__avr__time_ga35cf3a10ed003c844c54b7185fdb5b8a}{solar\_noon}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer);}
+\DoxyCodeLine{00473\ }
+\DoxyCodeLine{00477\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ \mbox{\hyperlink{group__avr__time_ga21a491a92bce972d041e2194b4577943}{sun\_rise}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer);}
+\DoxyCodeLine{00478\ }
+\DoxyCodeLine{00482\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ \mbox{\hyperlink{group__avr__time_ga0865e7b9f075981fafaabd0964de2d7f}{sun\_set}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer);}
+\DoxyCodeLine{00483\ }
+\DoxyCodeLine{00487\ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_gac06a56b82eae184840075d93edbabe9a}{solar\_declinationf}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer);}
+\DoxyCodeLine{00488\ }
+\DoxyCodeLine{00494\ \textcolor{keywordtype}{double}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__avr__time_ga34ba5295b14e45cef7f99c386fff0230}{solar\_declination}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer);}
+\DoxyCodeLine{00495\ }
+\DoxyCodeLine{00502\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ \ \ \ \ \mbox{\hyperlink{group__avr__time_ga739a8922e6006749d3f197eb60cde15e}{solar\_declinationl}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer);}
+\DoxyCodeLine{00503\ }
+\DoxyCodeLine{00509\ int8\_t\ \mbox{\hyperlink{group__avr__time_ga6a79f1da4cd50f398a05679cddc3fede}{moon\_phase}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer);}
+\DoxyCodeLine{00510\ }
+\DoxyCodeLine{00515\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{group__avr__time_gaae725f7944578bf948bb5c44588b7b7c}{gm\_sidereal}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer);}
+\DoxyCodeLine{00516\ }
+\DoxyCodeLine{00521\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \ \ \mbox{\hyperlink{group__avr__time_ga9136313e476a6277cb6ca759542b83e3}{lm\_sidereal}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ *\ timer);}
+\DoxyCodeLine{00522\ }
+\DoxyCodeLine{00524\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00525\ \}}
+\DoxyCodeLine{00526\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00527\ }
+\DoxyCodeLine{00528\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ TIME\_H\ \ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

@@ -1,0 +1,117 @@
+\doxysection{\texorpdfstring{$<$}{<}setjmp.\+h\texorpdfstring{$>$}{>}\+: Non-\/local goto }
+\hypertarget{group__setjmp}{}\label{group__setjmp}\index{$<$setjmp.h$>$: Non-\/local goto@{$<$setjmp.h$>$: Non-\/local goto}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{group__setjmp_ga2687c5ef7a3f376db90908999a9a7fc6}{setjmp}} (jmp\+\_\+buf \+\_\+\+\_\+jmpb)
+\begin{DoxyCompactList}\small\item\em Save stack context for non-\/local goto. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__setjmp_ga87f44eafaab5ec0ef8f5a11a8b853acf}{longjmp}} (jmp\+\_\+buf \+\_\+\+\_\+jmpb, int \+\_\+\+\_\+ret) \+\_\+\+\_\+\+ATTR\+\_\+\+NORETURN\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Non-\/local jump to a saved stack context. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+While the C language has the dreaded {\ttfamily goto} statement, it can only be used to jump to a label in the same (local) function. In order to jump directly to another (non-\/local) function, the C library provides the \doxylink{group__setjmp_ga2687c5ef7a3f376db90908999a9a7fc6}{setjmp} and \doxylink{group__setjmp_ga87f44eafaab5ec0ef8f5a11a8b853acf}{longjmp} functions. setjmp and longjmp are useful for dealing with errors and interrupts encountered in a low-\/level subroutine of a program.
+
+\begin{DoxyNote}{Note}
+\doxylink{group__setjmp_ga2687c5ef7a3f376db90908999a9a7fc6}{setjmp} and \doxylink{group__setjmp_ga87f44eafaab5ec0ef8f5a11a8b853acf}{longjmp} make programs hard to understand and maintain. If possible, an alternative should be used.
+
+longjmp can destroy changes made to global register variables (see faq\+\_\+regbind).
+\end{DoxyNote}
+For a very detailed discussion of setjmp/longjmp, see Chapter 7 of {\itshape Advanced Programming in the UNIX Environment}, by W. Richard Stevens.
+
+Example\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{setjmp_8h}{setjmp.h}}>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{jmp\_buf\ env;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main\ (\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{group__setjmp_ga2687c5ef7a3f376db90908999a9a7fc6}{setjmp}}\ (env))}
+\DoxyCodeLine{\ \ \ \ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{comment}{//\ Handle\ error\ ...}}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{while}\ (1)}
+\DoxyCodeLine{\ \ \ \ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \textcolor{comment}{//\ Main\ processing\ loop\ which\ calls\ foo()\ somewhere\ ...}}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ foo\ (\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{//\ blah,\ blah,\ blah\ ...}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{if}\ (err)}
+\DoxyCodeLine{\ \ \ \ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \mbox{\hyperlink{group__setjmp_ga87f44eafaab5ec0ef8f5a11a8b853acf}{longjmp}}\ (env,\ 1);}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+ 
+
+\label{doc-func-members}
+\Hypertarget{group__setjmp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group__setjmp_ga87f44eafaab5ec0ef8f5a11a8b853acf}\index{$<$setjmp.h$>$: Non-\/local goto@{$<$setjmp.h$>$: Non-\/local goto}!longjmp@{longjmp}}
+\index{longjmp@{longjmp}!$<$setjmp.h$>$: Non-\/local goto@{$<$setjmp.h$>$: Non-\/local goto}}
+\doxysubsubsection{\texorpdfstring{longjmp()}{longjmp()}}
+{\footnotesize\ttfamily \label{group__setjmp_ga87f44eafaab5ec0ef8f5a11a8b853acf} 
+void longjmp (\begin{DoxyParamCaption}\item[{jmp\+\_\+buf}]{\+\_\+\+\_\+jmpb}{, }\item[{int}]{\+\_\+\+\_\+ret}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Non-\/local jump to a saved stack context. 
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{setjmp_8h}{setjmp.h}}>}}
+
+\end{DoxyCode}
+
+
+\doxylink{group__setjmp_ga87f44eafaab5ec0ef8f5a11a8b853acf}{longjmp()} restores the environment saved by the last call of \doxylink{group__setjmp_ga2687c5ef7a3f376db90908999a9a7fc6}{setjmp()} with the corresponding {\itshape \+\_\+\+\_\+jmpb} argument. After \doxylink{group__setjmp_ga87f44eafaab5ec0ef8f5a11a8b853acf}{longjmp()} is completed, program execution continues as if the corresponding call of \doxylink{group__setjmp_ga2687c5ef7a3f376db90908999a9a7fc6}{setjmp()} had just returned the value {\itshape \+\_\+\+\_\+ret}.
+
+\begin{DoxyNote}{Note}
+\doxylink{group__setjmp_ga87f44eafaab5ec0ef8f5a11a8b853acf}{longjmp()} cannot cause 0 to be returned. If \doxylink{group__setjmp_ga87f44eafaab5ec0ef8f5a11a8b853acf}{longjmp()} is invoked with a second argument of 0, 1 will be returned instead.
+\end{DoxyNote}
+
+\begin{DoxyParams}{Parameters}
+{\em \+\_\+\+\_\+jmpb} & Information saved by a previous call to \doxylink{group__setjmp_ga2687c5ef7a3f376db90908999a9a7fc6}{setjmp()}. \\
+\hline
+{\em \+\_\+\+\_\+ret} & Value to return to the caller of \doxylink{group__setjmp_ga2687c5ef7a3f376db90908999a9a7fc6}{setjmp()}.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+This function never returns. 
+\end{DoxyReturn}
+\Hypertarget{group__setjmp_ga2687c5ef7a3f376db90908999a9a7fc6}\index{$<$setjmp.h$>$: Non-\/local goto@{$<$setjmp.h$>$: Non-\/local goto}!setjmp@{setjmp}}
+\index{setjmp@{setjmp}!$<$setjmp.h$>$: Non-\/local goto@{$<$setjmp.h$>$: Non-\/local goto}}
+\doxysubsubsection{\texorpdfstring{setjmp()}{setjmp()}}
+{\footnotesize\ttfamily \label{group__setjmp_ga2687c5ef7a3f376db90908999a9a7fc6} 
+int setjmp (\begin{DoxyParamCaption}\item[{jmp\+\_\+buf}]{\+\_\+\+\_\+jmpb}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Save stack context for non-\/local goto. 
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{setjmp_8h}{setjmp.h}}>}}
+
+\end{DoxyCode}
+
+
+\doxylink{group__setjmp_ga2687c5ef7a3f376db90908999a9a7fc6}{setjmp()} saves the stack context/environment in {\itshape \+\_\+\+\_\+jmpb} for later use by \doxylink{group__setjmp_ga87f44eafaab5ec0ef8f5a11a8b853acf}{longjmp()}. The stack context will be invalidated if the function which called \doxylink{group__setjmp_ga2687c5ef7a3f376db90908999a9a7fc6}{setjmp()} returns.
+
+
+\begin{DoxyParams}{Parameters}
+{\em \+\_\+\+\_\+jmpb} & Variable of type {\ttfamily jmp\+\_\+buf} which holds the stack information such that the environment can be restored.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{group__setjmp_ga2687c5ef7a3f376db90908999a9a7fc6}{setjmp()} returns 0 if returning directly, and non-\/zero when returning from \doxylink{group__setjmp_ga87f44eafaab5ec0ef8f5a11a8b853acf}{longjmp()} using the saved context. 
+\end{DoxyReturn}

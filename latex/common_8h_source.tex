@@ -1,0 +1,341 @@
+\doxysection{common.\+h}
+\hypertarget{common_8h_source}{}\label{common_8h_source}\index{/usr/avr/include/avr/common.h@{/usr/avr/include/avr/common.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2007\ Eric\ B.\ Weddington}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00018\ \textcolor{comment}{}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#ifndef\ \_AVR\_COMMON\_H}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#define\ \_AVR\_COMMON\_H}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#include\ <avr/sfr\_defs.h>}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00040\ \textcolor{comment}{This\ purpose\ of\ this\ header\ is\ to\ define\ registers\ that\ have\ not\ been}}
+\DoxyCodeLine{00041\ \textcolor{comment}{previously\ defined\ in\ the\ individual\ device\ IO\ header\ files,\ and\ to\ define}}
+\DoxyCodeLine{00042\ \textcolor{comment}{other\ symbols\ that\ are\ common\ across\ AVR\ device\ families.}}
+\DoxyCodeLine{00043\ \textcolor{comment}{}}
+\DoxyCodeLine{00044\ \textcolor{comment}{This\ file\ is\ designed\ to\ be\ included\ in\ <avr/io.h>\ after\ the\ individual}}
+\DoxyCodeLine{00045\ \textcolor{comment}{device\ IO\ header\ files,\ and\ after\ <avr/sfr\_defs.h>}}
+\DoxyCodeLine{00046\ \textcolor{comment}{}}
+\DoxyCodeLine{00047\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{comment}{/*-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ Registers\ Not\ Previously\ Defined\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/*/}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00052\ \textcolor{comment}{These\ are\ registers\ that\ are\ not\ previously\ defined\ in\ the\ individual}}
+\DoxyCodeLine{00053\ \textcolor{comment}{IO\ header\ files,\ OR\ they\ are\ defined\ here\ because\ they\ are\ used\ in\ parts\ of}}
+\DoxyCodeLine{00054\ \textcolor{comment}{AVR-\/LibC\ even\ if\ a\ device\ is\ not\ selected\ but\ a\ general\ architecture\ has}}
+\DoxyCodeLine{00055\ \textcolor{comment}{been\ selected.}}
+\DoxyCodeLine{00056\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00060\ \textcolor{comment}{Stack\ pointer\ register.}}
+\DoxyCodeLine{00061\ \textcolor{comment}{}}
+\DoxyCodeLine{00062\ \textcolor{comment}{AVR\ architecture\ 1\ has\ no\ RAM,\ thus\ no\ stack\ pointer.}}
+\DoxyCodeLine{00063\ \textcolor{comment}{}}
+\DoxyCodeLine{00064\ \textcolor{comment}{All\ other\ architectures\ do\ have\ a\ stack\ pointer.\ \ Some\ devices\ have\ only}}
+\DoxyCodeLine{00065\ \textcolor{comment}{less\ than\ 256\ bytes\ of\ possible\ RAM\ locations\ (128\ Bytes\ of\ SRAM}}
+\DoxyCodeLine{00066\ \textcolor{comment}{and\ no\ option\ for\ external\ RAM),\ thus\ SPH\ is\ officially\ "{}reserved"{}}}
+\DoxyCodeLine{00067\ \textcolor{comment}{for\ them.}}
+\DoxyCodeLine{00068\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#if\ \_\_AVR\_ARCH\_\_\ >=\ 100}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#\ \ ifndef\ SPL}}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#\ \ \ \ define\ SPL\ \_SFR\_MEM8(0x3D)}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#\ \ ifndef\ SPH}}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#\ \ \ \ define\ SPH\ \_SFR\_MEM8(0x3E)}}
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#\ \ ifndef\ SP}}
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#\ \ \ \ define\ SP\ \_SFR\_MEM16(0x3D)}}
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#elif\ \_\_AVR\_ARCH\_\_\ !=\ 1}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#\ \ ifndef\ SPL}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#\ \ \ \ define\ SPL\ \_SFR\_IO8(0x3D)}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#\ \ if\ XRAMEND\ <\ 0x100\ \&\&\ !defined(\_\_COMPILING\_AVR\_LIBC\_\_)}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#\ \ \ \ ifndef\ SP}}
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#\ \ \ \ \ \ define\ SP\ \ \_SFR\_IO8(0x3D)}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#\ \ \ \ endif}}
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#\ \ else}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#\ \ \ \ ifndef\ SP}}
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#\ \ \ \ \ \ define\ SP\ \ \_SFR\_IO16(0x3D)}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#\ \ \ \ endif}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#\ \ \ \ ifndef\ SPH}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#\ \ \ \ \ \ define\ SPH\ \_SFR\_IO8(0x3E)}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#\ \ \ \ endif}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#\ \ endif\ }\textcolor{comment}{/*\ XRAMEND\ <\ 0x100\ \&\&\ !defined(\_\_COMPILING\_AVR\_LIBC\_\_)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_\_AVR\_ARCH\_\_\ !=\ 1\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \textcolor{comment}{/*\ Status\ Register\ */}}
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#ifndef\ SREG}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#\ \ if\ \_\_AVR\_ARCH\_\_\ >=\ 100}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#\ \ \ \ define\ SREG\ \_SFR\_MEM8(0x3F)}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#\ \ else}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#\ \ \ \ define\ SREG\ \_SFR\_IO8(0x3F)}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \textcolor{comment}{/*\ SREG\ bit\ definitions\ */}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#ifndef\ SREG\_C}}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#\ \ define\ SREG\_C\ \ (0)}}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#ifndef\ SREG\_Z}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#\ \ define\ SREG\_Z\ \ (1)}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#ifndef\ SREG\_N}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#\ \ define\ SREG\_N\ \ (2)}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#ifndef\ SREG\_V}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#\ \ define\ SREG\_V\ \ (3)}}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#ifndef\ SREG\_S}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#\ \ define\ SREG\_S\ \ (4)}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#ifndef\ SREG\_H}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#\ \ define\ SREG\_H\ \ (5)}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#ifndef\ SREG\_T}}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#\ \ define\ SREG\_T\ \ (6)}}
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#ifndef\ SREG\_I}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#\ \ define\ SREG\_I\ \ (7)}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#if\ defined(\_\_COMPILING\_AVR\_LIBC\_\_)}}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \textcolor{comment}{/*\ AVR\ 6\ Architecture\ */}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#\ \ if\ \_\_AVR\_ARCH\_\_\ ==\ 6}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#\ \ \ \ ifndef\ EIND}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#\ \ \ \ \ \ define\ EIND\ \ \_SFR\_IO8(0X3C)}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#\ \ \ \ endif}}
+\DoxyCodeLine{00142\ \textcolor{comment}{/*\ XMEGA\ Architectures\ */}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#\ \ elif\ \_\_AVR\_ARCH\_\_\ >=\ 100}}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#\ \ \ \ ifndef\ EIND}}
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#\ \ \ \ \ \ define\ EIND\ \ \_SFR\_MEM8(0x3C)}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#\ \ \ \ endif}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00150\ \textcolor{comment}{Only\ few\ devices\ come\ without\ EEPROM.\ \ In\ order\ to\ assemble\ the}}
+\DoxyCodeLine{00151\ \textcolor{comment}{EEPROM\ library\ components\ without\ defining\ a\ specific\ device,\ we}}
+\DoxyCodeLine{00152\ \textcolor{comment}{keep\ the\ EEPROM-\/related\ definitions\ here.}}
+\DoxyCodeLine{00153\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \textcolor{comment}{/*\ EEPROM\ Control\ Register\ */}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#\ \ ifndef\ EECR}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#\ \ \ \ define\ EECR\ \ \ \_SFR\_IO8(0x1C)}}
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ \textcolor{comment}{/*\ EEPROM\ Data\ Register\ */}}
+\DoxyCodeLine{00161\ \textcolor{preprocessor}{\#\ \ ifndef\ EEDR}}
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#\ \ \ \ define\ EEDR\ \ \ \_SFR\_IO8(0x1D)}}
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ \textcolor{comment}{/*\ EEPROM\ Address\ Register\ */}}
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\#\ \ ifndef\ EEAR}}
+\DoxyCodeLine{00167\ \textcolor{preprocessor}{\#\ \ \ \ define\ EEAR\ \ \ \_SFR\_IO16(0x1E)}}
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00169\ \textcolor{preprocessor}{\#\ \ ifndef\ EEARL}}
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#\ \ \ \ define\ EEARL\ \ \_SFR\_IO8(0x1E)}}
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00172\ \textcolor{preprocessor}{\#\ \ ifndef\ EEARH}}
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#\ \ \ \ define\ EEARH\ \ \_SFR\_IO8(0x1F)}}
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \textcolor{comment}{/*\ EEPROM\ Control\ Register\ bits\ */}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#\ \ ifndef\ EERE}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#\ \ \ \ define\ EERE\ \ \ (0)}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#\ \ ifndef\ EEWE}}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#\ \ \ \ define\ EEWE\ \ \ (1)}}
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#\ \ ifndef\ EEMWE}}
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\#\ \ \ \ define\ EEMWE\ \ (2)}}
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#\ \ ifndef\ EERIE}}
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\#\ \ \ \ define\ EERIE\ \ (3)}}
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00191\ \textcolor{comment}{/*\ RAM\ Page\ Z\ Select\ Register\ \ \ */}}
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\#ifndef\ RAMPZ}}
+\DoxyCodeLine{00193\ \textcolor{preprocessor}{\#\ \ if\ \ \ \ \ defined(\_\_AVR\_HAVE\_RAMPZ\_\_)\ \&\&\ \_\_AVR\_HAVE\_RAMPZ\_\_}}
+\DoxyCodeLine{00194\ \textcolor{preprocessor}{\#\ \ \ \ if\ \ \ \ \ \_\_AVR\_ARCH\_\_\ >=\ 100}}
+\DoxyCodeLine{00195\ \textcolor{preprocessor}{\#\ \ \ \ \ \ define\ RAMPZ\ \_SFR\_MEM8(0x3B)}}
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\#\ \ \ \ else}}
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\#\ \ \ \ \ \ define\ RAMPZ\ \_SFR\_IO8(0x3B)}}
+\DoxyCodeLine{00198\ \textcolor{preprocessor}{\#\ \ \ \ endif}}
+\DoxyCodeLine{00199\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00202\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_\_COMPILING\_AVR\_LIBC\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00206\ \textcolor{comment}{/*-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ Common\ Symbols\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/*/}}
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00208\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00209\ \textcolor{comment}{Generic\ definitions\ for\ registers\ that\ are\ common\ across\ multiple\ AVR\ devices}}
+\DoxyCodeLine{00210\ \textcolor{comment}{and\ families.}}
+\DoxyCodeLine{00211\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00213\ \textcolor{comment}{/*\ Pointer\ registers\ definitions\ */}}
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#if\ \_\_AVR\_ARCH\_\_\ !=\ 1\ \ }\textcolor{comment}{/*\ avr1\ does\ not\ have\ X\ and\ Y\ pointers\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00215\ \textcolor{preprocessor}{\#\ \ define\ XL\ \ r26}}
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\#\ \ define\ XH\ \ r27}}
+\DoxyCodeLine{00217\ \textcolor{preprocessor}{\#\ \ define\ YL\ \ r28}}
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#\ \ define\ YH\ \ r29}}
+\DoxyCodeLine{00219\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \#if\ \_\_AVR\_ARCH\_\_\ !=\ 1\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00220\ \textcolor{preprocessor}{\#define\ ZL\ \ r30}}
+\DoxyCodeLine{00221\ \textcolor{preprocessor}{\#define\ ZH\ \ r31}}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00224\ \textcolor{comment}{/*\ Status\ Register\ */}}
+\DoxyCodeLine{00225\ \textcolor{preprocessor}{\#if\ defined(SREG)}}
+\DoxyCodeLine{00226\ \textcolor{preprocessor}{\#\ \ define\ AVR\_STATUS\_REG\ \ \ SREG}}
+\DoxyCodeLine{00227\ \textcolor{preprocessor}{\#\ \ if\ \_\_AVR\_ARCH\_\_\ >=\ 100}}
+\DoxyCodeLine{00228\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_STATUS\_ADDR\ \ \_SFR\_MEM\_ADDR(SREG)}}
+\DoxyCodeLine{00229\ \textcolor{preprocessor}{\#\ \ else}}
+\DoxyCodeLine{00230\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_STATUS\_ADDR\ \ \_SFR\_IO\_ADDR(SREG)}}
+\DoxyCodeLine{00231\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00232\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00233\ }
+\DoxyCodeLine{00234\ \textcolor{comment}{/*\ Stack\ Pointer\ (combined)\ Register\ */}}
+\DoxyCodeLine{00235\ \textcolor{preprocessor}{\#if\ defined(SP)}}
+\DoxyCodeLine{00236\ \textcolor{preprocessor}{\#\ \ define\ AVR\_STACK\_POINTER\_REG\ \ \ SP}}
+\DoxyCodeLine{00237\ \textcolor{preprocessor}{\#\ \ if\ \_\_AVR\_ARCH\_\_\ >=\ 100}}
+\DoxyCodeLine{00238\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_STACK\_POINTER\_ADDR\ \ \_SFR\_MEM\_ADDR(SP)}}
+\DoxyCodeLine{00239\ \textcolor{preprocessor}{\#\ \ else}}
+\DoxyCodeLine{00240\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_STACK\_POINTER\_ADDR\ \ \_SFR\_IO\_ADDR(SP)}}
+\DoxyCodeLine{00241\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00242\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00243\ }
+\DoxyCodeLine{00244\ \textcolor{comment}{/*\ Stack\ Pointer\ High\ Register\ */}}
+\DoxyCodeLine{00245\ \textcolor{preprocessor}{\#if\ defined(SPH)}}
+\DoxyCodeLine{00246\ \textcolor{preprocessor}{\#\ \ define\ \_HAVE\_AVR\_STACK\_POINTER\_HI\ 1}}
+\DoxyCodeLine{00247\ \textcolor{preprocessor}{\#\ \ define\ AVR\_STACK\_POINTER\_HI\_REG\ \ \ SPH}}
+\DoxyCodeLine{00248\ \textcolor{preprocessor}{\#\ \ if\ \_\_AVR\_ARCH\_\_\ >=\ 100}}
+\DoxyCodeLine{00249\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_STACK\_POINTER\_HI\_ADDR\ \ \_SFR\_MEM\_ADDR(SPH)}}
+\DoxyCodeLine{00250\ \textcolor{preprocessor}{\#\ \ else}}
+\DoxyCodeLine{00251\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_STACK\_POINTER\_HI\_ADDR\ \ \_SFR\_IO\_ADDR(SPH)}}
+\DoxyCodeLine{00252\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00253\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00255\ \textcolor{comment}{/*\ Stack\ Pointer\ Low\ Register\ */}}
+\DoxyCodeLine{00256\ \textcolor{preprocessor}{\#if\ defined(SPL)}}
+\DoxyCodeLine{00257\ \textcolor{preprocessor}{\#\ \ define\ AVR\_STACK\_POINTER\_LO\_REG\ \ \ SPL}}
+\DoxyCodeLine{00258\ \textcolor{preprocessor}{\#\ \ if\ \_\_AVR\_ARCH\_\_\ >=\ 100}}
+\DoxyCodeLine{00259\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_STACK\_POINTER\_LO\_ADDR\ \ \_SFR\_MEM\_ADDR(SPL)}}
+\DoxyCodeLine{00260\ \textcolor{preprocessor}{\#\ \ else}}
+\DoxyCodeLine{00261\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_STACK\_POINTER\_LO\_ADDR\ \ \_SFR\_IO\_ADDR(SPL)}}
+\DoxyCodeLine{00262\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00263\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00265\ \textcolor{comment}{/*\ RAMPD\ Register\ */}}
+\DoxyCodeLine{00266\ \textcolor{preprocessor}{\#if\ defined(RAMPD)}}
+\DoxyCodeLine{00267\ \textcolor{preprocessor}{\#\ \ define\ AVR\_RAMPD\_REG\ \ \ RAMPD}}
+\DoxyCodeLine{00268\ \textcolor{preprocessor}{\#\ \ if\ \_\_AVR\_ARCH\_\_\ >=\ 100}}
+\DoxyCodeLine{00269\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_RAMPD\_ADDR\ \ \_SFR\_MEM\_ADDR(RAMPD)}}
+\DoxyCodeLine{00270\ \textcolor{preprocessor}{\#\ \ else}}
+\DoxyCodeLine{00271\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_RAMPD\_ADDR\ \ \_SFR\_IO\_ADDR(RAMPD)}}
+\DoxyCodeLine{00272\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00273\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00275\ \textcolor{comment}{/*\ RAMPX\ Register\ */}}
+\DoxyCodeLine{00276\ \textcolor{preprocessor}{\#if\ defined(RAMPX)}}
+\DoxyCodeLine{00277\ \textcolor{preprocessor}{\#\ \ define\ AVR\_RAMPX\_REG\ \ \ RAMPX}}
+\DoxyCodeLine{00278\ \textcolor{preprocessor}{\#\ \ if\ \_\_AVR\_ARCH\_\_\ >=\ 100}}
+\DoxyCodeLine{00279\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_RAMPX\_ADDR\ \ \_SFR\_MEM\_ADDR(RAMPX)}}
+\DoxyCodeLine{00280\ \textcolor{preprocessor}{\#\ \ else}}
+\DoxyCodeLine{00281\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_RAMPX\_ADDR\ \ \_SFR\_IO\_ADDR(RAMPX)}}
+\DoxyCodeLine{00282\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00283\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00285\ \textcolor{comment}{/*\ RAMPY\ Register\ */}}
+\DoxyCodeLine{00286\ \textcolor{preprocessor}{\#if\ defined(RAMPY)}}
+\DoxyCodeLine{00287\ \textcolor{preprocessor}{\#\ \ define\ AVR\_RAMPY\_REG\ \ \ RAMPY}}
+\DoxyCodeLine{00288\ \textcolor{preprocessor}{\#\ \ if\ \_\_AVR\_ARCH\_\_\ >=\ 100}}
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_RAMPY\_ADDR\ \ \_SFR\_MEM\_ADDR(RAMPY)}}
+\DoxyCodeLine{00290\ \textcolor{preprocessor}{\#\ \ else}}
+\DoxyCodeLine{00291\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_RAMPY\_ADDR\ \ \_SFR\_IO\_ADDR(RAMPY)}}
+\DoxyCodeLine{00292\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00293\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00294\ }
+\DoxyCodeLine{00295\ \textcolor{comment}{/*\ RAMPZ\ Register\ */}}
+\DoxyCodeLine{00296\ \textcolor{preprocessor}{\#if\ defined(RAMPZ)}}
+\DoxyCodeLine{00297\ \textcolor{preprocessor}{\#\ \ define\ AVR\_RAMPZ\_REG\ \ \ RAMPZ}}
+\DoxyCodeLine{00298\ \textcolor{preprocessor}{\#\ \ if\ \_\_AVR\_ARCH\_\_\ >=\ 100}}
+\DoxyCodeLine{00299\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_RAMPZ\_ADDR\ \ \_SFR\_MEM\_ADDR(RAMPZ)}}
+\DoxyCodeLine{00300\ \textcolor{preprocessor}{\#\ \ else}}
+\DoxyCodeLine{00301\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_RAMPZ\_ADDR\ \ \_SFR\_IO\_ADDR(RAMPZ)}}
+\DoxyCodeLine{00302\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00303\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00304\ }
+\DoxyCodeLine{00305\ \textcolor{comment}{/*\ Extended\ Indirect\ Register\ */}}
+\DoxyCodeLine{00306\ \textcolor{preprocessor}{\#if\ defined(EIND)}}
+\DoxyCodeLine{00307\ \textcolor{preprocessor}{\#\ \ define\ AVR\_EXTENDED\_INDIRECT\_REG\ \ \ EIND}}
+\DoxyCodeLine{00308\ \textcolor{preprocessor}{\#\ \ if\ \_\_AVR\_ARCH\_\_\ >=\ 100}}
+\DoxyCodeLine{00309\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_EXTENDED\_INDIRECT\_ADDR\ \ \_SFR\_MEM\_ADDR(EIND)}}
+\DoxyCodeLine{00310\ \textcolor{preprocessor}{\#\ \ else}}
+\DoxyCodeLine{00311\ \textcolor{preprocessor}{\#\ \ \ \ define\ AVR\_EXTENDED\_INDIRECT\_ADDR\ \ \_SFR\_IO\_ADDR(EIND)}}
+\DoxyCodeLine{00312\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00313\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00314\ }
+\DoxyCodeLine{00315\ \textcolor{comment}{/*-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ Workaround\ to\ old\ compilers\ (4.1.2\ and\ earlier)\ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/*/}}
+\DoxyCodeLine{00316\ }
+\DoxyCodeLine{00317\ \textcolor{preprocessor}{\#ifndef\ \_\_AVR\_HAVE\_MOVW\_\_}}
+\DoxyCodeLine{00318\ \textcolor{preprocessor}{\#\ if\ \ defined(\_\_AVR\_ENHANCED\_\_)\ \&\&\ \_\_AVR\_ENHANCED\_\_}}
+\DoxyCodeLine{00319\ \textcolor{preprocessor}{\#\ \ define\ \_\_AVR\_HAVE\_MOVW\_\_\ 1}}
+\DoxyCodeLine{00320\ \textcolor{preprocessor}{\#\ endif}}
+\DoxyCodeLine{00321\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00322\ }
+\DoxyCodeLine{00323\ \textcolor{preprocessor}{\#ifndef\ \_\_AVR\_HAVE\_LPMX\_\_}}
+\DoxyCodeLine{00324\ \textcolor{preprocessor}{\#\ if\ \ defined(\_\_AVR\_ENHANCED\_\_)\ \&\&\ \_\_AVR\_ENHANCED\_\_}}
+\DoxyCodeLine{00325\ \textcolor{preprocessor}{\#\ \ define\ \_\_AVR\_HAVE\_LPMX\_\_\ 1}}
+\DoxyCodeLine{00326\ \textcolor{preprocessor}{\#\ endif}}
+\DoxyCodeLine{00327\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00328\ }
+\DoxyCodeLine{00329\ \textcolor{preprocessor}{\#ifndef\ \_\_AVR\_HAVE\_MUL\_\_}}
+\DoxyCodeLine{00330\ \textcolor{preprocessor}{\#\ if\ \ defined(\_\_AVR\_ENHANCED\_\_)\ \&\&\ \_\_AVR\_ENHANCED\_\_}}
+\DoxyCodeLine{00331\ \textcolor{preprocessor}{\#\ \ define\ \_\_AVR\_HAVE\_MUL\_\_\ 1}}
+\DoxyCodeLine{00332\ \textcolor{preprocessor}{\#\ endif}}
+\DoxyCodeLine{00333\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00334\ }
+\DoxyCodeLine{00335\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_AVR\_COMMON\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

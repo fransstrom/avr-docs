@@ -1,0 +1,669 @@
+\doxysection{/usr/avr/include/avr/pgmspace.h File Reference}
+\hypertarget{pgmspace_8h}{}\label{pgmspace_8h}\index{/usr/avr/include/avr/pgmspace.h@{/usr/avr/include/avr/pgmspace.h}}
+{\ttfamily \#include $<$inttypes.\+h$>$}\newline
+{\ttfamily \#include $<$stddef.\+h$>$}\newline
+{\ttfamily \#include $<$avr/io.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{pgmspace_8h_a2898830827f947f003d187388f7e6c72}\label{pgmspace_8h_a2898830827f947f003d187388f7e6c72} 
+\#define {\bfseries \+\_\+\+\_\+need\+\_\+size\+\_\+t}
+\item 
+\Hypertarget{pgmspace_8h_a87f6b1b3880d945610873b9da382e5d4}\label{pgmspace_8h_a87f6b1b3880d945610873b9da382e5d4} 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+const\+\_\+\+\_\+))
+\item 
+\Hypertarget{pgmspace_8h_a80fdd263dea318b34bfe11f5c3cbb6f3}\label{pgmspace_8h_a80fdd263dea318b34bfe11f5c3cbb6f3} 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+PROGMEM\+\_\+\+\_\+}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+progmem\+\_\+\+\_\+))
+\item 
+\Hypertarget{pgmspace_8h_a536d41f7767c0a501c4f9aa625ef0c58}\label{pgmspace_8h_a536d41f7767c0a501c4f9aa625ef0c58} 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+pure\+\_\+\+\_\+))
+\item 
+\Hypertarget{pgmspace_8h_aa2e262db3b41cc60589e8534be717cb2}\label{pgmspace_8h_aa2e262db3b41cc60589e8534be717cb2} 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+ALWAYS\+\_\+\+INLINE\+\_\+\+\_\+}~\+\_\+\+\_\+inline\+\_\+\+\_\+ \+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+always\+\_\+inline\+\_\+\+\_\+))
+\item 
+\Hypertarget{pgmspace_8h_a75acaba9e781937468d0911423bc0c35}\label{pgmspace_8h_a75acaba9e781937468d0911423bc0c35} 
+\#define {\bfseries PROGMEM}~\+\_\+\+\_\+\+ATTR\+\_\+\+PROGMEM\+\_\+\+\_\+
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_gae59d3b5091405672ec394d3903ee60c5}{PROGMEM\+\_\+\+FAR}}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+section\+\_\+\+\_\+("{}.progmemx.\+data"{})))
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_aa0905cca59c3665b0c71c7fa04469498}{\+\_\+\+\_\+\+LPM\+\_\+\+\_\+1}}(res,  addr)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_ac674d759a7c1b8900e5bdfbd8b3033e2}{\+\_\+\+\_\+\+LPM\+\_\+\+\_\+2}}(res,  addr)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_a05cdf01fb9910efe7f77c223e956a810}{\+\_\+\+\_\+\+LPM\+\_\+\+\_\+3}}(res,  addr)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_aa3430213c36e33b9976a197700b14323}{\+\_\+\+\_\+\+LPM\+\_\+\+\_\+4}}(res,  addr)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_af2da21375b7ced92e84a3ed92839660f}{\+\_\+\+\_\+\+LPM\+\_\+\+\_\+8}}(res,  addr)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_a50d393324bee64572f3d68cb2254d2b7}{\+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+1}}(Name,  Typ)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_af1ce6b93217b90db9814ba4fdf5458cb}{\+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+2}}(Name,  Typ)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_a4bd7038b2dae23eb13e7279f757ae471}{\+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+3}}(Name,  Typ)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_aaeadd4da50072956ad0a931db9d82ef2}{\+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+4}}(Name,  Typ)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_a289ee90a2bb64448e94b10a88c3e870f}{\+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+8}}(Name,  Typ)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_ad9498a1bff643c795d82c21f5a83feea}{\+\_\+\+\_\+\+ELPM\+\_\+\+\_\+1}}(r,  a,  T)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_a0abe870434f1e5723d490a96180a8c71}{\+\_\+\+\_\+\+ELPM\+\_\+\+\_\+2}}(r,  a,  T)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_a66e220b8d87e643db1d9517640334a2d}{\+\_\+\+\_\+\+ELPM\+\_\+\+\_\+3}}(r,  a,  T)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_af4a92e00f3ca5934fcd4cd96005dfaaf}{\+\_\+\+\_\+\+ELPM\+\_\+\+\_\+4}}(r,  a,  T)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_a79eed889b4d1e2ce00f9dd1b9562e0b6}{\+\_\+\+\_\+\+ELPM\+\_\+\+\_\+8}}(r,  a,  T)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_a8071ffb87446291acfcaaec371ee3a18}{\+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+1}}(Name,  Typ)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_af5f73feb4ed7b7626524373904e35b13}{\+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+2}}(Name,  Typ)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_a6ba534d7c557eb43a7df2c642da6111d}{\+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+3}}(Name,  Typ)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_a1d4736d3f239a2ad977f72bcc3f947a0}{\+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+4}}(Name,  Typ)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_a9db40fd03aecb903a4c5796d24b403a2}{\+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+8}}(Name,  Typ)
+\item 
+\Hypertarget{pgmspace_8h_a963f816fc88a5d8479c285ed4c630229}\label{pgmspace_8h_a963f816fc88a5d8479c285ed4c630229} 
+\#define {\bfseries PGM\+\_\+P}~const char \texorpdfstring{$\ast$}{*}
+\item 
+\Hypertarget{pgmspace_8h_a84a61d55b7efefabd8419e28f02704f9}\label{pgmspace_8h_a84a61d55b7efefabd8419e28f02704f9} 
+\#define {\bfseries PGM\+\_\+\+VOID\+\_\+P}~const void \texorpdfstring{$\ast$}{*}
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_a05ca900ebf7cd121be73c654d9ccb3eb}{PSTR}}(s)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_a3a0e3ee52287562955db387a9bfbdc93}{PSTR\+\_\+\+FAR}}(s)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_a08a72fff52c720c8c4da68d94bcbcfb7}{\+\_\+\+\_\+\+LPM}}(addr)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_a68a101b9775c6ca1ce63ffd00cb847fa}{\+\_\+\+\_\+\+LPM\+\_\+word}}(addr)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_a2ca4c178d5b7cc946d5f9946cfadb60a}{\+\_\+\+\_\+\+LPM\+\_\+dword}}(addr)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_ad710ce3e6839b2b0aa751ecdcebc3916}{\+\_\+\+\_\+\+ELPM}}(addr)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_ac5514eda249623758e7bde7a10367981}{\+\_\+\+\_\+\+ELPM\+\_\+word}}(addr)
+\item 
+\#define \mbox{\hyperlink{pgmspace_8h_ae13cac4b0bdce8636bbeea69d6f0c56c}{\+\_\+\+\_\+\+ELPM\+\_\+dword}}(addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga296eb4a3e03c26b13e6207ccd15dcb1e}{pgm\+\_\+read\+\_\+byte\+\_\+near}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga5a46ba5b6638df8c254964424f10c0fb}{pgm\+\_\+read\+\_\+word\+\_\+near}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga289488b882ba92d0364a9bf65f5dc472}{pgm\+\_\+read\+\_\+dword\+\_\+near}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga22f9d07729cb6af716ec449a129756c3}{pgm\+\_\+read\+\_\+qword\+\_\+near}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga93b33ee6ceaf1dd3ebcfa6f4c96f8b27}{pgm\+\_\+read\+\_\+float\+\_\+near}}(addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga59f916fc92569eed66b43f3b55286fdf}{pgm\+\_\+read\+\_\+ptr\+\_\+near}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga7e89771ca773d9a2eb7bd1696a23af8d}{pgm\+\_\+read\+\_\+byte\+\_\+far}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_gaa77cd8c6f7c2a4c32c62b69463009700}{pgm\+\_\+read\+\_\+word\+\_\+far}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga2ce625d37bbc5280d7cd316e8b273a4d}{pgm\+\_\+read\+\_\+dword\+\_\+far}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga8f304a81b2123b85026c72960c81c51c}{pgm\+\_\+read\+\_\+qword\+\_\+far}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga5d88a95758ece5f8805cf7c2d04b03cf}{pgm\+\_\+read\+\_\+ptr\+\_\+far}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_gae89a4ff0b5a887888fcf83c4701b310b}{pgm\+\_\+read\+\_\+byte}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga5336313575dfe47dd73f0847fcd21fed}{pgm\+\_\+read\+\_\+word}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga7d4e9a766022085445c2d5c7f83606c8}{pgm\+\_\+read\+\_\+dword}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga4a8ba8129bb0d60d76e04e003bbcf6c5}{pgm\+\_\+read\+\_\+qword}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga8e93d1e5bf48f30fd1e30adeb4b7cc0f}{pgm\+\_\+read\+\_\+ptr}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga8ddf0e398bde8078aa9395ac77c83f0a}{pgm\+\_\+get\+\_\+far\+\_\+address}}(var)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{pgmspace_8h_a826869b197b4b1d2e5411301ddd8d289}\label{pgmspace_8h_a826869b197b4b1d2e5411301ddd8d289} 
+{\bfseries \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+1} (char, char) \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+1(unsigned\+\_\+char
+\item 
+\Hypertarget{pgmspace_8h_afc68b812b438aec9a953316b107e3a04}\label{pgmspace_8h_afc68b812b438aec9a953316b107e3a04} 
+unsigned char {\bfseries \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+1} (signed\+\_\+char, signed char) \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+1(u8
+\item 
+\Hypertarget{pgmspace_8h_a744b3bcffe57117246accc910cda0b0a}\label{pgmspace_8h_a744b3bcffe57117246accc910cda0b0a} 
+unsigned char uint8\+\_\+t {\bfseries \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+1} (i8, int8\+\_\+t) \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+2(u16
+\item 
+\Hypertarget{pgmspace_8h_af79a9693c43da25c7cd9880f4bb0c538}\label{pgmspace_8h_af79a9693c43da25c7cd9880f4bb0c538} 
+unsigned char uint8\+\_\+t uint16\+\_\+t {\bfseries \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+2} (i16, int16\+\_\+t) \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+4(u32
+\item 
+\Hypertarget{pgmspace_8h_ad4a06c9440e5722801668606d4172fe8}\label{pgmspace_8h_ad4a06c9440e5722801668606d4172fe8} 
+unsigned char uint8\+\_\+t uint16\+\_\+t uint32\+\_\+t {\bfseries \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+4} (i32, int32\+\_\+t) \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+4(float
+\item 
+\Hypertarget{pgmspace_8h_aa10b70d61b58b6b5ff04c85de8cf0926}\label{pgmspace_8h_aa10b70d61b58b6b5ff04c85de8cf0926} 
+{\bfseries \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+1} (char, char) \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+1(unsigned\+\_\+char
+\item 
+\Hypertarget{pgmspace_8h_abb517454944b39f7383b94318493dccd}\label{pgmspace_8h_abb517454944b39f7383b94318493dccd} 
+unsigned char {\bfseries \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+1} (signed\+\_\+char, signed char) \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+1(u8
+\item 
+\Hypertarget{pgmspace_8h_a4d4af8f7073ee0d1de1d3e494db85603}\label{pgmspace_8h_a4d4af8f7073ee0d1de1d3e494db85603} 
+unsigned char uint8\+\_\+t {\bfseries \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+1} (i8, int8\+\_\+t) \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+2(u16
+\item 
+\Hypertarget{pgmspace_8h_abca14afc20c4d564ec67b09874cdc6b8}\label{pgmspace_8h_abca14afc20c4d564ec67b09874cdc6b8} 
+unsigned char uint8\+\_\+t uint16\+\_\+t {\bfseries \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+2} (i16, int16\+\_\+t) \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+4(u32
+\item 
+\Hypertarget{pgmspace_8h_ab538c8810118e859c16fee44ccee5eff}\label{pgmspace_8h_ab538c8810118e859c16fee44ccee5eff} 
+unsigned char uint8\+\_\+t uint16\+\_\+t uint32\+\_\+t {\bfseries \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+4} (i32, int32\+\_\+t) \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+4(float
+\item 
+const void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga4738653f8e09ba93ceeaa5eaf2dd7e07}{memchr\+\_\+P}} (const void \texorpdfstring{$\ast$}{*}, int \+\_\+\+\_\+val, size\+\_\+t \+\_\+\+\_\+len) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Scan flash memory for a character. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__pgmspace_gab1b0b56685303c2452e98914e7e5d6d0}{memcmp\+\_\+P}} (const void \texorpdfstring{$\ast$}{*}, const void \texorpdfstring{$\ast$}{*}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare memory areas. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga469016cff9c68b19838ad26e099b0fc3}{memccpy\+\_\+P}} (void \texorpdfstring{$\ast$}{*}, const void \texorpdfstring{$\ast$}{*}, int \+\_\+\+\_\+val, size\+\_\+t)
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_gad92fa2ebe26e65fa424051047d21a0eb}{memcpy\+\_\+P}} (void \texorpdfstring{$\ast$}{*}, const void \texorpdfstring{$\ast$}{*}, size\+\_\+t)
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_gaee844cc0ac8f736e6599dbaae1fba328}{memmem\+\_\+P}} (const void \texorpdfstring{$\ast$}{*}, size\+\_\+t, const void \texorpdfstring{$\ast$}{*}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+const void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga36f01133bf4041927eafc20fc9ae5883}{memrchr\+\_\+P}} (const void \texorpdfstring{$\ast$}{*}, int \+\_\+\+\_\+val, size\+\_\+t \+\_\+\+\_\+len) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga5c1bae2b20f7d5ec00411c6378b8ed70}{strcat\+\_\+P}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*})
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_gad40721417fe4ed5db866811ba544a153}{strchr\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, int \+\_\+\+\_\+val) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Locate character in program space string. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga36ebbec7c4ff58994f532fad01833e92}{strchrnul\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, int \+\_\+\+\_\+val) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\item 
+int \mbox{\hyperlink{group__avr__pgmspace_gab0c75b8cce460448b747c29231da847c}{strcmp\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga5749897c91c479d02054fc02128de482}{strcpy\+\_\+P}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*})
+\item 
+int \mbox{\hyperlink{group__avr__pgmspace_ga4b2a918fb5938763024b3818ee89fbef}{strcasecmp\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare two strings ignoring case. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_gabf84fa847bf164ae7eee355a808e76fb}{strcasestr\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_ga8afa4577f8ce7241a948af61e6991c67}{strcspn\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+reject) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_ga85328d5e578db3c60f9753cb1769dc96}{strlcat\+\_\+P}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t)
+\begin{DoxyCompactList}\small\item\em Concatenate two strings. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_gab95a4e6a4b527ee389c72bdabb991e08}{strlcpy\+\_\+P}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t)
+\begin{DoxyCompactList}\small\item\em Copy a string from progmem to RAM. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_gae49af6f37458622ef579ded4149076fb}{strnlen\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Determine the length of a fixed-\/size string. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__pgmspace_ga3139220accf77b43102c23b58d249ee9}{strncmp\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+int \mbox{\hyperlink{group__avr__pgmspace_ga7a9100487dc0a7e5c501966c94e0ecdb}{strncasecmp\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare two strings ignoring case. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga8641381919448f62d9caa5bd81b84fbf}{strncat\+\_\+P}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t)
+\begin{DoxyCompactList}\small\item\em Concatenate two strings. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga1ed6a0ea90901b8ee8478b86d1b1c99a}{strncpy\+\_\+P}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_gaf5e195114dcded1be939a278122fa91f}{strpbrk\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+accept) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_gaca68c29f5e1de8e20ac22708ddd9574d}{strrchr\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, int \+\_\+\+\_\+val) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Locate character in string. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga150a5b9ebbf493789834679bdc734857}{strsep\+\_\+P}} (char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\+\_\+\+\_\+sp, const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+delim)
+\begin{DoxyCompactList}\small\item\em Parse a string into tokens. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_ga9813accb359f237457b8dc97763ccc9f}{strspn\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+accept) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_gaa0f5fff512c8e23adc06844aa73c557b}{strstr\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Locate a substring. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga9c3f78c82b898b95834b7f1d695eb95e}{strtok\+\_\+P}} (char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+delim)
+\begin{DoxyCompactList}\small\item\em Parses the string into tokens. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga48e69ae320350218ad89b18f01df120d}{strtok\+\_\+rP}} (char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+delim, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\+\_\+\+\_\+last)
+\begin{DoxyCompactList}\small\item\em Parses string into tokens. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_ga81b51d7846b5afc721c9415fae4aa37a}{strlen\+\_\+\+PF}} (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Obtain the length of a string. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_gad41f841e17b0f0af09b3fdb3f0e2fac9}{strnlen\+\_\+\+PF}} (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src, size\+\_\+t len) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Determine the length of a fixed-\/size string. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga13cc6cd0692aeccaac2789350a16412b}{memcpy\+\_\+\+PF}} (void \texorpdfstring{$\ast$}{*}dest, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src, size\+\_\+t len)
+\begin{DoxyCompactList}\small\item\em Copy a memory block from flash to SRAM. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_gacd5af73767ca6defbec02736072dfb30}{strcpy\+\_\+\+PF}} (char \texorpdfstring{$\ast$}{*}dest, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src)
+\begin{DoxyCompactList}\small\item\em Duplicate a string. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga4ae01ef4b7da280c394f6d2ca37597b8}{strncpy\+\_\+\+PF}} (char \texorpdfstring{$\ast$}{*}dest, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src, size\+\_\+t len)
+\begin{DoxyCompactList}\small\item\em Duplicate a string until a limited length. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga9530b4f628b49635c4085c269da8867a}{strcat\+\_\+\+PF}} (char \texorpdfstring{$\ast$}{*}dest, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src)
+\begin{DoxyCompactList}\small\item\em Concatenates two strings. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_gaf632b479b04d0c98caf94de85dc11f3e}{strlcat\+\_\+\+PF}} (char \texorpdfstring{$\ast$}{*}dst, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src, size\+\_\+t siz)
+\begin{DoxyCompactList}\small\item\em Concatenate two strings. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga903fbfd9dcf93630e7a5da710d170da0}{strncat\+\_\+\+PF}} (char \texorpdfstring{$\ast$}{*}dest, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src, size\+\_\+t len)
+\begin{DoxyCompactList}\small\item\em Concatenate two strings. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__pgmspace_gad34d5b7d040fcb97939e939f19d88a5f}{strcmp\+\_\+\+PF}} (const char \texorpdfstring{$\ast$}{*}s1, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} s2) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compares two strings. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__pgmspace_ga31c3d78d72e8dc80e192d4bd6a65529e}{strncmp\+\_\+\+PF}} (const char \texorpdfstring{$\ast$}{*}s1, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} s2, size\+\_\+t n) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare two strings with limited length. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__pgmspace_ga319ec42a66ba8333213fa10dbe06a606}{strcasecmp\+\_\+\+PF}} (const char \texorpdfstring{$\ast$}{*}s1, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} s2) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare two strings ignoring case. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__pgmspace_ga086db857a2372e4c84cc16204ac5292c}{strncasecmp\+\_\+\+PF}} (const char \texorpdfstring{$\ast$}{*}s1, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} s2, size\+\_\+t n) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare two strings ignoring case. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} \mbox{\hyperlink{group__avr__pgmspace_ga5abb7394b94bfb5f0882516a61886ba6}{strchr\+\_\+\+PF}} (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}, int \+\_\+\+\_\+val) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Locate character in far program space string. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga0786ca7dc919f41f4586689aa77b04ef}{strstr\+\_\+\+PF}} (const char \texorpdfstring{$\ast$}{*}s1, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} s2)
+\begin{DoxyCompactList}\small\item\em Locate a substring. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_ga6674a08f95d5daedce3079b96be63008}{strlcpy\+\_\+\+PF}} (char \texorpdfstring{$\ast$}{*}dst, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src, size\+\_\+t siz)
+\begin{DoxyCompactList}\small\item\em Copy a string from progmem to RAM. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__pgmspace_ga80332272d69f05daab5f177723380175}{memcmp\+\_\+\+PF}} (const void \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare memory areas. \end{DoxyCompactList}\item 
+\Hypertarget{pgmspace_8h_a1a96981116710158f1614948b5b45858}\label{pgmspace_8h_a1a96981116710158f1614948b5b45858} 
+size\+\_\+t {\bfseries \+\_\+\+\_\+strlen\+\_\+P} (const char \texorpdfstring{$\ast$}{*}) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{pgmspace_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{pgmspace_8h_ad710ce3e6839b2b0aa751ecdcebc3916}\index{pgmspace.h@{pgmspace.h}!\_\_ELPM@{\_\_ELPM}}
+\index{\_\_ELPM@{\_\_ELPM}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_\_ELPM}{\_\_ELPM}}
+{\footnotesize\ttfamily \label{pgmspace_8h_ad710ce3e6839b2b0aa751ecdcebc3916} 
+\#define \+\_\+\+\_\+\+ELPM(\begin{DoxyParamCaption}\item[{}]{addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ (\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr32\ =\ (addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ uint8\_t\ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_ELPM\_\_1\ (\_\_result,\ \_\_addr32,\ uint8\_t);\ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_ad9498a1bff643c795d82c21f5a83feea}\index{pgmspace.h@{pgmspace.h}!\_\_ELPM\_\_1@{\_\_ELPM\_\_1}}
+\index{\_\_ELPM\_\_1@{\_\_ELPM\_\_1}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_\_ELPM\_\_1}{\_\_ELPM\_\_1}}
+{\footnotesize\ttfamily \label{pgmspace_8h_ad9498a1bff643c795d82c21f5a83feea} 
+\#define \+\_\+\+\_\+\+ELPM\+\_\+\+\_\+1(\begin{DoxyParamCaption}\item[{}]{r}{, }\item[{}]{a}{, }\item[{}]{T}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{const}\ T\ *\_\_a\ =\ (\textcolor{keyword}{const}\ T*)(uint16\_t)\ a;\ \_\_LPM\_\_1(r,\_\_a)}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_a0abe870434f1e5723d490a96180a8c71}\index{pgmspace.h@{pgmspace.h}!\_\_ELPM\_\_2@{\_\_ELPM\_\_2}}
+\index{\_\_ELPM\_\_2@{\_\_ELPM\_\_2}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_\_ELPM\_\_2}{\_\_ELPM\_\_2}}
+{\footnotesize\ttfamily \label{pgmspace_8h_a0abe870434f1e5723d490a96180a8c71} 
+\#define \+\_\+\+\_\+\+ELPM\+\_\+\+\_\+2(\begin{DoxyParamCaption}\item[{}]{r}{, }\item[{}]{a}{, }\item[{}]{T}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{const}\ T\ *\_\_a\ =\ (\textcolor{keyword}{const}\ T*)(uint16\_t)\ a;\ \_\_LPM\_\_2(r,\_\_a)}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_a66e220b8d87e643db1d9517640334a2d}\index{pgmspace.h@{pgmspace.h}!\_\_ELPM\_\_3@{\_\_ELPM\_\_3}}
+\index{\_\_ELPM\_\_3@{\_\_ELPM\_\_3}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_\_ELPM\_\_3}{\_\_ELPM\_\_3}}
+{\footnotesize\ttfamily \label{pgmspace_8h_a66e220b8d87e643db1d9517640334a2d} 
+\#define \+\_\+\+\_\+\+ELPM\+\_\+\+\_\+3(\begin{DoxyParamCaption}\item[{}]{r}{, }\item[{}]{a}{, }\item[{}]{T}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{const}\ T\ *\_\_a\ =\ (\textcolor{keyword}{const}\ T*)(uint16\_t)\ a;\ \_\_LPM\_\_3(r,\_\_a)}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_af4a92e00f3ca5934fcd4cd96005dfaaf}\index{pgmspace.h@{pgmspace.h}!\_\_ELPM\_\_4@{\_\_ELPM\_\_4}}
+\index{\_\_ELPM\_\_4@{\_\_ELPM\_\_4}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_\_ELPM\_\_4}{\_\_ELPM\_\_4}}
+{\footnotesize\ttfamily \label{pgmspace_8h_af4a92e00f3ca5934fcd4cd96005dfaaf} 
+\#define \+\_\+\+\_\+\+ELPM\+\_\+\+\_\+4(\begin{DoxyParamCaption}\item[{}]{r}{, }\item[{}]{a}{, }\item[{}]{T}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{const}\ T\ *\_\_a\ =\ (\textcolor{keyword}{const}\ T*)(uint16\_t)\ a;\ \_\_LPM\_\_4(r,\_\_a)}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_a79eed889b4d1e2ce00f9dd1b9562e0b6}\index{pgmspace.h@{pgmspace.h}!\_\_ELPM\_\_8@{\_\_ELPM\_\_8}}
+\index{\_\_ELPM\_\_8@{\_\_ELPM\_\_8}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_\_ELPM\_\_8}{\_\_ELPM\_\_8}}
+{\footnotesize\ttfamily \label{pgmspace_8h_a79eed889b4d1e2ce00f9dd1b9562e0b6} 
+\#define \+\_\+\+\_\+\+ELPM\+\_\+\+\_\+8(\begin{DoxyParamCaption}\item[{}]{r}{, }\item[{}]{a}{, }\item[{}]{T}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{const}\ T\ *\_\_a\ =\ (\textcolor{keyword}{const}\ T*)(uint16\_t)\ a;\ \_\_LPM\_\_8(r,\_\_a)}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_ae13cac4b0bdce8636bbeea69d6f0c56c}\index{pgmspace.h@{pgmspace.h}!\_\_ELPM\_dword@{\_\_ELPM\_dword}}
+\index{\_\_ELPM\_dword@{\_\_ELPM\_dword}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_\_ELPM\_dword}{\_\_ELPM\_dword}}
+{\footnotesize\ttfamily \label{pgmspace_8h_ae13cac4b0bdce8636bbeea69d6f0c56c} 
+\#define \+\_\+\+\_\+\+ELPM\+\_\+dword(\begin{DoxyParamCaption}\item[{}]{addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ (\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr32\ =\ (addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ uint32\_t\ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_ELPM\_\_4\ (\_\_result,\ \_\_addr32,\ uint32\_t);\ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_ac5514eda249623758e7bde7a10367981}\index{pgmspace.h@{pgmspace.h}!\_\_ELPM\_word@{\_\_ELPM\_word}}
+\index{\_\_ELPM\_word@{\_\_ELPM\_word}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_\_ELPM\_word}{\_\_ELPM\_word}}
+{\footnotesize\ttfamily \label{pgmspace_8h_ac5514eda249623758e7bde7a10367981} 
+\#define \+\_\+\+\_\+\+ELPM\+\_\+word(\begin{DoxyParamCaption}\item[{}]{addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ (\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr32\ =\ (addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ uint16\_t\ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_ELPM\_\_2\ (\_\_result,\ \_\_addr32,\ uint16\_t);\ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_a08a72fff52c720c8c4da68d94bcbcfb7}\index{pgmspace.h@{pgmspace.h}!\_\_LPM@{\_\_LPM}}
+\index{\_\_LPM@{\_\_LPM}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_\_LPM}{\_\_LPM}}
+{\footnotesize\ttfamily \label{pgmspace_8h_a08a72fff52c720c8c4da68d94bcbcfb7} 
+\#define \+\_\+\+\_\+\+LPM(\begin{DoxyParamCaption}\item[{}]{addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ (\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ uint16\_t\ \_\_addr16\ =\ (uint16\_t)\ (addr);\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ uint8\_t\ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_LPM\_\_1\ (\_\_result,\ \_\_addr16);\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_aa0905cca59c3665b0c71c7fa04469498}\index{pgmspace.h@{pgmspace.h}!\_\_LPM\_\_1@{\_\_LPM\_\_1}}
+\index{\_\_LPM\_\_1@{\_\_LPM\_\_1}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_\_LPM\_\_1}{\_\_LPM\_\_1}}
+{\footnotesize\ttfamily \label{pgmspace_8h_aa0905cca59c3665b0c71c7fa04469498} 
+\#define \+\_\+\+\_\+\+LPM\+\_\+\+\_\+1(\begin{DoxyParamCaption}\item[{}]{res}{, }\item[{}]{addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \_\_asm\ \_\_volatile\_\_\ (\textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%A0,r0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}=r"{}}\ (res)\ :\ \textcolor{stringliteral}{"{}z"{}}\ (addr)\ :\ \textcolor{stringliteral}{"{}r0"{}})}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_ac674d759a7c1b8900e5bdfbd8b3033e2}\index{pgmspace.h@{pgmspace.h}!\_\_LPM\_\_2@{\_\_LPM\_\_2}}
+\index{\_\_LPM\_\_2@{\_\_LPM\_\_2}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_\_LPM\_\_2}{\_\_LPM\_\_2}}
+{\footnotesize\ttfamily \label{pgmspace_8h_ac674d759a7c1b8900e5bdfbd8b3033e2} 
+\#define \+\_\+\+\_\+\+LPM\+\_\+\+\_\+2(\begin{DoxyParamCaption}\item[{}]{res}{, }\item[{}]{addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \_\_asm\ \_\_volatile\_\_\ (\textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%A0,r0\ \$\ adiw\ \%1,1"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%B0,r0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}=r"{}}\ (res),\ \textcolor{stringliteral}{"{}+z"{}}\ (addr)\ ::\ \textcolor{stringliteral}{"{}r0"{}})}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_a05cdf01fb9910efe7f77c223e956a810}\index{pgmspace.h@{pgmspace.h}!\_\_LPM\_\_3@{\_\_LPM\_\_3}}
+\index{\_\_LPM\_\_3@{\_\_LPM\_\_3}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_\_LPM\_\_3}{\_\_LPM\_\_3}}
+{\footnotesize\ttfamily \label{pgmspace_8h_a05cdf01fb9910efe7f77c223e956a810} 
+\#define \+\_\+\+\_\+\+LPM\+\_\+\+\_\+3(\begin{DoxyParamCaption}\item[{}]{res}{, }\item[{}]{addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \_\_asm\ \_\_volatile\_\_\ (\textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%A0,r0\ \$\ adiw\ \%1,1"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%B0,r0\ \$\ adiw\ \%1,1"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%C0,r0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}=r"{}}\ (res),\ \textcolor{stringliteral}{"{}+z"{}}\ (addr)\ ::\ \textcolor{stringliteral}{"{}r0"{}})}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_aa3430213c36e33b9976a197700b14323}\index{pgmspace.h@{pgmspace.h}!\_\_LPM\_\_4@{\_\_LPM\_\_4}}
+\index{\_\_LPM\_\_4@{\_\_LPM\_\_4}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_\_LPM\_\_4}{\_\_LPM\_\_4}}
+{\footnotesize\ttfamily \label{pgmspace_8h_aa3430213c36e33b9976a197700b14323} 
+\#define \+\_\+\+\_\+\+LPM\+\_\+\+\_\+4(\begin{DoxyParamCaption}\item[{}]{res}{, }\item[{}]{addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \_\_asm\ \_\_volatile\_\_\ (\textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%A0,r0\ \$\ adiw\ \%1,1"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%B0,r0\ \$\ adiw\ \%1,1"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%C0,r0\ \$\ adiw\ \%1,1"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%D0,r0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}=r"{}}\ (res),\ \textcolor{stringliteral}{"{}+z"{}}\ (addr)\ ::\ \textcolor{stringliteral}{"{}r0"{}})}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_af2da21375b7ced92e84a3ed92839660f}\index{pgmspace.h@{pgmspace.h}!\_\_LPM\_\_8@{\_\_LPM\_\_8}}
+\index{\_\_LPM\_\_8@{\_\_LPM\_\_8}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_\_LPM\_\_8}{\_\_LPM\_\_8}}
+{\footnotesize\ttfamily \label{pgmspace_8h_af2da21375b7ced92e84a3ed92839660f} 
+\#define \+\_\+\+\_\+\+LPM\+\_\+\+\_\+8(\begin{DoxyParamCaption}\item[{}]{res}{, }\item[{}]{addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \_\_asm\ \_\_volatile\_\_\ (\textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%r0+0,r0\ \$\ adiw\ \%1,1"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%r0+1,r0\ \$\ adiw\ \%1,1"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%r0+2,r0\ \$\ adiw\ \%1,1"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%r0+3,r0\ \$\ adiw\ \%1,1"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%r0+4,r0\ \$\ adiw\ \%1,1"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%r0+5,r0\ \$\ adiw\ \%1,1"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%r0+6,r0\ \$\ adiw\ \%1,1"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lpm\ \$\ mov\ \%r0+7,r0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}=r"{}}\ (res),\ \textcolor{stringliteral}{"{}+z"{}}\ (addr)\ ::\ \textcolor{stringliteral}{"{}r0"{}})}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_a2ca4c178d5b7cc946d5f9946cfadb60a}\index{pgmspace.h@{pgmspace.h}!\_\_LPM\_dword@{\_\_LPM\_dword}}
+\index{\_\_LPM\_dword@{\_\_LPM\_dword}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_\_LPM\_dword}{\_\_LPM\_dword}}
+{\footnotesize\ttfamily \label{pgmspace_8h_a2ca4c178d5b7cc946d5f9946cfadb60a} 
+\#define \+\_\+\+\_\+\+LPM\+\_\+dword(\begin{DoxyParamCaption}\item[{}]{addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ (\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ uint16\_t\ \_\_addr16\ =\ (uint16\_t)\ (addr);\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ uint32\_t\ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_LPM\_\_4\ (\_\_result,\ \_\_addr16);\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_a68a101b9775c6ca1ce63ffd00cb847fa}\index{pgmspace.h@{pgmspace.h}!\_\_LPM\_word@{\_\_LPM\_word}}
+\index{\_\_LPM\_word@{\_\_LPM\_word}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_\_LPM\_word}{\_\_LPM\_word}}
+{\footnotesize\ttfamily \label{pgmspace_8h_a68a101b9775c6ca1ce63ffd00cb847fa} 
+\#define \+\_\+\+\_\+\+LPM\+\_\+word(\begin{DoxyParamCaption}\item[{}]{addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ (\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ uint16\_t\ \_\_addr16\ =\ (uint16\_t)\ (addr);\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ uint16\_t\ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_LPM\_\_2\ (\_\_result,\ \_\_addr16);\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_a50d393324bee64572f3d68cb2254d2b7}\index{pgmspace.h@{pgmspace.h}!\_Avrlibc\_Def\_Pgm\_1@{\_Avrlibc\_Def\_Pgm\_1}}
+\index{\_Avrlibc\_Def\_Pgm\_1@{\_Avrlibc\_Def\_Pgm\_1}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_Avrlibc\_Def\_Pgm\_1}{\_Avrlibc\_Def\_Pgm\_1}}
+{\footnotesize\ttfamily \label{pgmspace_8h_a50d393324bee64572f3d68cb2254d2b7} 
+\#define \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+1(\begin{DoxyParamCaption}\item[{}]{Name}{, }\item[{}]{Typ}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ Typ\ pgm\_read\_\#\#Name\ (\textcolor{keyword}{const}\ Typ\ *\_\_addr)\ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_LPM\_\_1\ (\_\_res,\ \_\_addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_af1ce6b93217b90db9814ba4fdf5458cb}\index{pgmspace.h@{pgmspace.h}!\_Avrlibc\_Def\_Pgm\_2@{\_Avrlibc\_Def\_Pgm\_2}}
+\index{\_Avrlibc\_Def\_Pgm\_2@{\_Avrlibc\_Def\_Pgm\_2}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_Avrlibc\_Def\_Pgm\_2}{\_Avrlibc\_Def\_Pgm\_2}}
+{\footnotesize\ttfamily \label{pgmspace_8h_af1ce6b93217b90db9814ba4fdf5458cb} 
+\#define \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+2(\begin{DoxyParamCaption}\item[{}]{Name}{, }\item[{}]{Typ}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ Typ\ pgm\_read\_\#\#Name\ (\textcolor{keyword}{const}\ Typ\ *\_\_addr)\ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_LPM\_\_2\ (\_\_res,\ \_\_addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_a4bd7038b2dae23eb13e7279f757ae471}\index{pgmspace.h@{pgmspace.h}!\_Avrlibc\_Def\_Pgm\_3@{\_Avrlibc\_Def\_Pgm\_3}}
+\index{\_Avrlibc\_Def\_Pgm\_3@{\_Avrlibc\_Def\_Pgm\_3}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_Avrlibc\_Def\_Pgm\_3}{\_Avrlibc\_Def\_Pgm\_3}}
+{\footnotesize\ttfamily \label{pgmspace_8h_a4bd7038b2dae23eb13e7279f757ae471} 
+\#define \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+3(\begin{DoxyParamCaption}\item[{}]{Name}{, }\item[{}]{Typ}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ Typ\ pgm\_read\_\#\#Name\ (\textcolor{keyword}{const}\ Typ\ *\_\_addr)\ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_LPM\_\_3\ (\_\_res,\ \_\_addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_aaeadd4da50072956ad0a931db9d82ef2}\index{pgmspace.h@{pgmspace.h}!\_Avrlibc\_Def\_Pgm\_4@{\_Avrlibc\_Def\_Pgm\_4}}
+\index{\_Avrlibc\_Def\_Pgm\_4@{\_Avrlibc\_Def\_Pgm\_4}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_Avrlibc\_Def\_Pgm\_4}{\_Avrlibc\_Def\_Pgm\_4}}
+{\footnotesize\ttfamily \label{pgmspace_8h_aaeadd4da50072956ad0a931db9d82ef2} 
+\#define \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+4(\begin{DoxyParamCaption}\item[{}]{Name}{, }\item[{}]{Typ}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ Typ\ pgm\_read\_\#\#Name\ (\textcolor{keyword}{const}\ Typ\ *\_\_addr)\ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_LPM\_\_4\ (\_\_res,\ \_\_addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_a289ee90a2bb64448e94b10a88c3e870f}\index{pgmspace.h@{pgmspace.h}!\_Avrlibc\_Def\_Pgm\_8@{\_Avrlibc\_Def\_Pgm\_8}}
+\index{\_Avrlibc\_Def\_Pgm\_8@{\_Avrlibc\_Def\_Pgm\_8}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_Avrlibc\_Def\_Pgm\_8}{\_Avrlibc\_Def\_Pgm\_8}}
+{\footnotesize\ttfamily \label{pgmspace_8h_a289ee90a2bb64448e94b10a88c3e870f} 
+\#define \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+8(\begin{DoxyParamCaption}\item[{}]{Name}{, }\item[{}]{Typ}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ Typ\ pgm\_read\_\#\#Name\ (\textcolor{keyword}{const}\ Typ\ *\_\_addr)\ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_LPM\_\_8\ (\_\_res,\ \_\_addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_a8071ffb87446291acfcaaec371ee3a18}\index{pgmspace.h@{pgmspace.h}!\_Avrlibc\_Def\_Pgm\_Far\_1@{\_Avrlibc\_Def\_Pgm\_Far\_1}}
+\index{\_Avrlibc\_Def\_Pgm\_Far\_1@{\_Avrlibc\_Def\_Pgm\_Far\_1}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_Avrlibc\_Def\_Pgm\_Far\_1}{\_Avrlibc\_Def\_Pgm\_Far\_1}}
+{\footnotesize\ttfamily \label{pgmspace_8h_a8071ffb87446291acfcaaec371ee3a18} 
+\#define \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+1(\begin{DoxyParamCaption}\item[{}]{Name}{, }\item[{}]{Typ}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ Typ\ pgm\_read\_\#\#Name\#\#\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr)\ \(\backslash\)}
+\DoxyCodeLine{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_ELPM\_\_1\ (\_\_res,\ \_\_addr,\ Typ);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_af5f73feb4ed7b7626524373904e35b13}\index{pgmspace.h@{pgmspace.h}!\_Avrlibc\_Def\_Pgm\_Far\_2@{\_Avrlibc\_Def\_Pgm\_Far\_2}}
+\index{\_Avrlibc\_Def\_Pgm\_Far\_2@{\_Avrlibc\_Def\_Pgm\_Far\_2}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_Avrlibc\_Def\_Pgm\_Far\_2}{\_Avrlibc\_Def\_Pgm\_Far\_2}}
+{\footnotesize\ttfamily \label{pgmspace_8h_af5f73feb4ed7b7626524373904e35b13} 
+\#define \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+2(\begin{DoxyParamCaption}\item[{}]{Name}{, }\item[{}]{Typ}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ Typ\ pgm\_read\_\#\#Name\#\#\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr)\ \(\backslash\)}
+\DoxyCodeLine{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_ELPM\_\_2\ (\_\_res,\ \_\_addr,\ Typ);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_a6ba534d7c557eb43a7df2c642da6111d}\index{pgmspace.h@{pgmspace.h}!\_Avrlibc\_Def\_Pgm\_Far\_3@{\_Avrlibc\_Def\_Pgm\_Far\_3}}
+\index{\_Avrlibc\_Def\_Pgm\_Far\_3@{\_Avrlibc\_Def\_Pgm\_Far\_3}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_Avrlibc\_Def\_Pgm\_Far\_3}{\_Avrlibc\_Def\_Pgm\_Far\_3}}
+{\footnotesize\ttfamily \label{pgmspace_8h_a6ba534d7c557eb43a7df2c642da6111d} 
+\#define \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+3(\begin{DoxyParamCaption}\item[{}]{Name}{, }\item[{}]{Typ}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ Typ\ pgm\_read\_\#\#Name\#\#\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr)\ \(\backslash\)}
+\DoxyCodeLine{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_ELPM\_\_3\ (\_\_res,\ \_\_addr,\ Typ);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_a1d4736d3f239a2ad977f72bcc3f947a0}\index{pgmspace.h@{pgmspace.h}!\_Avrlibc\_Def\_Pgm\_Far\_4@{\_Avrlibc\_Def\_Pgm\_Far\_4}}
+\index{\_Avrlibc\_Def\_Pgm\_Far\_4@{\_Avrlibc\_Def\_Pgm\_Far\_4}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_Avrlibc\_Def\_Pgm\_Far\_4}{\_Avrlibc\_Def\_Pgm\_Far\_4}}
+{\footnotesize\ttfamily \label{pgmspace_8h_a1d4736d3f239a2ad977f72bcc3f947a0} 
+\#define \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+4(\begin{DoxyParamCaption}\item[{}]{Name}{, }\item[{}]{Typ}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ Typ\ pgm\_read\_\#\#Name\#\#\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr)\ \(\backslash\)}
+\DoxyCodeLine{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_ELPM\_\_4\ (\_\_res,\ \_\_addr,\ Typ);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_a9db40fd03aecb903a4c5796d24b403a2}\index{pgmspace.h@{pgmspace.h}!\_Avrlibc\_Def\_Pgm\_Far\_8@{\_Avrlibc\_Def\_Pgm\_Far\_8}}
+\index{\_Avrlibc\_Def\_Pgm\_Far\_8@{\_Avrlibc\_Def\_Pgm\_Far\_8}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{\_Avrlibc\_Def\_Pgm\_Far\_8}{\_Avrlibc\_Def\_Pgm\_Far\_8}}
+{\footnotesize\ttfamily \label{pgmspace_8h_a9db40fd03aecb903a4c5796d24b403a2} 
+\#define \+\_\+\+Avrlibc\+\_\+\+Def\+\_\+\+Pgm\+\_\+\+Far\+\_\+8(\begin{DoxyParamCaption}\item[{}]{Name}{, }\item[{}]{Typ}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ Typ\ pgm\_read\_\#\#Name\#\#\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr)\ \(\backslash\)}
+\DoxyCodeLine{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_ELPM\_\_8\ (\_\_res,\ \_\_addr,\ Typ);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_a05ca900ebf7cd121be73c654d9ccb3eb}\index{pgmspace.h@{pgmspace.h}!PSTR@{PSTR}}
+\index{PSTR@{PSTR}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{PSTR}{PSTR}}
+{\footnotesize\ttfamily \label{pgmspace_8h_a05ca900ebf7cd121be73c654d9ccb3eb} 
+\#define PSTR(\begin{DoxyParamCaption}\item[{}]{s}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\_\_extension\_\_(\{\textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ \_\_c[]\ PROGMEM\ =\ (s);\ \&\_\_c[0];\}))}
+
+\end{DoxyCode}
+\Hypertarget{pgmspace_8h_a3a0e3ee52287562955db387a9bfbdc93}\index{pgmspace.h@{pgmspace.h}!PSTR\_FAR@{PSTR\_FAR}}
+\index{PSTR\_FAR@{PSTR\_FAR}!pgmspace.h@{pgmspace.h}}
+\doxysubsubsection{\texorpdfstring{PSTR\_FAR}{PSTR\_FAR}}
+{\footnotesize\ttfamily \label{pgmspace_8h_a3a0e3ee52287562955db387a9bfbdc93} 
+\#define PSTR\+\_\+\+FAR(\begin{DoxyParamCaption}\item[{}]{s}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\_\_extension\_\_(\{\textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ \_\_c[]\ \mbox{\hyperlink{group__avr__pgmspace_gae59d3b5091405672ec394d3903ee60c5}{PROGMEM\_FAR}}\ =\ (s);\ \mbox{\hyperlink{group__avr__pgmspace_ga8ddf0e398bde8078aa9395ac77c83f0a}{pgm\_get\_far\_address}}(\_\_c[0]);\}))}
+
+\end{DoxyCode}

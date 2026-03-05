@@ -1,0 +1,243 @@
+\doxysection{sleep.\+h}
+\hypertarget{sleep_8h_source}{}\label{sleep_8h_source}\index{/usr/avr/include/avr/sleep.h@{/usr/avr/include/avr/sleep.h}}
+\mbox{\hyperlink{sleep_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2002,\ 2004\ Theodore\ A.\ Roth}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2004,\ 2007,\ 2008\ Eric\ B.\ Weddington}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2005,\ 2006,\ 2007\ Joerg\ Wunsch}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00008\ \textcolor{comment}{}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00016\ \textcolor{comment}{}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00020\ \textcolor{comment}{}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ \ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ \ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#ifndef\ \_AVR\_SLEEP\_H\_}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ \_AVR\_SLEEP\_H\_\ 1}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{io_8h}{avr/io.h}}>}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{stdint_8h}{stdint.h}}>}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \textcolor{comment}{/*\ Define\ an\ internal\ sleep\ control\ register\ and\ an\ internal\ sleep\ enable\ bit\ mask.\ */}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#if\ defined(SLEEP\_CTRL)}}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{comment}{/*\ XMEGA\ devices\ */}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\ \ \ \ \#define\ \_SLEEP\_CONTROL\_REG\ \ SLEEP\_CTRL}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\ \ \ \ \#define\ \_SLEEP\_ENABLE\_MASK\ \ SLEEP\_SEN\_bm}}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\ \ \ \ \#define\ \_SLEEP\_SMODE\_GROUP\_MASK\ \ SLEEP\_SMODE\_gm}}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#elif\ defined(SLPCTRL)}}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{comment}{/*\ New\ xmega\ devices\ */}}
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\ \ \ \ \#define\ \_SLEEP\_CONTROL\_REG\ \ SLPCTRL\_CTRLA}}
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\ \ \ \ \#define\ \_SLEEP\_ENABLE\_MASK\ \ SLPCTRL\_SEN\_bm}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\ \ \ \ \#define\ \_SLEEP\_SMODE\_GROUP\_MASK\ \ SLPCTRL\_SMODE\_gm}}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#elif\ defined(SMCR)}}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\ \ \ \ \#define\ \_SLEEP\_CONTROL\_REG\ \ SMCR}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\ \ \ \ \#define\ \_SLEEP\_ENABLE\_MASK\ \ \_BV(SE)}}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\#elif\ defined(\_\_AVR\_AT94K\_\_)}}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\ \ \ \ \#define\ \_SLEEP\_CONTROL\_REG\ \ MCUR}}
+\DoxyCodeLine{00161\ \textcolor{preprocessor}{\ \ \ \ \#define\ \_SLEEP\_ENABLE\_MASK\ \ \_BV(SE)}}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\#elif\ !defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\ \ \ \ \#define\ \_SLEEP\_CONTROL\_REG\ \ MCUCR}}
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\ \ \ \ \#define\ \_SLEEP\_ENABLE\_MASK\ \ \_BV(SE)}}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00171\ \textcolor{comment}{/*\ Special\ casing\ these\ three\ devices\ -\/\ they\ are\ the}}
+\DoxyCodeLine{00172\ \textcolor{comment}{\ \ \ only\ ones\ that\ need\ to\ write\ to\ more\ than\ one\ register.\ */}}
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_ATmega161\_\_)}}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\ \ \ \ \#define\ set\_sleep\_mode(mode)\ \(\backslash\)}}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\ \ \ \ do\ \{\ \(\backslash\)}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ MCUCR\ =\ ((MCUCR\ \&\ \string~\_BV(SM1))\ |\ ((mode)\ ==\ SLEEP\_MODE\_PWR\_DOWN\ ||\ (mode)\ ==\ SLEEP\_MODE\_PWR\_SAVE\ ?\ \_BV(SM1)\ :\ 0));\ \(\backslash\)}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ EMCUCR\ =\ ((EMCUCR\ \&\ \string~\_BV(SM0))\ |\ ((mode)\ ==\ SLEEP\_MODE\_PWR\_SAVE\ ?\ \_BV(SM0)\ :\ 0));\ \(\backslash\)}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\ \ \ \ \}\ while(0)}}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#elif\ defined(\_\_AVR\_ATmega162\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega8515\_\_)}}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\ \ \ \ \#define\ set\_sleep\_mode(mode)\ \(\backslash\)}}
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\ \ \ \ do\ \{\ \(\backslash\)}}
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ MCUCR\ =\ ((MCUCR\ \&\ \string~\_BV(SM1))\ |\ ((mode)\ ==\ SLEEP\_MODE\_IDLE\ ?\ 0\ :\ \_BV(SM1)));\ \(\backslash\)}}
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ MCUCSR\ =\ ((MCUCSR\ \&\ \string~\_BV(SM2))\ |\ ((mode)\ ==\ SLEEP\_MODE\_STANDBY\ \ ||\ (mode)\ ==\ SLEEP\_MODE\_EXT\_STANDBY\ ?\ \_BV(SM2)\ :\ 0));\ \(\backslash\)}}
+\DoxyCodeLine{00189\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ EMCUCR\ =\ ((EMCUCR\ \&\ \string~\_BV(SM0))\ |\ ((mode)\ ==\ SLEEP\_MODE\_PWR\_SAVE\ ||\ (mode)\ ==\ SLEEP\_MODE\_EXT\_STANDBY\ ?\ \_BV(SM0)\ :\ 0));\ \(\backslash\)}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\ \ \ \ \}\ while(0)}}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ \textcolor{comment}{/*\ For\ xmegas,\ check\ presence\ of\ SLEEP\_SMODE<n>\_bm\ and\ define\ set\_sleep\_mode\ accordingly.\ */}}
+\DoxyCodeLine{00193\ \textcolor{preprocessor}{\#elif\ defined(\_\_AVR\_XMEGA\_\_)}}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00195\ \textcolor{preprocessor}{\#define\ set\_sleep\_mode(mode)\ \(\backslash\)}}
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\ \ do\ \{\ \(\backslash\)}}
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\ \ \ \ \_SLEEP\_CONTROL\_REG\ =\ ((\_SLEEP\_CONTROL\_REG\ \&\ \string~(\_SLEEP\_SMODE\_GROUP\_MASK))\ |\ (mode));\ \(\backslash\)}}
+\DoxyCodeLine{00198\ \textcolor{preprocessor}{\ \ \}\ while(0)}}
+\DoxyCodeLine{00199\ }
+\DoxyCodeLine{00200\ \textcolor{comment}{/*\ For\ everything\ else,\ check\ for\ presence\ of\ SM<n>\ and\ define\ set\_sleep\_mode\ accordingly.\ */}}
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00202\ \textcolor{preprocessor}{\#if\ defined(SM2)}}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \textcolor{preprocessor}{\ \ \ \ \#define\ set\_sleep\_mode(mode)\ \(\backslash\)}}
+\DoxyCodeLine{00205\ \textcolor{preprocessor}{\ \ \ \ do\ \{\ \(\backslash\)}}
+\DoxyCodeLine{00206\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \_SLEEP\_CONTROL\_REG\ =\ ((\_SLEEP\_CONTROL\_REG\ \&\ \string~(\_BV(SM0)\ |\ \_BV(SM1)\ |\ \_BV(SM2)))\ |\ (mode));\ \(\backslash\)}}
+\DoxyCodeLine{00207\ \textcolor{preprocessor}{\ \ \ \ \}\ while(0)}}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00209\ \textcolor{preprocessor}{\#elif\ defined(SM1)}}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00211\ \textcolor{preprocessor}{\ \ \ \ \#define\ set\_sleep\_mode(mode)\ \(\backslash\)}}
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\ \ \ \ do\ \{\ \(\backslash\)}}
+\DoxyCodeLine{00213\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \_SLEEP\_CONTROL\_REG\ =\ ((\_SLEEP\_CONTROL\_REG\ \&\ \string~(\_BV(SM0)\ |\ \_BV(SM1)))\ |\ (mode));\ \(\backslash\)}}
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\ \ \ \ \}\ while(0)}}
+\DoxyCodeLine{00215\ }
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\#elif\ defined(SM)}}
+\DoxyCodeLine{00217\ }
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\ \ \ \ \#define\ set\_sleep\_mode(mode)\ \(\backslash\)}}
+\DoxyCodeLine{00219\ \textcolor{preprocessor}{\ \ \ \ do\ \{\ \(\backslash\)}}
+\DoxyCodeLine{00220\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \_SLEEP\_CONTROL\_REG\ =\ ((\_SLEEP\_CONTROL\_REG\ \&\ \string~\_BV(SM))\ |\ (mode));\ \(\backslash\)}}
+\DoxyCodeLine{00221\ \textcolor{preprocessor}{\ \ \ \ \}\ while(0)}}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00225\ \textcolor{preprocessor}{\ \ \ \ \#error\ "{}No\ SLEEP\ mode\ defined\ for\ this\ device."{}}}
+\DoxyCodeLine{00226\ }
+\DoxyCodeLine{00227\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ if\ defined(SM2)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00228\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \#if\ defined(\_\_AVR\_ATmega161\_\_)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00230\ }
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00237\ }
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00239\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00245\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__avr__sleep_ga3d88290cee7d206a1335e83428fd086e}{sleep\_enable}}\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00246\ }
+\DoxyCodeLine{00247\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00248\ }
+\DoxyCodeLine{00249\ \textcolor{preprocessor}{\#define\ sleep\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00250\ \textcolor{preprocessor}{do\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00251\ \textcolor{preprocessor}{\ \ \_SLEEP\_CONTROL\_REG\ |=\ (uint8\_t)\_SLEEP\_ENABLE\_MASK;\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00252\ \textcolor{preprocessor}{\}\ while(0)}}
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00254\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00256\ }
+\DoxyCodeLine{00257\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00258\ }
+\DoxyCodeLine{00263\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ sleep\_disable\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00265\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00266\ }
+\DoxyCodeLine{00267\ \textcolor{preprocessor}{\#define\ sleep\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00268\ \textcolor{preprocessor}{do\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00269\ \textcolor{preprocessor}{\ \ \_SLEEP\_CONTROL\_REG\ \&=\ (uint8\_t)(\string~\_SLEEP\_ENABLE\_MASK);\ \ \(\backslash\)}}
+\DoxyCodeLine{00270\ \textcolor{preprocessor}{\}\ while(0)}}
+\DoxyCodeLine{00271\ }
+\DoxyCodeLine{00272\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00273\ }
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00280\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00281\ }
+\DoxyCodeLine{00282\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__avr__sleep_gaa6c8c36a34be255632a656736c32927a}{sleep\_cpu}}\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00283\ }
+\DoxyCodeLine{00284\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00286\ \textcolor{preprocessor}{\#define\ sleep\_cpu()\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00287\ \textcolor{preprocessor}{do\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00288\ \textcolor{preprocessor}{\ \ \_\_asm\_\_\ \_\_volatile\_\_\ (\ "{}sleep"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ ::\ );\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{\}\ while(0)}}
+\DoxyCodeLine{00290\ }
+\DoxyCodeLine{00291\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00292\ }
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00294\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00295\ }
+\DoxyCodeLine{00300\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ sleep\_mode\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00301\ }
+\DoxyCodeLine{00302\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00303\ }
+\DoxyCodeLine{00304\ \textcolor{preprocessor}{\#define\ sleep\_mode()\ \(\backslash\)}}
+\DoxyCodeLine{00305\ \textcolor{preprocessor}{do\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00306\ \textcolor{preprocessor}{\ \ \ \ sleep\_enable();\ \ \(\backslash\)}}
+\DoxyCodeLine{00307\ \textcolor{preprocessor}{\ \ \ \ sleep\_cpu();\ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00308\ \textcolor{preprocessor}{\ \ \ \ sleep\_disable();\ \(\backslash\)}}
+\DoxyCodeLine{00309\ \textcolor{preprocessor}{\}\ while\ (0)}}
+\DoxyCodeLine{00310\ }
+\DoxyCodeLine{00311\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00312\ }
+\DoxyCodeLine{00313\ }
+\DoxyCodeLine{00314\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00315\ }
+\DoxyCodeLine{00321\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ sleep\_bod\_disable\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00322\ }
+\DoxyCodeLine{00323\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00324\ }
+\DoxyCodeLine{00325\ \textcolor{preprocessor}{\#if\ defined(BODS)\ \&\&\ defined(BODSE)}}
+\DoxyCodeLine{00326\ }
+\DoxyCodeLine{00327\ \textcolor{preprocessor}{\#ifdef\ BODCR}}
+\DoxyCodeLine{00328\ }
+\DoxyCodeLine{00329\ \textcolor{preprocessor}{\#define\ BOD\_CONTROL\_REG\ BODCR}}
+\DoxyCodeLine{00330\ }
+\DoxyCodeLine{00331\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00332\ }
+\DoxyCodeLine{00333\ \textcolor{preprocessor}{\#define\ BOD\_CONTROL\_REG\ MCUCR}}
+\DoxyCodeLine{00334\ }
+\DoxyCodeLine{00335\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00336\ }
+\DoxyCodeLine{00337\ \textcolor{preprocessor}{\#define\ sleep\_bod\_disable()\ \(\backslash\)}}
+\DoxyCodeLine{00338\ \textcolor{preprocessor}{do\ \{\ \(\backslash\)}}
+\DoxyCodeLine{00339\ \textcolor{preprocessor}{\ \ uint8\_t\ tempreg;\ \(\backslash\)}}
+\DoxyCodeLine{00340\ \textcolor{preprocessor}{\ \ \_\_asm\_\_\ \_\_volatile\_\_("{}in\ \%[tempreg],\ \%[mcucr]"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \(\backslash\)}}
+\DoxyCodeLine{00341\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}ori\ \%[tempreg],\ \%[bods\_bodse]"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \(\backslash\)}}
+\DoxyCodeLine{00342\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}out\ \%[mcucr],\ \%[tempreg]"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \(\backslash\)}}
+\DoxyCodeLine{00343\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}andi\ \%[tempreg],\ \%[not\_bodse]"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \(\backslash\)}}
+\DoxyCodeLine{00344\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}out\ \%[mcucr],\ \%[tempreg]"{}\ \(\backslash\)}}
+\DoxyCodeLine{00345\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ [tempreg]\ "{}=\&d"{}\ (tempreg)\ \(\backslash\)}}
+\DoxyCodeLine{00346\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ [mcucr]\ "{}I"{}\ \_SFR\_IO\_ADDR(BOD\_CONTROL\_REG),\ \(\backslash\)}}
+\DoxyCodeLine{00347\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [bods\_bodse]\ "{}i"{}\ (\_BV(BODS)\ |\ \_BV(BODSE)),\ \(\backslash\)}}
+\DoxyCodeLine{00348\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [not\_bodse]\ "{}i"{}\ (\string~\_BV(BODSE)));\ \(\backslash\)}}
+\DoxyCodeLine{00349\ \textcolor{preprocessor}{\}\ while\ (0)}}
+\DoxyCodeLine{00350\ }
+\DoxyCodeLine{00351\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00352\ }
+\DoxyCodeLine{00353\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00354\ }
+\DoxyCodeLine{00355\ }
+\DoxyCodeLine{00357\ }
+\DoxyCodeLine{00358\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_AVR\_SLEEP\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

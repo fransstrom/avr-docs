@@ -1,0 +1,150 @@
+\doxysection{/usr/avr/include/time.h File Reference}
+\hypertarget{time_8h}{}\label{time_8h}\index{/usr/avr/include/time.h@{/usr/avr/include/time.h}}
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structtm}{tm}}
+\item 
+struct \mbox{\hyperlink{structweek__date}{week\+\_\+date}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define {\bfseries CLOCKS\+\_\+\+PER\+\_\+\+SEC}~((clock\+\_\+t) \+\_\+\+CLOCKS\+\_\+\+PER\+\_\+\+SEC\+\_\+)
+\item 
+\#define \mbox{\hyperlink{group__avr__time_gae8dbeb3eda9f88f8f222adea789ec63d}{ONE\+\_\+\+HOUR}}~3600
+\item 
+\#define \mbox{\hyperlink{group__avr__time_ga33af778316d8cac3769692c311825a52}{ONE\+\_\+\+DEGREE}}~3600
+\item 
+\#define \mbox{\hyperlink{group__avr__time_ga44eb26d33eb6c5e235c6cbfa377f60ae}{ONE\+\_\+\+DAY}}~86400
+\item 
+\#define \mbox{\hyperlink{group__avr__time_ga0643a5b723dde6420363401dffc2e67e}{UNIX\+\_\+\+OFFSET}}~946684800
+\item 
+\#define \mbox{\hyperlink{group__avr__time_gaa7c3e93bff90674e9e74de6bdec85613}{NTP\+\_\+\+OFFSET}}~3155673600
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef uint32\+\_\+t \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}}
+\item 
+typedef unsigned long {\bfseries clock\+\_\+t}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{group__avr__time_gae6535271b8e2884a9ed9fe92ecfd87e1}{\+\_\+\+WEEK\+\_\+\+DAYS\+\_\+}} \{ \newline
+{\bfseries SUNDAY}
+, {\bfseries MONDAY}
+, {\bfseries TUESDAY}
+, {\bfseries WEDNESDAY}
+, \newline
+{\bfseries THURSDAY}
+, {\bfseries FRIDAY}
+, {\bfseries SATURDAY}
+ \}
+\item 
+enum \mbox{\hyperlink{group__avr__time_ga9ea260b185fe2c5bb23c64f5954c28aa}{\+\_\+\+MONTHS\+\_\+}} \{ \newline
+{\bfseries JANUARY}
+, {\bfseries FEBRUARY}
+, {\bfseries MARCH}
+, {\bfseries APRIL}
+, \newline
+{\bfseries MAY}
+, {\bfseries JUNE}
+, {\bfseries JULY}
+, {\bfseries AUGUST}
+, \newline
+{\bfseries SEPTEMBER}
+, {\bfseries OCTOBER}
+, {\bfseries NOVEMBER}
+, {\bfseries DECEMBER}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \mbox{\hyperlink{group__avr__time_ga26c7d1dbf93fa8c23c5effbacec91f8c}{time}} (\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+int32\+\_\+t \mbox{\hyperlink{group__avr__time_ga1732c46d47837951d399755899af5240}{difftime}} (\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} time1, \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} time0)
+\item 
+clock\+\_\+t {\bfseries clock} (void)
+\item 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \mbox{\hyperlink{group__avr__time_gae114b9ba0fce4e2d6297e0e66768bb75}{mktime}} (struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr)
+\item 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \mbox{\hyperlink{group__avr__time_gab687d0e66f0c74b9723ff9c718ea57da}{mk\+\_\+gmtime}} (const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr)
+\item 
+struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__time_ga64cbbf5280dc774497e8254b1a3bad10}{gmtime}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+void \mbox{\hyperlink{group__avr__time_ga7cb461118a6aeebeaacd48ee127b952a}{gmtime\+\_\+r}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer, struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr)
+\item 
+struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__time_ga47dad42d50a51f3ba4033320084c833b}{localtime}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+void \mbox{\hyperlink{group__avr__time_gacd9715002deaf28b432a8f2b54dd9aa5}{localtime\+\_\+r}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer, struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__time_ga068d11e0d50eab73920a3162d2ac9202}{asctime}} (const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr)
+\item 
+void \mbox{\hyperlink{group__avr__time_gaa1128e048925e3b208213febb8573b88}{asctime\+\_\+r}} (const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr, char \texorpdfstring{$\ast$}{*}buf)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__time_gade979a7ee138738acbce0774bbc95ddf}{ctime}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+void \mbox{\hyperlink{group__avr__time_ga34fa7766f6b0a8a74a41683693eabad9}{ctime\+\_\+r}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer, char \texorpdfstring{$\ast$}{*}buf)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__time_ga0c3fab7e6c27b0bcc7a5826fdc6d1ce2}{isotime}} (const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}tmptr)
+\item 
+void \mbox{\hyperlink{group__avr__time_gae200cfc8cc7309d0ce5fef3ee490dc47}{isotime\+\_\+r}} (const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}, char \texorpdfstring{$\ast$}{*})
+\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__time_gaa0344a18cbf5cfc45ffdf43890eac51c}{strftime}} (char \texorpdfstring{$\ast$}{*}s, size\+\_\+t maxsize, const char \texorpdfstring{$\ast$}{*}format, const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr)
+\item 
+void \mbox{\hyperlink{group__avr__time_ga3b0c7666163850cc95f0f231f388eb2c}{set\+\_\+dst}} (int(\texorpdfstring{$\ast$}{*})(const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}, int32\+\_\+t \texorpdfstring{$\ast$}{*}))
+\item 
+void \mbox{\hyperlink{group__avr__time_gab4c127c1405b775b6d25a610d3fc26c3}{set\+\_\+zone}} (int32\+\_\+t)
+\item 
+void \mbox{\hyperlink{group__avr__time_ga02663b926feab893c0e0ec1f29b3c315}{set\+\_\+system\+\_\+time}} (\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} timestamp)
+\item 
+void \mbox{\hyperlink{group__avr__time_ga15aea81a8985a4c3cc9c8b00a06f5d31}{system\+\_\+tick}} (void)
+\item 
+uint8\+\_\+t \mbox{\hyperlink{group__avr__time_ga70762b48818b0b5bfde86973cbdd6c86}{is\+\_\+leap\+\_\+year}} (int16\+\_\+t year)
+\item 
+uint8\+\_\+t \mbox{\hyperlink{group__avr__time_gaa743162fd5cbcbaf67371785e812436a}{month\+\_\+length}} (int16\+\_\+t year, uint8\+\_\+t month)
+\item 
+uint8\+\_\+t \mbox{\hyperlink{group__avr__time_ga6e351ab03dbd6cb078dd48d1f40b9133}{week\+\_\+of\+\_\+year}} (const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr, uint8\+\_\+t start)
+\item 
+uint8\+\_\+t \mbox{\hyperlink{group__avr__time_ga53e37af6d547a0afa624fc2230c8db7a}{week\+\_\+of\+\_\+month}} (const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr, uint8\+\_\+t start)
+\item 
+struct \mbox{\hyperlink{structweek__date}{week\+\_\+date}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__time_ga22b9fc38c4b61ceb73b14df0a2e1c41a}{iso\+\_\+week\+\_\+date}} (int year, int yday)
+\item 
+void \mbox{\hyperlink{group__avr__time_ga8a4fd6a03c19f96f656316eba80b9c9a}{iso\+\_\+week\+\_\+date\+\_\+r}} (int year, int yday, struct \mbox{\hyperlink{structweek__date}{week\+\_\+date}} \texorpdfstring{$\ast$}{*})
+\item 
+uint32\+\_\+t \mbox{\hyperlink{group__avr__time_ga0e2cda2d867a784b4dfc938ad56bb94f}{fatfs\+\_\+time}} (const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr)
+\item 
+void \mbox{\hyperlink{group__avr__time_ga90f87ccc97456fe3dcd867ccf71538ee}{set\+\_\+position}} (int32\+\_\+t latitude, int32\+\_\+t longitude)
+\item 
+int16\+\_\+t \mbox{\hyperlink{group__avr__time_ga633438d79d5dd6f946c8b6ca4ee32111}{equation\+\_\+of\+\_\+time}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+int32\+\_\+t \mbox{\hyperlink{group__avr__time_ga71762e360eaab527a334d9114f68aa21}{daylight\+\_\+seconds}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \mbox{\hyperlink{group__avr__time_ga35cf3a10ed003c844c54b7185fdb5b8a}{solar\+\_\+noon}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \mbox{\hyperlink{group__avr__time_ga21a491a92bce972d041e2194b4577943}{sun\+\_\+rise}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \mbox{\hyperlink{group__avr__time_ga0865e7b9f075981fafaabd0964de2d7f}{sun\+\_\+set}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+float \mbox{\hyperlink{group__avr__time_gac06a56b82eae184840075d93edbabe9a}{solar\+\_\+declinationf}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+double \mbox{\hyperlink{group__avr__time_ga34ba5295b14e45cef7f99c386fff0230}{solar\+\_\+declination}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+long double \mbox{\hyperlink{group__avr__time_ga739a8922e6006749d3f197eb60cde15e}{solar\+\_\+declinationl}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+int8\+\_\+t \mbox{\hyperlink{group__avr__time_ga6a79f1da4cd50f398a05679cddc3fede}{moon\+\_\+phase}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+unsigned long \mbox{\hyperlink{group__avr__time_gaae725f7944578bf948bb5c44588b7b7c}{gm\+\_\+sidereal}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+unsigned long \mbox{\hyperlink{group__avr__time_ga9136313e476a6277cb6ca759542b83e3}{lm\+\_\+sidereal}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+char \texorpdfstring{$\ast$}{*} {\bfseries \+\_\+\+CLOCKS\+\_\+\+PER\+\_\+\+SEC\+\_\+}
+\end{DoxyCompactItemize}

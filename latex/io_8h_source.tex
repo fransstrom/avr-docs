@@ -1,0 +1,746 @@
+\doxysection{io.\+h}
+\hypertarget{io_8h_source}{}\label{io_8h_source}\index{/usr/avr/include/avr/io.h@{/usr/avr/include/avr/io.h}}
+\mbox{\hyperlink{io_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2002,2003,2005,2006,2007\ Marek\ Michalkiewicz,\ Joerg\ Wunsch}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2007\ Eric\ B.\ Weddington}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00019\ \textcolor{comment}{}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#ifndef\ \_AVR\_IO\_H\_}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#define\ \_AVR\_IO\_H\_}}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#include\ <avr/sfr\_defs.h>}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#if\ defined\ (\_\_AVR\_AT94K\_\_)}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioat94k.h>}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT43USB320\_\_)}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#\ \ include\ <avr/io43u32x.h>}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT43USB355\_\_)}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#\ \ include\ <avr/io43u35x.h>}}
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT76C711\_\_)}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#\ \ include\ <avr/io76c711.h>}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT86RF401\_\_)}}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#\ \ include\ <avr/io86r401.h>}}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90PWM1\_\_)}}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#\ \ include\ <avr/io90pwm1.h>}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90PWM2\_\_)}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#\ \ include\ <avr/io90pwmx.h>}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90PWM2B\_\_)}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#\ \ include\ <avr/io90pwm2b.h>}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90PWM3\_\_)}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#\ \ include\ <avr/io90pwmx.h>}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90PWM3B\_\_)}}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#\ \ include\ <avr/io90pwm3b.h>}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90PWM216\_\_)}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#\ \ include\ <avr/io90pwm216.h>}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90PWM316\_\_)}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#\ \ include\ <avr/io90pwm316.h>}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90PWM161\_\_)}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#\ \ include\ <avr/io90pwm161.h>}}
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90PWM81\_\_)}}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#\ \ include\ <avr/io90pwm81.h>}}
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega8U2\_\_)}}
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom8u2.h>}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega16M1\_\_)}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom16m1.h>}}
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega16U2\_\_)}}
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom16u2.h>}}
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega16U4\_\_)}}
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom16u4.h>}}
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega32C1\_\_)}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom32c1.h>}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega32M1\_\_)}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom32m1.h>}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega32U2\_\_)}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom32u2.h>}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega32U4\_\_)}}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom32u4.h>}}
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega32U6\_\_)}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom32u6.h>}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega64C1\_\_)}}
+\DoxyCodeLine{00148\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom64c1.h>}}
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega64M1\_\_)}}
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom64m1.h>}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega128\_\_)}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom128.h>}}
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega128A\_\_)}}
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom128a.h>}}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega1280\_\_)}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom1280.h>}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega1281\_\_)}}
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom1281.h>}}
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega1284\_\_)}}
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom1284.h>}}
+\DoxyCodeLine{00161\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega1284P\_\_)}}
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom1284p.h>}}
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega128RFA1\_\_)}}
+\DoxyCodeLine{00164\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom128rfa1.h>}}
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega1284RFR2\_\_)}}
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom1284rfr2.h>}}
+\DoxyCodeLine{00167\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega128RFR2\_\_)}}
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom128rfr2.h>}}
+\DoxyCodeLine{00169\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega2564RFR2\_\_)}}
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom2564rfr2.h>}}
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega256RFR2\_\_)}}
+\DoxyCodeLine{00172\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom256rfr2.h>}}
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega2560\_\_)}}
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom2560.h>}}
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega2561\_\_)}}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom2561.h>}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90CAN32\_\_)}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#\ \ include\ <avr/iocan32.h>}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90CAN64\_\_)}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#\ \ include\ <avr/iocan64.h>}}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90CAN128\_\_)}}
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#\ \ include\ <avr/iocan128.h>}}
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90USB82\_\_)}}
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\#\ \ include\ <avr/iousb82.h>}}
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90USB162\_\_)}}
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#\ \ include\ <avr/iousb162.h>}}
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90USB646\_\_)}}
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#\ \ include\ <avr/iousb646.h>}}
+\DoxyCodeLine{00189\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90USB647\_\_)}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#\ \ include\ <avr/iousb647.h>}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90USB1286\_\_)}}
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\#\ \ include\ <avr/iousb1286.h>}}
+\DoxyCodeLine{00193\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90USB1287\_\_)}}
+\DoxyCodeLine{00194\ \textcolor{preprocessor}{\#\ \ include\ <avr/iousb1287.h>}}
+\DoxyCodeLine{00195\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega644RFR2\_\_)}}
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom644rfr2.h>}}
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega64RFR2\_\_)}}
+\DoxyCodeLine{00198\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom64rfr2.h>}}
+\DoxyCodeLine{00199\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega64\_\_)}}
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom64.h>}}
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega64A\_\_)}}
+\DoxyCodeLine{00202\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom64a.h>}}
+\DoxyCodeLine{00203\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega640\_\_)}}
+\DoxyCodeLine{00204\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom640.h>}}
+\DoxyCodeLine{00205\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega644\_\_)}}
+\DoxyCodeLine{00206\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom644.h>}}
+\DoxyCodeLine{00207\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega644A\_\_)}}
+\DoxyCodeLine{00208\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom644a.h>}}
+\DoxyCodeLine{00209\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega644P\_\_)}}
+\DoxyCodeLine{00210\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom644p.h>}}
+\DoxyCodeLine{00211\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega644PA\_\_)}}
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom644pa.h>}}
+\DoxyCodeLine{00213\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega645\_\_)\ ||\ defined\ (\_\_AVR\_ATmega645A\_\_)\ ||\ defined\ (\_\_AVR\_ATmega645P\_\_)}}
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom645.h>}}
+\DoxyCodeLine{00215\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega6450\_\_)\ ||\ defined\ (\_\_AVR\_ATmega6450A\_\_)\ ||\ defined\ (\_\_AVR\_ATmega6450P\_\_)}}
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom6450.h>}}
+\DoxyCodeLine{00217\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega649\_\_)\ ||\ defined\ (\_\_AVR\_ATmega649A\_\_)}}
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom649.h>}}
+\DoxyCodeLine{00219\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega6490\_\_)\ ||\ defined\ (\_\_AVR\_ATmega6490A\_\_)\ ||\ defined\ (\_\_AVR\_ATmega6490P\_\_)}}
+\DoxyCodeLine{00220\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom6490.h>}}
+\DoxyCodeLine{00221\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega649P\_\_)}}
+\DoxyCodeLine{00222\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom649p.h>}}
+\DoxyCodeLine{00223\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega64HVE\_\_)}}
+\DoxyCodeLine{00224\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom64hve.h>}}
+\DoxyCodeLine{00225\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega64HVE2\_\_)}}
+\DoxyCodeLine{00226\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom64hve2.h>}}
+\DoxyCodeLine{00227\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega103\_\_)}}
+\DoxyCodeLine{00228\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom103.h>}}
+\DoxyCodeLine{00229\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega32\_\_)}}
+\DoxyCodeLine{00230\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom32.h>}}
+\DoxyCodeLine{00231\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega32A\_\_)}}
+\DoxyCodeLine{00232\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom32a.h>}}
+\DoxyCodeLine{00233\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega323\_\_)}}
+\DoxyCodeLine{00234\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom323.h>}}
+\DoxyCodeLine{00235\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega324P\_\_)\ ||\ defined\ (\_\_AVR\_ATmega324A\_\_)}}
+\DoxyCodeLine{00236\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom324.h>}}
+\DoxyCodeLine{00237\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega324PA\_\_)}}
+\DoxyCodeLine{00238\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom324pa.h>}}
+\DoxyCodeLine{00239\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega324PB\_\_)}}
+\DoxyCodeLine{00240\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom324pb.h>}}
+\DoxyCodeLine{00241\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega325\_\_)\ ||\ defined\ (\_\_AVR\_ATmega325A\_\_)}}
+\DoxyCodeLine{00242\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom325.h>}}
+\DoxyCodeLine{00243\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega325P\_\_)}}
+\DoxyCodeLine{00244\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom325.h>}}
+\DoxyCodeLine{00245\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega325PA\_\_)}}
+\DoxyCodeLine{00246\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom325pa.h>}}
+\DoxyCodeLine{00247\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega3250\_\_)\ ||\ defined\ (\_\_AVR\_ATmega3250A\_\_)}}
+\DoxyCodeLine{00248\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom3250.h>}}
+\DoxyCodeLine{00249\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega3250P\_\_)}}
+\DoxyCodeLine{00250\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom3250.h>}}
+\DoxyCodeLine{00251\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega3250PA\_\_)}}
+\DoxyCodeLine{00252\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom3250pa.h>}}
+\DoxyCodeLine{00253\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega328P\_\_)\ ||\ defined\ (\_\_AVR\_ATmega328\_\_)}}
+\DoxyCodeLine{00254\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom328p.h>}}
+\DoxyCodeLine{00255\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega328PB\_\_)}}
+\DoxyCodeLine{00256\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom328pb.h>}}
+\DoxyCodeLine{00257\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega329\_\_)\ ||\ defined\ (\_\_AVR\_ATmega329A\_\_)}}
+\DoxyCodeLine{00258\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom329.h>}}
+\DoxyCodeLine{00259\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega329P\_\_)\ ||\ defined\ (\_\_AVR\_ATmega329PA\_\_)}}
+\DoxyCodeLine{00260\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom329.h>}}
+\DoxyCodeLine{00261\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega3290\_\_)\ ||\ defined\ (\_\_AVR\_ATmega3290A\_\_)}}
+\DoxyCodeLine{00262\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom3290.h>}}
+\DoxyCodeLine{00263\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega3290P\_\_)}}
+\DoxyCodeLine{00264\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom3290.h>}}
+\DoxyCodeLine{00265\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega3290PA\_\_)}}
+\DoxyCodeLine{00266\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom3290pa.h>}}
+\DoxyCodeLine{00267\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega32HVB\_\_)}}
+\DoxyCodeLine{00268\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom32hvb.h>}}
+\DoxyCodeLine{00269\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega32HVBREVB\_\_)}}
+\DoxyCodeLine{00270\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom32hvbrevb.h>}}
+\DoxyCodeLine{00271\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega406\_\_)}}
+\DoxyCodeLine{00272\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom406.h>}}
+\DoxyCodeLine{00273\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega16\_\_)}}
+\DoxyCodeLine{00274\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom16.h>}}
+\DoxyCodeLine{00275\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega16A\_\_)}}
+\DoxyCodeLine{00276\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom16a.h>}}
+\DoxyCodeLine{00277\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega161\_\_)}}
+\DoxyCodeLine{00278\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom161.h>}}
+\DoxyCodeLine{00279\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega162\_\_)}}
+\DoxyCodeLine{00280\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom162.h>}}
+\DoxyCodeLine{00281\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega163\_\_)}}
+\DoxyCodeLine{00282\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom163.h>}}
+\DoxyCodeLine{00283\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega164P\_\_)\ ||\ defined\ (\_\_AVR\_ATmega164A\_\_)}}
+\DoxyCodeLine{00284\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom164.h>}}
+\DoxyCodeLine{00285\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega164PA\_\_)}}
+\DoxyCodeLine{00286\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom164pa.h>}}
+\DoxyCodeLine{00287\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega165\_\_)}}
+\DoxyCodeLine{00288\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom165.h>}}
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega165A\_\_)}}
+\DoxyCodeLine{00290\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom165a.h>}}
+\DoxyCodeLine{00291\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega165P\_\_)}}
+\DoxyCodeLine{00292\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom165p.h>}}
+\DoxyCodeLine{00293\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega165PA\_\_)}}
+\DoxyCodeLine{00294\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom165pa.h>}}
+\DoxyCodeLine{00295\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega168\_\_)}}
+\DoxyCodeLine{00296\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom168.h>}}
+\DoxyCodeLine{00297\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega168A\_\_)}}
+\DoxyCodeLine{00298\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom168a.h>}}
+\DoxyCodeLine{00299\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega168P\_\_)}}
+\DoxyCodeLine{00300\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom168p.h>}}
+\DoxyCodeLine{00301\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega168PA\_\_)}}
+\DoxyCodeLine{00302\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom168pa.h>}}
+\DoxyCodeLine{00303\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega168PB\_\_)}}
+\DoxyCodeLine{00304\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom168pb.h>}}
+\DoxyCodeLine{00305\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega169\_\_)\ ||\ defined\ (\_\_AVR\_ATmega169A\_\_)}}
+\DoxyCodeLine{00306\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom169.h>}}
+\DoxyCodeLine{00307\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega169P\_\_)}}
+\DoxyCodeLine{00308\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom169p.h>}}
+\DoxyCodeLine{00309\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega169PA\_\_)}}
+\DoxyCodeLine{00310\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom169pa.h>}}
+\DoxyCodeLine{00311\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega8HVA\_\_)}}
+\DoxyCodeLine{00312\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom8hva.h>}}
+\DoxyCodeLine{00313\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega16HVA\_\_)}}
+\DoxyCodeLine{00314\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom16hva.h>}}
+\DoxyCodeLine{00315\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega16HVA2\_\_)}}
+\DoxyCodeLine{00316\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom16hva2.h>}}
+\DoxyCodeLine{00317\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega16HVB\_\_)}}
+\DoxyCodeLine{00318\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom16hvb.h>}}
+\DoxyCodeLine{00319\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega16HVBREVB\_\_)}}
+\DoxyCodeLine{00320\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom16hvbrevb.h>}}
+\DoxyCodeLine{00321\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega8\_\_)}}
+\DoxyCodeLine{00322\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom8.h>}}
+\DoxyCodeLine{00323\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega8A\_\_)}}
+\DoxyCodeLine{00324\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom8a.h>}}
+\DoxyCodeLine{00325\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega48\_\_)}}
+\DoxyCodeLine{00326\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom48.h>}}
+\DoxyCodeLine{00327\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega48A\_\_)}}
+\DoxyCodeLine{00328\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom48a.h>}}
+\DoxyCodeLine{00329\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega48PA\_\_)}}
+\DoxyCodeLine{00330\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom48pa.h>}}
+\DoxyCodeLine{00331\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega48PB\_\_)}}
+\DoxyCodeLine{00332\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom48pb.h>}}
+\DoxyCodeLine{00333\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega48P\_\_)}}
+\DoxyCodeLine{00334\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom48p.h>}}
+\DoxyCodeLine{00335\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega88\_\_)}}
+\DoxyCodeLine{00336\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom88.h>}}
+\DoxyCodeLine{00337\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega88A\_\_)}}
+\DoxyCodeLine{00338\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom88a.h>}}
+\DoxyCodeLine{00339\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega88P\_\_)}}
+\DoxyCodeLine{00340\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom88p.h>}}
+\DoxyCodeLine{00341\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega88PA\_\_)}}
+\DoxyCodeLine{00342\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom88pa.h>}}
+\DoxyCodeLine{00343\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega88PB\_\_)}}
+\DoxyCodeLine{00344\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom88pb.h>}}
+\DoxyCodeLine{00345\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega8515\_\_)}}
+\DoxyCodeLine{00346\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom8515.h>}}
+\DoxyCodeLine{00347\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega8535\_\_)}}
+\DoxyCodeLine{00348\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom8535.h>}}
+\DoxyCodeLine{00349\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90S8535\_\_)}}
+\DoxyCodeLine{00350\ \textcolor{preprocessor}{\#\ \ include\ <avr/io8535.h>}}
+\DoxyCodeLine{00351\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90C8534\_\_)}}
+\DoxyCodeLine{00352\ \textcolor{preprocessor}{\#\ \ include\ <avr/io8534.h>}}
+\DoxyCodeLine{00353\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90S8515\_\_)}}
+\DoxyCodeLine{00354\ \textcolor{preprocessor}{\#\ \ include\ <avr/io8515.h>}}
+\DoxyCodeLine{00355\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90S4434\_\_)}}
+\DoxyCodeLine{00356\ \textcolor{preprocessor}{\#\ \ include\ <avr/io4434.h>}}
+\DoxyCodeLine{00357\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90S4433\_\_)}}
+\DoxyCodeLine{00358\ \textcolor{preprocessor}{\#\ \ include\ <avr/io4433.h>}}
+\DoxyCodeLine{00359\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90S4414\_\_)}}
+\DoxyCodeLine{00360\ \textcolor{preprocessor}{\#\ \ include\ <avr/io4414.h>}}
+\DoxyCodeLine{00361\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny22\_\_)}}
+\DoxyCodeLine{00362\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn22.h>}}
+\DoxyCodeLine{00363\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny26\_\_)}}
+\DoxyCodeLine{00364\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn26.h>}}
+\DoxyCodeLine{00365\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90S2343\_\_)}}
+\DoxyCodeLine{00366\ \textcolor{preprocessor}{\#\ \ include\ <avr/io2343.h>}}
+\DoxyCodeLine{00367\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90S2333\_\_)}}
+\DoxyCodeLine{00368\ \textcolor{preprocessor}{\#\ \ include\ <avr/io2333.h>}}
+\DoxyCodeLine{00369\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90S2323\_\_)}}
+\DoxyCodeLine{00370\ \textcolor{preprocessor}{\#\ \ include\ <avr/io2323.h>}}
+\DoxyCodeLine{00371\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90S2313\_\_)}}
+\DoxyCodeLine{00372\ \textcolor{preprocessor}{\#\ \ include\ <avr/io2313.h>}}
+\DoxyCodeLine{00373\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny4\_\_)}}
+\DoxyCodeLine{00374\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn4.h>}}
+\DoxyCodeLine{00375\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny5\_\_)}}
+\DoxyCodeLine{00376\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn5.h>}}
+\DoxyCodeLine{00377\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny9\_\_)}}
+\DoxyCodeLine{00378\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn9.h>}}
+\DoxyCodeLine{00379\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny10\_\_)}}
+\DoxyCodeLine{00380\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn10.h>}}
+\DoxyCodeLine{00381\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny102\_\_)}}
+\DoxyCodeLine{00382\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn102.h>}}
+\DoxyCodeLine{00383\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny104\_\_)}}
+\DoxyCodeLine{00384\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn104.h>}}
+\DoxyCodeLine{00385\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny20\_\_)}}
+\DoxyCodeLine{00386\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn20.h>}}
+\DoxyCodeLine{00387\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny40\_\_)}}
+\DoxyCodeLine{00388\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn40.h>}}
+\DoxyCodeLine{00389\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny2313\_\_)}}
+\DoxyCodeLine{00390\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn2313.h>}}
+\DoxyCodeLine{00391\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny2313A\_\_)}}
+\DoxyCodeLine{00392\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn2313a.h>}}
+\DoxyCodeLine{00393\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny13\_\_)}}
+\DoxyCodeLine{00394\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn13.h>}}
+\DoxyCodeLine{00395\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny13A\_\_)}}
+\DoxyCodeLine{00396\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn13a.h>}}
+\DoxyCodeLine{00397\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny25\_\_)}}
+\DoxyCodeLine{00398\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn25.h>}}
+\DoxyCodeLine{00399\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny4313\_\_)}}
+\DoxyCodeLine{00400\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn4313.h>}}
+\DoxyCodeLine{00401\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny45\_\_)}}
+\DoxyCodeLine{00402\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn45.h>}}
+\DoxyCodeLine{00403\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny85\_\_)}}
+\DoxyCodeLine{00404\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn85.h>}}
+\DoxyCodeLine{00405\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny24\_\_)}}
+\DoxyCodeLine{00406\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn24.h>}}
+\DoxyCodeLine{00407\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny24A\_\_)}}
+\DoxyCodeLine{00408\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn24a.h>}}
+\DoxyCodeLine{00409\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny44\_\_)}}
+\DoxyCodeLine{00410\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn44.h>}}
+\DoxyCodeLine{00411\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny44A\_\_)}}
+\DoxyCodeLine{00412\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn44a.h>}}
+\DoxyCodeLine{00413\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny441\_\_)}}
+\DoxyCodeLine{00414\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn441.h>}}
+\DoxyCodeLine{00415\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny84\_\_)}}
+\DoxyCodeLine{00416\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn84.h>}}
+\DoxyCodeLine{00417\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny84A\_\_)}}
+\DoxyCodeLine{00418\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn84a.h>}}
+\DoxyCodeLine{00419\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny841\_\_)}}
+\DoxyCodeLine{00420\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn841.h>}}
+\DoxyCodeLine{00421\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny261\_\_)}}
+\DoxyCodeLine{00422\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn261.h>}}
+\DoxyCodeLine{00423\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny261A\_\_)}}
+\DoxyCodeLine{00424\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn261a.h>}}
+\DoxyCodeLine{00425\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny461\_\_)}}
+\DoxyCodeLine{00426\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn461.h>}}
+\DoxyCodeLine{00427\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny461A\_\_)}}
+\DoxyCodeLine{00428\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn461a.h>}}
+\DoxyCodeLine{00429\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny861\_\_)}}
+\DoxyCodeLine{00430\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn861.h>}}
+\DoxyCodeLine{00431\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny861A\_\_)}}
+\DoxyCodeLine{00432\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn861a.h>}}
+\DoxyCodeLine{00433\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny43U\_\_)}}
+\DoxyCodeLine{00434\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn43u.h>}}
+\DoxyCodeLine{00435\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny48\_\_)}}
+\DoxyCodeLine{00436\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn48.h>}}
+\DoxyCodeLine{00437\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny88\_\_)}}
+\DoxyCodeLine{00438\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn88.h>}}
+\DoxyCodeLine{00439\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny828\_\_)}}
+\DoxyCodeLine{00440\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn828.h>}}
+\DoxyCodeLine{00441\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny87\_\_)}}
+\DoxyCodeLine{00442\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn87.h>}}
+\DoxyCodeLine{00443\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny167\_\_)}}
+\DoxyCodeLine{00444\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn167.h>}}
+\DoxyCodeLine{00445\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny1634\_\_)}}
+\DoxyCodeLine{00446\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn1634.h>}}
+\DoxyCodeLine{00447\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny202\_\_)}}
+\DoxyCodeLine{00448\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn202.h>}}
+\DoxyCodeLine{00449\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny204\_\_)}}
+\DoxyCodeLine{00450\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn204.h>}}
+\DoxyCodeLine{00451\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny212\_\_)}}
+\DoxyCodeLine{00452\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn212.h>}}
+\DoxyCodeLine{00453\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny214\_\_)}}
+\DoxyCodeLine{00454\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn214.h>}}
+\DoxyCodeLine{00455\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny402\_\_)}}
+\DoxyCodeLine{00456\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn402.h>}}
+\DoxyCodeLine{00457\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny404\_\_)}}
+\DoxyCodeLine{00458\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn404.h>}}
+\DoxyCodeLine{00459\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny406\_\_)}}
+\DoxyCodeLine{00460\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn406.h>}}
+\DoxyCodeLine{00461\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny412\_\_)}}
+\DoxyCodeLine{00462\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn412.h>}}
+\DoxyCodeLine{00463\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny414\_\_)}}
+\DoxyCodeLine{00464\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn414.h>}}
+\DoxyCodeLine{00465\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny416\_\_)}}
+\DoxyCodeLine{00466\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn416.h>}}
+\DoxyCodeLine{00467\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny417\_\_)}}
+\DoxyCodeLine{00468\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn417.h>}}
+\DoxyCodeLine{00469\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny424\_\_)}}
+\DoxyCodeLine{00470\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn424.h>}}
+\DoxyCodeLine{00471\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny426\_\_)}}
+\DoxyCodeLine{00472\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn426.h>}}
+\DoxyCodeLine{00473\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny427\_\_)}}
+\DoxyCodeLine{00474\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn427.h>}}
+\DoxyCodeLine{00475\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny804\_\_)}}
+\DoxyCodeLine{00476\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn804.h>}}
+\DoxyCodeLine{00477\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny806\_\_)}}
+\DoxyCodeLine{00478\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn806.h>}}
+\DoxyCodeLine{00479\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny807\_\_)}}
+\DoxyCodeLine{00480\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn807.h>}}
+\DoxyCodeLine{00481\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny814\_\_)}}
+\DoxyCodeLine{00482\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn814.h>}}
+\DoxyCodeLine{00483\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny816\_\_)}}
+\DoxyCodeLine{00484\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn816.h>}}
+\DoxyCodeLine{00485\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny817\_\_)}}
+\DoxyCodeLine{00486\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn817.h>}}
+\DoxyCodeLine{00487\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny824\_\_)}}
+\DoxyCodeLine{00488\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn824.h>}}
+\DoxyCodeLine{00489\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny826\_\_)}}
+\DoxyCodeLine{00490\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn826.h>}}
+\DoxyCodeLine{00491\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny827\_\_)}}
+\DoxyCodeLine{00492\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn827.h>}}
+\DoxyCodeLine{00493\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny1604\_\_)}}
+\DoxyCodeLine{00494\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn1604.h>}}
+\DoxyCodeLine{00495\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny1606\_\_)}}
+\DoxyCodeLine{00496\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn1606.h>}}
+\DoxyCodeLine{00497\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny1607\_\_)}}
+\DoxyCodeLine{00498\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn1607.h>}}
+\DoxyCodeLine{00499\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny1614\_\_)}}
+\DoxyCodeLine{00500\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn1614.h>}}
+\DoxyCodeLine{00501\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny1616\_\_)}}
+\DoxyCodeLine{00502\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn1616.h>}}
+\DoxyCodeLine{00503\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny1617\_\_)}}
+\DoxyCodeLine{00504\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn1617.h>}}
+\DoxyCodeLine{00505\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny1624\_\_)}}
+\DoxyCodeLine{00506\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn1624.h>}}
+\DoxyCodeLine{00507\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny1626\_\_)}}
+\DoxyCodeLine{00508\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn1626.h>}}
+\DoxyCodeLine{00509\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny1627\_\_)}}
+\DoxyCodeLine{00510\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn1627.h>}}
+\DoxyCodeLine{00511\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny3214\_\_)}}
+\DoxyCodeLine{00512\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn3214.h>}}
+\DoxyCodeLine{00513\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny3216\_\_)}}
+\DoxyCodeLine{00514\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn3216.h>}}
+\DoxyCodeLine{00515\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny3217\_\_)}}
+\DoxyCodeLine{00516\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn3217.h>}}
+\DoxyCodeLine{00517\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny3224\_\_)}}
+\DoxyCodeLine{00518\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn3224.h>}}
+\DoxyCodeLine{00519\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny3226\_\_)}}
+\DoxyCodeLine{00520\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn3226.h>}}
+\DoxyCodeLine{00521\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny3227\_\_)}}
+\DoxyCodeLine{00522\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn3227.h>}}
+\DoxyCodeLine{00523\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega808\_\_)}}
+\DoxyCodeLine{00524\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom808.h>}}
+\DoxyCodeLine{00525\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega809\_\_)}}
+\DoxyCodeLine{00526\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom809.h>}}
+\DoxyCodeLine{00527\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega1608\_\_)}}
+\DoxyCodeLine{00528\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom1608.h>}}
+\DoxyCodeLine{00529\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega1609\_\_)}}
+\DoxyCodeLine{00530\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom1609.h>}}
+\DoxyCodeLine{00531\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega3208\_\_)}}
+\DoxyCodeLine{00532\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom3208.h>}}
+\DoxyCodeLine{00533\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega3209\_\_)}}
+\DoxyCodeLine{00534\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom3209.h>}}
+\DoxyCodeLine{00535\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega4808\_\_)}}
+\DoxyCodeLine{00536\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom4808.h>}}
+\DoxyCodeLine{00537\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATmega4809\_\_)}}
+\DoxyCodeLine{00538\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom4809.h>}}
+\DoxyCodeLine{00539\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90SCR100\_\_)}}
+\DoxyCodeLine{00540\ \textcolor{preprocessor}{\#\ \ include\ <avr/io90scr100.h>}}
+\DoxyCodeLine{00541\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega8E5\_\_)}}
+\DoxyCodeLine{00542\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox8e5.h>}}
+\DoxyCodeLine{00543\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega16A4\_\_)}}
+\DoxyCodeLine{00544\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox16a4.h>}}
+\DoxyCodeLine{00545\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega16A4U\_\_)}}
+\DoxyCodeLine{00546\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox16a4u.h>}}
+\DoxyCodeLine{00547\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega16C4\_\_)}}
+\DoxyCodeLine{00548\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox16c4.h>}}
+\DoxyCodeLine{00549\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega16D4\_\_)}}
+\DoxyCodeLine{00550\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox16d4.h>}}
+\DoxyCodeLine{00551\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega32A4\_\_)}}
+\DoxyCodeLine{00552\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox32a4.h>}}
+\DoxyCodeLine{00553\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega32A4U\_\_)}}
+\DoxyCodeLine{00554\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox32a4u.h>}}
+\DoxyCodeLine{00555\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega32C3\_\_)}}
+\DoxyCodeLine{00556\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox32c3.h>}}
+\DoxyCodeLine{00557\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega32C4\_\_)}}
+\DoxyCodeLine{00558\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox32c4.h>}}
+\DoxyCodeLine{00559\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega32D3\_\_)}}
+\DoxyCodeLine{00560\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox32d3.h>}}
+\DoxyCodeLine{00561\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega32D4\_\_)}}
+\DoxyCodeLine{00562\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox32d4.h>}}
+\DoxyCodeLine{00563\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega32E5\_\_)}}
+\DoxyCodeLine{00564\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox32e5.h>}}
+\DoxyCodeLine{00565\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega64A1\_\_)}}
+\DoxyCodeLine{00566\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox64a1.h>}}
+\DoxyCodeLine{00567\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega64A1U\_\_)}}
+\DoxyCodeLine{00568\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox64a1u.h>}}
+\DoxyCodeLine{00569\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega64A3\_\_)}}
+\DoxyCodeLine{00570\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox64a3.h>}}
+\DoxyCodeLine{00571\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega64A3U\_\_)}}
+\DoxyCodeLine{00572\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox64a3u.h>}}
+\DoxyCodeLine{00573\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega64A4U\_\_)}}
+\DoxyCodeLine{00574\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox64a4u.h>}}
+\DoxyCodeLine{00575\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega64B1\_\_)}}
+\DoxyCodeLine{00576\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox64b1.h>}}
+\DoxyCodeLine{00577\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega64B3\_\_)}}
+\DoxyCodeLine{00578\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox64b3.h>}}
+\DoxyCodeLine{00579\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega64C3\_\_)}}
+\DoxyCodeLine{00580\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox64c3.h>}}
+\DoxyCodeLine{00581\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega64D3\_\_)}}
+\DoxyCodeLine{00582\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox64d3.h>}}
+\DoxyCodeLine{00583\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega64D4\_\_)}}
+\DoxyCodeLine{00584\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox64d4.h>}}
+\DoxyCodeLine{00585\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega128A1\_\_)}}
+\DoxyCodeLine{00586\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox128a1.h>}}
+\DoxyCodeLine{00587\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega128A1U\_\_)}}
+\DoxyCodeLine{00588\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox128a1u.h>}}
+\DoxyCodeLine{00589\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega128A4U\_\_)}}
+\DoxyCodeLine{00590\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox128a4u.h>}}
+\DoxyCodeLine{00591\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega128A3\_\_)}}
+\DoxyCodeLine{00592\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox128a3.h>}}
+\DoxyCodeLine{00593\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega128A3U\_\_)}}
+\DoxyCodeLine{00594\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox128a3u.h>}}
+\DoxyCodeLine{00595\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega128B1\_\_)}}
+\DoxyCodeLine{00596\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox128b1.h>}}
+\DoxyCodeLine{00597\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega128B3\_\_)}}
+\DoxyCodeLine{00598\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox128b3.h>}}
+\DoxyCodeLine{00599\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega128C3\_\_)}}
+\DoxyCodeLine{00600\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox128c3.h>}}
+\DoxyCodeLine{00601\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega128D3\_\_)}}
+\DoxyCodeLine{00602\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox128d3.h>}}
+\DoxyCodeLine{00603\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega128D4\_\_)}}
+\DoxyCodeLine{00604\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox128d4.h>}}
+\DoxyCodeLine{00605\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega192A3\_\_)}}
+\DoxyCodeLine{00606\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox192a3.h>}}
+\DoxyCodeLine{00607\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega192A3U\_\_)}}
+\DoxyCodeLine{00608\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox192a3u.h>}}
+\DoxyCodeLine{00609\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega192C3\_\_)}}
+\DoxyCodeLine{00610\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox192c3.h>}}
+\DoxyCodeLine{00611\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega192D3\_\_)}}
+\DoxyCodeLine{00612\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox192d3.h>}}
+\DoxyCodeLine{00613\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega256A3\_\_)}}
+\DoxyCodeLine{00614\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox256a3.h>}}
+\DoxyCodeLine{00615\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega256A3U\_\_)}}
+\DoxyCodeLine{00616\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox256a3u.h>}}
+\DoxyCodeLine{00617\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega256A3B\_\_)}}
+\DoxyCodeLine{00618\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox256a3b.h>}}
+\DoxyCodeLine{00619\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega256A3BU\_\_)}}
+\DoxyCodeLine{00620\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox256a3bu.h>}}
+\DoxyCodeLine{00621\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega256C3\_\_)}}
+\DoxyCodeLine{00622\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox256c3.h>}}
+\DoxyCodeLine{00623\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega256D3\_\_)}}
+\DoxyCodeLine{00624\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox256d3.h>}}
+\DoxyCodeLine{00625\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega384C3\_\_)}}
+\DoxyCodeLine{00626\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox384c3.h>}}
+\DoxyCodeLine{00627\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATxmega384D3\_\_)}}
+\DoxyCodeLine{00628\ \textcolor{preprocessor}{\#\ \ include\ <avr/iox384d3.h>}}
+\DoxyCodeLine{00629\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA5702M322\_\_)}}
+\DoxyCodeLine{00630\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa5702m322.h>}}
+\DoxyCodeLine{00631\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA5782\_\_)}}
+\DoxyCodeLine{00632\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa5782.h>}}
+\DoxyCodeLine{00633\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA5790\_\_)}}
+\DoxyCodeLine{00634\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa5790.h>}}
+\DoxyCodeLine{00635\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA5790N\_\_)}}
+\DoxyCodeLine{00636\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa5790n.h>}}
+\DoxyCodeLine{00637\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA5831\_\_)}}
+\DoxyCodeLine{00638\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa5831.h>}}
+\DoxyCodeLine{00639\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA5272\_\_)}}
+\DoxyCodeLine{00640\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa5272.h>}}
+\DoxyCodeLine{00641\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA5505\_\_)}}
+\DoxyCodeLine{00642\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa5505.h>}}
+\DoxyCodeLine{00643\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA5795\_\_)}}
+\DoxyCodeLine{00644\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa5795.h>}}
+\DoxyCodeLine{00645\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA6285\_\_)}}
+\DoxyCodeLine{00646\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa6285.h>}}
+\DoxyCodeLine{00647\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA6286\_\_)}}
+\DoxyCodeLine{00648\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa6286.h>}}
+\DoxyCodeLine{00649\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA6289\_\_)}}
+\DoxyCodeLine{00650\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa6289.h>}}
+\DoxyCodeLine{00651\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA6612C\_\_)}}
+\DoxyCodeLine{00652\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa6612c.h>}}
+\DoxyCodeLine{00653\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA6613C\_\_)}}
+\DoxyCodeLine{00654\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa6613c.h>}}
+\DoxyCodeLine{00655\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA6614Q\_\_)}}
+\DoxyCodeLine{00656\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa6614q.h>}}
+\DoxyCodeLine{00657\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA6616C\_\_)}}
+\DoxyCodeLine{00658\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa6616c.h>}}
+\DoxyCodeLine{00659\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA6617C\_\_)}}
+\DoxyCodeLine{00660\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa6617c.h>}}
+\DoxyCodeLine{00661\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATA664251\_\_)}}
+\DoxyCodeLine{00662\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioa664251.h>}}
+\DoxyCodeLine{00663\ \textcolor{comment}{/*\ avr1:\ the\ following\ only\ supported\ for\ assembler\ programs\ */}}
+\DoxyCodeLine{00664\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny28\_\_)}}
+\DoxyCodeLine{00665\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn28.h>}}
+\DoxyCodeLine{00666\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AT90S1200\_\_)}}
+\DoxyCodeLine{00667\ \textcolor{preprocessor}{\#\ \ include\ <avr/io1200.h>}}
+\DoxyCodeLine{00668\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny15\_\_)}}
+\DoxyCodeLine{00669\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn15.h>}}
+\DoxyCodeLine{00670\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny12\_\_)}}
+\DoxyCodeLine{00671\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn12.h>}}
+\DoxyCodeLine{00672\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_ATtiny11\_\_)}}
+\DoxyCodeLine{00673\ \textcolor{preprocessor}{\#\ \ include\ <avr/iotn11.h>}}
+\DoxyCodeLine{00674\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_M3000\_\_)}}
+\DoxyCodeLine{00675\ \textcolor{preprocessor}{\#\ \ include\ <avr/iom3000.h>}}
+\DoxyCodeLine{00676\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR32DA28\_\_)}}
+\DoxyCodeLine{00677\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr32da28.h>}}
+\DoxyCodeLine{00678\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR32DA32\_\_)}}
+\DoxyCodeLine{00679\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr32da32.h>}}
+\DoxyCodeLine{00680\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR32DA48\_\_)}}
+\DoxyCodeLine{00681\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr32da48.h>}}
+\DoxyCodeLine{00682\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64DA28\_\_)}}
+\DoxyCodeLine{00683\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64da28.h>}}
+\DoxyCodeLine{00684\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64DA32\_\_)}}
+\DoxyCodeLine{00685\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64da32.h>}}
+\DoxyCodeLine{00686\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64DA48\_\_)}}
+\DoxyCodeLine{00687\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64da48.h>}}
+\DoxyCodeLine{00688\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64DA64\_\_)}}
+\DoxyCodeLine{00689\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64da64.h>}}
+\DoxyCodeLine{00690\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR128DA28\_\_)}}
+\DoxyCodeLine{00691\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr128da28.h>}}
+\DoxyCodeLine{00692\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR128DA32\_\_)}}
+\DoxyCodeLine{00693\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr128da32.h>}}
+\DoxyCodeLine{00694\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR128DA48\_\_)}}
+\DoxyCodeLine{00695\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr128da48.h>}}
+\DoxyCodeLine{00696\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR128DA64\_\_)}}
+\DoxyCodeLine{00697\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr128da64.h>}}
+\DoxyCodeLine{00698\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR32DB28\_\_)}}
+\DoxyCodeLine{00699\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr32db28.h>}}
+\DoxyCodeLine{00700\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR32DB32\_\_)}}
+\DoxyCodeLine{00701\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr32db32.h>}}
+\DoxyCodeLine{00702\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR32DB48\_\_)}}
+\DoxyCodeLine{00703\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr32db48.h>}}
+\DoxyCodeLine{00704\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64DB28\_\_)}}
+\DoxyCodeLine{00705\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64db28.h>}}
+\DoxyCodeLine{00706\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64DB32\_\_)}}
+\DoxyCodeLine{00707\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64db32.h>}}
+\DoxyCodeLine{00708\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64DB48\_\_)}}
+\DoxyCodeLine{00709\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64db48.h>}}
+\DoxyCodeLine{00710\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64DB64\_\_)}}
+\DoxyCodeLine{00711\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64db64.h>}}
+\DoxyCodeLine{00712\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR128DB28\_\_)}}
+\DoxyCodeLine{00713\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr128db28.h>}}
+\DoxyCodeLine{00714\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR128DB32\_\_)}}
+\DoxyCodeLine{00715\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr128db32.h>}}
+\DoxyCodeLine{00716\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR128DB48\_\_)}}
+\DoxyCodeLine{00717\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr128db48.h>}}
+\DoxyCodeLine{00718\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR128DB64\_\_)}}
+\DoxyCodeLine{00719\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr128db64.h>}}
+\DoxyCodeLine{00720\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR16DD14\_\_)}}
+\DoxyCodeLine{00721\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr16dd14.h>}}
+\DoxyCodeLine{00722\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR16DD20\_\_)}}
+\DoxyCodeLine{00723\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr16dd20.h>}}
+\DoxyCodeLine{00724\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR16DD28\_\_)}}
+\DoxyCodeLine{00725\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr16dd28.h>}}
+\DoxyCodeLine{00726\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR16DD32\_\_)}}
+\DoxyCodeLine{00727\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr16dd32.h>}}
+\DoxyCodeLine{00728\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR32DD14\_\_)}}
+\DoxyCodeLine{00729\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr32dd14.h>}}
+\DoxyCodeLine{00730\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR32DD20\_\_)}}
+\DoxyCodeLine{00731\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr32dd20.h>}}
+\DoxyCodeLine{00732\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR32DD28\_\_)}}
+\DoxyCodeLine{00733\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr32dd28.h>}}
+\DoxyCodeLine{00734\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR32DD32\_\_)}}
+\DoxyCodeLine{00735\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr32dd32.h>}}
+\DoxyCodeLine{00736\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64DD14\_\_)}}
+\DoxyCodeLine{00737\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64dd14.h>}}
+\DoxyCodeLine{00738\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64DD20\_\_)}}
+\DoxyCodeLine{00739\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64dd20.h>}}
+\DoxyCodeLine{00740\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64DD28\_\_)}}
+\DoxyCodeLine{00741\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64dd28.h>}}
+\DoxyCodeLine{00742\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64DD32\_\_)}}
+\DoxyCodeLine{00743\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64dd32.h>}}
+\DoxyCodeLine{00744\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64DU28\_\_)}}
+\DoxyCodeLine{00745\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64du28.h>}}
+\DoxyCodeLine{00746\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64DU32\_\_)}}
+\DoxyCodeLine{00747\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64du32.h>}}
+\DoxyCodeLine{00748\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR16EA28\_\_)}}
+\DoxyCodeLine{00749\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr16ea28.h>}}
+\DoxyCodeLine{00750\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR16EA32\_\_)}}
+\DoxyCodeLine{00751\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr16ea32.h>}}
+\DoxyCodeLine{00752\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR16EA48\_\_)}}
+\DoxyCodeLine{00753\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr16ea48.h>}}
+\DoxyCodeLine{00754\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR16EB14\_\_)}}
+\DoxyCodeLine{00755\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr16eb14.h>}}
+\DoxyCodeLine{00756\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR16EB20\_\_)}}
+\DoxyCodeLine{00757\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr16eb20.h>}}
+\DoxyCodeLine{00758\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR16EB28\_\_)}}
+\DoxyCodeLine{00759\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr16eb28.h>}}
+\DoxyCodeLine{00760\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR16EB32\_\_)}}
+\DoxyCodeLine{00761\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr16eb32.h>}}
+\DoxyCodeLine{00762\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR32EA28\_\_)}}
+\DoxyCodeLine{00763\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr32ea28.h>}}
+\DoxyCodeLine{00764\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR32EA32\_\_)}}
+\DoxyCodeLine{00765\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr32ea32.h>}}
+\DoxyCodeLine{00766\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR32EA48\_\_)}}
+\DoxyCodeLine{00767\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr32ea48.h>}}
+\DoxyCodeLine{00768\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64EA28\_\_)}}
+\DoxyCodeLine{00769\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64ea28.h>}}
+\DoxyCodeLine{00770\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64EA32\_\_)}}
+\DoxyCodeLine{00771\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64ea32.h>}}
+\DoxyCodeLine{00772\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_AVR64EA48\_\_)}}
+\DoxyCodeLine{00773\ \textcolor{preprocessor}{\#\ \ include\ <avr/ioavr64ea48.h>}}
+\DoxyCodeLine{00774\ \textcolor{preprocessor}{\#elif\ defined\ (\_\_AVR\_DEV\_LIB\_NAME\_\_)}}
+\DoxyCodeLine{00775\ \textcolor{preprocessor}{\#\ \ define\ \_\_concat\_\_(a,b)\ a\#\#b}}
+\DoxyCodeLine{00776\ \textcolor{preprocessor}{\#\ \ define\ \_\_header1\_\_(a,b)\ \_\_concat\_\_(a,b)}}
+\DoxyCodeLine{00777\ \textcolor{preprocessor}{\#\ \ define\ \_\_AVR\_DEVICE\_HEADER\_\_\ <avr/\_\_header1\_\_(io,\_\_AVR\_DEV\_LIB\_NAME\_\_).h>}}
+\DoxyCodeLine{00778\ \textcolor{preprocessor}{\#\ \ include\ \_\_AVR\_DEVICE\_HEADER\_\_}}
+\DoxyCodeLine{00779\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00780\ \textcolor{preprocessor}{\#\ \ if\ !defined(\_\_COMPILING\_AVR\_LIBC\_\_)}}
+\DoxyCodeLine{00781\ \textcolor{preprocessor}{\#\ \ \ \ warning\ "{}device\ type\ not\ defined"{}}}
+\DoxyCodeLine{00782\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00783\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00784\ }
+\DoxyCodeLine{00785\ \textcolor{preprocessor}{\#include\ <avr/portpins.h>}}
+\DoxyCodeLine{00786\ }
+\DoxyCodeLine{00787\ \textcolor{preprocessor}{\#include\ <avr/common.h>}}
+\DoxyCodeLine{00788\ }
+\DoxyCodeLine{00789\ \textcolor{preprocessor}{\#include\ <avr/version.h>}}
+\DoxyCodeLine{00790\ }
+\DoxyCodeLine{00791\ \textcolor{preprocessor}{\#if\ \_\_AVR\_ARCH\_\_\ >=\ 100}}
+\DoxyCodeLine{00792\ \textcolor{preprocessor}{\#\ \ include\ <avr/xmega.h>}}
+\DoxyCodeLine{00793\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00794\ }
+\DoxyCodeLine{00795\ \textcolor{comment}{/*\ Include\ fuse.h\ after\ individual\ IO\ header\ files.\ */}}
+\DoxyCodeLine{00796\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{fuse_8h}{avr/fuse.h}}>}}
+\DoxyCodeLine{00797\ }
+\DoxyCodeLine{00798\ \textcolor{comment}{/*\ Include\ lock.h\ after\ individual\ IO\ header\ files.\ */}}
+\DoxyCodeLine{00799\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{lock_8h}{avr/lock.h}}>}}
+\DoxyCodeLine{00800\ }
+\DoxyCodeLine{00801\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_AVR\_IO\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

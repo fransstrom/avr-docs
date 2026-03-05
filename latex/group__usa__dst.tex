@@ -1,0 +1,43 @@
+\doxysection{\texorpdfstring{$<$}{<}util/usa\+\_\+dst.\+h\texorpdfstring{$>$}{>}\+: Daylight Saving function for the USA. }
+\hypertarget{group__usa__dst}{}\label{group__usa__dst}\index{$<$util/usa\_dst.h$>$: Daylight Saving function for the USA.@{$<$util/usa\_dst.h$>$: Daylight Saving function for the USA.}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{group__usa__dst_gab3bd07c5bd5ac5ef1abfa40b45759b51}{usa\+\_\+dst}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer, int32\+\_\+t \texorpdfstring{$\ast$}{*}z)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{usa__dst_8h}{util/usa\_dst.h}}>}\ }
+
+\end{DoxyCode}
+ Daylight Saving function for the USA. 
+
+\label{doc-func-members}
+\Hypertarget{group__usa__dst_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group__usa__dst_gab3bd07c5bd5ac5ef1abfa40b45759b51}\index{$<$util/usa\_dst.h$>$: Daylight Saving function for the USA.@{$<$util/usa\_dst.h$>$: Daylight Saving function for the USA.}!usa\_dst@{usa\_dst}}
+\index{usa\_dst@{usa\_dst}!$<$util/usa\_dst.h$>$: Daylight Saving function for the USA.@{$<$util/usa\_dst.h$>$: Daylight Saving function for the USA.}}
+\doxysubsubsection{\texorpdfstring{usa\_dst()}{usa\_dst()}}
+{\footnotesize\ttfamily \label{group__usa__dst_gab3bd07c5bd5ac5ef1abfa40b45759b51} 
+int usa\+\_\+dst (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{, }\item[{int32\+\_\+t \texorpdfstring{$\ast$}{*}}]{z}{}\end{DoxyParamCaption})}
+
+To utilize this function, call 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__time_ga3b0c7666163850cc95f0f231f388eb2c}{set\_dst}}(\mbox{\hyperlink{group__usa__dst_gab3bd07c5bd5ac5ef1abfa40b45759b51}{usa\_dst}});\ }
+
+\end{DoxyCode}
+
+
+Given the time stamp and time zone parameters provided, the Daylight Saving function must return a value appropriate for the tm structures\textquotesingle{} tm\+\_\+isdst element. That is\+:
+
+
+\begin{DoxyItemize}
+\item {\ttfamily 0} \+: If Daylight Saving is not in effect.
+\item {\ttfamily -\/1} \+: If it cannot be determined if Daylight Saving is in effect.
+\item A positive integer \+: Represents the number of seconds a clock is advanced for Daylight Saving. This will typically be ONE\+\_\+\+HOUR.
+\end{DoxyItemize}
+
+Daylight Saving \textquotesingle{}rules\textquotesingle{} are subject to frequent change. For production applications it is recommended to write your own DST function, which uses \textquotesingle{}rules\textquotesingle{} obtained from, and modifiable by, the end user (perhaps stored in EEPROM). 

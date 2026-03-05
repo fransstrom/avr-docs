@@ -1,0 +1,593 @@
+\doxysection{\texorpdfstring{$<$}{<}time.\+h\texorpdfstring{$>$}{>}\+: Time }
+\hypertarget{group__avr__time}{}\label{group__avr__time}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structtm}{tm}}
+\item 
+struct \mbox{\hyperlink{structweek__date}{week\+\_\+date}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__avr__time_ga3d9fc3c745d0880902fe3ea3d5d5f71e}\label{group__avr__time_ga3d9fc3c745d0880902fe3ea3d5d5f71e} 
+\#define {\bfseries CLOCKS\+\_\+\+PER\+\_\+\+SEC}~((clock\+\_\+t) \+\_\+\+CLOCKS\+\_\+\+PER\+\_\+\+SEC\+\_\+)
+\item 
+\#define \mbox{\hyperlink{group__avr__time_gae8dbeb3eda9f88f8f222adea789ec63d}{ONE\+\_\+\+HOUR}}~3600
+\item 
+\#define \mbox{\hyperlink{group__avr__time_ga33af778316d8cac3769692c311825a52}{ONE\+\_\+\+DEGREE}}~3600
+\item 
+\#define \mbox{\hyperlink{group__avr__time_ga44eb26d33eb6c5e235c6cbfa377f60ae}{ONE\+\_\+\+DAY}}~86400
+\item 
+\#define \mbox{\hyperlink{group__avr__time_ga0643a5b723dde6420363401dffc2e67e}{UNIX\+\_\+\+OFFSET}}~946684800
+\item 
+\#define \mbox{\hyperlink{group__avr__time_gaa7c3e93bff90674e9e74de6bdec85613}{NTP\+\_\+\+OFFSET}}~3155673600
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef uint32\+\_\+t \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}}
+\item 
+\Hypertarget{group__avr__time_ga3b55f88f25d2c571de53a365ad658426}\label{group__avr__time_ga3b55f88f25d2c571de53a365ad658426} 
+typedef unsigned long {\bfseries clock\+\_\+t}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{group__avr__time_gae6535271b8e2884a9ed9fe92ecfd87e1}{\+\_\+\+WEEK\+\_\+\+DAYS\+\_\+}} \{ \newline
+{\bfseries SUNDAY}
+, {\bfseries MONDAY}
+, {\bfseries TUESDAY}
+, {\bfseries WEDNESDAY}
+, \newline
+{\bfseries THURSDAY}
+, {\bfseries FRIDAY}
+, {\bfseries SATURDAY}
+ \}
+\item 
+enum \mbox{\hyperlink{group__avr__time_ga9ea260b185fe2c5bb23c64f5954c28aa}{\+\_\+\+MONTHS\+\_\+}} \{ \newline
+{\bfseries JANUARY}
+, {\bfseries FEBRUARY}
+, {\bfseries MARCH}
+, {\bfseries APRIL}
+, \newline
+{\bfseries MAY}
+, {\bfseries JUNE}
+, {\bfseries JULY}
+, {\bfseries AUGUST}
+, \newline
+{\bfseries SEPTEMBER}
+, {\bfseries OCTOBER}
+, {\bfseries NOVEMBER}
+, {\bfseries DECEMBER}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \mbox{\hyperlink{group__avr__time_ga26c7d1dbf93fa8c23c5effbacec91f8c}{time}} (\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+int32\+\_\+t \mbox{\hyperlink{group__avr__time_ga1732c46d47837951d399755899af5240}{difftime}} (\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} time1, \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} time0)
+\item 
+\Hypertarget{group__avr__time_gade863cfcca9ee19f20ca95796f8ddc1e}\label{group__avr__time_gade863cfcca9ee19f20ca95796f8ddc1e} 
+clock\+\_\+t {\bfseries clock} (void)
+\item 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \mbox{\hyperlink{group__avr__time_gae114b9ba0fce4e2d6297e0e66768bb75}{mktime}} (struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr)
+\item 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \mbox{\hyperlink{group__avr__time_gab687d0e66f0c74b9723ff9c718ea57da}{mk\+\_\+gmtime}} (const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr)
+\item 
+struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__time_ga64cbbf5280dc774497e8254b1a3bad10}{gmtime}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+void \mbox{\hyperlink{group__avr__time_ga7cb461118a6aeebeaacd48ee127b952a}{gmtime\+\_\+r}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer, struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr)
+\item 
+struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__time_ga47dad42d50a51f3ba4033320084c833b}{localtime}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+void \mbox{\hyperlink{group__avr__time_gacd9715002deaf28b432a8f2b54dd9aa5}{localtime\+\_\+r}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer, struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__time_ga068d11e0d50eab73920a3162d2ac9202}{asctime}} (const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr)
+\item 
+void \mbox{\hyperlink{group__avr__time_gaa1128e048925e3b208213febb8573b88}{asctime\+\_\+r}} (const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr, char \texorpdfstring{$\ast$}{*}buf)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__time_gade979a7ee138738acbce0774bbc95ddf}{ctime}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+void \mbox{\hyperlink{group__avr__time_ga34fa7766f6b0a8a74a41683693eabad9}{ctime\+\_\+r}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer, char \texorpdfstring{$\ast$}{*}buf)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__time_ga0c3fab7e6c27b0bcc7a5826fdc6d1ce2}{isotime}} (const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}tmptr)
+\item 
+void \mbox{\hyperlink{group__avr__time_gae200cfc8cc7309d0ce5fef3ee490dc47}{isotime\+\_\+r}} (const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}, char \texorpdfstring{$\ast$}{*})
+\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__time_gaa0344a18cbf5cfc45ffdf43890eac51c}{strftime}} (char \texorpdfstring{$\ast$}{*}s, size\+\_\+t maxsize, const char \texorpdfstring{$\ast$}{*}format, const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr)
+\item 
+void \mbox{\hyperlink{group__avr__time_ga3b0c7666163850cc95f0f231f388eb2c}{set\+\_\+dst}} (int(\texorpdfstring{$\ast$}{*})(const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}, int32\+\_\+t \texorpdfstring{$\ast$}{*}))
+\item 
+void \mbox{\hyperlink{group__avr__time_gab4c127c1405b775b6d25a610d3fc26c3}{set\+\_\+zone}} (int32\+\_\+t)
+\item 
+void \mbox{\hyperlink{group__avr__time_ga02663b926feab893c0e0ec1f29b3c315}{set\+\_\+system\+\_\+time}} (\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} timestamp)
+\item 
+void \mbox{\hyperlink{group__avr__time_ga15aea81a8985a4c3cc9c8b00a06f5d31}{system\+\_\+tick}} (void)
+\item 
+uint8\+\_\+t \mbox{\hyperlink{group__avr__time_ga70762b48818b0b5bfde86973cbdd6c86}{is\+\_\+leap\+\_\+year}} (int16\+\_\+t year)
+\item 
+uint8\+\_\+t \mbox{\hyperlink{group__avr__time_gaa743162fd5cbcbaf67371785e812436a}{month\+\_\+length}} (int16\+\_\+t year, uint8\+\_\+t month)
+\item 
+uint8\+\_\+t \mbox{\hyperlink{group__avr__time_ga6e351ab03dbd6cb078dd48d1f40b9133}{week\+\_\+of\+\_\+year}} (const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr, uint8\+\_\+t start)
+\item 
+uint8\+\_\+t \mbox{\hyperlink{group__avr__time_ga53e37af6d547a0afa624fc2230c8db7a}{week\+\_\+of\+\_\+month}} (const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr, uint8\+\_\+t start)
+\item 
+struct \mbox{\hyperlink{structweek__date}{week\+\_\+date}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__time_ga22b9fc38c4b61ceb73b14df0a2e1c41a}{iso\+\_\+week\+\_\+date}} (int year, int yday)
+\item 
+void \mbox{\hyperlink{group__avr__time_ga8a4fd6a03c19f96f656316eba80b9c9a}{iso\+\_\+week\+\_\+date\+\_\+r}} (int year, int yday, struct \mbox{\hyperlink{structweek__date}{week\+\_\+date}} \texorpdfstring{$\ast$}{*})
+\item 
+uint32\+\_\+t \mbox{\hyperlink{group__avr__time_ga0e2cda2d867a784b4dfc938ad56bb94f}{fatfs\+\_\+time}} (const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}timeptr)
+\item 
+void \mbox{\hyperlink{group__avr__time_ga90f87ccc97456fe3dcd867ccf71538ee}{set\+\_\+position}} (int32\+\_\+t latitude, int32\+\_\+t longitude)
+\item 
+int16\+\_\+t \mbox{\hyperlink{group__avr__time_ga633438d79d5dd6f946c8b6ca4ee32111}{equation\+\_\+of\+\_\+time}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+int32\+\_\+t \mbox{\hyperlink{group__avr__time_ga71762e360eaab527a334d9114f68aa21}{daylight\+\_\+seconds}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \mbox{\hyperlink{group__avr__time_ga35cf3a10ed003c844c54b7185fdb5b8a}{solar\+\_\+noon}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \mbox{\hyperlink{group__avr__time_ga21a491a92bce972d041e2194b4577943}{sun\+\_\+rise}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \mbox{\hyperlink{group__avr__time_ga0865e7b9f075981fafaabd0964de2d7f}{sun\+\_\+set}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+float \mbox{\hyperlink{group__avr__time_gac06a56b82eae184840075d93edbabe9a}{solar\+\_\+declinationf}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+double \mbox{\hyperlink{group__avr__time_ga34ba5295b14e45cef7f99c386fff0230}{solar\+\_\+declination}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+long double \mbox{\hyperlink{group__avr__time_ga739a8922e6006749d3f197eb60cde15e}{solar\+\_\+declinationl}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+int8\+\_\+t \mbox{\hyperlink{group__avr__time_ga6a79f1da4cd50f398a05679cddc3fede}{moon\+\_\+phase}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+unsigned long \mbox{\hyperlink{group__avr__time_gaae725f7944578bf948bb5c44588b7b7c}{gm\+\_\+sidereal}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\item 
+unsigned long \mbox{\hyperlink{group__avr__time_ga9136313e476a6277cb6ca759542b83e3}{lm\+\_\+sidereal}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__avr__time_ga88bca607c28a71c090c6f36da82aa7fb}\label{group__avr__time_ga88bca607c28a71c090c6f36da82aa7fb} 
+char \texorpdfstring{$\ast$}{*} {\bfseries \+\_\+\+CLOCKS\+\_\+\+PER\+\_\+\+SEC\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{time_8h}{time.h}}>}\ }
+
+\end{DoxyCode}
+ \doxysubsubsubsection*{Introduction to the Time functions}
+
+This file declares the time functions implemented in AVR-\/\+LibC.
+
+The implementation aspires to conform with ISO/\+IEC 9899 (C90). However, due to limitations of the target processor and the nature of its development environment, a practical implementation must of necessity deviate from the standard.
+
+Section 7.\+23.\+2.\+1 clock() The type clock\+\_\+t, the macro CLOCKS\+\_\+\+PER\+\_\+\+SEC, and the function clock() are not implemented. We consider these items belong to operating system code, or to application code when no operating system is present.
+
+Section 7.\+23.\+2.\+3 \doxylink{group__avr__time_gae114b9ba0fce4e2d6297e0e66768bb75}{mktime()} The standard specifies that \doxylink{group__avr__time_gae114b9ba0fce4e2d6297e0e66768bb75}{mktime()} should return (\doxylink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}) -\/1, if the time cannot be represented. This implementation always returns a \textquotesingle{}best effort\textquotesingle{} representation.
+
+Section 7.\+23.\+2.\+4 \doxylink{group__avr__time_ga26c7d1dbf93fa8c23c5effbacec91f8c}{time()} The standard specifies that \doxylink{group__avr__time_ga26c7d1dbf93fa8c23c5effbacec91f8c}{time()} should return (\doxylink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}) -\/1, if the time is not available. Since the application must initialize the time system, this functionality is not implemented.
+
+Section 7.\+23.\+2.\+2, \doxylink{group__avr__time_ga1732c46d47837951d399755899af5240}{difftime()} Due to the lack of a 64 bit double, the function \doxylink{group__avr__time_ga1732c46d47837951d399755899af5240}{difftime()} returns a long integer. In most cases this change will be invisible to the user, handled automatically by the compiler.
+
+Section 7.\+23.\+1.\+4 struct tm Per the standard, struct tm-\/\texorpdfstring{$>$}{>}tm\+\_\+isdst is greater than zero when Daylight Saving time is in effect. This implementation further specifies that, when positive, the value of tm\+\_\+isdst represents the amount time is advanced during Daylight Saving time.
+
+Section 7.\+23.\+3.\+5 \doxylink{group__avr__time_gaa0344a18cbf5cfc45ffdf43890eac51c}{strftime()} Only the \textquotesingle{}C\textquotesingle{} locale is supported, therefore the modifiers \textquotesingle{}E\textquotesingle{} and \textquotesingle{}O\textquotesingle{} are ignored. The \textquotesingle{}Z\textquotesingle{} conversion is also ignored, due to the lack of time zone name.
+
+In addition to the above departures from the standard, there are some behaviors which are different from what is often expected, though allowed under the standard.
+
+There is no \textquotesingle{}platform standard\textquotesingle{} method to obtain the current time, time zone, or daylight savings \textquotesingle{}rules\textquotesingle{} in the AVR environment. Therefore the application must initialize the time system with this information. The functions \doxylink{group__avr__time_gab4c127c1405b775b6d25a610d3fc26c3}{set\+\_\+zone()}, \doxylink{group__avr__time_ga3b0c7666163850cc95f0f231f388eb2c}{set\+\_\+dst()}, and \doxylink{group__avr__time_ga02663b926feab893c0e0ec1f29b3c315}{set\+\_\+system\+\_\+time()} are provided for initialization. Once initialized, system time is maintained by calling the function \doxylink{group__avr__time_ga15aea81a8985a4c3cc9c8b00a06f5d31}{system\+\_\+tick()} at one second intervals.
+
+Though not specified in the standard, it is often expected that \doxylink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t} is a signed integer representing an offset in seconds from Midnight Jan 1 1970... i.\+e. \textquotesingle{}Unix time\textquotesingle{}. This implementation uses an unsigned 32 bit integer offset from Midnight Jan 1 2000. The use of this \textquotesingle{}epoch\textquotesingle{} helps to simplify the conversion functions, while the 32 bit value allows time to be properly represented until Tue Feb 7 06\+:28\+:15 2136 UTC. The macros UNIX\+\_\+\+OFFSET and NTP\+\_\+\+OFFSET are defined to assist in converting to and from Unix and NTP time stamps.
+
+Unlike desktop counterparts, it is impractical to implement or maintain the \textquotesingle{}zoneinfo\textquotesingle{} database. Therefore no attempt is made to account for time zone, daylight saving, or leap seconds in past dates. All calculations are made according to the currently configured time zone and daylight saving \textquotesingle{}rule\textquotesingle{}.
+
+In addition to C standard functions, re-\/entrant versions of \doxylink{group__avr__time_gade979a7ee138738acbce0774bbc95ddf}{ctime()}, \doxylink{group__avr__time_ga068d11e0d50eab73920a3162d2ac9202}{asctime()}, \doxylink{group__avr__time_ga64cbbf5280dc774497e8254b1a3bad10}{gmtime()} and \doxylink{group__avr__time_ga47dad42d50a51f3ba4033320084c833b}{localtime()} are provided which, in addition to being re-\/entrant, have the property of claiming less permanent storage in RAM. An additional time conversion, \doxylink{group__avr__time_ga0c3fab7e6c27b0bcc7a5826fdc6d1ce2}{isotime()} and its re-\/entrant version, uses far less storage than either \doxylink{group__avr__time_gade979a7ee138738acbce0774bbc95ddf}{ctime()} or \doxylink{group__avr__time_ga068d11e0d50eab73920a3162d2ac9202}{asctime()}.
+
+Along with the usual smattering of utility functions, such as \doxylink{group__avr__time_ga70762b48818b0b5bfde86973cbdd6c86}{is\+\_\+leap\+\_\+year()}, this library includes a set of functions related the sun and moon, as well as sidereal time functions. 
+
+\label{doc-define-members}
+\Hypertarget{group__avr__time_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{group__avr__time_gaa7c3e93bff90674e9e74de6bdec85613}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!NTP\_OFFSET@{NTP\_OFFSET}}
+\index{NTP\_OFFSET@{NTP\_OFFSET}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{NTP\_OFFSET}{NTP\_OFFSET}}
+{\footnotesize\ttfamily \label{group__avr__time_gaa7c3e93bff90674e9e74de6bdec85613} 
+\#define NTP\+\_\+\+OFFSET~3155673600}
+
+Difference between the Y2K and the NTP epochs, in seconds. To convert a Y2K timestamp to NTP... 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ ntp;}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ y2k;}
+\DoxyCodeLine{}
+\DoxyCodeLine{y2k\ =\ \mbox{\hyperlink{group__avr__time_ga26c7d1dbf93fa8c23c5effbacec91f8c}{time}}(NULL);}
+\DoxyCodeLine{ntp\ =\ y2k\ +\ \mbox{\hyperlink{group__avr__time_gaa7c3e93bff90674e9e74de6bdec85613}{NTP\_OFFSET}};}
+
+\end{DoxyCode}
+ \Hypertarget{group__avr__time_ga44eb26d33eb6c5e235c6cbfa377f60ae}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!ONE\_DAY@{ONE\_DAY}}
+\index{ONE\_DAY@{ONE\_DAY}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{ONE\_DAY}{ONE\_DAY}}
+{\footnotesize\ttfamily \label{group__avr__time_ga44eb26d33eb6c5e235c6cbfa377f60ae} 
+\#define ONE\+\_\+\+DAY~86400}
+
+One day, expressed in seconds \Hypertarget{group__avr__time_ga33af778316d8cac3769692c311825a52}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!ONE\_DEGREE@{ONE\_DEGREE}}
+\index{ONE\_DEGREE@{ONE\_DEGREE}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{ONE\_DEGREE}{ONE\_DEGREE}}
+{\footnotesize\ttfamily \label{group__avr__time_ga33af778316d8cac3769692c311825a52} 
+\#define ONE\+\_\+\+DEGREE~3600}
+
+Angular degree, expressed in arc seconds \Hypertarget{group__avr__time_gae8dbeb3eda9f88f8f222adea789ec63d}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!ONE\_HOUR@{ONE\_HOUR}}
+\index{ONE\_HOUR@{ONE\_HOUR}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{ONE\_HOUR}{ONE\_HOUR}}
+{\footnotesize\ttfamily \label{group__avr__time_gae8dbeb3eda9f88f8f222adea789ec63d} 
+\#define ONE\+\_\+\+HOUR~3600}
+
+One hour, expressed in seconds \Hypertarget{group__avr__time_ga0643a5b723dde6420363401dffc2e67e}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!UNIX\_OFFSET@{UNIX\_OFFSET}}
+\index{UNIX\_OFFSET@{UNIX\_OFFSET}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{UNIX\_OFFSET}{UNIX\_OFFSET}}
+{\footnotesize\ttfamily \label{group__avr__time_ga0643a5b723dde6420363401dffc2e67e} 
+\#define UNIX\+\_\+\+OFFSET~946684800}
+
+Difference between the Y2K and the UNIX epochs, in seconds. To convert a Y2K timestamp to UNIX... 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordtype}{long}\ unix;}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\_t}}\ y2k;}
+\DoxyCodeLine{}
+\DoxyCodeLine{y2k\ =\ \mbox{\hyperlink{group__avr__time_ga26c7d1dbf93fa8c23c5effbacec91f8c}{time}}(NULL);}
+\DoxyCodeLine{unix\ =\ y2k\ +\ \mbox{\hyperlink{group__avr__time_ga0643a5b723dde6420363401dffc2e67e}{UNIX\_OFFSET}};}
+
+\end{DoxyCode}
+ 
+
+\label{doc-typedef-members}
+\Hypertarget{group__avr__time_doc-typedef-members}
+\doxysubsection{Typedef Documentation}
+\Hypertarget{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!time\_t@{time\_t}}
+\index{time\_t@{time\_t}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{time\_t}{time\_t}}
+{\footnotesize\ttfamily \label{group__avr__time_ga3346b04b0420b32ccf6b706551b70762} 
+typedef uint32\+\_\+t \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}}}
+
+\doxylink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t} represents seconds elapsed from Midnight, Jan 1 2000 UTC (the Y2K \textquotesingle{}epoch\textquotesingle{}). Its range allows this implementation to represent time up to Tue Feb 7 06\+:28\+:15 2136 UTC. 
+
+\label{doc-enum-members}
+\Hypertarget{group__avr__time_doc-enum-members}
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{group__avr__time_ga9ea260b185fe2c5bb23c64f5954c28aa}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!\_MONTHS\_@{\_MONTHS\_}}
+\index{\_MONTHS\_@{\_MONTHS\_}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{\_MONTHS\_}{\_MONTHS\_}}
+{\footnotesize\ttfamily \label{group__avr__time_ga9ea260b185fe2c5bb23c64f5954c28aa} 
+enum \mbox{\hyperlink{group__avr__time_ga9ea260b185fe2c5bb23c64f5954c28aa}{\+\_\+\+MONTHS\+\_\+}}}
+
+Enumerated labels for the months. \Hypertarget{group__avr__time_gae6535271b8e2884a9ed9fe92ecfd87e1}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!\_WEEK\_DAYS\_@{\_WEEK\_DAYS\_}}
+\index{\_WEEK\_DAYS\_@{\_WEEK\_DAYS\_}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{\_WEEK\_DAYS\_}{\_WEEK\_DAYS\_}}
+{\footnotesize\ttfamily \label{group__avr__time_gae6535271b8e2884a9ed9fe92ecfd87e1} 
+enum \mbox{\hyperlink{group__avr__time_gae6535271b8e2884a9ed9fe92ecfd87e1}{\+\_\+\+WEEK\+\_\+\+DAYS\+\_\+}}}
+
+Enumerated labels for the days of the week. 
+
+\label{doc-func-members}
+\Hypertarget{group__avr__time_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group__avr__time_ga068d11e0d50eab73920a3162d2ac9202}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!asctime@{asctime}}
+\index{asctime@{asctime}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{asctime()}{asctime()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga068d11e0d50eab73920a3162d2ac9202} 
+char \texorpdfstring{$\ast$}{*} asctime (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}}]{timeptr}{}\end{DoxyParamCaption})}
+
+The asctime function converts the broken-\/down time of timeptr, into an ascii string in the form
+
+Sun Mar 23 01\+:03\+:52 2013 \Hypertarget{group__avr__time_gaa1128e048925e3b208213febb8573b88}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!asctime\_r@{asctime\_r}}
+\index{asctime\_r@{asctime\_r}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{asctime\_r()}{asctime\_r()}}
+{\footnotesize\ttfamily \label{group__avr__time_gaa1128e048925e3b208213febb8573b88} 
+void asctime\+\_\+r (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}}]{timeptr}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{buf}{}\end{DoxyParamCaption})}
+
+Re entrant version of \doxylink{group__avr__time_ga068d11e0d50eab73920a3162d2ac9202}{asctime()}. \Hypertarget{group__avr__time_gade979a7ee138738acbce0774bbc95ddf}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!ctime@{ctime}}
+\index{ctime@{ctime}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{ctime()}{ctime()}}
+{\footnotesize\ttfamily \label{group__avr__time_gade979a7ee138738acbce0774bbc95ddf} 
+char \texorpdfstring{$\ast$}{*} ctime (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{}\end{DoxyParamCaption})}
+
+The ctime function is equivalent to asctime(localtime(timer)) \Hypertarget{group__avr__time_ga34fa7766f6b0a8a74a41683693eabad9}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!ctime\_r@{ctime\_r}}
+\index{ctime\_r@{ctime\_r}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{ctime\_r()}{ctime\_r()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga34fa7766f6b0a8a74a41683693eabad9} 
+void ctime\+\_\+r (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{buf}{}\end{DoxyParamCaption})}
+
+Re entrant version of \doxylink{group__avr__time_gade979a7ee138738acbce0774bbc95ddf}{ctime()}. \Hypertarget{group__avr__time_ga71762e360eaab527a334d9114f68aa21}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!daylight\_seconds@{daylight\_seconds}}
+\index{daylight\_seconds@{daylight\_seconds}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{daylight\_seconds()}{daylight\_seconds()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga71762e360eaab527a334d9114f68aa21} 
+int32\+\_\+t daylight\+\_\+seconds (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{}\end{DoxyParamCaption})}
+
+Computes the amount of time the sun is above the horizon, at the location of the observer.
+
+NOTE\+: At observer locations inside a polar circle, this value can be zero during the winter, and can exceed ONE\+\_\+\+DAY during the summer.
+
+The returned value is in seconds. \Hypertarget{group__avr__time_ga1732c46d47837951d399755899af5240}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!difftime@{difftime}}
+\index{difftime@{difftime}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{difftime()}{difftime()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga1732c46d47837951d399755899af5240} 
+int32\+\_\+t difftime (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}}}]{time1}{, }\item[{\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}}}]{time0}{}\end{DoxyParamCaption})}
+
+The difftime function returns the difference between two binary time stamps, time1 -\/ time0. \Hypertarget{group__avr__time_ga633438d79d5dd6f946c8b6ca4ee32111}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!equation\_of\_time@{equation\_of\_time}}
+\index{equation\_of\_time@{equation\_of\_time}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{equation\_of\_time()}{equation\_of\_time()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga633438d79d5dd6f946c8b6ca4ee32111} 
+int16\+\_\+t equation\+\_\+of\+\_\+time (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{}\end{DoxyParamCaption})}
+
+Computes the difference between apparent solar time and mean solar time. The returned value is in seconds. \Hypertarget{group__avr__time_ga0e2cda2d867a784b4dfc938ad56bb94f}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!fatfs\_time@{fatfs\_time}}
+\index{fatfs\_time@{fatfs\_time}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{fatfs\_time()}{fatfs\_time()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga0e2cda2d867a784b4dfc938ad56bb94f} 
+uint32\+\_\+t fatfs\+\_\+time (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}}]{timeptr}{}\end{DoxyParamCaption})}
+
+Convert a Y2K time stamp into a FAT file system time stamp. \Hypertarget{group__avr__time_gaae725f7944578bf948bb5c44588b7b7c}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!gm\_sidereal@{gm\_sidereal}}
+\index{gm\_sidereal@{gm\_sidereal}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{gm\_sidereal()}{gm\_sidereal()}}
+{\footnotesize\ttfamily \label{group__avr__time_gaae725f7944578bf948bb5c44588b7b7c} 
+unsigned long gm\+\_\+sidereal (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{}\end{DoxyParamCaption})}
+
+Returns Greenwich Mean Sidereal Time, as seconds into the sidereal day. The returned value will range from 0 through 86399 seconds. \Hypertarget{group__avr__time_ga64cbbf5280dc774497e8254b1a3bad10}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!gmtime@{gmtime}}
+\index{gmtime@{gmtime}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{gmtime()}{gmtime()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga64cbbf5280dc774497e8254b1a3bad10} 
+struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*} gmtime (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{}\end{DoxyParamCaption})}
+
+The gmtime function converts the time stamp pointed to by timer into broken-\/down time, expressed as UTC. \Hypertarget{group__avr__time_ga7cb461118a6aeebeaacd48ee127b952a}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!gmtime\_r@{gmtime\_r}}
+\index{gmtime\_r@{gmtime\_r}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{gmtime\_r()}{gmtime\_r()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga7cb461118a6aeebeaacd48ee127b952a} 
+void gmtime\+\_\+r (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{, }\item[{struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}}]{timeptr}{}\end{DoxyParamCaption})}
+
+Re entrant version of \doxylink{group__avr__time_ga64cbbf5280dc774497e8254b1a3bad10}{gmtime()}. \Hypertarget{group__avr__time_ga70762b48818b0b5bfde86973cbdd6c86}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!is\_leap\_year@{is\_leap\_year}}
+\index{is\_leap\_year@{is\_leap\_year}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{is\_leap\_year()}{is\_leap\_year()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga70762b48818b0b5bfde86973cbdd6c86} 
+uint8\+\_\+t is\+\_\+leap\+\_\+year (\begin{DoxyParamCaption}\item[{int16\+\_\+t}]{year}{}\end{DoxyParamCaption})}
+
+Return 1 if year is a leap year, zero if it is not. \Hypertarget{group__avr__time_ga22b9fc38c4b61ceb73b14df0a2e1c41a}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!iso\_week\_date@{iso\_week\_date}}
+\index{iso\_week\_date@{iso\_week\_date}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{iso\_week\_date()}{iso\_week\_date()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga22b9fc38c4b61ceb73b14df0a2e1c41a} 
+struct \mbox{\hyperlink{structweek__date}{week\+\_\+date}} \texorpdfstring{$\ast$}{*} iso\+\_\+week\+\_\+date (\begin{DoxyParamCaption}\item[{int}]{year}{, }\item[{int}]{yday}{}\end{DoxyParamCaption})}
+
+Return a \doxylink{structweek__date}{week\+\_\+date} structure with the ISO\+\_\+8601 week based date corresponding to the given year and day of year. See \href{http://en.wikipedia.org/wiki/ISO_week_date}{\texttt{http\+://en.\+wikipedia.\+org/wiki/\+ISO\+\_\+week\+\_\+date}} for more information. \Hypertarget{group__avr__time_ga8a4fd6a03c19f96f656316eba80b9c9a}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!iso\_week\_date\_r@{iso\_week\_date\_r}}
+\index{iso\_week\_date\_r@{iso\_week\_date\_r}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{iso\_week\_date\_r()}{iso\_week\_date\_r()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga8a4fd6a03c19f96f656316eba80b9c9a} 
+void iso\+\_\+week\+\_\+date\+\_\+r (\begin{DoxyParamCaption}\item[{int}]{year}{, }\item[{int}]{yday}{, }\item[{struct \mbox{\hyperlink{structweek__date}{week\+\_\+date}} \texorpdfstring{$\ast$}{*}}]{}{}\end{DoxyParamCaption})}
+
+Re-\/entrant version of iso-\/week\+\_\+date. \Hypertarget{group__avr__time_ga0c3fab7e6c27b0bcc7a5826fdc6d1ce2}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!isotime@{isotime}}
+\index{isotime@{isotime}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{isotime()}{isotime()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga0c3fab7e6c27b0bcc7a5826fdc6d1ce2} 
+char \texorpdfstring{$\ast$}{*} isotime (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}}]{tmptr}{}\end{DoxyParamCaption})}
+
+The isotime function constructs an ascii string in the form 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{2013-\/03-\/23\ 01:03:52}
+
+\end{DoxyCode}
+ \Hypertarget{group__avr__time_gae200cfc8cc7309d0ce5fef3ee490dc47}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!isotime\_r@{isotime\_r}}
+\index{isotime\_r@{isotime\_r}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{isotime\_r()}{isotime\_r()}}
+{\footnotesize\ttfamily \label{group__avr__time_gae200cfc8cc7309d0ce5fef3ee490dc47} 
+void isotime\+\_\+r (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}}]{}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{}{}\end{DoxyParamCaption})}
+
+Re entrant version of \doxylink{group__avr__time_ga0c3fab7e6c27b0bcc7a5826fdc6d1ce2}{isotime()} \Hypertarget{group__avr__time_ga9136313e476a6277cb6ca759542b83e3}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!lm\_sidereal@{lm\_sidereal}}
+\index{lm\_sidereal@{lm\_sidereal}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{lm\_sidereal()}{lm\_sidereal()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga9136313e476a6277cb6ca759542b83e3} 
+unsigned long lm\+\_\+sidereal (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{}\end{DoxyParamCaption})}
+
+Returns Local Mean Sidereal Time, as seconds into the sidereal day. The returned value will range from 0 through 86399 seconds. \Hypertarget{group__avr__time_ga47dad42d50a51f3ba4033320084c833b}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!localtime@{localtime}}
+\index{localtime@{localtime}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{localtime()}{localtime()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga47dad42d50a51f3ba4033320084c833b} 
+struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*} localtime (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{}\end{DoxyParamCaption})}
+
+The localtime function converts the time stamp pointed to by timer into broken-\/down time, expressed as Local time. \Hypertarget{group__avr__time_gacd9715002deaf28b432a8f2b54dd9aa5}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!localtime\_r@{localtime\_r}}
+\index{localtime\_r@{localtime\_r}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{localtime\_r()}{localtime\_r()}}
+{\footnotesize\ttfamily \label{group__avr__time_gacd9715002deaf28b432a8f2b54dd9aa5} 
+void localtime\+\_\+r (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{, }\item[{struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}}]{timeptr}{}\end{DoxyParamCaption})}
+
+Re entrant version of \doxylink{group__avr__time_ga47dad42d50a51f3ba4033320084c833b}{localtime()}. \Hypertarget{group__avr__time_gab687d0e66f0c74b9723ff9c718ea57da}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!mk\_gmtime@{mk\_gmtime}}
+\index{mk\_gmtime@{mk\_gmtime}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{mk\_gmtime()}{mk\_gmtime()}}
+{\footnotesize\ttfamily \label{group__avr__time_gab687d0e66f0c74b9723ff9c718ea57da} 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} mk\+\_\+gmtime (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}}]{timeptr}{}\end{DoxyParamCaption})}
+
+This function \textquotesingle{}compiles\textquotesingle{} the elements of a broken-\/down time structure, returning a binary time stamp. The elements of timeptr are interpreted as representing UTC.
+
+The original values of the tm\+\_\+wday and tm\+\_\+yday elements of the structure are ignored, and the original values of the other elements are not restricted to the ranges stated for struct tm.
+
+Unlike \doxylink{group__avr__time_gae114b9ba0fce4e2d6297e0e66768bb75}{mktime()}, this function DOES NOT modify the elements of timeptr. \Hypertarget{group__avr__time_gae114b9ba0fce4e2d6297e0e66768bb75}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!mktime@{mktime}}
+\index{mktime@{mktime}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{mktime()}{mktime()}}
+{\footnotesize\ttfamily \label{group__avr__time_gae114b9ba0fce4e2d6297e0e66768bb75} 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} mktime (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}}]{timeptr}{}\end{DoxyParamCaption})}
+
+This function \textquotesingle{}compiles\textquotesingle{} the elements of a broken-\/down time structure, returning a binary time stamp. The elements of timeptr are interpreted as representing Local Time.
+
+The original values of the tm\+\_\+wday and tm\+\_\+yday elements of the structure are ignored, and the original values of the other elements are not restricted to the ranges stated for struct tm.
+
+The element tm\+\_\+isdst is used for input and output. If set to 0 or a positive value on input, this requests calculation for Daylight Savings Time being off or on, respectively. If set to a negative value on input, it requests calculation to return whether Daylight Savings Time is in effect or not according to the other values.
+
+On successful completion, the values of all elements of timeptr are set to the appropriate range. \Hypertarget{group__avr__time_gaa743162fd5cbcbaf67371785e812436a}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!month\_length@{month\_length}}
+\index{month\_length@{month\_length}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{month\_length()}{month\_length()}}
+{\footnotesize\ttfamily \label{group__avr__time_gaa743162fd5cbcbaf67371785e812436a} 
+uint8\+\_\+t month\+\_\+length (\begin{DoxyParamCaption}\item[{int16\+\_\+t}]{year}{, }\item[{uint8\+\_\+t}]{month}{}\end{DoxyParamCaption})}
+
+Return the length of month, given the year and month, where month is in the range 1 to 12. \Hypertarget{group__avr__time_ga6a79f1da4cd50f398a05679cddc3fede}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!moon\_phase@{moon\_phase}}
+\index{moon\_phase@{moon\_phase}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{moon\_phase()}{moon\_phase()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga6a79f1da4cd50f398a05679cddc3fede} 
+int8\+\_\+t moon\+\_\+phase (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{}\end{DoxyParamCaption})}
+
+Returns an approximation to the phase of the moon. The sign of the returned value indicates a waning or waxing phase. The magnitude of the returned value indicates the percentage illumination. \Hypertarget{group__avr__time_ga3b0c7666163850cc95f0f231f388eb2c}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!set\_dst@{set\_dst}}
+\index{set\_dst@{set\_dst}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{set\_dst()}{set\_dst()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga3b0c7666163850cc95f0f231f388eb2c} 
+void set\+\_\+dst (\begin{DoxyParamCaption}\item[{int(\texorpdfstring{$\ast$}{*}}]{~}{)(const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}, int32\+\_\+t \texorpdfstring{$\ast$}{*})}\end{DoxyParamCaption})}
+
+Specify the Daylight Saving function.
+
+The Daylight Saving function should examine its parameters to determine whether Daylight Saving is in effect, and return a value appropriate for tm\+\_\+isdst.
+
+Working examples for the USA and the EU are available.. \begin{DoxyVerb}\code #include <util/eu_dst.h>\endcode
+for the European Union, and
+\code #include <util/usa_dst.h>\endcode
+for the United States
+\end{DoxyVerb}
+
+
+If a Daylight Saving function is not specified, the system will ignore Daylight Saving. \Hypertarget{group__avr__time_ga90f87ccc97456fe3dcd867ccf71538ee}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!set\_position@{set\_position}}
+\index{set\_position@{set\_position}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{set\_position()}{set\_position()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga90f87ccc97456fe3dcd867ccf71538ee} 
+void set\+\_\+position (\begin{DoxyParamCaption}\item[{int32\+\_\+t}]{latitude}{, }\item[{int32\+\_\+t}]{longitude}{}\end{DoxyParamCaption})}
+
+Set the geographic coordinates of the \textquotesingle{}observer\textquotesingle{}, for use with several of the following functions. Parameters are passed as seconds of North Latitude, and seconds of East Longitude.
+
+For New York City... 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__time_ga90f87ccc97456fe3dcd867ccf71538ee}{set\_position}}(\ 40.7142\ *\ \mbox{\hyperlink{group__avr__time_ga33af778316d8cac3769692c311825a52}{ONE\_DEGREE}},\ -\/74.0064\ *\ \mbox{\hyperlink{group__avr__time_ga33af778316d8cac3769692c311825a52}{ONE\_DEGREE}});\ }
+
+\end{DoxyCode}
+ \Hypertarget{group__avr__time_ga02663b926feab893c0e0ec1f29b3c315}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!set\_system\_time@{set\_system\_time}}
+\index{set\_system\_time@{set\_system\_time}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{set\_system\_time()}{set\_system\_time()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga02663b926feab893c0e0ec1f29b3c315} 
+void set\+\_\+system\+\_\+time (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}}}]{timestamp}{}\end{DoxyParamCaption})}
+
+Initialize the system time. Examples are...
+
+From a Clock / Calendar type RTC\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{struct\ }\mbox{\hyperlink{structtm}{tm}}\ rtc\_time;}
+\DoxyCodeLine{}
+\DoxyCodeLine{read\_rtc(\&rtc\_time);}
+\DoxyCodeLine{rtc\_time.tm\_isdst\ =\ 0;}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__time_ga02663b926feab893c0e0ec1f29b3c315}{set\_system\_time}}(\ \mbox{\hyperlink{group__avr__time_gae114b9ba0fce4e2d6297e0e66768bb75}{mktime}}(\&rtc\_time)\ );}
+
+\end{DoxyCode}
+
+
+From a Network Time Protocol time stamp\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__time_ga02663b926feab893c0e0ec1f29b3c315}{set\_system\_time}}(ntp\_timestamp\ -\/\ \mbox{\hyperlink{group__avr__time_gaa7c3e93bff90674e9e74de6bdec85613}{NTP\_OFFSET}});}
+
+\end{DoxyCode}
+
+
+From a UNIX time stamp\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__time_ga02663b926feab893c0e0ec1f29b3c315}{set\_system\_time}}(unix\_timestamp\ -\/\ \mbox{\hyperlink{group__avr__time_ga0643a5b723dde6420363401dffc2e67e}{UNIX\_OFFSET}});}
+
+\end{DoxyCode}
+ \Hypertarget{group__avr__time_gab4c127c1405b775b6d25a610d3fc26c3}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!set\_zone@{set\_zone}}
+\index{set\_zone@{set\_zone}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{set\_zone()}{set\_zone()}}
+{\footnotesize\ttfamily \label{group__avr__time_gab4c127c1405b775b6d25a610d3fc26c3} 
+void set\+\_\+zone (\begin{DoxyParamCaption}\item[{int32\+\_\+t}]{}{}\end{DoxyParamCaption})}
+
+Set the \textquotesingle{}time zone\textquotesingle{}. The parameter is given in seconds East of the Prime Meridian. Example for New York City\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__time_gab4c127c1405b775b6d25a610d3fc26c3}{set\_zone}}(-\/5\ *\ \mbox{\hyperlink{group__avr__time_gae8dbeb3eda9f88f8f222adea789ec63d}{ONE\_HOUR}});}
+
+\end{DoxyCode}
+
+
+If the time zone is not set, the time system will operate in UTC only. \Hypertarget{group__avr__time_ga34ba5295b14e45cef7f99c386fff0230}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!solar\_declination@{solar\_declination}}
+\index{solar\_declination@{solar\_declination}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{solar\_declination()}{solar\_declination()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga34ba5295b14e45cef7f99c386fff0230} 
+double solar\+\_\+declination (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{}\end{DoxyParamCaption})}
+
+Returns the declination of the sun in radians.
+
+This implementation is only available when {\ttfamily double} is a 32-\/bit type. \Hypertarget{group__avr__time_gac06a56b82eae184840075d93edbabe9a}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!solar\_declinationf@{solar\_declinationf}}
+\index{solar\_declinationf@{solar\_declinationf}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{solar\_declinationf()}{solar\_declinationf()}}
+{\footnotesize\ttfamily \label{group__avr__time_gac06a56b82eae184840075d93edbabe9a} 
+float solar\+\_\+declinationf (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{}\end{DoxyParamCaption})}
+
+Returns the declination of the sun in radians. \Hypertarget{group__avr__time_ga739a8922e6006749d3f197eb60cde15e}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!solar\_declinationl@{solar\_declinationl}}
+\index{solar\_declinationl@{solar\_declinationl}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{solar\_declinationl()}{solar\_declinationl()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga739a8922e6006749d3f197eb60cde15e} 
+long double solar\+\_\+declinationl (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{}\end{DoxyParamCaption})}
+
+Returns the declination of the sun in radians.
+
+This implementation is only available when {\ttfamily long double} is a 32-\/bit type. \Hypertarget{group__avr__time_ga35cf3a10ed003c844c54b7185fdb5b8a}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!solar\_noon@{solar\_noon}}
+\index{solar\_noon@{solar\_noon}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{solar\_noon()}{solar\_noon()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga35cf3a10ed003c844c54b7185fdb5b8a} 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} solar\+\_\+noon (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{}\end{DoxyParamCaption})}
+
+Computes the time of solar noon, at the location of the observer. \Hypertarget{group__avr__time_gaa0344a18cbf5cfc45ffdf43890eac51c}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!strftime@{strftime}}
+\index{strftime@{strftime}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{strftime()}{strftime()}}
+{\footnotesize\ttfamily \label{group__avr__time_gaa0344a18cbf5cfc45ffdf43890eac51c} 
+size\+\_\+t strftime (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{size\+\_\+t}]{maxsize}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{format}{, }\item[{const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}}]{timeptr}{}\end{DoxyParamCaption})}
+
+A complete description of \doxylink{group__avr__time_gaa0344a18cbf5cfc45ffdf43890eac51c}{strftime()} is beyond the pale of this document. Refer to ISO/\+IEC document 9899 for details.
+
+All conversions are made using the \textquotesingle{}C Locale\textquotesingle{}, ignoring the E or O modifiers. Due to the lack of a time zone \textquotesingle{}name\textquotesingle{}, the \textquotesingle{}Z\textquotesingle{} conversion is also ignored. \Hypertarget{group__avr__time_ga21a491a92bce972d041e2194b4577943}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!sun\_rise@{sun\_rise}}
+\index{sun\_rise@{sun\_rise}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{sun\_rise()}{sun\_rise()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga21a491a92bce972d041e2194b4577943} 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} sun\+\_\+rise (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{}\end{DoxyParamCaption})}
+
+Return the time of sunrise, at the location of the observer. See the note about \doxylink{group__avr__time_ga71762e360eaab527a334d9114f68aa21}{daylight\+\_\+seconds()}. \Hypertarget{group__avr__time_ga0865e7b9f075981fafaabd0964de2d7f}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!sun\_set@{sun\_set}}
+\index{sun\_set@{sun\_set}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{sun\_set()}{sun\_set()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga0865e7b9f075981fafaabd0964de2d7f} 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} sun\+\_\+set (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{}\end{DoxyParamCaption})}
+
+Return the time of sunset, at the location of the observer. See the note about \doxylink{group__avr__time_ga71762e360eaab527a334d9114f68aa21}{daylight\+\_\+seconds()}. \Hypertarget{group__avr__time_ga15aea81a8985a4c3cc9c8b00a06f5d31}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!system\_tick@{system\_tick}}
+\index{system\_tick@{system\_tick}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{system\_tick()}{system\_tick()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga15aea81a8985a4c3cc9c8b00a06f5d31} 
+void system\+\_\+tick (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Maintain the system time by calling this function at a rate of 1 Hertz.
+
+It is anticipated that this function will typically be called from within an Interrupt Service Routine, (though that is not required). It therefore includes code which makes it simple to use from within a \textquotesingle{}Naked\textquotesingle{} ISR, avoiding the cost of saving and restoring all the cpu registers.
+
+Such an ISR may resemble the following example... 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ISR(RTC\_OVF\_vect,\ ISR\_NAKED)}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{group__avr__time_ga15aea81a8985a4c3cc9c8b00a06f5d31}{system\_tick}}();}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{interrupt_8h_a3b991e8168db8fc866e31f9a6d10533b}{reti}}();}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+ \Hypertarget{group__avr__time_ga26c7d1dbf93fa8c23c5effbacec91f8c}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!time@{time}}
+\index{time@{time}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{time()}{time()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga26c7d1dbf93fa8c23c5effbacec91f8c} 
+\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} time (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{}\end{DoxyParamCaption})}
+
+The time function returns the systems current time stamp. If timer is not a null pointer, the return value is also assigned to the object it points to. \Hypertarget{group__avr__time_ga53e37af6d547a0afa624fc2230c8db7a}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!week\_of\_month@{week\_of\_month}}
+\index{week\_of\_month@{week\_of\_month}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{week\_of\_month()}{week\_of\_month()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga53e37af6d547a0afa624fc2230c8db7a} 
+uint8\+\_\+t week\+\_\+of\+\_\+month (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}}]{timeptr}{, }\item[{uint8\+\_\+t}]{start}{}\end{DoxyParamCaption})}
+
+Return the calendar week of month, where the first week is considered to begin on the day of week specified by \textquotesingle{}start\textquotesingle{}. The returned value may range from zero to 5. \Hypertarget{group__avr__time_ga6e351ab03dbd6cb078dd48d1f40b9133}\index{$<$time.h$>$: Time@{$<$time.h$>$: Time}!week\_of\_year@{week\_of\_year}}
+\index{week\_of\_year@{week\_of\_year}!$<$time.h$>$: Time@{$<$time.h$>$: Time}}
+\doxysubsubsection{\texorpdfstring{week\_of\_year()}{week\_of\_year()}}
+{\footnotesize\ttfamily \label{group__avr__time_ga6e351ab03dbd6cb078dd48d1f40b9133} 
+uint8\+\_\+t week\+\_\+of\+\_\+year (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{structtm}{tm}} \texorpdfstring{$\ast$}{*}}]{timeptr}{, }\item[{uint8\+\_\+t}]{start}{}\end{DoxyParamCaption})}
+
+Return the calendar week of year, where week 1 is considered to begin on the day of week specified by \textquotesingle{}start\textquotesingle{}. The returned value may range from zero to 52. 

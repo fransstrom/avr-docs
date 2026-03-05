@@ -1,0 +1,203 @@
+\doxysection{crc16.\+h}
+\hypertarget{util_2crc16_8h_source}{}\label{util_2crc16_8h_source}\index{/usr/avr/include/util/crc16.h@{/usr/avr/include/util/crc16.h}}
+\mbox{\hyperlink{util_2crc16_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2002,\ 2003,\ 2004\ \ Marek\ Michalkiewicz}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2005,\ 2007\ Joerg\ Wunsch}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2013\ Dave\ Hylands}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2013\ Frederic\ Nadeau}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00009\ \textcolor{comment}{}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00012\ \textcolor{comment}{}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00021\ \textcolor{comment}{}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#ifndef\ \_UTIL\_CRC16\_H\_}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ \_UTIL\_CRC16\_H\_}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{stdint_8h}{stdint.h}}>}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#ifndef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#ifndef\ \_\_ATTR\_ALWAYS\_INLINE\_\_}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \_\_inline\_\_\ \_\_attribute\_\_((\_\_always\_inline\_\_))}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ !\ DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ uint16\_t}
+\DoxyCodeLine{00116\ \_crc16\_update(uint16\_t\ \_\_crc,\ uint8\_t\ \_\_data)}
+\DoxyCodeLine{00117\ \{}
+\DoxyCodeLine{00118\ \ \ \ \ uint8\_t\ \_\_tmp;}
+\DoxyCodeLine{00119\ \ \ \ \ uint16\_t\ \_\_ret;}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \%A0,\%2"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mov\ \%1,\%A0"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}swap\ \%1"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \%1,\%A0"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mov\ \_\_tmp\_reg\_\_,\%1"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lsr\ \%1"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lsr\ \%1"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \%1,\_\_tmp\_reg\_\_"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mov\ \_\_tmp\_reg\_\_,\%1"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lsr\ \%1"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \%1,\_\_tmp\_reg\_\_"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}andi\ \%1,0x07"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mov\ \_\_tmp\_reg\_\_,\%A0"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mov\ \%A0,\%B0"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lsr\ \%1"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ror\ \_\_tmp\_reg\_\_"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ror\ \%1"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mov\ \%B0,\_\_tmp\_reg\_\_"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \%A0,\%1"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lsr\ \_\_tmp\_reg\_\_"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ror\ \%1"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \%B0,\_\_tmp\_reg\_\_"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \%A0,\%1"{}}}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}=r"{}}\ (\_\_ret),\ \textcolor{stringliteral}{"{}=d"{}}\ (\_\_tmp)}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r"{}}\ (\_\_data),\ \textcolor{stringliteral}{"{}0"{}}\ (\_\_crc)}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}}}
+\DoxyCodeLine{00148\ \ \ \ \ );}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keywordflow}{return}\ \_\_ret;}
+\DoxyCodeLine{00150\ \}}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ uint16\_t}
+\DoxyCodeLine{00180\ \_crc\_xmodem\_update\ (uint16\_t\ \_\_crc,\ uint8\_t\ \_\_data)}
+\DoxyCodeLine{00181\ \{}
+\DoxyCodeLine{00182\ \ \ \ \ uint16\_t\ \_\_ret;\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ \%B0:\%A0\ (alias\ for\ \_\_crc)\ */}}
+\DoxyCodeLine{00183\ \ \ \ \ uint8\_t\ \_\_tmp1;\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ \%1\ */}}
+\DoxyCodeLine{00184\ \ \ \ \ uint8\_t\ \_\_tmp2;\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ \%2\ */}}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ \%3\ \ \_\_data\ */}}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00187\ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \ \ \ \%B0,\%3"{}}\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mov\ \ \ \ \%1,\%A0"{}}\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mov\ \ \ \ \%2,\%B0"{}}\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mov\ \ \ \ \%A0,\%B0"{}}\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}swap\ \ \ \%B0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \ \ \ \%A0,\%B0"{}}\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}andi\ \ \ \%A0,0xf0"{}}\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}andi\ \ \ \%B0,0x0f"{}}\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \ \ \ \%1,\%A0"{}}\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \ \ \ \%2,\%B0"{}}\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lsl\ \ \ \ \%A0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}rol\ \ \ \ \%B0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \ \ \ \%B0,\%1"{}}\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \ \ \ \%A0,\%2"{}}}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}=d"{}}\ (\_\_ret),\ \textcolor{stringliteral}{"{}=r"{}}\ (\_\_tmp1),\ \textcolor{stringliteral}{"{}=r"{}}\ (\_\_tmp2)}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r"{}}\ (\_\_data),\ \textcolor{stringliteral}{"{}0"{}}\ (\_\_crc)}
+\DoxyCodeLine{00209\ \ \ \ \ );}
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{keywordflow}{return}\ \_\_ret;}
+\DoxyCodeLine{00211\ \}}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00241\ }
+\DoxyCodeLine{00242\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ uint16\_t}
+\DoxyCodeLine{00243\ \_crc\_ccitt\_update\ (uint16\_t\ \_\_crc,\ uint8\_t\ \_\_data)}
+\DoxyCodeLine{00244\ \{}
+\DoxyCodeLine{00245\ \ \ \ \ uint16\_t\ \_\_ret;}
+\DoxyCodeLine{00246\ }
+\DoxyCodeLine{00247\ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \ \ \ \%A0,\%1"{}}\ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mov\ \ \ \ \_\_tmp\_reg\_\_,\%A0"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}swap\ \ \ \%A0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}andi\ \ \ \%A0,0xf0"{}}\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \ \ \ \%A0,\_\_tmp\_reg\_\_"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mov\ \ \ \ \_\_tmp\_reg\_\_,\%B0"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00256\ }
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mov\ \ \ \ \%B0,\%A0"{}}\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00258\ }
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}swap\ \ \ \%A0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}andi\ \ \ \%A0,0x0f"{}}\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \ \ \ \_\_tmp\_reg\_\_,\%A0"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lsr\ \ \ \ \%A0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \ \ \ \%B0,\%A0"{}}\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00265\ }
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \ \ \ \%A0,\%B0"{}}\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lsl\ \ \ \ \%A0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lsl\ \ \ \ \%A0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lsl\ \ \ \ \%A0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \ \ \ \%A0,\_\_tmp\_reg\_\_"{}}}
+\DoxyCodeLine{00271\ }
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}=d"{}}\ (\_\_ret)}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r"{}}\ (\_\_data),\ \textcolor{stringliteral}{"{}0"{}}\ (\_\_crc)}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}}}
+\DoxyCodeLine{00275\ \ \ \ \ );}
+\DoxyCodeLine{00276\ \ \ \ \ \textcolor{keywordflow}{return}\ \_\_ret;}
+\DoxyCodeLine{00277\ \}}
+\DoxyCodeLine{00278\ }
+\DoxyCodeLine{00306\ }
+\DoxyCodeLine{00307\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ uint8\_t}
+\DoxyCodeLine{00308\ \_crc\_ibutton\_update\ (uint8\_t\ \_\_crc,\ uint8\_t\ \_\_data)}
+\DoxyCodeLine{00309\ \{}
+\DoxyCodeLine{00310\ \ \ \ \ uint8\_t\ \_\_i,\ \_\_pattern;}
+\DoxyCodeLine{00311\ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (}
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \ \ \ \%0,\ \%4"{}}\ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ldi\ \ \ \ \%1,\ 8"{}}\ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ldi\ \ \ \ \%2,\ 0x8C"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n"{}}}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}1:\ lsr\ \%0"{}}\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}brcc\ \ \ 2f"{}}\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \ \ \ \%0,\ \%2"{}}\ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n"{}}}
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}2:\ dec\ \%1"{}}\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00319\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}brne\ \ \ 1b"{}}}
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}=r"{}}\ (\_\_crc),\ \textcolor{stringliteral}{"{}=d"{}}\ (\_\_i),\ \textcolor{stringliteral}{"{}=d"{}}\ (\_\_pattern)}
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}0"{}}\ (\_\_crc),\ \textcolor{stringliteral}{"{}r"{}}\ (\_\_data));}
+\DoxyCodeLine{00322\ \ \ \ \ \textcolor{keywordflow}{return}\ \_\_crc;}
+\DoxyCodeLine{00323\ \}}
+\DoxyCodeLine{00324\ }
+\DoxyCodeLine{00369\ }
+\DoxyCodeLine{00370\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ uint8\_t}
+\DoxyCodeLine{00371\ \_crc8\_ccitt\_update(uint8\_t\ \_\_crc,\ uint8\_t\ \_\_data)}
+\DoxyCodeLine{00372\ \{}
+\DoxyCodeLine{00373\ \ \ \ \ uint8\_t\ \_\_i,\ \_\_pattern;}
+\DoxyCodeLine{00374\ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (}
+\DoxyCodeLine{00375\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \ \ \ \%0,\ \%4"{}}\ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00376\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ldi\ \ \ \ \%1,\ 8"{}}\ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00377\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ldi\ \ \ \ \%2,\ 0x07"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}}}
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}1:\ lsl\ \ \ \ \%0"{}}\ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00379\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}brcc\ \ \ 2f"{}}\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00380\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eor\ \ \ \ \%0,\ \%2"{}}\ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n"{}}}
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}2:\ dec\ \ \ \ \%1"{}}\ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{00382\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}brne\ \ \ 1b"{}}}
+\DoxyCodeLine{00383\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}=r"{}}\ (\_\_crc),\ \textcolor{stringliteral}{"{}=d"{}}\ (\_\_i),\ \textcolor{stringliteral}{"{}=d"{}}\ (\_\_pattern)}
+\DoxyCodeLine{00384\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}0"{}}\ (\_\_crc),\ \textcolor{stringliteral}{"{}r"{}}\ (\_\_data));}
+\DoxyCodeLine{00385\ \ \ \ \ \textcolor{keywordflow}{return}\ \_\_crc;}
+\DoxyCodeLine{00386\ \}}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00388\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_UTIL\_CRC16\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

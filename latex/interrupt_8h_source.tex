@@ -1,0 +1,185 @@
+\doxysection{interrupt.\+h}
+\hypertarget{interrupt_8h_source}{}\label{interrupt_8h_source}\index{/usr/avr/include/avr/interrupt.h@{/usr/avr/include/avr/interrupt.h}}
+\mbox{\hyperlink{interrupt_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2002,2005,2007\ Marek\ Michalkiewicz}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2007,\ Dean\ Camera}}
+\DoxyCodeLine{00003\ \textcolor{comment}{}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00008\ \textcolor{comment}{}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00016\ \textcolor{comment}{}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00020\ \textcolor{comment}{}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#ifndef\ \_AVR\_INTERRUPT\_H\_}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ \_AVR\_INTERRUPT\_H\_}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{io_8h}{avr/io.h}}>}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#if\ !defined(\_\_DOXYGEN\_\_)\ \&\&\ !defined(\_\_STRINGIFY)}}
+\DoxyCodeLine{00041\ \textcolor{comment}{/*\ Auxiliary\ macro\ for\ ISR\_ALIAS().\ */}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#define\ \_\_STRINGIFY(x)\ \#x}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ !defined(\_\_DOXYGEN\_\_)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#\ define\ sei()\ \ \_\_asm\_\_\ \_\_volatile\_\_\ ("{}sei"{}\ :::\ "{}memory"{})}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#\ define\ cli()\ \ \_\_asm\_\_\ \_\_volatile\_\_\ ("{}cli"{}\ :::\ "{}memory"{})}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#\ \ define\ ISR(vector,\ [attributes])}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#else\ \ }\textcolor{comment}{/*\ real\ code\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#if\ (\_\_GNUC\_\_\ ==\ 4\ \&\&\ \_\_GNUC\_MINOR\_\_\ >=\ 1)\ ||\ (\_\_GNUC\_\_\ >\ 4)}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#\ \ define\ \_\_INTR\_ATTRS\ \_\_used\_\_,\ \_\_externally\_visible\_\_}}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ GCC\ <\ 4.1\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#\ \ define\ \_\_INTR\_ATTRS\ \_\_used\_\_}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#\ \ define\ ISR(vector,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\ \ \ \ extern\ "{}C"{}\ void\ vector\ (void)\ \_\_attribute\_\_\ ((\_\_signal\_\_,\_\_INTR\_ATTRS))\ \_\_VA\_ARGS\_\_;\ \(\backslash\)}}
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\ \ \ \ void\ vector\ (void)}}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#\ \ define\ ISR(vector,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\ \ \ \ void\ vector\ (void)\ \_\_attribute\_\_\ ((\_\_signal\_\_,\_\_INTR\_ATTRS))\ \_\_VA\_ARGS\_\_;\ \(\backslash\)}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\ \ \ \ void\ vector\ (void)}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#\ \ define\ SIGNAL(vector)}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#else\ \ }\textcolor{comment}{/*\ real\ code\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#\ \ define\ SIGNAL(vector)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\ \ \ \ extern\ "{}C"{}\ void\ vector(void)\ \_\_attribute\_\_\ ((\_\_signal\_\_,\ \_\_INTR\_ATTRS));\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\ \ \ \ void\ vector\ (void)}}
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#\ \ define\ SIGNAL(vector)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\ \ \ \ void\ vector\ (void)\ \_\_attribute\_\_\ ((\_\_signal\_\_,\ \_\_INTR\_ATTRS));\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\ \ \ \ void\ vector\ (void)}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#\ \ define\ EMPTY\_INTERRUPT(vector)}}
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#else\ \ }\textcolor{comment}{/*\ real\ code\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#\ \ define\ EMPTY\_INTERRUPT(vector)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\ \ \ \ extern\ "{}C"{}\ void\ vector(void)\ \_\_attribute\_\_\ ((\_\_signal\_\_,\_\_naked\_\_,\_\_INTR\_ATTRS));\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\ \ \ \ void\ vector\ (void)\ \{\ \ \_\_asm\_\_\ \_\_volatile\_\_\ ("{}reti"{}\ :::\ "{}memory"{});\ \}}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#\ \ define\ EMPTY\_INTERRUPT(vector)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\ \ \ \ void\ vector\ (void)\ \_\_attribute\_\_\ ((\_\_signal\_\_,\_\_naked\_\_,\_\_INTR\_ATTRS));\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\ \ \ \ void\ vector\ (void)\ \{\ \_\_asm\_\_\ \_\_volatile\_\_\ ("{}reti"{}\ :::\ "{}memory"{});\ \}}}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#\ \ define\ ISR\_ALIAS(vector,\ target\_vector)}}
+\DoxyCodeLine{00215\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ real\ code\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00217\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#\ \ \ \ define\ ISR\_ALIAS(vector,\ tgt)\ extern\ "{}C"{}\ void\ vector\ (void)\ \(\backslash\)}}
+\DoxyCodeLine{00219\ \textcolor{preprocessor}{\ \ \ \ \_\_attribute\_\_((\_\_signal\_\_,\ \_\_naked\_\_,\ \_\_INTR\_ATTRS));\ \(\backslash\)}}
+\DoxyCodeLine{00220\ \textcolor{preprocessor}{\ \ \ \ void\ vector\ (void)\ \{\ \_\_asm\_\_\ \_\_volatile\_\_\ ("{}\%\string~jmp\ "{}\ \_\_STRINGIFY(tgt)\ ::);\ \}}}
+\DoxyCodeLine{00221\ \textcolor{preprocessor}{\#else\ \ \ \ \ }\textcolor{comment}{/*\ !\_\_cplusplus\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00222\ \textcolor{preprocessor}{\#\ \ define\ ISR\_ALIAS(vector,\ tgt)\ void\ vector\ (void)\ \(\backslash\)}}
+\DoxyCodeLine{00223\ \textcolor{preprocessor}{\ \ \ \ \_\_attribute\_\_((\_\_signal\_\_,\ \_\_naked\_\_,\ \_\_INTR\_ATTRS));\ \(\backslash\)}}
+\DoxyCodeLine{00224\ \textcolor{preprocessor}{\ \ \ \ void\ vector\ (void)\ \{\ \_\_asm\_\_\ \_\_volatile\_\_\ ("{}\%\string~jmp\ "{}\ \_\_STRINGIFY(tgt)\ ::);\ \}}}
+\DoxyCodeLine{00225\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ \_\_cplusplus\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00226\ }
+\DoxyCodeLine{00227\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00228\ }
+\DoxyCodeLine{00242\ \textcolor{preprocessor}{\#\ \ define\ reti()\ \ \_\_asm\_\_\ \_\_volatile\_\_\ ("{}reti"{}\ :::\ "{}memory"{})}}
+\DoxyCodeLine{00243\ }
+\DoxyCodeLine{00244\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00255\ \textcolor{preprocessor}{\#\ \ define\ BADISR\_vect}}
+\DoxyCodeLine{00256\ \textcolor{preprocessor}{\#else\ \ }\textcolor{comment}{/*\ !DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00257\ \textcolor{preprocessor}{\#\ \ define\ BADISR\_vect\ \_\_vector\_default}}
+\DoxyCodeLine{00258\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00261\ }
+\DoxyCodeLine{00262\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00272\ \textcolor{preprocessor}{\#\ \ define\ ISR\_BLOCK}}
+\DoxyCodeLine{00273\ }
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{\#\ \ define\ ISR\_NOBLOCK}}
+\DoxyCodeLine{00290\ }
+\DoxyCodeLine{00304\ \textcolor{preprocessor}{\#\ \ define\ ISR\_NAKED}}
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00314\ \textcolor{preprocessor}{\#\ \ define\ ISR\_FLATTEN}}
+\DoxyCodeLine{00315\ }
+\DoxyCodeLine{00324\ \textcolor{preprocessor}{\#\ \ define\ ISR\_NOICF}}
+\DoxyCodeLine{00325\ }
+\DoxyCodeLine{00338\ \textcolor{preprocessor}{\#\ \ define\ ISR\_NOGCCISR}}
+\DoxyCodeLine{00339\ }
+\DoxyCodeLine{00357\ \textcolor{preprocessor}{\#\ \ define\ ISR\_ALIASOF(target\_vector)}}
+\DoxyCodeLine{00358\ \textcolor{preprocessor}{\#else\ \ }\textcolor{comment}{/*\ !DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00359\ \textcolor{preprocessor}{\#\ \ define\ ISR\_BLOCK\ }\textcolor{comment}{/*\ empty\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00360\ \textcolor{comment}{/*\ FIXME:\ This\ won't\ work\ with\ older\ versions\ of\ avr-\/gcc\ as\ ISR\_NOBLOCK}}
+\DoxyCodeLine{00361\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ will\ use\ \`{}signal'\ and\ \`{}interrupt'\ at\ the\ same\ time.\ \ */}}
+\DoxyCodeLine{00362\ \textcolor{preprocessor}{\#\ \ define\ ISR\_NOBLOCK\ \ \ \ \_\_attribute\_\_((\_\_interrupt\_\_))}}
+\DoxyCodeLine{00363\ \textcolor{preprocessor}{\#\ \ define\ ISR\_NAKED\ \ \ \ \ \ \_\_attribute\_\_((\_\_naked\_\_))}}
+\DoxyCodeLine{00364\ }
+\DoxyCodeLine{00365\ \textcolor{preprocessor}{\#if\ (\_\_GNUC\_\_\ ==\ 4\ \&\&\ \_\_GNUC\_MINOR\_\_\ >=\ 6)\ ||\ (\_\_GNUC\_\_\ >=\ 5)}}
+\DoxyCodeLine{00366\ \textcolor{preprocessor}{\#\ \ define\ ISR\_FLATTEN\ \ \ \ \_\_attribute\_\_((\_\_flatten\_\_))}}
+\DoxyCodeLine{00367\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00368\ \textcolor{preprocessor}{\#\ \ define\ ISR\_FLATTEN\ \ \ \ }\textcolor{comment}{/*\ empty\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00369\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ has\ flatten\ (GCC\ 4.6+)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00370\ }
+\DoxyCodeLine{00371\ \textcolor{preprocessor}{\#if\ defined\ (\_\_has\_attribute)}}
+\DoxyCodeLine{00372\ \textcolor{preprocessor}{\#if\ \_\_has\_attribute\ (\_\_no\_icf\_\_)}}
+\DoxyCodeLine{00373\ \textcolor{preprocessor}{\#\ \ define\ ISR\_NOICF\ \ \ \ \ \ \_\_attribute\_\_((\_\_no\_icf\_\_))}}
+\DoxyCodeLine{00374\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00375\ \textcolor{preprocessor}{\#\ \ define\ ISR\_NOICF\ \ \ \ \ \ }\textcolor{comment}{/*\ empty\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00376\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ has\ no\_icf\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00377\ }
+\DoxyCodeLine{00378\ \textcolor{preprocessor}{\#if\ \_\_has\_attribute\ (\_\_no\_gccisr\_\_)}}
+\DoxyCodeLine{00379\ \textcolor{preprocessor}{\#\ \ define\ ISR\_NOGCCISR\ \ \ \ \ \ \_\_attribute\_\_((\_\_no\_gccisr\_\_))}}
+\DoxyCodeLine{00380\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00381\ \textcolor{preprocessor}{\#\ \ define\ ISR\_NOGCCISR\ \ \ \ \ \ }\textcolor{comment}{/*\ empty\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00382\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ has\ no\_gccisr\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00383\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ has\ \_\_has\_attribute\ (GCC\ 5+)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00384\ }
+\DoxyCodeLine{00385\ \textcolor{preprocessor}{\#\ \ define\ ISR\_ALIASOF(v)\ \_\_attribute\_\_((\_\_alias\_\_(\_\_STRINGIFY(v))))}}
+\DoxyCodeLine{00386\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00389\ }
+\DoxyCodeLine{00390\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

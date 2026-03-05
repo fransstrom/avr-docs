@@ -1,0 +1,127 @@
+\doxysection{setbaud.\+h}
+\hypertarget{setbaud_8h_source}{}\label{setbaud_8h_source}\index{/usr/avr/include/util/setbaud.h@{/usr/avr/include/util/setbaud.h}}
+\mbox{\hyperlink{setbaud_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2007\ \ Cliff\ Lawson}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2007\ \ Carlos\ Lamas}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00019\ \textcolor{comment}{}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#ifndef\ F\_CPU}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#\ \ error\ "{}setbaud.h\ requires\ F\_CPU\ to\ be\ defined"{}}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#ifndef\ BAUD}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#\ \ error\ "{}setbaud.h\ requires\ BAUD\ to\ be\ defined"{}}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#if\ !(F\_CPU)}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#\ \ error\ "{}F\_CPU\ must\ be\ a\ constant\ value"{}}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#if\ !(BAUD)}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#\ \ error\ "{}BAUD\ must\ be\ a\ constant\ value"{}}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#define\ BAUD\_TOL\ 2}}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#define\ UBRR\_VALUE}}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#define\ UBRRL\_VALUE}}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#define\ UBRRH\_VALUE}}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#define\ USE\_2X\ 0}}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ !\_\_DOXYGEN\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\#undef\ USE\_2X}}
+\DoxyCodeLine{00188\ }
+\DoxyCodeLine{00189\ \textcolor{comment}{/*\ Baud\ rate\ tolerance\ is\ 2\ \%\ unless\ previously\ defined\ */}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#ifndef\ BAUD\_TOL}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\#\ \ define\ BAUD\_TOL\ 2}}
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00194\ \textcolor{preprocessor}{\#ifdef\ \_\_ASSEMBLER\_\_}}
+\DoxyCodeLine{00195\ \textcolor{preprocessor}{\#define\ UBRR\_VALUE\ (((F\_CPU)\ +\ 8\ *\ (BAUD))\ /\ (16\ *\ (BAUD))\ -\/1)}}
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\#define\ UBRR\_VALUE\ (((F\_CPU)\ +\ 8UL\ *\ (BAUD))\ /\ (16UL\ *\ (BAUD))\ -\/1UL)}}
+\DoxyCodeLine{00198\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00199\ }
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\#if\ 100\ *\ (F\_CPU)\ >\ \(\backslash\)}}
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\ \ (16\ *\ ((UBRR\_VALUE)\ +\ 1))\ *\ (100\ *\ (BAUD)\ +\ (BAUD)\ *\ (BAUD\_TOL))}}
+\DoxyCodeLine{00202\ \textcolor{preprocessor}{\#\ \ define\ USE\_2X\ 1}}
+\DoxyCodeLine{00203\ \textcolor{preprocessor}{\#elif\ 100\ *\ (F\_CPU)\ <\ \(\backslash\)}}
+\DoxyCodeLine{00204\ \textcolor{preprocessor}{\ \ (16\ *\ ((UBRR\_VALUE)\ +\ 1))\ *\ (100\ *\ (BAUD)\ -\/\ (BAUD)\ *\ (BAUD\_TOL))}}
+\DoxyCodeLine{00205\ \textcolor{preprocessor}{\#\ \ define\ USE\_2X\ 1}}
+\DoxyCodeLine{00206\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00207\ \textcolor{preprocessor}{\#\ \ define\ USE\_2X\ 0}}
+\DoxyCodeLine{00208\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00210\ \textcolor{preprocessor}{\#if\ USE\_2X}}
+\DoxyCodeLine{00211\ \textcolor{comment}{/*\ U2X\ required,\ recalculate\ */}}
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\#undef\ UBRR\_VALUE}}
+\DoxyCodeLine{00213\ }
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#ifdef\ \_\_ASSEMBLER\_\_}}
+\DoxyCodeLine{00215\ \textcolor{preprocessor}{\#define\ UBRR\_VALUE\ (((F\_CPU)\ +\ 4\ *\ (BAUD))\ /\ (8\ *\ (BAUD))\ -\/1)}}
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00217\ \textcolor{preprocessor}{\#define\ UBRR\_VALUE\ (((F\_CPU)\ +\ 4UL\ *\ (BAUD))\ /\ (8UL\ *\ (BAUD))\ -\/1UL)}}
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00219\ }
+\DoxyCodeLine{00220\ \textcolor{preprocessor}{\#if\ 100\ *\ (F\_CPU)\ >\ \(\backslash\)}}
+\DoxyCodeLine{00221\ \textcolor{preprocessor}{\ \ (8\ *\ ((UBRR\_VALUE)\ +\ 1))\ *\ (100\ *\ (BAUD)\ +\ (BAUD)\ *\ (BAUD\_TOL))}}
+\DoxyCodeLine{00222\ \textcolor{preprocessor}{\#\ \ warning\ "{}Baud\ rate\ achieved\ is\ higher\ than\ allowed"{}}}
+\DoxyCodeLine{00223\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00225\ \textcolor{preprocessor}{\#if\ 100\ *\ (F\_CPU)\ <\ \(\backslash\)}}
+\DoxyCodeLine{00226\ \textcolor{preprocessor}{\ \ (8\ *\ ((UBRR\_VALUE)\ +\ 1))\ *\ (100\ *\ (BAUD)\ -\/\ (BAUD)\ *\ (BAUD\_TOL))}}
+\DoxyCodeLine{00227\ \textcolor{preprocessor}{\#\ \ warning\ "{}Baud\ rate\ achieved\ is\ lower\ than\ allowed"{}}}
+\DoxyCodeLine{00228\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00230\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ USE\_U2X\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ \textcolor{preprocessor}{\#ifdef\ UBRR\_VALUE}}
+\DoxyCodeLine{00233\ \ \ \ \textcolor{comment}{/*\ Check\ for\ overflow\ */}}
+\DoxyCodeLine{00234\ \textcolor{preprocessor}{\#\ \ if\ UBRR\_VALUE\ >=\ (1\ <<\ 12)}}
+\DoxyCodeLine{00235\ \textcolor{preprocessor}{\#\ \ \ \ warning\ "{}UBRR\ value\ overflow"{}}}
+\DoxyCodeLine{00236\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00237\ }
+\DoxyCodeLine{00238\ \textcolor{preprocessor}{\#\ \ define\ UBRRL\_VALUE\ (UBRR\_VALUE\ \&\ 0xff)}}
+\DoxyCodeLine{00239\ \textcolor{preprocessor}{\#\ \ define\ UBRRH\_VALUE\ (UBRR\_VALUE\ >>\ 8)}}
+\DoxyCodeLine{00240\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00241\ }
+\DoxyCodeLine{00242\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_\_DOXYGEN\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00243\ \textcolor{comment}{/*\ end\ of\ util/setbaud.h\ */}}
+
+\end{DoxyCode}

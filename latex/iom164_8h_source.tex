@@ -1,0 +1,109 @@
+\doxysection{iom164.\+h}
+\hypertarget{iom164_8h_source}{}\label{iom164_8h_source}\index{/usr/avr/include/avr/iom164.h@{/usr/avr/include/avr/iom164.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2005,\ 2006\ Anatoly\ Sokolov}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00018\ \textcolor{comment}{}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{comment}{/*\ avr/iom164.h\ -\/\ definitions\ for\ ATmega164\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#ifndef\ \_AVR\_IOM164\_H\_}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ \_AVR\_IOM164\_H\_\ 1}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#include\ <avr/iomxx4.h>}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{comment}{/*\ Constants\ */}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ SPM\_PAGESIZE\ \ \ \ 128}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#define\ RAMSTART\ \ \ \ \ \ \ \ (0x100)}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ RAMEND\ \ \ \ \ \ \ \ \ \ 0x04FF}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#define\ XRAMEND\ \ \ \ \ \ \ \ \ RAMEND}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ E2END\ \ \ \ \ \ \ \ \ \ \ 0x1FF}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#define\ E2PAGESIZE\ \ \ \ \ \ 4}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#define\ FLASHEND\ \ \ \ \ \ \ \ 0x3FFF}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{comment}{/*\ Fuses\ */}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#define\ FUSE\_MEMORY\_SIZE\ 3}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{comment}{/*\ Low\ Fuse\ Byte\ */}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#define\ FUSE\_CKSEL0\ \ \ \ \ \ (unsigned\ char)\string~\_BV(0)}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#define\ FUSE\_CKSEL1\ \ \ \ \ \ (unsigned\ char)\string~\_BV(1)}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#define\ FUSE\_CKSEL2\ \ \ \ \ \ (unsigned\ char)\string~\_BV(2)}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#define\ FUSE\_CKSEL3\ \ \ \ \ \ (unsigned\ char)\string~\_BV(3)}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ FUSE\_SUT0\ \ \ \ \ \ \ \ (unsigned\ char)\string~\_BV(4)}}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#define\ FUSE\_SUT1\ \ \ \ \ \ \ \ (unsigned\ char)\string~\_BV(5)}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#define\ FUSE\_CKOUT\ \ \ \ \ \ \ (unsigned\ char)\string~\_BV(6)}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#define\ FUSE\_CKDIV8\ \ \ \ \ \ (unsigned\ char)\string~\_BV(7)}}
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#define\ LFUSE\_DEFAULT\ (FUSE\_CKSEL0\ \&\ FUSE\_CKSEL2\ \&\ FUSE\_CKSEL3\ \&\ FUSE\_SUT0\ \&\ FUSE\_SUT1\ \&\ FUSE\_CKDIV8)}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{comment}{/*\ High\ Fuse\ Byte\ */}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ FUSE\_BOOTRST\ \ \ \ \ (unsigned\ char)\string~\_BV(0)}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#define\ FUSE\_BOOTSZ0\ \ \ \ \ (unsigned\ char)\string~\_BV(1)}}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#define\ FUSE\_BOOTSZ1\ \ \ \ \ (unsigned\ char)\string~\_BV(2)}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ FUSE\_EESAVE\ \ \ \ \ \ (unsigned\ char)\string~\_BV(3)}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#define\ FUSE\_WDTON\ \ \ \ \ \ \ (unsigned\ char)\string~\_BV(4)}}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#define\ FUSE\_SPIEN\ \ \ \ \ \ \ (unsigned\ char)\string~\_BV(5)}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#define\ FUSE\_JTAGEN\ \ \ \ \ \ (unsigned\ char)\string~\_BV(6)}}
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#define\ FUSE\_OCDEN\ \ \ \ \ \ \ (unsigned\ char)\string~\_BV(7)}}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#define\ HFUSE\_DEFAULT\ (FUSE\_BOOTSZ0\ \&\ FUSE\_BOOTSZ1\ \&\ FUSE\_SPIEN\ \&\ FUSE\_JTAGEN)}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \textcolor{comment}{/*\ Extended\ Fuse\ Byte\ */}}
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#define\ FUSE\_BODLEVEL0\ \ \ (unsigned\ char)\string~\_BV(0)}}
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ FUSE\_BODLEVEL1\ \ \ (unsigned\ char)\string~\_BV(1)}}
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#define\ FUSE\_BODLEVEL2\ \ \ (unsigned\ char)\string~\_BV(2)}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#define\ EFUSE\_DEFAULT\ (0xFF)}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \textcolor{comment}{/*\ Lock\ Bits\ */}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#define\ \_\_LOCK\_BITS\_EXIST}}
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#define\ \_\_BOOT\_LOCK\_BITS\_0\_EXIST}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#define\ \_\_BOOT\_LOCK\_BITS\_1\_EXIST\ }}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00089\ \textcolor{comment}{/*\ Signature\ (ATmega164P)\ */}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#define\ SIGNATURE\_0\ 0x1E}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#define\ SIGNATURE\_1\ 0x94}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#define\ SIGNATURE\_2\ 0x0A\ }}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#define\ SLEEP\_MODE\_IDLE\ (0x00<<1)}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#define\ SLEEP\_MODE\_ADC\ (0x01<<1)}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#define\ SLEEP\_MODE\_PWR\_DOWN\ (0x02<<1)}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#define\ SLEEP\_MODE\_PWR\_SAVE\ (0x03<<1)}}
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#define\ SLEEP\_MODE\_STANDBY\ (0x06<<1)}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#define\ SLEEP\_MODE\_EXT\_STANDBY\ (0x07<<1)}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_AVR\_IOM164\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

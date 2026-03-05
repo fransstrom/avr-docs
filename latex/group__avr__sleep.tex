@@ -1,0 +1,155 @@
+\doxysection{\texorpdfstring{$<$}{<}avr/sleep.\+h\texorpdfstring{$>$}{>}\+: Power Management and Sleep Modes }
+\hypertarget{group__avr__sleep}{}\label{group__avr__sleep}\index{$<$avr/sleep.h$>$: Power Management and Sleep Modes@{$<$avr/sleep.h$>$: Power Management and Sleep Modes}}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__avr__sleep_ga1a0221ee000bb91407ab3f410f830b08}{\+\_\+\+SLEEP\+\_\+\+CONTROL\+\_\+\+REG}}~MCUCR
+\item 
+\Hypertarget{group__avr__sleep_ga6cf481cda733c2b30bdcfe92a59c0493}\label{group__avr__sleep_ga6cf481cda733c2b30bdcfe92a59c0493} 
+\#define {\bfseries \+\_\+\+SLEEP\+\_\+\+ENABLE\+\_\+\+MASK}~\+\_\+\+BV(SE)
+\item 
+\#define \mbox{\hyperlink{group__avr__sleep_ga3d88290cee7d206a1335e83428fd086e}{sleep\+\_\+enable}}()
+\item 
+\#define \mbox{\hyperlink{group__avr__sleep_ga2c63eeae96d79f9a5144b5d996622b2c}{sleep\+\_\+disable}}()
+\item 
+\#define \mbox{\hyperlink{group__avr__sleep_gaa6c8c36a34be255632a656736c32927a}{sleep\+\_\+cpu}}()
+\item 
+\#define \mbox{\hyperlink{group__avr__sleep_ga81a2671e15f2fb37d63a5eaf6e9d4191}{sleep\+\_\+mode}}()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+\label{doc-define-members}
+\Hypertarget{group__avr__sleep_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{group__avr__sleep_ga1a0221ee000bb91407ab3f410f830b08}\index{$<$avr/sleep.h$>$: Power Management and Sleep Modes@{$<$avr/sleep.h$>$: Power Management and Sleep Modes}!\_SLEEP\_CONTROL\_REG@{\_SLEEP\_CONTROL\_REG}}
+\index{\_SLEEP\_CONTROL\_REG@{\_SLEEP\_CONTROL\_REG}!$<$avr/sleep.h$>$: Power Management and Sleep Modes@{$<$avr/sleep.h$>$: Power Management and Sleep Modes}}
+\doxysubsubsection{\texorpdfstring{\_SLEEP\_CONTROL\_REG}{\_SLEEP\_CONTROL\_REG}}
+{\footnotesize\ttfamily \label{group__avr__sleep_ga1a0221ee000bb91407ab3f410f830b08} 
+\#define \+\_\+\+SLEEP\+\_\+\+CONTROL\+\_\+\+REG~MCUCR}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{sleep_8h}{avr/sleep.h}}>}}
+
+\end{DoxyCode}
+
+
+Use of the {\ttfamily SLEEP} instruction can allow an application to reduce its power comsumption considerably. AVR devices can be put into different sleep modes. Refer to the datasheet for the details relating to the device you are using.
+
+There are several macros provided in this header file to actually put the device into sleep mode. The simplest way is to optionally set the desired sleep mode using {\ttfamily set\+\_\+sleep\+\_\+mode()} (it usually defaults to idle mode where the CPU is put on sleep but all peripheral clocks are still running), and then call {\ttfamily sleep\+\_\+mode()}. This macro automatically sets the sleep enable bit, goes to sleep, and clears the sleep enable bit.
+
+Example\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{sleep_8h}{avr/sleep.h}}>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{...}
+\DoxyCodeLine{\ \ set\_sleep\_mode(<mode>);}
+\DoxyCodeLine{\ \ sleep\_mode();}
+
+\end{DoxyCode}
+
+
+Note that unless your purpose is to completely lock the CPU (until a hardware reset), interrupts need to be enabled before going to sleep.
+
+As the {\ttfamily sleep\+\_\+mode()} macro might cause race conditions in some situations, the individual steps of manipulating the sleep enable (SE) bit, and actually issuing the {\ttfamily SLEEP} instruction, are provided in the macros {\ttfamily \doxylink{group__avr__sleep_ga3d88290cee7d206a1335e83428fd086e}{sleep\+\_\+enable()}}, {\ttfamily sleep\+\_\+disable()}, and {\ttfamily \doxylink{group__avr__sleep_gaa6c8c36a34be255632a656736c32927a}{sleep\+\_\+cpu()}}. This also allows for test-\/and-\/sleep scenarios that take care of not missing the interrupt that will awake the device from sleep.
+
+Example\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{interrupt_8h}{avr/interrupt.h}}>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{sleep_8h}{avr/sleep.h}}>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{...}
+\DoxyCodeLine{\ \ set\_sleep\_mode(<mode>);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{interrupt_8h_a68c330e94fe121eba993e5a5973c3162}{cli}}();}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{if}\ (some\_condition)}
+\DoxyCodeLine{\ \ \{}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{group__avr__sleep_ga3d88290cee7d206a1335e83428fd086e}{sleep\_enable}}();}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{interrupt_8h_aad5ebd34cb344c26ac87594f79b06b73}{sei}}();}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{group__avr__sleep_gaa6c8c36a34be255632a656736c32927a}{sleep\_cpu}}();}
+\DoxyCodeLine{\ \ \ \ sleep\_disable();}
+\DoxyCodeLine{\ \ \}}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{interrupt_8h_aad5ebd34cb344c26ac87594f79b06b73}{sei}}();}
+
+\end{DoxyCode}
+
+
+This sequence ensures an atomic test of {\ttfamily some\+\_\+condition} with interrupts being disabled. If the condition is met, sleep mode will be prepared, and the {\ttfamily SLEEP} instruction will be scheduled immediately after an {\ttfamily SEI} instruction. As the intruction right after the {\ttfamily SEI} is guaranteed to be executed before an interrupt could trigger, it is sure the device will really be put to sleep.
+
+Some devices have the ability to disable the Brown Out Detector (BOD) before going to sleep. This will also reduce power while sleeping. If the specific AVR device has this ability then an additional macro is defined\+: {\ttfamily sleep\+\_\+bod\+\_\+disable()}. This macro generates inlined assembly code that will correctly implement the timed sequence for disabling the BOD before sleeping. However, there is a limited number of cycles after the BOD has been disabled that the device can be put into sleep mode, otherwise the BOD will not truly be disabled. Recommended practice is to disable the BOD ({\ttfamily sleep\+\_\+bod\+\_\+disable()}), set the interrupts ({\ttfamily \doxylink{interrupt_8h_aad5ebd34cb344c26ac87594f79b06b73}{sei()}}), and then put the device to sleep ({\ttfamily \doxylink{group__avr__sleep_gaa6c8c36a34be255632a656736c32927a}{sleep\+\_\+cpu()}}), like so\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{interrupt_8h}{avr/interrupt.h}}>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{sleep_8h}{avr/sleep.h}}>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{...}
+\DoxyCodeLine{\ \ set\_sleep\_mode(<mode>);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{interrupt_8h_a68c330e94fe121eba993e5a5973c3162}{cli}}();}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{if}\ (some\_condition)}
+\DoxyCodeLine{\ \ \{}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{group__avr__sleep_ga3d88290cee7d206a1335e83428fd086e}{sleep\_enable}}();}
+\DoxyCodeLine{\ \ \ \ sleep\_bod\_disable();}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{interrupt_8h_aad5ebd34cb344c26ac87594f79b06b73}{sei}}();}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{group__avr__sleep_gaa6c8c36a34be255632a656736c32927a}{sleep\_cpu}}();}
+\DoxyCodeLine{\ \ \ \ sleep\_disable();}
+\DoxyCodeLine{\ \ \}}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{interrupt_8h_aad5ebd34cb344c26ac87594f79b06b73}{sei}}();}
+
+\end{DoxyCode}
+ \Hypertarget{group__avr__sleep_gaa6c8c36a34be255632a656736c32927a}\index{$<$avr/sleep.h$>$: Power Management and Sleep Modes@{$<$avr/sleep.h$>$: Power Management and Sleep Modes}!sleep\_cpu@{sleep\_cpu}}
+\index{sleep\_cpu@{sleep\_cpu}!$<$avr/sleep.h$>$: Power Management and Sleep Modes@{$<$avr/sleep.h$>$: Power Management and Sleep Modes}}
+\doxysubsubsection{\texorpdfstring{sleep\_cpu}{sleep\_cpu}}
+{\footnotesize\ttfamily \label{group__avr__sleep_gaa6c8c36a34be255632a656736c32927a} 
+\#define sleep\+\_\+cpu(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{do}\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \_\_asm\_\_\ \_\_volatile\_\_\ (\ \textcolor{stringliteral}{"{}sleep"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ ::\ );\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}\ \textcolor{keywordflow}{while}(0)}
+
+\end{DoxyCode}
+Put the device into sleep mode. The SE bit must be set beforehand, and it is recommended to clear it afterwards. \Hypertarget{group__avr__sleep_ga2c63eeae96d79f9a5144b5d996622b2c}\index{$<$avr/sleep.h$>$: Power Management and Sleep Modes@{$<$avr/sleep.h$>$: Power Management and Sleep Modes}!sleep\_disable@{sleep\_disable}}
+\index{sleep\_disable@{sleep\_disable}!$<$avr/sleep.h$>$: Power Management and Sleep Modes@{$<$avr/sleep.h$>$: Power Management and Sleep Modes}}
+\doxysubsubsection{\texorpdfstring{sleep\_disable}{sleep\_disable}}
+{\footnotesize\ttfamily \label{group__avr__sleep_ga2c63eeae96d79f9a5144b5d996622b2c} 
+\#define sleep\+\_\+disable(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{do}\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{group__avr__sleep_ga1a0221ee000bb91407ab3f410f830b08}{\_SLEEP\_CONTROL\_REG}}\ \&=\ (uint8\_t)(\string~\_SLEEP\_ENABLE\_MASK);\ \ \(\backslash\)}
+\DoxyCodeLine{\}\ \textcolor{keywordflow}{while}(0)}
+
+\end{DoxyCode}
+\Hypertarget{group__avr__sleep_ga3d88290cee7d206a1335e83428fd086e}\index{$<$avr/sleep.h$>$: Power Management and Sleep Modes@{$<$avr/sleep.h$>$: Power Management and Sleep Modes}!sleep\_enable@{sleep\_enable}}
+\index{sleep\_enable@{sleep\_enable}!$<$avr/sleep.h$>$: Power Management and Sleep Modes@{$<$avr/sleep.h$>$: Power Management and Sleep Modes}}
+\doxysubsubsection{\texorpdfstring{sleep\_enable}{sleep\_enable}}
+{\footnotesize\ttfamily \label{group__avr__sleep_ga3d88290cee7d206a1335e83428fd086e} 
+\#define sleep\+\_\+enable(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{do}\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{group__avr__sleep_ga1a0221ee000bb91407ab3f410f830b08}{\_SLEEP\_CONTROL\_REG}}\ |=\ (uint8\_t)\_SLEEP\_ENABLE\_MASK;\ \ \ \(\backslash\)}
+\DoxyCodeLine{\}\ \textcolor{keywordflow}{while}(0)}
+
+\end{DoxyCode}
+Put the device in sleep mode. How the device is brought out of sleep mode depends on the specific mode selected with the set\+\_\+sleep\+\_\+mode() function. See the data sheet for your device for more details. \Hypertarget{group__avr__sleep_ga81a2671e15f2fb37d63a5eaf6e9d4191}\index{$<$avr/sleep.h$>$: Power Management and Sleep Modes@{$<$avr/sleep.h$>$: Power Management and Sleep Modes}!sleep\_mode@{sleep\_mode}}
+\index{sleep\_mode@{sleep\_mode}!$<$avr/sleep.h$>$: Power Management and Sleep Modes@{$<$avr/sleep.h$>$: Power Management and Sleep Modes}}
+\doxysubsubsection{\texorpdfstring{sleep\_mode}{sleep\_mode}}
+{\footnotesize\ttfamily \label{group__avr__sleep_ga81a2671e15f2fb37d63a5eaf6e9d4191} 
+\#define sleep\+\_\+mode(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{do}\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ sleep\_enable();\ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ sleep\_cpu();\ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ sleep\_disable();\ \(\backslash\)}
+\DoxyCodeLine{\}\ \textcolor{keywordflow}{while}\ (0)}
+
+\end{DoxyCode}

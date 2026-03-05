@@ -1,0 +1,518 @@
+\doxysection{iotn10.\+h}
+\hypertarget{iotn10_8h_source}{}\label{iotn10_8h_source}\index{/usr/avr/include/avr/iotn10.h@{/usr/avr/include/avr/iotn10.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2009\ Atmel\ Corporation}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00018\ \textcolor{comment}{}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{/*\ avr/iotn10.h\ -\/\ definitions\ for\ ATtiny10\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{comment}{/*\ This\ file\ should\ only\ be\ included\ from\ <avr/io.h>,\ never\ directly.\ */}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#ifndef\ \_AVR\_IO\_H\_}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#\ \ error\ "{}Include\ <avr/io.h>\ instead\ of\ this\ file."{}}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#ifndef\ \_AVR\_IOXXX\_H\_}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#\ \ define\ \_AVR\_IOXXX\_H\_\ "{}iotn10.h"{}}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#\ \ error\ "{}Attempt\ to\ include\ more\ than\ one\ <avr/ioXXX.h>\ file."{}}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#endif\ }}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#ifndef\ \_AVR\_ATtiny10\_H\_}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#define\ \_AVR\_ATtiny10\_H\_\ 1}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{comment}{/*\ Registers\ and\ associated\ bit\ numbers.\ */}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#define\ PINB\ \_SFR\_IO8(0x00)}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#define\ PINB0\ 0}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#define\ PINB1\ 1}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#define\ PINB2\ 2}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#define\ PINB3\ 3}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#define\ DDRB\ \_SFR\_IO8(0x01)}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#define\ DDB0\ 0}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#define\ DDB1\ 1}}
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#define\ DDB2\ 2}}
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#define\ DDB3\ 3}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ PORTB\ \_SFR\_IO8(0x02)}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#define\ PORTB0\ 0}}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#define\ PORTB1\ 1}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ PORTB2\ 2}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#define\ PORTB3\ 3}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#define\ PUEB\ \_SFR\_IO8(0x03)}}
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#define\ PUEB0\ 0}}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#define\ PUEB1\ 1}}
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#define\ PUEB2\ 2}}
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#define\ PUEB3\ 3}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ PORTCR\ \_SFR\_IO8(0x0C)}}
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#define\ BBMB\ 1}}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#define\ PCMSK\ \_SFR\_IO8(0x10)}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#define\ PCINT0\ 0}}
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#define\ PCINT1\ 1}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#define\ PCINT2\ 2}}
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#define\ PCINT3\ 3}}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#define\ PCIFR\ \_SFR\_IO8(0x11)}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#define\ PCIF0\ 0}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#define\ PCICR\ \_SFR\_IO8(0x12)}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#define\ PCIE0\ 0}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#define\ EIMSK\ \_SFR\_IO8(0x13)}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#define\ INT0\ 0}}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#define\ EIFR\ \_SFR\_IO8(0x14)}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#define\ INTF0\ 0}}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#define\ EICRA\ \_SFR\_IO8(0x15)}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#define\ ISC00\ 0}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#define\ ISC01\ 1}}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#define\ DIDR0\ \_SFR\_IO8(0x17)}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#define\ ADC0D\ 0}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#define\ AIN0D\ 0}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#define\ ADC1D\ 1}}
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\#define\ AIN1D\ 1}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#define\ ADC2D\ 2}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#define\ ADC3D\ 3}}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#define\ ADCL\ \_SFR\_IO8(0x19)}}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#define\ ADC0\ 0}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#define\ ADC1\ 1}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#define\ ADC2\ 2}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#define\ ADC3\ 3}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#define\ ADC4\ 4}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#define\ ADC5\ 5}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#define\ ADC6\ 6}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#define\ ADC7\ 7}}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#define\ ADMUX\ \_SFR\_IO8(0x1B)}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#define\ MUX0\ 0}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#define\ MUX1\ 1}}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#define\ ADCSRB\ \_SFR\_IO8(0x1C)}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#define\ ADTS0\ 0}}
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#define\ ADTS1\ 1}}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#define\ ADTS2\ 2}}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#define\ ADCSRA\ \_SFR\_IO8(0x1D)}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#define\ ADPS0\ 0}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#define\ ADPS1\ 1}}
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#define\ ADPS2\ 2}}
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#define\ ADIE\ 3}}
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#define\ ADIF\ 4}}
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#define\ ADATE\ 5}}
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\#define\ ADSC\ 6}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#define\ ADEN\ 7}}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#define\ ACSR\ \_SFR\_IO8(0x1F)}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#define\ ACIS0\ 0}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#define\ ACIS1\ 1}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#define\ ACIC\ 2}}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#define\ ACIE\ 3}}
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#define\ ACI\ 4}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#define\ ACO\ 5}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#define\ ACD\ 7}}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#define\ ICR0\ \_SFR\_IO16(0x22)}}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\#define\ ICR0L\ \_SFR\_IO8(0x22)}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\#define\ ICR0\_0\ 0}}
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#define\ ICR0\_1\ 1}}
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#define\ ICR0\_2\ 2}}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#define\ ICR0\_3\ 3}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#define\ ICR0\_4\ 4}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#define\ ICR0\_5\ 5}}
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\#define\ ICR0\_6\ 6}}
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#define\ ICR0\_7\ 7}}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \textcolor{preprocessor}{\#define\ ICR0H\ \_SFR\_IO8(0x23)}}
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#define\ ICR0\_8\ 0}}
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\#define\ ICR0\_9\ 1}}
+\DoxyCodeLine{00164\ \textcolor{preprocessor}{\#define\ ICR0\_10\ 2}}
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#define\ ICR0\_11\ 3}}
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\#define\ ICR0\_12\ 4}}
+\DoxyCodeLine{00167\ \textcolor{preprocessor}{\#define\ ICR0\_13\ 5}}
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#define\ ICR0\_14\ 6}}
+\DoxyCodeLine{00169\ \textcolor{preprocessor}{\#define\ ICR0\_15\ 7}}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#define\ OCR0B\ \_SFR\_IO16(0x24)}}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#define\ OCR0BL\ \_SFR\_IO8(0x24)}}
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#define\ OCR0B0\ 0}}
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#define\ OCR0B1\ 1}}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\#define\ OCR0B2\ 2}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#define\ OCR0B3\ 3}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#define\ OCR0B4\ 4}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#define\ OCR0B5\ 5}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#define\ OCR0B6\ 6}}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#define\ OCR0B7\ 7}}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#define\ OCR0BH\ \_SFR\_IO8(0x25)}}
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\#define\ OCR0B8\ 0}}
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#define\ OCR0B9\ 1}}
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#define\ OCR0B10\ 2}}
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\#define\ OCR0B11\ 3}}
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#define\ OCR0B12\ 4}}
+\DoxyCodeLine{00189\ \textcolor{preprocessor}{\#define\ OCR0B13\ 5}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#define\ OCR0B14\ 6}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\#define\ OCR0B15\ 7}}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00193\ \textcolor{preprocessor}{\#define\ OCR0A\ \_SFR\_IO16(0x26)}}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00195\ \textcolor{preprocessor}{\#define\ OCR0AL\ \_SFR\_IO8(0x26)}}
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\#define\ OCR0A0\ 0}}
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\#define\ OCR0A1\ 1}}
+\DoxyCodeLine{00198\ \textcolor{preprocessor}{\#define\ OCR0A2\ 2}}
+\DoxyCodeLine{00199\ \textcolor{preprocessor}{\#define\ OCR0A3\ 3}}
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\#define\ OCR0A4\ 4}}
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\#define\ OCR0A5\ 5}}
+\DoxyCodeLine{00202\ \textcolor{preprocessor}{\#define\ OCR0A6\ 6}}
+\DoxyCodeLine{00203\ \textcolor{preprocessor}{\#define\ OCR0A7\ 7}}
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00205\ \textcolor{preprocessor}{\#define\ OCR0AH\ \_SFR\_IO8(0x27)}}
+\DoxyCodeLine{00206\ \textcolor{preprocessor}{\#define\ OCR0A8\ 0}}
+\DoxyCodeLine{00207\ \textcolor{preprocessor}{\#define\ OCR0A9\ 1}}
+\DoxyCodeLine{00208\ \textcolor{preprocessor}{\#define\ OCR0A10\ 2}}
+\DoxyCodeLine{00209\ \textcolor{preprocessor}{\#define\ OCR0A11\ 3}}
+\DoxyCodeLine{00210\ \textcolor{preprocessor}{\#define\ OCR0A12\ 4}}
+\DoxyCodeLine{00211\ \textcolor{preprocessor}{\#define\ OCR0A13\ 5}}
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\#define\ OCR0A14\ 6}}
+\DoxyCodeLine{00213\ \textcolor{preprocessor}{\#define\ OCR0A15\ 7}}
+\DoxyCodeLine{00214\ }
+\DoxyCodeLine{00215\ \textcolor{preprocessor}{\#define\ TCNT0\ \_SFR\_IO16(0x28)}}
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00217\ \textcolor{preprocessor}{\#define\ TCNT0L\ \_SFR\_IO8(0x28)}}
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#define\ TCNT0\_0\ 0}}
+\DoxyCodeLine{00219\ \textcolor{preprocessor}{\#define\ TCNT0\_1\ 1}}
+\DoxyCodeLine{00220\ \textcolor{preprocessor}{\#define\ TCNT0\_2\ 2}}
+\DoxyCodeLine{00221\ \textcolor{preprocessor}{\#define\ TCNT0\_3\ 3}}
+\DoxyCodeLine{00222\ \textcolor{preprocessor}{\#define\ TCNT0\_4\ 4}}
+\DoxyCodeLine{00223\ \textcolor{preprocessor}{\#define\ TCNT0\_5\ 5}}
+\DoxyCodeLine{00224\ \textcolor{preprocessor}{\#define\ TCNT0\_6\ 6}}
+\DoxyCodeLine{00225\ \textcolor{preprocessor}{\#define\ TCNT0\_7\ 7}}
+\DoxyCodeLine{00226\ }
+\DoxyCodeLine{00227\ \textcolor{preprocessor}{\#define\ TCNT0H\ \_SFR\_IO8(0x29)}}
+\DoxyCodeLine{00228\ \textcolor{preprocessor}{\#define\ TCNT0\_8\ 0}}
+\DoxyCodeLine{00229\ \textcolor{preprocessor}{\#define\ TCNT0\_9\ 1}}
+\DoxyCodeLine{00230\ \textcolor{preprocessor}{\#define\ TCNT0\_10\ 2}}
+\DoxyCodeLine{00231\ \textcolor{preprocessor}{\#define\ TCNT0\_11\ 3}}
+\DoxyCodeLine{00232\ \textcolor{preprocessor}{\#define\ TCNT0\_12\ 4}}
+\DoxyCodeLine{00233\ \textcolor{preprocessor}{\#define\ TCNT0\_13\ 5}}
+\DoxyCodeLine{00234\ \textcolor{preprocessor}{\#define\ TCNT0\_14\ 6}}
+\DoxyCodeLine{00235\ \textcolor{preprocessor}{\#define\ TCNT0\_15\ 7}}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \textcolor{preprocessor}{\#define\ TIFR0\ \_SFR\_IO8(0x2A)}}
+\DoxyCodeLine{00238\ \textcolor{preprocessor}{\#define\ TOV0\ 0}}
+\DoxyCodeLine{00239\ \textcolor{preprocessor}{\#define\ OCF0A\ 1}}
+\DoxyCodeLine{00240\ \textcolor{preprocessor}{\#define\ OCF0B\ 2}}
+\DoxyCodeLine{00241\ \textcolor{preprocessor}{\#define\ ICF0\ 5}}
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00243\ \textcolor{preprocessor}{\#define\ TIMSK0\ \_SFR\_IO8(0x2B)}}
+\DoxyCodeLine{00244\ \textcolor{preprocessor}{\#define\ TOIE0\ 0}}
+\DoxyCodeLine{00245\ \textcolor{preprocessor}{\#define\ OCIE0A\ 1}}
+\DoxyCodeLine{00246\ \textcolor{preprocessor}{\#define\ OCIE0B\ 2}}
+\DoxyCodeLine{00247\ \textcolor{preprocessor}{\#define\ ICIE0\ 5}}
+\DoxyCodeLine{00248\ }
+\DoxyCodeLine{00249\ \textcolor{preprocessor}{\#define\ TCCR0C\ \_SFR\_IO8(0x2C)}}
+\DoxyCodeLine{00250\ \textcolor{preprocessor}{\#define\ FOC0B\ 6}}
+\DoxyCodeLine{00251\ \textcolor{preprocessor}{\#define\ FOC0A\ 7}}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00253\ \textcolor{preprocessor}{\#define\ TCCR0B\ \_SFR\_IO8(0x2D)}}
+\DoxyCodeLine{00254\ \textcolor{preprocessor}{\#define\ CS00\ 0}}
+\DoxyCodeLine{00255\ \textcolor{preprocessor}{\#define\ CS01\ 1}}
+\DoxyCodeLine{00256\ \textcolor{preprocessor}{\#define\ CS02\ 2}}
+\DoxyCodeLine{00257\ \textcolor{preprocessor}{\#define\ WGM02\ 3}}
+\DoxyCodeLine{00258\ \textcolor{preprocessor}{\#define\ WGM03\ 4}}
+\DoxyCodeLine{00259\ \textcolor{preprocessor}{\#define\ ICES0\ 6}}
+\DoxyCodeLine{00260\ \textcolor{preprocessor}{\#define\ ICNC0\ 7}}
+\DoxyCodeLine{00261\ }
+\DoxyCodeLine{00262\ \textcolor{preprocessor}{\#define\ TCCR0A\ \_SFR\_IO8(0x2E)}}
+\DoxyCodeLine{00263\ \textcolor{preprocessor}{\#define\ WGM00\ 0}}
+\DoxyCodeLine{00264\ \textcolor{preprocessor}{\#define\ WGM01\ 1}}
+\DoxyCodeLine{00265\ \textcolor{preprocessor}{\#define\ COM0B0\ 4}}
+\DoxyCodeLine{00266\ \textcolor{preprocessor}{\#define\ COM0B1\ 5}}
+\DoxyCodeLine{00267\ \textcolor{preprocessor}{\#define\ COM0A0\ 6}}
+\DoxyCodeLine{00268\ \textcolor{preprocessor}{\#define\ COM0A1\ 7}}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00270\ \textcolor{preprocessor}{\#define\ GTCCR\ \_SFR\_IO8(0x2F)}}
+\DoxyCodeLine{00271\ \textcolor{preprocessor}{\#define\ PSR\ 0}}
+\DoxyCodeLine{00272\ \textcolor{preprocessor}{\#define\ TSM\ 7}}
+\DoxyCodeLine{00273\ }
+\DoxyCodeLine{00274\ \textcolor{preprocessor}{\#define\ WDTCSR\ \_SFR\_IO8(0x31)}}
+\DoxyCodeLine{00275\ \textcolor{preprocessor}{\#define\ WDP0\ 0}}
+\DoxyCodeLine{00276\ \textcolor{preprocessor}{\#define\ WDP1\ 1}}
+\DoxyCodeLine{00277\ \textcolor{preprocessor}{\#define\ WDP2\ 2}}
+\DoxyCodeLine{00278\ \textcolor{preprocessor}{\#define\ WDE\ 3}}
+\DoxyCodeLine{00279\ \textcolor{preprocessor}{\#define\ WDP3\ 5}}
+\DoxyCodeLine{00280\ \textcolor{preprocessor}{\#define\ WDIE\ 6}}
+\DoxyCodeLine{00281\ \textcolor{preprocessor}{\#define\ WDIF\ 7}}
+\DoxyCodeLine{00282\ }
+\DoxyCodeLine{00283\ \textcolor{preprocessor}{\#define\ NVMCSR\ \_SFR\_IO8(0x32)}}
+\DoxyCodeLine{00284\ \textcolor{preprocessor}{\#define\ NVMBSY\ 7}}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00286\ \textcolor{preprocessor}{\#define\ NVMCMD\ \_SFR\_IO8(0x33)}}
+\DoxyCodeLine{00287\ \textcolor{preprocessor}{\#define\ NVMCMD0\ 0}}
+\DoxyCodeLine{00288\ \textcolor{preprocessor}{\#define\ NVMCMD1\ 1}}
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{\#define\ NVMCMD2\ 2}}
+\DoxyCodeLine{00290\ \textcolor{preprocessor}{\#define\ NVMCMD3\ 3}}
+\DoxyCodeLine{00291\ \textcolor{preprocessor}{\#define\ NVMCMD4\ 4}}
+\DoxyCodeLine{00292\ \textcolor{preprocessor}{\#define\ NVMCMD5\ 5}}
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00294\ \textcolor{preprocessor}{\#define\ VLMCSR\ \_SFR\_IO8(0x34)}}
+\DoxyCodeLine{00295\ \textcolor{preprocessor}{\#define\ VLM0\ 0}}
+\DoxyCodeLine{00296\ \textcolor{preprocessor}{\#define\ VLM1\ 1}}
+\DoxyCodeLine{00297\ \textcolor{preprocessor}{\#define\ VLM2\ 2}}
+\DoxyCodeLine{00298\ \textcolor{preprocessor}{\#define\ VLMIE\ 6}}
+\DoxyCodeLine{00299\ \textcolor{preprocessor}{\#define\ VLMF\ 7}}
+\DoxyCodeLine{00300\ }
+\DoxyCodeLine{00301\ \textcolor{preprocessor}{\#define\ PRR\ \_SFR\_IO8(0x35)}}
+\DoxyCodeLine{00302\ \textcolor{preprocessor}{\#define\ PRTIM0\ 0}}
+\DoxyCodeLine{00303\ \textcolor{preprocessor}{\#define\ PRADC\ 1}}
+\DoxyCodeLine{00304\ }
+\DoxyCodeLine{00305\ \textcolor{preprocessor}{\#define\ \_\_AVR\_HAVE\_PRR\ \ ((1<<PRTIM0)|(1<<PRADC))}}
+\DoxyCodeLine{00306\ \textcolor{preprocessor}{\#define\ \_\_AVR\_HAVE\_PRR\_PRTIM0}}
+\DoxyCodeLine{00307\ \textcolor{preprocessor}{\#define\ \_\_AVR\_HAVE\_PRR\_PRADC}}
+\DoxyCodeLine{00308\ }
+\DoxyCodeLine{00309\ \textcolor{preprocessor}{\#define\ CLKPSR\ \_SFR\_IO8(0x36)}}
+\DoxyCodeLine{00310\ \textcolor{preprocessor}{\#define\ CLKPS0\ 0}}
+\DoxyCodeLine{00311\ \textcolor{preprocessor}{\#define\ CLKPS1\ 1}}
+\DoxyCodeLine{00312\ \textcolor{preprocessor}{\#define\ CLKPS2\ 2}}
+\DoxyCodeLine{00313\ \textcolor{preprocessor}{\#define\ CLKPS3\ 3}}
+\DoxyCodeLine{00314\ }
+\DoxyCodeLine{00315\ \textcolor{preprocessor}{\#define\ CLKMSR\ \_SFR\_IO8(0x37)}}
+\DoxyCodeLine{00316\ \textcolor{preprocessor}{\#define\ CLKMS0\ 0}}
+\DoxyCodeLine{00317\ \textcolor{preprocessor}{\#define\ CLKMS1\ 1}}
+\DoxyCodeLine{00318\ }
+\DoxyCodeLine{00319\ \textcolor{preprocessor}{\#define\ OSCCAL\ \_SFR\_IO8(0x39)}}
+\DoxyCodeLine{00320\ \textcolor{preprocessor}{\#define\ CAL0\ 0}}
+\DoxyCodeLine{00321\ \textcolor{preprocessor}{\#define\ CAL1\ 1}}
+\DoxyCodeLine{00322\ \textcolor{preprocessor}{\#define\ CAL2\ 2}}
+\DoxyCodeLine{00323\ \textcolor{preprocessor}{\#define\ CAL3\ 3}}
+\DoxyCodeLine{00324\ \textcolor{preprocessor}{\#define\ CAL4\ 4}}
+\DoxyCodeLine{00325\ \textcolor{preprocessor}{\#define\ CAL5\ 5}}
+\DoxyCodeLine{00326\ \textcolor{preprocessor}{\#define\ CAL6\ 6}}
+\DoxyCodeLine{00327\ \textcolor{preprocessor}{\#define\ CAL7\ 7}}
+\DoxyCodeLine{00328\ }
+\DoxyCodeLine{00329\ \textcolor{preprocessor}{\#define\ SMCR\ \_SFR\_IO8(0x3A)}}
+\DoxyCodeLine{00330\ \textcolor{preprocessor}{\#define\ SE\ 0}}
+\DoxyCodeLine{00331\ \textcolor{preprocessor}{\#define\ SM0\ 1}}
+\DoxyCodeLine{00332\ \textcolor{preprocessor}{\#define\ SM1\ 2}}
+\DoxyCodeLine{00333\ \textcolor{preprocessor}{\#define\ SM2\ 3}}
+\DoxyCodeLine{00334\ }
+\DoxyCodeLine{00335\ \textcolor{preprocessor}{\#define\ RSTFLR\ \_SFR\_IO8(0x3B)}}
+\DoxyCodeLine{00336\ \textcolor{preprocessor}{\#define\ PORF\ 0}}
+\DoxyCodeLine{00337\ \textcolor{preprocessor}{\#define\ EXTRF\ 1}}
+\DoxyCodeLine{00338\ \textcolor{preprocessor}{\#define\ WDRF\ 3}}
+\DoxyCodeLine{00339\ }
+\DoxyCodeLine{00340\ \textcolor{preprocessor}{\#define\ CCP\ \_SFR\_IO8(0x3C)}}
+\DoxyCodeLine{00341\ \textcolor{preprocessor}{\#define\ CCP0\ 0}}
+\DoxyCodeLine{00342\ \textcolor{preprocessor}{\#define\ CCP1\ 1}}
+\DoxyCodeLine{00343\ \textcolor{preprocessor}{\#define\ CCP2\ 2}}
+\DoxyCodeLine{00344\ \textcolor{preprocessor}{\#define\ CCP3\ 3}}
+\DoxyCodeLine{00345\ \textcolor{preprocessor}{\#define\ CCP4\ 4}}
+\DoxyCodeLine{00346\ \textcolor{preprocessor}{\#define\ CCP5\ 5}}
+\DoxyCodeLine{00347\ \textcolor{preprocessor}{\#define\ CCP6\ 6}}
+\DoxyCodeLine{00348\ \textcolor{preprocessor}{\#define\ CCP7\ 7}}
+\DoxyCodeLine{00349\ }
+\DoxyCodeLine{00350\ }
+\DoxyCodeLine{00351\ \textcolor{comment}{/*\ Interrupt\ vectors\ */}}
+\DoxyCodeLine{00352\ \textcolor{comment}{/*\ Vector\ 0\ is\ the\ reset\ vector\ */}}
+\DoxyCodeLine{00353\ \textcolor{preprocessor}{\#define\ INT0\_vect\_num\ \ 1}}
+\DoxyCodeLine{00354\ \textcolor{preprocessor}{\#define\ INT0\_vect\ \ \ \ \ \ \_VECTOR(1)\ \ }\textcolor{comment}{/*\ External\ Interrupt\ Request\ 0\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00355\ \textcolor{preprocessor}{\#define\ PCINT0\_vect\_num\ \ 2}}
+\DoxyCodeLine{00356\ \textcolor{preprocessor}{\#define\ PCINT0\_vect\ \ \ \ \ \ \_VECTOR(2)\ \ }\textcolor{comment}{/*\ Pin\ Change\ Interrupt\ Request\ 0\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00357\ \textcolor{preprocessor}{\#define\ TIM0\_CAPT\_vect\_num\ \ 3}}
+\DoxyCodeLine{00358\ \textcolor{preprocessor}{\#define\ TIM0\_CAPT\_vect\ \ \ \ \ \ \_VECTOR(3)\ \ }\textcolor{comment}{/*\ Timer/Counter0\ Input\ Capture\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00359\ \textcolor{preprocessor}{\#define\ TIM0\_OVF\_vect\_num\ \ 4}}
+\DoxyCodeLine{00360\ \textcolor{preprocessor}{\#define\ TIM0\_OVF\_vect\ \ \ \ \ \ \_VECTOR(4)\ \ }\textcolor{comment}{/*\ Timer/Counter0\ Overflow\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00361\ \textcolor{preprocessor}{\#define\ TIM0\_COMPA\_vect\_num\ \ 5}}
+\DoxyCodeLine{00362\ \textcolor{preprocessor}{\#define\ TIM0\_COMPA\_vect\ \ \ \ \ \ \_VECTOR(5)\ \ }\textcolor{comment}{/*\ Timer/Counter\ Compare\ Match\ A\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00363\ \textcolor{preprocessor}{\#define\ TIM0\_COMPB\_vect\_num\ \ 6}}
+\DoxyCodeLine{00364\ \textcolor{preprocessor}{\#define\ TIM0\_COMPB\_vect\ \ \ \ \ \ \_VECTOR(6)\ \ }\textcolor{comment}{/*\ Timer/Counter\ Compare\ Match\ B\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00365\ \textcolor{preprocessor}{\#define\ ANA\_COMP\_vect\_num\ \ 7}}
+\DoxyCodeLine{00366\ \textcolor{preprocessor}{\#define\ ANA\_COMP\_vect\ \ \ \ \ \ \_VECTOR(7)\ \ }\textcolor{comment}{/*\ Analog\ Comparator\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00367\ \textcolor{preprocessor}{\#define\ WDT\_vect\_num\ \ 8}}
+\DoxyCodeLine{00368\ \textcolor{preprocessor}{\#define\ WDT\_vect\ \ \ \ \ \ \_VECTOR(8)\ \ }\textcolor{comment}{/*\ Watchdog\ Time-\/out\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00369\ \textcolor{preprocessor}{\#define\ VLM\_vect\_num\ \ 9}}
+\DoxyCodeLine{00370\ \textcolor{preprocessor}{\#define\ VLM\_vect\ \ \ \ \ \ \_VECTOR(9)\ \ }\textcolor{comment}{/*\ Vcc\ Voltage\ Level\ Monitor\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00371\ \textcolor{preprocessor}{\#define\ ADC\_vect\_num\ \ 10}}
+\DoxyCodeLine{00372\ \textcolor{preprocessor}{\#define\ ADC\_vect\ \ \ \ \ \ \_VECTOR(10)\ \ }\textcolor{comment}{/*\ ADC\ Conversion\ Complete\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00373\ }
+\DoxyCodeLine{00374\ \textcolor{preprocessor}{\#define\ \_VECTOR\_SIZE\ 2\ }\textcolor{comment}{/*\ Size\ of\ individual\ vector.\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00375\ \textcolor{preprocessor}{\#define\ \_VECTORS\_SIZE\ (11\ *\ \_VECTOR\_SIZE)}}
+\DoxyCodeLine{00376\ }
+\DoxyCodeLine{00377\ }
+\DoxyCodeLine{00378\ \textcolor{comment}{/*\ Constants\ */}}
+\DoxyCodeLine{00379\ \textcolor{preprocessor}{\#define\ SPM\_PAGESIZE\ (32)}}
+\DoxyCodeLine{00380\ \textcolor{preprocessor}{\#define\ RAMSTART\ \ \ \ \ (0x40)}}
+\DoxyCodeLine{00381\ \textcolor{preprocessor}{\#define\ RAMSIZE\ \ \ \ \ \ (32)}}
+\DoxyCodeLine{00382\ \textcolor{preprocessor}{\#define\ RAMEND\ \ \ \ \ \ \ (RAMSTART\ +\ RAMSIZE\ -\/\ 1)}}
+\DoxyCodeLine{00383\ \textcolor{preprocessor}{\#define\ XRAMSTART\ \ \ \ (NA)}}
+\DoxyCodeLine{00384\ \textcolor{preprocessor}{\#define\ XRAMSIZE\ \ \ \ \ (0)}}
+\DoxyCodeLine{00385\ \textcolor{preprocessor}{\#define\ XRAMEND\ \ \ \ \ \ (RAMEND)}}
+\DoxyCodeLine{00386\ \textcolor{preprocessor}{\#define\ E2END\ \ \ \ \ \ \ \ (0x0)}}
+\DoxyCodeLine{00387\ \textcolor{preprocessor}{\#define\ E2PAGESIZE\ \ \ (0)}}
+\DoxyCodeLine{00388\ \textcolor{preprocessor}{\#define\ FLASHEND\ \ \ \ \ (0x3FF)}}
+\DoxyCodeLine{00389\ }
+\DoxyCodeLine{00390\ }
+\DoxyCodeLine{00391\ \textcolor{comment}{/*\ Fuses\ */}}
+\DoxyCodeLine{00392\ \textcolor{preprocessor}{\#define\ FUSE\_MEMORY\_SIZE\ 1}}
+\DoxyCodeLine{00393\ }
+\DoxyCodeLine{00394\ }
+\DoxyCodeLine{00395\ \textcolor{comment}{/*\ Lock\ Bits\ */}}
+\DoxyCodeLine{00396\ \textcolor{preprocessor}{\#define\ \_\_LOCK\_BITS\_EXIST}}
+\DoxyCodeLine{00397\ }
+\DoxyCodeLine{00398\ }
+\DoxyCodeLine{00399\ \textcolor{comment}{/*\ Signature\ */}}
+\DoxyCodeLine{00400\ \textcolor{preprocessor}{\#define\ SIGNATURE\_0\ 0x1E}}
+\DoxyCodeLine{00401\ \textcolor{preprocessor}{\#define\ SIGNATURE\_1\ 0x90}}
+\DoxyCodeLine{00402\ \textcolor{preprocessor}{\#define\ SIGNATURE\_2\ 0x03}}
+\DoxyCodeLine{00403\ }
+\DoxyCodeLine{00404\ }
+\DoxyCodeLine{00405\ \textcolor{comment}{/*\ Device\ Pin\ Definitions\ */}}
+\DoxyCodeLine{00406\ \textcolor{preprocessor}{\#define\ SPDATA\_DDR\ \ \ DDRCINT}}
+\DoxyCodeLine{00407\ \textcolor{preprocessor}{\#define\ SPDATA\_PORT\ \ PORTCINT}}
+\DoxyCodeLine{00408\ \textcolor{preprocessor}{\#define\ SPDATA\_PIN\ \ \ PINCINT}}
+\DoxyCodeLine{00409\ \textcolor{preprocessor}{\#define\ SPDATA\_BIT\ \ \ INT0}}
+\DoxyCodeLine{00410\ }
+\DoxyCodeLine{00411\ \textcolor{preprocessor}{\#define\ OC0A\_DDR\ \ \ DDRCINT}}
+\DoxyCodeLine{00412\ \textcolor{preprocessor}{\#define\ OC0A\_PORT\ \ PORTCINT}}
+\DoxyCodeLine{00413\ \textcolor{preprocessor}{\#define\ OC0A\_PIN\ \ \ PINCINT}}
+\DoxyCodeLine{00414\ \textcolor{preprocessor}{\#define\ OC0A\_BIT\ \ \ INT0}}
+\DoxyCodeLine{00415\ }
+\DoxyCodeLine{00416\ \textcolor{preprocessor}{\#define\ ADC0\_DDR\ \ \ DDRCINT}}
+\DoxyCodeLine{00417\ \textcolor{preprocessor}{\#define\ ADC0\_PORT\ \ PORTCINT}}
+\DoxyCodeLine{00418\ \textcolor{preprocessor}{\#define\ ADC0\_PIN\ \ \ PINCINT}}
+\DoxyCodeLine{00419\ \textcolor{preprocessor}{\#define\ ADC0\_BIT\ \ \ INT0}}
+\DoxyCodeLine{00420\ }
+\DoxyCodeLine{00421\ \textcolor{preprocessor}{\#define\ AIN0\_DDR\ \ \ DDRCINT}}
+\DoxyCodeLine{00422\ \textcolor{preprocessor}{\#define\ AIN0\_PORT\ \ PORTCINT}}
+\DoxyCodeLine{00423\ \textcolor{preprocessor}{\#define\ AIN0\_PIN\ \ \ PINCINT}}
+\DoxyCodeLine{00424\ \textcolor{preprocessor}{\#define\ AIN0\_BIT\ \ \ INT0}}
+\DoxyCodeLine{00425\ }
+\DoxyCodeLine{00426\ \textcolor{preprocessor}{\#define\ PB0\_DDR\ \ \ DDRCINT}}
+\DoxyCodeLine{00427\ \textcolor{preprocessor}{\#define\ PB0\_PORT\ \ PORTCINT}}
+\DoxyCodeLine{00428\ \textcolor{preprocessor}{\#define\ PB0\_PIN\ \ \ PINCINT}}
+\DoxyCodeLine{00429\ \textcolor{preprocessor}{\#define\ PB0\_BIT\ \ \ INT0}}
+\DoxyCodeLine{00430\ }
+\DoxyCodeLine{00431\ \textcolor{preprocessor}{\#define\ SPCLK\_DDR\ \ \ DDRCINT}}
+\DoxyCodeLine{00432\ \textcolor{preprocessor}{\#define\ SPCLK\_PORT\ \ PORTCINT}}
+\DoxyCodeLine{00433\ \textcolor{preprocessor}{\#define\ SPCLK\_PIN\ \ \ PINCINT}}
+\DoxyCodeLine{00434\ \textcolor{preprocessor}{\#define\ SPCLK\_BIT\ \ \ INT1}}
+\DoxyCodeLine{00435\ }
+\DoxyCodeLine{00436\ \textcolor{preprocessor}{\#define\ CLKI\_DDR\ \ \ DDRCINT}}
+\DoxyCodeLine{00437\ \textcolor{preprocessor}{\#define\ CLKI\_PORT\ \ PORTCINT}}
+\DoxyCodeLine{00438\ \textcolor{preprocessor}{\#define\ CLKI\_PIN\ \ \ PINCINT}}
+\DoxyCodeLine{00439\ \textcolor{preprocessor}{\#define\ CLKI\_BIT\ \ \ INT1}}
+\DoxyCodeLine{00440\ }
+\DoxyCodeLine{00441\ \textcolor{preprocessor}{\#define\ ICP0\_DDR\ \ \ DDRCINT}}
+\DoxyCodeLine{00442\ \textcolor{preprocessor}{\#define\ ICP0\_PORT\ \ PORTCINT}}
+\DoxyCodeLine{00443\ \textcolor{preprocessor}{\#define\ ICP0\_PIN\ \ \ PINCINT}}
+\DoxyCodeLine{00444\ \textcolor{preprocessor}{\#define\ ICP0\_BIT\ \ \ INT1}}
+\DoxyCodeLine{00445\ }
+\DoxyCodeLine{00446\ \textcolor{preprocessor}{\#define\ OC0B\_DDR\ \ \ DDRCINT}}
+\DoxyCodeLine{00447\ \textcolor{preprocessor}{\#define\ OC0B\_PORT\ \ PORTCINT}}
+\DoxyCodeLine{00448\ \textcolor{preprocessor}{\#define\ OC0B\_PIN\ \ \ PINCINT}}
+\DoxyCodeLine{00449\ \textcolor{preprocessor}{\#define\ OC0B\_BIT\ \ \ INT1}}
+\DoxyCodeLine{00450\ }
+\DoxyCodeLine{00451\ \textcolor{preprocessor}{\#define\ ADC1\_DDR\ \ \ DDRCINT}}
+\DoxyCodeLine{00452\ \textcolor{preprocessor}{\#define\ ADC1\_PORT\ \ PORTCINT}}
+\DoxyCodeLine{00453\ \textcolor{preprocessor}{\#define\ ADC1\_PIN\ \ \ PINCINT}}
+\DoxyCodeLine{00454\ \textcolor{preprocessor}{\#define\ ADC1\_BIT\ \ \ INT1}}
+\DoxyCodeLine{00455\ }
+\DoxyCodeLine{00456\ \textcolor{preprocessor}{\#define\ AIN1\_DDR\ \ \ DDRCINT}}
+\DoxyCodeLine{00457\ \textcolor{preprocessor}{\#define\ AIN1\_PORT\ \ PORTCINT}}
+\DoxyCodeLine{00458\ \textcolor{preprocessor}{\#define\ AIN1\_PIN\ \ \ PINCINT}}
+\DoxyCodeLine{00459\ \textcolor{preprocessor}{\#define\ AIN1\_BIT\ \ \ INT1}}
+\DoxyCodeLine{00460\ }
+\DoxyCodeLine{00461\ \textcolor{preprocessor}{\#define\ PB1\_DDR\ \ \ DDRCINT}}
+\DoxyCodeLine{00462\ \textcolor{preprocessor}{\#define\ PB1\_PORT\ \ PORTCINT}}
+\DoxyCodeLine{00463\ \textcolor{preprocessor}{\#define\ PB1\_PIN\ \ \ PINCINT}}
+\DoxyCodeLine{00464\ \textcolor{preprocessor}{\#define\ PB1\_BIT\ \ \ INT1}}
+\DoxyCodeLine{00465\ }
+\DoxyCodeLine{00466\ \textcolor{preprocessor}{\#define\ CLKO\_DDR\ \ \ DDRT}}
+\DoxyCodeLine{00467\ \textcolor{preprocessor}{\#define\ CLKO\_PORT\ \ PORTT}}
+\DoxyCodeLine{00468\ \textcolor{preprocessor}{\#define\ CLKO\_PIN\ \ \ PINT}}
+\DoxyCodeLine{00469\ \textcolor{preprocessor}{\#define\ CLKO\_BIT\ \ \ T0}}
+\DoxyCodeLine{00470\ }
+\DoxyCodeLine{00471\ \textcolor{preprocessor}{\#define\ PCINT2\_DDR\ \ \ DDRT}}
+\DoxyCodeLine{00472\ \textcolor{preprocessor}{\#define\ PCINT2\_PORT\ \ PORTT}}
+\DoxyCodeLine{00473\ \textcolor{preprocessor}{\#define\ PCINT2\_PIN\ \ \ PINT}}
+\DoxyCodeLine{00474\ \textcolor{preprocessor}{\#define\ PCINT2\_BIT\ \ \ T0}}
+\DoxyCodeLine{00475\ }
+\DoxyCodeLine{00476\ \textcolor{preprocessor}{\#define\ INT0\_DDR\ \ \ DDRT}}
+\DoxyCodeLine{00477\ \textcolor{preprocessor}{\#define\ INT0\_PORT\ \ PORTT}}
+\DoxyCodeLine{00478\ \textcolor{preprocessor}{\#define\ INT0\_PIN\ \ \ PINT}}
+\DoxyCodeLine{00479\ \textcolor{preprocessor}{\#define\ INT0\_BIT\ \ \ T0}}
+\DoxyCodeLine{00480\ }
+\DoxyCodeLine{00481\ \textcolor{preprocessor}{\#define\ ADC2\_DDR\ \ \ DDRT}}
+\DoxyCodeLine{00482\ \textcolor{preprocessor}{\#define\ ADC2\_PORT\ \ PORTT}}
+\DoxyCodeLine{00483\ \textcolor{preprocessor}{\#define\ ADC2\_PIN\ \ \ PINT}}
+\DoxyCodeLine{00484\ \textcolor{preprocessor}{\#define\ ADC2\_BIT\ \ \ T0}}
+\DoxyCodeLine{00485\ }
+\DoxyCodeLine{00486\ \textcolor{preprocessor}{\#define\ PB2\_DDR\ \ \ DDRT}}
+\DoxyCodeLine{00487\ \textcolor{preprocessor}{\#define\ PB2\_PORT\ \ PORTT}}
+\DoxyCodeLine{00488\ \textcolor{preprocessor}{\#define\ PB2\_PIN\ \ \ PINT}}
+\DoxyCodeLine{00489\ \textcolor{preprocessor}{\#define\ PB2\_BIT\ \ \ T0}}
+\DoxyCodeLine{00490\ }
+\DoxyCodeLine{00491\ \textcolor{preprocessor}{\#define\ PCINT3\_DDR\ \ \ DDRRESET}}
+\DoxyCodeLine{00492\ \textcolor{preprocessor}{\#define\ PCINT3\_PORT\ \ PORTRESET}}
+\DoxyCodeLine{00493\ \textcolor{preprocessor}{\#define\ PCINT3\_PIN\ \ \ PINRESET}}
+\DoxyCodeLine{00494\ \textcolor{preprocessor}{\#define\ PCINT3\_BIT\ \ \ RESET}}
+\DoxyCodeLine{00495\ }
+\DoxyCodeLine{00496\ \textcolor{preprocessor}{\#define\ ADC3\_DDR\ \ \ DDRRESET}}
+\DoxyCodeLine{00497\ \textcolor{preprocessor}{\#define\ ADC3\_PORT\ \ PORTRESET}}
+\DoxyCodeLine{00498\ \textcolor{preprocessor}{\#define\ ADC3\_PIN\ \ \ PINRESET}}
+\DoxyCodeLine{00499\ \textcolor{preprocessor}{\#define\ ADC3\_BIT\ \ \ RESET}}
+\DoxyCodeLine{00500\ }
+\DoxyCodeLine{00501\ \textcolor{preprocessor}{\#define\ PB3\_DDR\ \ \ DDRRESET}}
+\DoxyCodeLine{00502\ \textcolor{preprocessor}{\#define\ PB3\_PORT\ \ PORTRESET}}
+\DoxyCodeLine{00503\ \textcolor{preprocessor}{\#define\ PB3\_PIN\ \ \ PINRESET}}
+\DoxyCodeLine{00504\ \textcolor{preprocessor}{\#define\ PB3\_BIT\ \ \ RESET}}
+\DoxyCodeLine{00505\ }
+\DoxyCodeLine{00506\ \textcolor{preprocessor}{\#define\ SLEEP\_MODE\_IDLE\ (0x00<<1)}}
+\DoxyCodeLine{00507\ \textcolor{preprocessor}{\#define\ SLEEP\_MODE\_ADC\ (0x01<<1)}}
+\DoxyCodeLine{00508\ \textcolor{preprocessor}{\#define\ SLEEP\_MODE\_PWR\_DOWN\ (0x02<<1)}}
+\DoxyCodeLine{00509\ \textcolor{preprocessor}{\#define\ SLEEP\_MODE\_STANDBY\ (0x04<<1)}}
+\DoxyCodeLine{00510\ }
+\DoxyCodeLine{00511\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_AVR\_ATtiny10\_H\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00512\ }
+
+\end{DoxyCode}

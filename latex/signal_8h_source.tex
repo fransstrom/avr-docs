@@ -1,0 +1,26 @@
+\doxysection{signal.\+h}
+\hypertarget{signal_8h_source}{}\label{signal_8h_source}\index{/usr/avr/include/signal.h@{/usr/avr/include/signal.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ \_SIGNAL\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ \_SIGNAL\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{comment}{/*\ A\ minimal\ header\ to\ allow\ libstdc++-\/v3\ pre-\/compiled\ headers\ to\ build.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ We\ just\ pretend\ that\ there\ are\ signal\ /\ raise\ functions,\ even\ though}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ \ \ they\ are\ not\ implemented.\ \ */}}
+\DoxyCodeLine{00007\ \textcolor{keyword}{typedef}\ void\ (*sighandler\_t)(int);}
+\DoxyCodeLine{00008\ \textcolor{keyword}{extern}\ sighandler\_t\ signal(\textcolor{keywordtype}{int}\ signum,\ sighandler\_t\ handler);}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ SIG\_DFL\ \ ((sighandler\_t)0)}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ SIG\_ERR\ \ ((sighandler\_t)((void*)signal+1))}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ SIG\_HOLD\ ((sighandler\_t)((void*)signal+2))}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ SIG\_IGN\ \ ((sighandler\_t)((void*)signal+3))}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{char}\ sig\_atomic\_t;}
+\DoxyCodeLine{00016\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{int}\ sigset\_t;}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ raise(\textcolor{keywordtype}{int}\ sig);}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_SIGNAL\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

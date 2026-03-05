@@ -1,0 +1,58 @@
+\doxysection{\texorpdfstring{$<$}{<}util/setbaud.\+h\texorpdfstring{$>$}{>}\+: Helper macros for baud rate calculations }
+\hypertarget{group__util__setbaud}{}\label{group__util__setbaud}\index{$<$util/setbaud.h$>$: Helper macros for baud rate calculations@{$<$util/setbaud.h$>$: Helper macros for baud rate calculations}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ F\_CPU\ 11059200}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ BAUD\ 38400}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{setbaud_8h}{util/setbaud.h}}>}}
+
+\end{DoxyCode}
+
+
+This header file requires that on entry values are already defined for F\+\_\+\+CPU and BAUD. In addition, the macro BAUD\+\_\+\+TOL will define the baud rate tolerance (in percent) that is acceptable during the calculations. The value of BAUD\+\_\+\+TOL will default to 2 \%.
+
+This header file defines macros suitable to setup the UART baud rate prescaler registers of an AVR. All calculations are done using the C preprocessor. Including this header file causes no other side effects so it is possible to include this file more than once (supposedly, with different values for the BAUD parameter), possibly even within the same function.
+
+Assuming that the requested BAUD is valid for the given F\+\_\+\+CPU then the macro UBRR\+\_\+\+VALUE is set to the required prescaler value. Two additional macros are provided for the low and high bytes of the prescaler, respectively\+: UBRRL\+\_\+\+VALUE is set to the lower byte of the UBRR\+\_\+\+VALUE and UBRRH\+\_\+\+VALUE is set to the upper byte. An additional macro USE\+\_\+2X will be defined. Its value is set to 1 if the desired BAUD rate within the given tolerance could only be achieved by setting the U2X bit in the UART configuration. It will be defined to 0 if U2X is not needed.
+
+Example usage\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{io_8h}{avr/io.h}}>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ F\_CPU\ 4000000}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{static}\ \textcolor{keywordtype}{void}}
+\DoxyCodeLine{uart\_9600(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ BAUD\ 9600}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{setbaud_8h}{util/setbaud.h}}>}}
+\DoxyCodeLine{UBRRH\ =\ UBRRH\_VALUE;}
+\DoxyCodeLine{UBRRL\ =\ UBRRL\_VALUE;}
+\DoxyCodeLine{\textcolor{preprocessor}{\#if\ USE\_2X}}
+\DoxyCodeLine{UCSRA\ |=\ (1\ <<\ U2X);}
+\DoxyCodeLine{\textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{UCSRA\ \&=\ \string~(1\ <<\ U2X);}
+\DoxyCodeLine{\textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{static}\ \textcolor{keywordtype}{void}}
+\DoxyCodeLine{uart\_38400(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\textcolor{preprocessor}{\#undef\ BAUD\ \ }\textcolor{comment}{//\ avoid\ compiler\ warning}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ BAUD\ 38400}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{setbaud_8h}{util/setbaud.h}}>}}
+\DoxyCodeLine{UBRRH\ =\ UBRRH\_VALUE;}
+\DoxyCodeLine{UBRRL\ =\ UBRRL\_VALUE;}
+\DoxyCodeLine{\textcolor{preprocessor}{\#if\ USE\_2X}}
+\DoxyCodeLine{UCSRA\ |=\ (1\ <<\ U2X);}
+\DoxyCodeLine{\textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{UCSRA\ \&=\ \string~(1\ <<\ U2X);}
+\DoxyCodeLine{\textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+In this example, two functions are defined to setup the UART to run at 9600 Bd, and 38400 Bd, respectively. Using a CPU clock of 4 MHz, 9600 Bd can be achieved with an acceptable tolerance without setting U2X (prescaler 25), while 38400 Bd require U2X to be set (prescaler 12). 

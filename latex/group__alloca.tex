@@ -1,0 +1,33 @@
+\doxysection{\texorpdfstring{$<$}{<}alloca.\+h\texorpdfstring{$>$}{>}\+: Allocate space in the stack }
+\hypertarget{group__alloca}{}\label{group__alloca}\index{$<$alloca.h$>$: Allocate space in the stack@{$<$alloca.h$>$: Allocate space in the stack}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__alloca_ga1fe10c84e27ecfde028d68771d933eda}{alloca}} (size\+\_\+t \+\_\+\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Allocate {\itshape \+\_\+\+\_\+size} bytes of space in the stack frame of the caller. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+\label{doc-func-members}
+\Hypertarget{group__alloca_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group__alloca_ga1fe10c84e27ecfde028d68771d933eda}\index{$<$alloca.h$>$: Allocate space in the stack@{$<$alloca.h$>$: Allocate space in the stack}!alloca@{alloca}}
+\index{alloca@{alloca}!$<$alloca.h$>$: Allocate space in the stack@{$<$alloca.h$>$: Allocate space in the stack}}
+\doxysubsubsection{\texorpdfstring{alloca()}{alloca()}}
+{\footnotesize\ttfamily \label{group__alloca_ga1fe10c84e27ecfde028d68771d933eda} 
+void \texorpdfstring{$\ast$}{*} alloca (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{\+\_\+\+\_\+size}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Allocate {\itshape \+\_\+\+\_\+size} bytes of space in the stack frame of the caller. 
+
+This temporary space is automatically freed when the function that called alloca() returns to its caller. AVR-\/\+LibC defines the alloca() as a macro, which is translated into the inlined {\ttfamily \+\_\+\+\_\+builtin\+\_\+alloca()} function. The fact that the code is inlined, means that it is impossible to take the address of this function, or to change its behaviour by linking with a different library.
+
+\begin{DoxyReturn}{Returns}
+alloca() returns a pointer to the beginning of the allocated space. If the allocation causes stack overflow, program behaviour is undefined.
+\end{DoxyReturn}
+\begin{DoxyWarning}{Warning}
+Avoid use alloca() inside the list of arguments of a function call. 
+\end{DoxyWarning}

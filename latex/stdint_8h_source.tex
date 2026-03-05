@@ -1,0 +1,473 @@
+\doxysection{stdint.\+h}
+\hypertarget{stdint_8h_source}{}\label{stdint_8h_source}\index{/usr/avr/include/stdint.h@{/usr/avr/include/stdint.h}}
+\mbox{\hyperlink{stdint_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2002,2004,2005\ Marek\ Michalkiewicz}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2005,\ Carlos\ Lamas}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2005,2007\ Joerg\ Wunsch}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2013\ Embecosm}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00009\ \textcolor{comment}{}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00012\ \textcolor{comment}{}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00021\ \textcolor{comment}{}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00037\ \textcolor{comment}{\ *\ ISO/IEC\ 9899:1999\ \ 7.18\ Integer\ types\ <stdint.h>}}
+\DoxyCodeLine{00038\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#ifndef\ \_\_STDINT\_H\_}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ \_\_STDINT\_H\_}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#ifndef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{00053\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00054\ \textcolor{comment}{\ *\ \_\_USING\_MINT8\ is\ defined\ to\ 1\ if\ the\ -\/mint8\ option\ is\ in\ effect.}}
+\DoxyCodeLine{00055\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#if\ \_\_INT\_MAX\_\_\ ==\ 127}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#\ define\ \_\_USING\_MINT8\ 1}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#\ define\ \_\_USING\_MINT8\ 0}}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ !\_\_DOXYGEN\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \textcolor{comment}{/*\ Integer\ types\ */}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \textcolor{comment}{/*\ doxygen\ gets\ confused\ by\ the\ \_\_attribute\_\_\ stuff\ */}}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{char}\ int8\_t;}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ uint8\_t;}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{int}\ int16\_t;}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ uint16\_t;}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{int}\ int32\_t;}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{int}\ uint32\_t;}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{int}\ int64\_t;}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{int}\ uint64\_t;}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ !defined(\_\_DOXYGEN\_\_)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \textcolor{comment}{/*\ actual\ implementation\ goes\ here\ */}}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{int}\ int8\_t\ \_\_attribute\_\_((\_\_mode\_\_(\_\_QI\_\_)));}
+\DoxyCodeLine{00126\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ uint8\_t\ \_\_attribute\_\_((\_\_mode\_\_(\_\_QI\_\_)));}
+\DoxyCodeLine{00127\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{int}\ int16\_t\ \_\_attribute\_\_\ ((\_\_mode\_\_\ (\_\_HI\_\_)));}
+\DoxyCodeLine{00128\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ uint16\_t\ \_\_attribute\_\_\ ((\_\_mode\_\_\ (\_\_HI\_\_)));}
+\DoxyCodeLine{00129\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{int}\ int32\_t\ \_\_attribute\_\_\ ((\_\_mode\_\_\ (\_\_SI\_\_)));}
+\DoxyCodeLine{00130\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ uint32\_t\ \_\_attribute\_\_\ ((\_\_mode\_\_\ (\_\_SI\_\_)));}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#if\ !\_\_USING\_MINT8}}
+\DoxyCodeLine{00132\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{int}\ int64\_t\ \_\_attribute\_\_((\_\_mode\_\_(\_\_DI\_\_)));}
+\DoxyCodeLine{00133\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ uint64\_t\ \_\_attribute\_\_((\_\_mode\_\_(\_\_DI\_\_)));}
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ defined(\_\_DOXYGEN\_\_)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \textcolor{keyword}{typedef}\ int16\_t\ \mbox{\hyperlink{group__avr__stdint_ga9d283932a52e505ae3b2a4f902e8b53c}{intptr\_t}};}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00151\ \textcolor{keyword}{typedef}\ uint16\_t\ \mbox{\hyperlink{group__avr__stdint_ga2c8c1b9f53772a86b0827ce7399b68aa}{uintptr\_t}};}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \textcolor{keyword}{typedef}\ int8\_t\ \ \ \mbox{\hyperlink{group__avr__stdint_gaadfd725efbf565422ab13db91ccca53c}{int\_least8\_t}};}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \textcolor{keyword}{typedef}\ uint8\_t\ \ \mbox{\hyperlink{group__avr__stdint_gac76e2383debd5a3b100514044828961a}{uint\_least8\_t}};}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \textcolor{keyword}{typedef}\ int16\_t\ \ \mbox{\hyperlink{group__avr__stdint_ga17f379713bed2a28ac431760401253cd}{int\_least16\_t}};}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00177\ }
+\DoxyCodeLine{00178\ \textcolor{keyword}{typedef}\ uint16\_t\ \mbox{\hyperlink{group__avr__stdint_ga4f3f6e6631cb4aaeadf1c59ff597b2fb}{uint\_least16\_t}};}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \textcolor{keyword}{typedef}\ int32\_t\ \ \mbox{\hyperlink{group__avr__stdint_ga2676b57a778795e5d0598970f1407f38}{int\_least32\_t}};}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \textcolor{keyword}{typedef}\ uint32\_t\ \mbox{\hyperlink{group__avr__stdint_gac0af81082969e5e3f4d939b1de7002ac}{uint\_least32\_t}};}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#if\ !\_\_USING\_MINT8\ ||\ defined(\_\_DOXYGEN\_\_)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \textcolor{keyword}{typedef}\ int64\_t\ \ \mbox{\hyperlink{group__avr__stdint_ga2073b30b3170d509bc756bf5c7862caf}{int\_least64\_t}};}
+\DoxyCodeLine{00197\ }
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00203\ \textcolor{keyword}{typedef}\ uint64\_t\ \mbox{\hyperlink{group__avr__stdint_gab604f73dd823867b43702ae88b4f4445}{uint\_least64\_t}};}
+\DoxyCodeLine{00204\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00211\ }
+\DoxyCodeLine{00213\ }
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00217\ \textcolor{keyword}{typedef}\ int8\_t\ \mbox{\hyperlink{group__avr__stdint_ga880ed9ceb8621521452c81d03bd08cfb}{int\_fast8\_t}};}
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ \textcolor{keyword}{typedef}\ uint8\_t\ \mbox{\hyperlink{group__avr__stdint_gad0fca8b15c218d2c687f8c373a71d228}{uint\_fast8\_t}};}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00226\ }
+\DoxyCodeLine{00227\ \textcolor{keyword}{typedef}\ int16\_t\ \mbox{\hyperlink{group__avr__stdint_ga9b7386d4af0e20ee32296d9a158c9f3a}{int\_fast16\_t}};}
+\DoxyCodeLine{00228\ }
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ \textcolor{keyword}{typedef}\ uint16\_t\ \mbox{\hyperlink{group__avr__stdint_ga6ed085329b153773ff76afa0702cf897}{uint\_fast16\_t}};}
+\DoxyCodeLine{00233\ }
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \textcolor{keyword}{typedef}\ int32\_t\ \mbox{\hyperlink{group__avr__stdint_ga920d4b149da0252281b6762375fb644a}{int\_fast32\_t}};}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00241\ }
+\DoxyCodeLine{00242\ \textcolor{keyword}{typedef}\ uint32\_t\ \mbox{\hyperlink{group__avr__stdint_ga8f075c759c74e109e8184306c663809d}{uint\_fast32\_t}};}
+\DoxyCodeLine{00243\ }
+\DoxyCodeLine{00244\ \textcolor{preprocessor}{\#if\ !\_\_USING\_MINT8\ ||\ defined(\_\_DOXYGEN\_\_)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00250\ \textcolor{keyword}{typedef}\ int64\_t\ \mbox{\hyperlink{group__avr__stdint_gafd072b9a94c14417246175f6442422ae}{int\_fast64\_t}};}
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00256\ }
+\DoxyCodeLine{00257\ \textcolor{keyword}{typedef}\ uint64\_t\ \mbox{\hyperlink{group__avr__stdint_ga6fd055dddb7d91fab0635146851af8d5}{uint\_fast64\_t}};}
+\DoxyCodeLine{00258\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00261\ }
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00266\ }
+\DoxyCodeLine{00268\ }
+\DoxyCodeLine{00269\ \textcolor{preprocessor}{\#if\ \_\_USING\_MINT8}}
+\DoxyCodeLine{00270\ \textcolor{keyword}{typedef}\ int32\_t\ \mbox{\hyperlink{group__avr__stdint_ga036cd61bb4b30bb510b9538af4cebd1d}{intmax\_t}};}
+\DoxyCodeLine{00271\ }
+\DoxyCodeLine{00272\ \textcolor{keyword}{typedef}\ uint32\_t\ \mbox{\hyperlink{group__avr__stdint_ga2ba5f6c0633401558d277b2c0e4f758d}{uintmax\_t}};}
+\DoxyCodeLine{00273\ \textcolor{preprocessor}{\#else\ \ }\textcolor{comment}{/*\ !\_\_USING\_MINT8\ */}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00277\ \textcolor{keyword}{typedef}\ int64\_t\ \mbox{\hyperlink{group__avr__stdint_ga036cd61bb4b30bb510b9538af4cebd1d}{intmax\_t}};}
+\DoxyCodeLine{00278\ }
+\DoxyCodeLine{00281\ }
+\DoxyCodeLine{00282\ \textcolor{keyword}{typedef}\ uint64\_t\ \mbox{\hyperlink{group__avr__stdint_ga2ba5f6c0633401558d277b2c0e4f758d}{uintmax\_t}};}
+\DoxyCodeLine{00283\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_\_USING\_MINT8\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00286\ }
+\DoxyCodeLine{00287\ \textcolor{preprocessor}{\#ifndef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{00288\ \textcolor{comment}{/*\ Helping\ macro\ */}}
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{\#ifndef\ \_\_CONCAT}}
+\DoxyCodeLine{00290\ \textcolor{preprocessor}{\#define\ \_\_CONCATenate(left,\ right)\ left\ \#\#\ right}}
+\DoxyCodeLine{00291\ \textcolor{preprocessor}{\#define\ \_\_CONCAT(left,\ right)\ \_\_CONCATenate(left,\ right)}}
+\DoxyCodeLine{00292\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00294\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ !\_\_DOXYGEN\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00295\ }
+\DoxyCodeLine{00296\ \textcolor{preprocessor}{\#if\ !defined(\_\_cplusplus)\ ||\ defined(\_\_STDC\_LIMIT\_MACROS)}}
+\DoxyCodeLine{00297\ }
+\DoxyCodeLine{00301\ }
+\DoxyCodeLine{00303\ }
+\DoxyCodeLine{00306\ }
+\DoxyCodeLine{00307\ \textcolor{preprocessor}{\#define\ INT8\_MAX\ 0x7f}}
+\DoxyCodeLine{00308\ }
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00312\ \textcolor{preprocessor}{\#define\ INT8\_MIN\ (-\/INT8\_MAX\ -\/\ 1)}}
+\DoxyCodeLine{00313\ }
+\DoxyCodeLine{00314\ \textcolor{preprocessor}{\#if\ \_\_USING\_MINT8}}
+\DoxyCodeLine{00315\ }
+\DoxyCodeLine{00316\ \textcolor{preprocessor}{\#define\ UINT8\_MAX\ (\_\_CONCAT(INT8\_MAX,\ U)\ *\ 2U\ +\ 1U)}}
+\DoxyCodeLine{00317\ }
+\DoxyCodeLine{00318\ \textcolor{preprocessor}{\#define\ INT16\_MAX\ 0x7fffL}}
+\DoxyCodeLine{00319\ \textcolor{preprocessor}{\#define\ INT16\_MIN\ (-\/INT16\_MAX\ -\/\ 1L)}}
+\DoxyCodeLine{00320\ \textcolor{preprocessor}{\#define\ UINT16\_MAX\ (\_\_CONCAT(INT16\_MAX,\ U)\ *\ 2UL\ +\ 1UL)}}
+\DoxyCodeLine{00321\ }
+\DoxyCodeLine{00322\ \textcolor{preprocessor}{\#define\ INT32\_MAX\ 0x7fffffffLL}}
+\DoxyCodeLine{00323\ \textcolor{preprocessor}{\#define\ INT32\_MIN\ (-\/INT32\_MAX\ -\/\ 1LL)}}
+\DoxyCodeLine{00324\ \textcolor{preprocessor}{\#define\ UINT32\_MAX\ (\_\_CONCAT(INT32\_MAX,\ U)\ *\ 2ULL\ +\ 1ULL)}}
+\DoxyCodeLine{00325\ }
+\DoxyCodeLine{00326\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ !\_\_USING\_MINT8\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00327\ }
+\DoxyCodeLine{00330\ }
+\DoxyCodeLine{00331\ \textcolor{preprocessor}{\#define\ UINT8\_MAX\ (INT8\_MAX\ *\ 2\ +\ 1)}}
+\DoxyCodeLine{00332\ }
+\DoxyCodeLine{00335\ }
+\DoxyCodeLine{00336\ \textcolor{preprocessor}{\#define\ INT16\_MAX\ 0x7fff}}
+\DoxyCodeLine{00337\ }
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00341\ \textcolor{preprocessor}{\#define\ INT16\_MIN\ (-\/INT16\_MAX\ -\/\ 1)}}
+\DoxyCodeLine{00342\ }
+\DoxyCodeLine{00345\ }
+\DoxyCodeLine{00346\ \textcolor{preprocessor}{\#define\ UINT16\_MAX\ (\_\_CONCAT(INT16\_MAX,\ U)\ *\ 2U\ +\ 1U)}}
+\DoxyCodeLine{00347\ }
+\DoxyCodeLine{00350\ }
+\DoxyCodeLine{00351\ \textcolor{preprocessor}{\#define\ INT32\_MAX\ 0x7fffffffL}}
+\DoxyCodeLine{00352\ }
+\DoxyCodeLine{00355\ }
+\DoxyCodeLine{00356\ \textcolor{preprocessor}{\#define\ INT32\_MIN\ (-\/INT32\_MAX\ -\/\ 1L)}}
+\DoxyCodeLine{00357\ }
+\DoxyCodeLine{00360\ }
+\DoxyCodeLine{00361\ \textcolor{preprocessor}{\#define\ UINT32\_MAX\ (\_\_CONCAT(INT32\_MAX,\ U)\ *\ 2UL\ +\ 1UL)}}
+\DoxyCodeLine{00362\ }
+\DoxyCodeLine{00363\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_\_USING\_MINT8\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00364\ }
+\DoxyCodeLine{00367\ }
+\DoxyCodeLine{00368\ \textcolor{preprocessor}{\#define\ INT64\_MAX\ 0x7fffffffffffffffLL}}
+\DoxyCodeLine{00369\ }
+\DoxyCodeLine{00372\ }
+\DoxyCodeLine{00373\ \textcolor{preprocessor}{\#define\ INT64\_MIN\ (-\/INT64\_MAX\ -\/\ 1LL)}}
+\DoxyCodeLine{00374\ }
+\DoxyCodeLine{00377\ }
+\DoxyCodeLine{00378\ \textcolor{preprocessor}{\#define\ UINT64\_MAX\ (\_\_CONCAT(INT64\_MAX,\ U)\ *\ 2ULL\ +\ 1ULL)}}
+\DoxyCodeLine{00379\ }
+\DoxyCodeLine{00381\ }
+\DoxyCodeLine{00384\ }
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00388\ \textcolor{preprocessor}{\#define\ INT\_LEAST8\_MAX\ INT8\_MAX}}
+\DoxyCodeLine{00389\ }
+\DoxyCodeLine{00392\ }
+\DoxyCodeLine{00393\ \textcolor{preprocessor}{\#define\ INT\_LEAST8\_MIN\ INT8\_MIN}}
+\DoxyCodeLine{00394\ }
+\DoxyCodeLine{00397\ }
+\DoxyCodeLine{00398\ \textcolor{preprocessor}{\#define\ UINT\_LEAST8\_MAX\ UINT8\_MAX}}
+\DoxyCodeLine{00399\ }
+\DoxyCodeLine{00402\ }
+\DoxyCodeLine{00403\ \textcolor{preprocessor}{\#define\ INT\_LEAST16\_MAX\ INT16\_MAX}}
+\DoxyCodeLine{00404\ }
+\DoxyCodeLine{00407\ }
+\DoxyCodeLine{00408\ \textcolor{preprocessor}{\#define\ INT\_LEAST16\_MIN\ INT16\_MIN}}
+\DoxyCodeLine{00409\ }
+\DoxyCodeLine{00412\ }
+\DoxyCodeLine{00413\ \textcolor{preprocessor}{\#define\ UINT\_LEAST16\_MAX\ UINT16\_MAX}}
+\DoxyCodeLine{00414\ }
+\DoxyCodeLine{00417\ }
+\DoxyCodeLine{00418\ \textcolor{preprocessor}{\#define\ INT\_LEAST32\_MAX\ INT32\_MAX}}
+\DoxyCodeLine{00419\ }
+\DoxyCodeLine{00422\ }
+\DoxyCodeLine{00423\ \textcolor{preprocessor}{\#define\ INT\_LEAST32\_MIN\ INT32\_MIN}}
+\DoxyCodeLine{00424\ }
+\DoxyCodeLine{00427\ }
+\DoxyCodeLine{00428\ \textcolor{preprocessor}{\#define\ UINT\_LEAST32\_MAX\ UINT32\_MAX}}
+\DoxyCodeLine{00429\ }
+\DoxyCodeLine{00432\ }
+\DoxyCodeLine{00433\ \textcolor{preprocessor}{\#define\ INT\_LEAST64\_MAX\ INT64\_MAX}}
+\DoxyCodeLine{00434\ }
+\DoxyCodeLine{00437\ }
+\DoxyCodeLine{00438\ \textcolor{preprocessor}{\#define\ INT\_LEAST64\_MIN\ INT64\_MIN}}
+\DoxyCodeLine{00439\ }
+\DoxyCodeLine{00442\ }
+\DoxyCodeLine{00443\ \textcolor{preprocessor}{\#define\ UINT\_LEAST64\_MAX\ UINT64\_MAX}}
+\DoxyCodeLine{00444\ }
+\DoxyCodeLine{00446\ }
+\DoxyCodeLine{00448\ }
+\DoxyCodeLine{00450\ }
+\DoxyCodeLine{00453\ }
+\DoxyCodeLine{00454\ \textcolor{preprocessor}{\#define\ INT\_FAST8\_MAX\ INT8\_MAX}}
+\DoxyCodeLine{00455\ }
+\DoxyCodeLine{00458\ }
+\DoxyCodeLine{00459\ \textcolor{preprocessor}{\#define\ INT\_FAST8\_MIN\ INT8\_MIN}}
+\DoxyCodeLine{00460\ }
+\DoxyCodeLine{00463\ }
+\DoxyCodeLine{00464\ \textcolor{preprocessor}{\#define\ UINT\_FAST8\_MAX\ UINT8\_MAX}}
+\DoxyCodeLine{00465\ }
+\DoxyCodeLine{00468\ }
+\DoxyCodeLine{00469\ \textcolor{preprocessor}{\#define\ INT\_FAST16\_MAX\ INT16\_MAX}}
+\DoxyCodeLine{00470\ }
+\DoxyCodeLine{00473\ }
+\DoxyCodeLine{00474\ \textcolor{preprocessor}{\#define\ INT\_FAST16\_MIN\ INT16\_MIN}}
+\DoxyCodeLine{00475\ }
+\DoxyCodeLine{00478\ }
+\DoxyCodeLine{00479\ \textcolor{preprocessor}{\#define\ UINT\_FAST16\_MAX\ UINT16\_MAX}}
+\DoxyCodeLine{00480\ }
+\DoxyCodeLine{00483\ }
+\DoxyCodeLine{00484\ \textcolor{preprocessor}{\#define\ INT\_FAST32\_MAX\ INT32\_MAX}}
+\DoxyCodeLine{00485\ }
+\DoxyCodeLine{00488\ }
+\DoxyCodeLine{00489\ \textcolor{preprocessor}{\#define\ INT\_FAST32\_MIN\ INT32\_MIN}}
+\DoxyCodeLine{00490\ }
+\DoxyCodeLine{00493\ }
+\DoxyCodeLine{00494\ \textcolor{preprocessor}{\#define\ UINT\_FAST32\_MAX\ UINT32\_MAX}}
+\DoxyCodeLine{00495\ }
+\DoxyCodeLine{00498\ }
+\DoxyCodeLine{00499\ \textcolor{preprocessor}{\#define\ INT\_FAST64\_MAX\ INT64\_MAX}}
+\DoxyCodeLine{00500\ }
+\DoxyCodeLine{00503\ }
+\DoxyCodeLine{00504\ \textcolor{preprocessor}{\#define\ INT\_FAST64\_MIN\ INT64\_MIN}}
+\DoxyCodeLine{00505\ }
+\DoxyCodeLine{00508\ }
+\DoxyCodeLine{00509\ \textcolor{preprocessor}{\#define\ UINT\_FAST64\_MAX\ UINT64\_MAX}}
+\DoxyCodeLine{00510\ }
+\DoxyCodeLine{00512\ }
+\DoxyCodeLine{00514\ }
+\DoxyCodeLine{00516\ }
+\DoxyCodeLine{00519\ }
+\DoxyCodeLine{00520\ \textcolor{preprocessor}{\#define\ INTPTR\_MAX\ INT16\_MAX}}
+\DoxyCodeLine{00521\ }
+\DoxyCodeLine{00524\ }
+\DoxyCodeLine{00525\ \textcolor{preprocessor}{\#define\ INTPTR\_MIN\ INT16\_MIN}}
+\DoxyCodeLine{00526\ }
+\DoxyCodeLine{00529\ }
+\DoxyCodeLine{00530\ \textcolor{preprocessor}{\#define\ UINTPTR\_MAX\ UINT16\_MAX}}
+\DoxyCodeLine{00531\ }
+\DoxyCodeLine{00533\ }
+\DoxyCodeLine{00535\ }
+\DoxyCodeLine{00537\ }
+\DoxyCodeLine{00540\ }
+\DoxyCodeLine{00541\ \textcolor{preprocessor}{\#define\ INTMAX\_MAX\ INT64\_MAX}}
+\DoxyCodeLine{00542\ }
+\DoxyCodeLine{00545\ }
+\DoxyCodeLine{00546\ \textcolor{preprocessor}{\#define\ INTMAX\_MIN\ INT64\_MIN}}
+\DoxyCodeLine{00547\ }
+\DoxyCodeLine{00550\ }
+\DoxyCodeLine{00551\ \textcolor{preprocessor}{\#define\ UINTMAX\_MAX\ UINT64\_MAX}}
+\DoxyCodeLine{00552\ }
+\DoxyCodeLine{00554\ }
+\DoxyCodeLine{00558\ }
+\DoxyCodeLine{00560\ }
+\DoxyCodeLine{00563\ }
+\DoxyCodeLine{00564\ \textcolor{preprocessor}{\#define\ PTRDIFF\_MAX\ INT16\_MAX}}
+\DoxyCodeLine{00565\ }
+\DoxyCodeLine{00568\ }
+\DoxyCodeLine{00569\ \textcolor{preprocessor}{\#define\ PTRDIFF\_MIN\ INT16\_MIN}}
+\DoxyCodeLine{00570\ }
+\DoxyCodeLine{00571\ }
+\DoxyCodeLine{00572\ \textcolor{comment}{/*\ Limits\ of\ sig\_atomic\_t\ */}}
+\DoxyCodeLine{00573\ \textcolor{comment}{/*\ signal.h\ is\ currently\ not\ implemented\ (not\ avr/signal.h)\ */}}
+\DoxyCodeLine{00574\ }
+\DoxyCodeLine{00577\ }
+\DoxyCodeLine{00578\ \textcolor{preprocessor}{\#define\ SIG\_ATOMIC\_MAX\ INT8\_MAX}}
+\DoxyCodeLine{00579\ }
+\DoxyCodeLine{00582\ }
+\DoxyCodeLine{00583\ \textcolor{preprocessor}{\#define\ SIG\_ATOMIC\_MIN\ INT8\_MIN}}
+\DoxyCodeLine{00584\ }
+\DoxyCodeLine{00585\ }
+\DoxyCodeLine{00588\ }
+\DoxyCodeLine{00589\ \textcolor{preprocessor}{\#define\ SIZE\_MAX\ UINT16\_MAX}}
+\DoxyCodeLine{00590\ }
+\DoxyCodeLine{00591\ }
+\DoxyCodeLine{00592\ \textcolor{comment}{/*\ Limits\ of\ wchar\_t\ */}}
+\DoxyCodeLine{00593\ \textcolor{comment}{/*\ wchar.h\ is\ currently\ not\ implemented\ */}}
+\DoxyCodeLine{00594\ \textcolor{comment}{/*\ \#define\ WCHAR\_MAX\ */}}
+\DoxyCodeLine{00595\ \textcolor{comment}{/*\ \#define\ WCHAR\_MIN\ */}}
+\DoxyCodeLine{00596\ }
+\DoxyCodeLine{00597\ }
+\DoxyCodeLine{00598\ \textcolor{comment}{/*\ Limits\ of\ wint\_t\ */}}
+\DoxyCodeLine{00599\ \textcolor{comment}{/*\ wchar.h\ is\ currently\ not\ implemented\ */}}
+\DoxyCodeLine{00600\ \textcolor{preprocessor}{\#ifndef\ WCHAR\_MAX}}
+\DoxyCodeLine{00601\ \textcolor{preprocessor}{\#define\ WCHAR\_MAX\ \_\_WCHAR\_MAX\_\_}}
+\DoxyCodeLine{00602\ \textcolor{preprocessor}{\#define\ WCHAR\_MIN\ \_\_WCHAR\_MIN\_\_}}
+\DoxyCodeLine{00603\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00604\ \textcolor{preprocessor}{\#ifndef\ WINT\_MAX}}
+\DoxyCodeLine{00605\ \textcolor{preprocessor}{\#define\ WINT\_MAX\ \_\_WINT\_MAX\_\_}}
+\DoxyCodeLine{00606\ \textcolor{preprocessor}{\#define\ WINT\_MIN\ \_\_WINT\_MIN\_\_}}
+\DoxyCodeLine{00607\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00608\ }
+\DoxyCodeLine{00609\ }
+\DoxyCodeLine{00610\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ !defined(\_\_cplusplus)\ ||\ defined(\_\_STDC\_LIMIT\_MACROS)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00611\ }
+\DoxyCodeLine{00612\ \textcolor{preprocessor}{\#if\ (!defined\ \_\_cplusplus\ ||\ \_\_cplusplus\ >=\ 201103L\ \(\backslash\)}}
+\DoxyCodeLine{00613\ \textcolor{preprocessor}{\ \ \ \ \ ||\ defined\ \_\_STDC\_CONSTANT\_MACROS)}}
+\DoxyCodeLine{00614\ }
+\DoxyCodeLine{00621\ }
+\DoxyCodeLine{00622\ \textcolor{comment}{/*\ The\ GNU\ C\ preprocessor\ defines\ special\ macros\ in\ the\ implementation}}
+\DoxyCodeLine{00623\ \textcolor{comment}{\ \ \ namespace\ to\ allow\ a\ definition\ that\ works\ in\ \#if\ expressions.\ \ */}}
+\DoxyCodeLine{00624\ \textcolor{preprocessor}{\#ifdef\ \_\_INT8\_C}}
+\DoxyCodeLine{00625\ \textcolor{preprocessor}{\#define\ INT8\_C(c)\ \_\_INT8\_C(c)}}
+\DoxyCodeLine{00626\ \textcolor{preprocessor}{\#define\ INT16\_C(c)\ \_\_INT16\_C(c)}}
+\DoxyCodeLine{00627\ \textcolor{preprocessor}{\#define\ INT32\_C(c)\ \_\_INT32\_C(c)}}
+\DoxyCodeLine{00628\ \textcolor{preprocessor}{\#define\ INT64\_C(c)\ \_\_INT64\_C(c)}}
+\DoxyCodeLine{00629\ \textcolor{preprocessor}{\#define\ UINT8\_C(c)\ \_\_UINT8\_C(c)}}
+\DoxyCodeLine{00630\ \textcolor{preprocessor}{\#define\ UINT16\_C(c)\ \_\_UINT16\_C(c)}}
+\DoxyCodeLine{00631\ \textcolor{preprocessor}{\#define\ UINT32\_C(c)\ \_\_UINT32\_C(c)}}
+\DoxyCodeLine{00632\ \textcolor{preprocessor}{\#define\ UINT64\_C(c)\ \_\_UINT64\_C(c)}}
+\DoxyCodeLine{00633\ \textcolor{preprocessor}{\#define\ INTMAX\_C(c)\ \_\_INTMAX\_C(c)}}
+\DoxyCodeLine{00634\ \textcolor{preprocessor}{\#define\ UINTMAX\_C(c)\ \_\_UINTMAX\_C(c)}}
+\DoxyCodeLine{00635\ \textcolor{preprocessor}{\#else}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00638\ }
+\DoxyCodeLine{00639\ \textcolor{preprocessor}{\#define\ INT8\_C(value)\ ((int8\_t)\ value)}}
+\DoxyCodeLine{00640\ }
+\DoxyCodeLine{00643\ }
+\DoxyCodeLine{00644\ \textcolor{preprocessor}{\#define\ UINT8\_C(value)\ ((uint8\_t)\ \_\_CONCAT(value,\ U))}}
+\DoxyCodeLine{00645\ }
+\DoxyCodeLine{00646\ \textcolor{preprocessor}{\#if\ \_\_USING\_MINT8}}
+\DoxyCodeLine{00647\ }
+\DoxyCodeLine{00648\ \textcolor{preprocessor}{\#define\ INT16\_C(value)\ \_\_CONCAT(value,\ L)}}
+\DoxyCodeLine{00649\ \textcolor{preprocessor}{\#define\ UINT16\_C(value)\ \_\_CONCAT(value,\ UL)}}
+\DoxyCodeLine{00650\ }
+\DoxyCodeLine{00651\ \textcolor{preprocessor}{\#define\ INT32\_C(value)\ ((int32\_t)\ \_\_CONCAT(value,\ LL))}}
+\DoxyCodeLine{00652\ \textcolor{preprocessor}{\#define\ UINT32\_C(value)\ ((uint32\_t)\ \_\_CONCAT(value,\ ULL))}}
+\DoxyCodeLine{00653\ }
+\DoxyCodeLine{00654\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ !\_\_USING\_MINT8\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00655\ }
+\DoxyCodeLine{00658\ }
+\DoxyCodeLine{00659\ \textcolor{preprocessor}{\#define\ INT16\_C(value)\ value}}
+\DoxyCodeLine{00660\ }
+\DoxyCodeLine{00663\ }
+\DoxyCodeLine{00664\ \textcolor{preprocessor}{\#define\ UINT16\_C(value)\ \_\_CONCAT(value,\ U)}}
+\DoxyCodeLine{00665\ }
+\DoxyCodeLine{00668\ }
+\DoxyCodeLine{00669\ \textcolor{preprocessor}{\#define\ INT32\_C(value)\ \_\_CONCAT(value,\ L)}}
+\DoxyCodeLine{00670\ }
+\DoxyCodeLine{00673\ }
+\DoxyCodeLine{00674\ \textcolor{preprocessor}{\#define\ UINT32\_C(value)\ \_\_CONCAT(value,\ UL)}}
+\DoxyCodeLine{00675\ }
+\DoxyCodeLine{00676\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_\_USING\_MINT8\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00677\ }
+\DoxyCodeLine{00680\ }
+\DoxyCodeLine{00681\ \textcolor{preprocessor}{\#define\ INT64\_C(value)\ \_\_CONCAT(value,\ LL)}}
+\DoxyCodeLine{00682\ }
+\DoxyCodeLine{00685\ }
+\DoxyCodeLine{00686\ \textcolor{preprocessor}{\#define\ UINT64\_C(value)\ \_\_CONCAT(value,\ ULL)}}
+\DoxyCodeLine{00687\ }
+\DoxyCodeLine{00690\ }
+\DoxyCodeLine{00691\ \textcolor{preprocessor}{\#define\ INTMAX\_C(value)\ \_\_CONCAT(value,\ LL)}}
+\DoxyCodeLine{00692\ }
+\DoxyCodeLine{00695\ }
+\DoxyCodeLine{00696\ \textcolor{preprocessor}{\#define\ UINTMAX\_C(value)\ \_\_CONCAT(value,\ ULL)}}
+\DoxyCodeLine{00697\ }
+\DoxyCodeLine{00698\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ !\_\_INT8\_C\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00699\ }
+\DoxyCodeLine{00701\ }
+\DoxyCodeLine{00702\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ (!defined\ \_\_cplusplus\ ||\ \_\_cplusplus\ >=\ 201103L\ \(\backslash\)}}
+\DoxyCodeLine{00703\ \textcolor{comment}{\ \ \ \ \ \ \ ||\ defined\ \_\_STDC\_CONSTANT\_MACROS)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00704\ }
+\DoxyCodeLine{00705\ }
+\DoxyCodeLine{00706\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_STDINT\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

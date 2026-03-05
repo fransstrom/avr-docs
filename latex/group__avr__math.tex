@@ -1,0 +1,1151 @@
+\doxysection{\texorpdfstring{$<$}{<}math.\+h\texorpdfstring{$>$}{>}\+: Mathematics }
+\hypertarget{group__avr__math}{}\label{group__avr__math}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__avr__math_ga9bf5d952c5c93c70f9e66c9794d406c9}{M\+\_\+E}}~2.\+7182818284590452354
+\item 
+\#define \mbox{\hyperlink{group__avr__math_gac5c747ee5bcbe892875672a0b9d8171c}{M\+\_\+\+LOG2E}}~1.\+4426950408889634074
+\item 
+\#define \mbox{\hyperlink{group__avr__math_ga9ed2b5582226f3896424ff6d2a3ebb14}{M\+\_\+\+LOG10E}}~0.\+43429448190325182765
+\item 
+\#define \mbox{\hyperlink{group__avr__math_ga92428112a5d24721208748774a4f23e6}{M\+\_\+\+LN2}}~0.\+69314718055994530942
+\item 
+\#define \mbox{\hyperlink{group__avr__math_ga0a53871497a155afe91424c28a8ec3c4}{M\+\_\+\+LN10}}~2.\+30258509299404568402
+\item 
+\#define \mbox{\hyperlink{group__avr__math_gae71449b1cc6e6250b91f539153a7a0d3}{M\+\_\+\+PI}}~3.\+14159265358979323846
+\item 
+\#define \mbox{\hyperlink{group__avr__math_ga958e4508ed28ee5cc04249144312c15f}{M\+\_\+\+PI\+\_\+2}}~1.\+57079632679489661923
+\item 
+\#define \mbox{\hyperlink{group__avr__math_gaeb24420b096a677f3a2dc5a72b36bf22}{M\+\_\+\+PI\+\_\+4}}~0.\+78539816339744830962
+\item 
+\#define \mbox{\hyperlink{group__avr__math_ga08dfac3cca9601a02fc88356cc078e1d}{M\+\_\+1\+\_\+\+PI}}~0.\+31830988618379067154
+\item 
+\#define \mbox{\hyperlink{group__avr__math_ga97f6d6514d3d3dd50c3a2a6d622673db}{M\+\_\+2\+\_\+\+PI}}~0.\+63661977236758134308
+\item 
+\#define \mbox{\hyperlink{group__avr__math_ga631ff334c4a1a6db2e8a7ff4acbe48a5}{M\+\_\+2\+\_\+\+SQRTPI}}~1.\+12837916709551257390
+\item 
+\#define \mbox{\hyperlink{group__avr__math_ga66b3ab30f1332874326ed93969e496e0}{M\+\_\+\+SQRT2}}~1.\+41421356237309504880
+\item 
+\#define \mbox{\hyperlink{group__avr__math_gacdbb2c2f9429f08916f03c8786d2d2d7}{M\+\_\+\+SQRT1\+\_\+2}}~0.\+70710678118654752440
+\item 
+\#define \mbox{\hyperlink{group__avr__math_ga8abfcc76130f3f991d124dd22d7e69bc}{NAN}}~\+\_\+\+\_\+builtin\+\_\+nan("{}"{})
+\item 
+\#define \mbox{\hyperlink{group__avr__math_gaf9548b0f4ee866243f62d516a6d8b125}{nanf}}(\+\_\+\+\_\+tagp)
+\item 
+\#define \mbox{\hyperlink{group__avr__math_gab32e765886af78ddb0e7bd4fb7bb6eb8}{nan}}(\+\_\+\+\_\+tag)
+\item 
+\#define \mbox{\hyperlink{group__avr__math_ga0908e64825490873c2845235605f103a}{nanl}}(\+\_\+\+\_\+tag)
+\item 
+\#define \mbox{\hyperlink{group__avr__math_ga956e2723d559858d08644ac99146e910}{INFINITY}}~\+\_\+\+\_\+builtin\+\_\+inf()
+\item 
+\#define \mbox{\hyperlink{group__avr__math_gacd69981d54c27fe0ff514645dbfc6359}{HUGE\+\_\+\+VALF}}~\+\_\+\+\_\+builtin\+\_\+huge\+\_\+valf()
+\item 
+\#define \mbox{\hyperlink{group__avr__math_gaf2164b2db92d8a0ed3838ad5c28db971}{HUGE\+\_\+\+VAL}}~\+\_\+\+\_\+builtin\+\_\+huge\+\_\+val()
+\item 
+\#define \mbox{\hyperlink{group__avr__math_gab8b359c356d4311bf5d4ae6c03f43182}{HUGE\+\_\+\+VALL}}~\+\_\+\+\_\+builtin\+\_\+huge\+\_\+vall()
+\item 
+\Hypertarget{group__avr__math_ga87f6b1b3880d945610873b9da382e5d4}\label{group__avr__math_ga87f6b1b3880d945610873b9da382e5d4} 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+const\+\_\+\+\_\+))
+\item 
+\Hypertarget{group__avr__math_gaa2e262db3b41cc60589e8534be717cb2}\label{group__avr__math_gaa2e262db3b41cc60589e8534be717cb2} 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+ALWAYS\+\_\+\+INLINE\+\_\+\+\_\+}~\+\_\+\+\_\+inline\+\_\+\+\_\+ \+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+always\+\_\+inline\+\_\+\+\_\+))
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga624524835ddde7390307e4851e82cacb}{cosf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga4cf60e57c73ad6313a2b65457a72b150}{cos}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_ga387745124476e7e69a6b6dab8c96144c}{cosl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga16b3af0e99c11381b7e6eb800943d929}{sinf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga0ab9638c8ba3de7329eda36264e1a5e9}{sin}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_ga5399b239c8597923869460a2305ff0d9}{sinl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga051afb6aa3120c619090e674bf522aae}{tanf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga8888d2b9c3e91e9afe8a1458c5218804}{tan}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_ga26ea2bfaa66de392169e82dfd303a33a}{tanl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_gae7f10c1914cc72c5f01b938e9d9698fa}{fmodf}} (float x, float y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga5734107d5987159018b2301e28356e0b}{fmod}} (double x, double y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_ga39667f4c48ab4a37e96a3a687f9d379a}{fmodl}} (long double x, long double y)
+\item 
+float \mbox{\hyperlink{group__avr__math_gad8314f66dfe8603f3a166eb466261ce1}{modff}} (float x, float \texorpdfstring{$\ast$}{*}iptr)
+\item 
+double \mbox{\hyperlink{group__avr__math_gafcfe25b77e975450988866fea9d3c9f0}{modf}} (double x, double \texorpdfstring{$\ast$}{*}iptr)
+\item 
+long double \mbox{\hyperlink{group__avr__math_gabacf3b74f8d7e30a70da8ae47c8e4e3e}{modfl}} (long double x, long double \texorpdfstring{$\ast$}{*}iptr)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_gaa5ef2111007a6c9a01839b69fca7e857}{sqrtf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_gaa7ffa6e185ae649a62a692319b1ceff6}{sqrt}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_gacd27a508b1fc5258d257f8aa3d7a90e3}{sqrtl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_gab13d5ddc8ab8cbf77b2db0d0eb002656}{cbrtf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga280985a01ed6676c6e3c21e1173661f4}{cbrt}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_ga19f4ec078e24e3d56f981c51a1c0472a}{cbrtl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_gadfb02800d2b8e3019fa7a1a0f89ccee3}{hypotf}} (float x, float y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga087a11bee0a847c1dbe7509e25f2b091}{hypot}} (double x, double y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_ga8e81b587c4ebf31d38849f6078b371d7}{hypotl}} (long double x, long double y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga8affecaf11ed1bcb97a4180fed43daab}{floorf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_gabbe071911500f77dfe6b4ec32aa84c89}{floor}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_ga96d6950e8dcbf3138b899f69183f16ce}{floorl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_gaf21607bb7987aa89d66e0c4ff7585abd}{ceilf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga7a42e7177368eb7e2f9a13561ccf9f25}{ceil}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_ga24aa14ab716b08f2425f0b548cb9ed8c}{ceill}} (long double x)
+\item 
+float \mbox{\hyperlink{group__avr__math_gaa903401f31809c2007484cc268fffe17}{frexpf}} (float x, int \texorpdfstring{$\ast$}{*}pexp)
+\item 
+double \mbox{\hyperlink{group__avr__math_ga9021d58f426a8fe6975ff5a8c5fad748}{frexp}} (double x, int \texorpdfstring{$\ast$}{*}pexp)
+\item 
+long double \mbox{\hyperlink{group__avr__math_ga4caa878fa965baea202b7246b430487f}{frexpl}} (long double x, int \texorpdfstring{$\ast$}{*}pexp)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_gaf74603eba6d4f21448355e32c52ce80a}{ldexpf}} (float x, int iexp)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga20eb94a95edbe72b8bf421327c26e30b}{ldexp}} (double x, int iexp)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_gaffa0f718da063fe9528aada729200f08}{ldexpl}} (long double x, int iexp)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_gad6a4aefeed9717d7e8787bf11bf8e37d}{expf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_gaf2098d93bde92f600d14285822b60ab2}{exp}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_gaa09200cbf266ac9049c1fe80a8484812}{expl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_gaba7b046da0961a05469e8abec9c69e95}{coshf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_gab48b0b4564c3b64a1803c19f8f1f31a5}{cosh}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_ga2c31d1e9bff88e59e89214ff176b8d62}{coshl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga9a62e14810999100230186f17712b96a}{sinhf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_gaf595918b49cf2cd2ce67376cd0cf724a}{sinh}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_gace1718ddaecc2650344e71bba8c10ac9}{sinhl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_gaa36427c661f8466a793afd1f7cfcb449}{tanhf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_gadedfd29c2a3794cc08ed1ec166592942}{tanh}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_ga45741bf2c2309fd84d17e6eb879a0bf1}{tanhl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga24915fc08171672ff05fc732c7d37c77}{acosf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga3e153d59c4289ef07db75cda1957c20d}{acos}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_gac693b385a70687849c33286a62aeeced}{acosl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga912ff00c8be67d7fa690f87543c398d1}{asinf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_gad133ddfc3157049ed5382d515208fae1}{asin}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_gaa885ece645b524c5a106702f85cd65fa}{asinl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga4df4f762f5a03b78ad647d4f81e92c3b}{atanf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_gacc70ea78f03ecbea7da55c0b44bc5b90}{atan}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_ga65001aa25bf34b99fd4a0f388eab295e}{atanl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga89b6444faf7a697d849bb80454f757ec}{atan2f}} (float y, float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga54b91ab6ab575de319a9554e06401c8f}{atan2}} (double y, double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_ga27ddbe5ab9dc5a0ea2fa31ba7e99d660}{atan2l}} (long double y, long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_gab5cf7487073e8def45c2ff796ab48412}{logf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga0b4360584aaf34c052c64a9888577d4b}{log}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_gaae1fe9fecdb9c572d9fe98f4fa4b5643}{logl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga11a087ca5192ba7a21c8bcd1eee9809a}{log10f}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga4ac9fda4ac6d8d678819abed951e5d89}{log10}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_gad6a4d0e0b56ad1e05b39d5f8214506d6}{log10l}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga02f2dacf5e4c09a22413c3291f64e9f1}{powf}} (float x, float y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga4b71cbc47ec776bb5622a66f393e5b29}{pow}} (double x, double y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_gaafcddc8bb59abd846e3dabb37f42b468}{powl}} (long double x, long double y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int \mbox{\hyperlink{group__avr__math_ga5bd82c14c9c2c9942059f1afea0d214d}{isnanf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int \mbox{\hyperlink{group__avr__math_gad2d86899220ac72fdc3639bedf0bd07c}{isnan}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int \mbox{\hyperlink{group__avr__math_gafc019d1c123f4a2cd6d839e00eff8ba3}{isnanl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int \mbox{\hyperlink{group__avr__math_ga0cce525f2be532ae86d6d7f44ef0d5da}{isinff}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int \mbox{\hyperlink{group__avr__math_ga33b7ce84d700c27c0cefc7052eea1517}{isinf}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int \mbox{\hyperlink{group__avr__math_gad0562962fb8b5d62de61d12f29f7421a}{isinfl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int \mbox{\hyperlink{group__avr__math_gad0dd470b297dc0dc170711e0be2ba67c}{signbitf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int \mbox{\hyperlink{group__avr__math_ga81e27b240061203b759e8ae99263e5d2}{signbit}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int \mbox{\hyperlink{group__avr__math_gaa9b5b5ba8ceb62403b3db3d63203d825}{signbitl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga0a2a416eb52dc46bae089432f4613611}{fdimf}} (float x, float y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga278132e2639eff6ac59a4aa25aeeb6ad}{fdim}} (double x, double y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_ga0b1f925b5c7011ed269d552e0f6b7b86}{fdiml}} (long double x, long double y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga6ec0952c4f484eb7a7315d57fe78c10e}{fmaf}} (float x, float y, float z)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga17d4dd131db22d8f9c70adcc8d18bfcf}{fma}} (double x, double y, double z)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_ga52275bef93d27ff8bd51014396dcb929}{fmal}} (long double x, long double y, long double z)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga7e806ec3ba05906ee4ceef3fac840648}{fmaxf}} (float x, float y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_gaf0e843e1322c88b6d9d38249a352bdb7}{fmax}} (double x, double y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_gaf0ddafb2b760cb7a0a0a6b570dace9ec}{fmaxl}} (long double x, long double y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga67234a1b42dfd0b3931bef088f7dcc7a}{fminf}} (float x, float y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga8be0fa6afeae43ed9d7f276506e2519a}{fmin}} (double x, double y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_ga6e959686a81afe8ac5552bfef416ae84}{fminl}} (long double x, long double y)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga484ad502daf7ec6af6774cbdb1e99959}{truncf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga89e4e70ef4ae8fb9861f0b5622ab60ad}{trunc}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_gadd8ba78e242b95040e20ab743c47ca47}{truncl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_gae6734c4e883dad58d1c6ea224fafe8df}{roundf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga858e8db5aba167f8ed756399e146632b}{round}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_gad17d57a5a18c72547a50a47efe1aed5b}{roundl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long \mbox{\hyperlink{group__avr__math_ga68a0632efd216a40aa8a1d62ed5357f9}{lroundf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long \mbox{\hyperlink{group__avr__math_ga0e76934602f1630b74b707e7cd508187}{lround}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long \mbox{\hyperlink{group__avr__math_gad2f6ea95acc2b4c8cedb32824c2dff85}{lroundl}} (long double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long \mbox{\hyperlink{group__avr__math_ga6df5d09e4bde576e419383348c272044}{lrintf}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long \mbox{\hyperlink{group__avr__math_gab663a564a6ed7473ecc7c50857850b4f}{lrint}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long \mbox{\hyperlink{group__avr__math_ga7150daf218d55c02a17faa3a3d613893}{lrintl}} (long double x)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Non-\/\+Standard Math Functions}
+\begin{DoxyCompactItemize}
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float \mbox{\hyperlink{group__avr__math_ga692b47b6c1afdb282b2b674044f4055b}{squaref}} (float x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double \mbox{\hyperlink{group__avr__math_ga2e2b0c777640fc0477ed4dcdcec50b23}{square}} (double x)
+\item 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double \mbox{\hyperlink{group__avr__math_gab0a06f642c527496f1df49b8b3f60ca1}{squarel}} (long double x)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{math_8h}{math.h}}>}\ }
+
+\end{DoxyCode}
+
+
+This header file declares basic mathematics constants and functions.
+
+\begin{DoxyParagraph}{Notes\+:}
+
+\begin{DoxyItemize}
+\item Math functions do not raise exceptions and do not change the {\ttfamily errno} variable. Therefore the majority of them are declared with {\ttfamily const} attribute, for better optimization by GCC.
+\item 64-\/bit floating-\/point arithmetic is only available in \href{https://gcc.gnu.org/gcc-10/changes.html\#avr}{\texttt{avr-\/gcc v10}} and up. The size of the {\ttfamily double} and {\ttfamily long} {\ttfamily double} type can be selected at compile-\/time with options like {\ttfamily -\/mdouble=64} and {\ttfamily -\/mlong-\/double=32}. Whether such options are available, and their default values, depend on how the compiler has been configured.
+\item The implementation of 64-\/bit floating-\/point arithmetic has some shortcomings and limitations, see the \href{https://gcc.gnu.org/wiki/avr-gcc\#Libf7}{\texttt{avr-\/gcc Wiki}} for details.
+\item In order to access the {\ttfamily float} functions, in avr-\/gcc v4.\+6 and older it is usually also required to link with {\ttfamily -\/lm}. In avr-\/gcc v4.\+7 and up, {\ttfamily -\/lm} is added automatically to all linker invocations. 
+\end{DoxyItemize}
+\end{DoxyParagraph}
+
+
+\label{doc-define-members}
+\Hypertarget{group__avr__math_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{group__avr__math_gaf2164b2db92d8a0ed3838ad5c28db971}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!HUGE\_VAL@{HUGE\_VAL}}
+\index{HUGE\_VAL@{HUGE\_VAL}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{HUGE\_VAL}{HUGE\_VAL}}
+{\footnotesize\ttfamily \label{group__avr__math_gaf2164b2db92d8a0ed3838ad5c28db971} 
+\#define HUGE\+\_\+\+VAL~\+\_\+\+\_\+builtin\+\_\+huge\+\_\+val()}
+
+{\ttfamily double} infinity constant. \Hypertarget{group__avr__math_gacd69981d54c27fe0ff514645dbfc6359}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!HUGE\_VALF@{HUGE\_VALF}}
+\index{HUGE\_VALF@{HUGE\_VALF}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{HUGE\_VALF}{HUGE\_VALF}}
+{\footnotesize\ttfamily \label{group__avr__math_gacd69981d54c27fe0ff514645dbfc6359} 
+\#define HUGE\+\_\+\+VALF~\+\_\+\+\_\+builtin\+\_\+huge\+\_\+valf()}
+
+{\ttfamily float} infinity constant. \Hypertarget{group__avr__math_gab8b359c356d4311bf5d4ae6c03f43182}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!HUGE\_VALL@{HUGE\_VALL}}
+\index{HUGE\_VALL@{HUGE\_VALL}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{HUGE\_VALL}{HUGE\_VALL}}
+{\footnotesize\ttfamily \label{group__avr__math_gab8b359c356d4311bf5d4ae6c03f43182} 
+\#define HUGE\+\_\+\+VALL~\+\_\+\+\_\+builtin\+\_\+huge\+\_\+vall()}
+
+{\ttfamily long} {\ttfamily double} infinity constant. \Hypertarget{group__avr__math_ga956e2723d559858d08644ac99146e910}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!INFINITY@{INFINITY}}
+\index{INFINITY@{INFINITY}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{INFINITY}{INFINITY}}
+{\footnotesize\ttfamily \label{group__avr__math_ga956e2723d559858d08644ac99146e910} 
+\#define INFINITY~\+\_\+\+\_\+builtin\+\_\+inf()}
+
+{\ttfamily double} infinity constant. \Hypertarget{group__avr__math_ga08dfac3cca9601a02fc88356cc078e1d}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!M\_1\_PI@{M\_1\_PI}}
+\index{M\_1\_PI@{M\_1\_PI}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{M\_1\_PI}{M\_1\_PI}}
+{\footnotesize\ttfamily \label{group__avr__math_ga08dfac3cca9601a02fc88356cc078e1d} 
+\#define M\+\_\+1\+\_\+\+PI~0.\+31830988618379067154}
+
+The constant {\itshape 1/pi}. \Hypertarget{group__avr__math_ga97f6d6514d3d3dd50c3a2a6d622673db}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!M\_2\_PI@{M\_2\_PI}}
+\index{M\_2\_PI@{M\_2\_PI}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{M\_2\_PI}{M\_2\_PI}}
+{\footnotesize\ttfamily \label{group__avr__math_ga97f6d6514d3d3dd50c3a2a6d622673db} 
+\#define M\+\_\+2\+\_\+\+PI~0.\+63661977236758134308}
+
+The constant {\itshape 2/pi}. \Hypertarget{group__avr__math_ga631ff334c4a1a6db2e8a7ff4acbe48a5}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!M\_2\_SQRTPI@{M\_2\_SQRTPI}}
+\index{M\_2\_SQRTPI@{M\_2\_SQRTPI}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{M\_2\_SQRTPI}{M\_2\_SQRTPI}}
+{\footnotesize\ttfamily \label{group__avr__math_ga631ff334c4a1a6db2e8a7ff4acbe48a5} 
+\#define M\+\_\+2\+\_\+\+SQRTPI~1.\+12837916709551257390}
+
+The constant {\itshape 2/sqrt}(pi). \Hypertarget{group__avr__math_ga9bf5d952c5c93c70f9e66c9794d406c9}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!M\_E@{M\_E}}
+\index{M\_E@{M\_E}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{M\_E}{M\_E}}
+{\footnotesize\ttfamily \label{group__avr__math_ga9bf5d952c5c93c70f9e66c9794d406c9} 
+\#define M\+\_\+E~2.\+7182818284590452354}
+
+The constant Euler\textquotesingle{}s number {\itshape e}. \Hypertarget{group__avr__math_ga0a53871497a155afe91424c28a8ec3c4}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!M\_LN10@{M\_LN10}}
+\index{M\_LN10@{M\_LN10}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{M\_LN10}{M\_LN10}}
+{\footnotesize\ttfamily \label{group__avr__math_ga0a53871497a155afe91424c28a8ec3c4} 
+\#define M\+\_\+\+LN10~2.\+30258509299404568402}
+
+The constant natural logarithm of 10. \Hypertarget{group__avr__math_ga92428112a5d24721208748774a4f23e6}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!M\_LN2@{M\_LN2}}
+\index{M\_LN2@{M\_LN2}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{M\_LN2}{M\_LN2}}
+{\footnotesize\ttfamily \label{group__avr__math_ga92428112a5d24721208748774a4f23e6} 
+\#define M\+\_\+\+LN2~0.\+69314718055994530942}
+
+The constant natural logarithm of 2. \Hypertarget{group__avr__math_ga9ed2b5582226f3896424ff6d2a3ebb14}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!M\_LOG10E@{M\_LOG10E}}
+\index{M\_LOG10E@{M\_LOG10E}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{M\_LOG10E}{M\_LOG10E}}
+{\footnotesize\ttfamily \label{group__avr__math_ga9ed2b5582226f3896424ff6d2a3ebb14} 
+\#define M\+\_\+\+LOG10E~0.\+43429448190325182765}
+
+The constant logarithm of Euler\textquotesingle{}s number {\itshape e} to base 10. \Hypertarget{group__avr__math_gac5c747ee5bcbe892875672a0b9d8171c}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!M\_LOG2E@{M\_LOG2E}}
+\index{M\_LOG2E@{M\_LOG2E}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{M\_LOG2E}{M\_LOG2E}}
+{\footnotesize\ttfamily \label{group__avr__math_gac5c747ee5bcbe892875672a0b9d8171c} 
+\#define M\+\_\+\+LOG2E~1.\+4426950408889634074}
+
+The constant logarithm of Euler\textquotesingle{}s number {\itshape e} to base 2. \Hypertarget{group__avr__math_gae71449b1cc6e6250b91f539153a7a0d3}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!M\_PI@{M\_PI}}
+\index{M\_PI@{M\_PI}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{M\_PI}{M\_PI}}
+{\footnotesize\ttfamily \label{group__avr__math_gae71449b1cc6e6250b91f539153a7a0d3} 
+\#define M\+\_\+\+PI~3.\+14159265358979323846}
+
+The constant {\itshape pi}. \Hypertarget{group__avr__math_ga958e4508ed28ee5cc04249144312c15f}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!M\_PI\_2@{M\_PI\_2}}
+\index{M\_PI\_2@{M\_PI\_2}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{M\_PI\_2}{M\_PI\_2}}
+{\footnotesize\ttfamily \label{group__avr__math_ga958e4508ed28ee5cc04249144312c15f} 
+\#define M\+\_\+\+PI\+\_\+2~1.\+57079632679489661923}
+
+The constant {\itshape pi/2}. \Hypertarget{group__avr__math_gaeb24420b096a677f3a2dc5a72b36bf22}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!M\_PI\_4@{M\_PI\_4}}
+\index{M\_PI\_4@{M\_PI\_4}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{M\_PI\_4}{M\_PI\_4}}
+{\footnotesize\ttfamily \label{group__avr__math_gaeb24420b096a677f3a2dc5a72b36bf22} 
+\#define M\+\_\+\+PI\+\_\+4~0.\+78539816339744830962}
+
+The constant {\itshape pi/4}. \Hypertarget{group__avr__math_gacdbb2c2f9429f08916f03c8786d2d2d7}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!M\_SQRT1\_2@{M\_SQRT1\_2}}
+\index{M\_SQRT1\_2@{M\_SQRT1\_2}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{M\_SQRT1\_2}{M\_SQRT1\_2}}
+{\footnotesize\ttfamily \label{group__avr__math_gacdbb2c2f9429f08916f03c8786d2d2d7} 
+\#define M\+\_\+\+SQRT1\+\_\+2~0.\+70710678118654752440}
+
+The constant {\itshape 1/sqrt}(2). \Hypertarget{group__avr__math_ga66b3ab30f1332874326ed93969e496e0}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!M\_SQRT2@{M\_SQRT2}}
+\index{M\_SQRT2@{M\_SQRT2}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{M\_SQRT2}{M\_SQRT2}}
+{\footnotesize\ttfamily \label{group__avr__math_ga66b3ab30f1332874326ed93969e496e0} 
+\#define M\+\_\+\+SQRT2~1.\+41421356237309504880}
+
+The square root of 2. \Hypertarget{group__avr__math_ga8abfcc76130f3f991d124dd22d7e69bc}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!NAN@{NAN}}
+\index{NAN@{NAN}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{NAN}{NAN}}
+{\footnotesize\ttfamily \label{group__avr__math_ga8abfcc76130f3f991d124dd22d7e69bc} 
+\#define NAN~\+\_\+\+\_\+builtin\+\_\+nan("{}"{})}
+
+The {\ttfamily double} representation of a constant quiet NaN. \Hypertarget{group__avr__math_gab32e765886af78ddb0e7bd4fb7bb6eb8}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!nan@{nan}}
+\index{nan@{nan}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{nan}{nan}}
+{\footnotesize\ttfamily \label{group__avr__math_gab32e765886af78ddb0e7bd4fb7bb6eb8} 
+\#define nan(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+tag}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_builtin\_nan(\_\_tag)}
+
+\end{DoxyCode}
+The {\ttfamily double} representation of a constant quiet NaN. {\ttfamily \+\_\+\+\_\+tag} is a string constant like {\ttfamily "{}"{}} or {\ttfamily "{}123"{}}. \Hypertarget{group__avr__math_gaf9548b0f4ee866243f62d516a6d8b125}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!nanf@{nanf}}
+\index{nanf@{nanf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{nanf}{nanf}}
+{\footnotesize\ttfamily \label{group__avr__math_gaf9548b0f4ee866243f62d516a6d8b125} 
+\#define nanf(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+tagp}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_builtin\_nanf(\_\_tag)}
+
+\end{DoxyCode}
+The {\ttfamily float} representation of a constant quiet NaN. {\ttfamily \+\_\+\+\_\+tag} is a string constant like {\ttfamily "{}"{}} or {\ttfamily "{}123"{}}. \Hypertarget{group__avr__math_ga0908e64825490873c2845235605f103a}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!nanl@{nanl}}
+\index{nanl@{nanl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{nanl}{nanl}}
+{\footnotesize\ttfamily \label{group__avr__math_ga0908e64825490873c2845235605f103a} 
+\#define nanl(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+tag}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_builtin\_nanl(\_\_tag)}
+
+\end{DoxyCode}
+The {\ttfamily long} {\ttfamily double} representation of a constant quiet NaN. {\ttfamily \+\_\+\+\_\+tag} is a string constant like {\ttfamily "{}"{}} or {\ttfamily "{}123"{}}. 
+
+\label{doc-func-members}
+\Hypertarget{group__avr__math_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group__avr__math_ga3e153d59c4289ef07db75cda1957c20d}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!acos@{acos}}
+\index{acos@{acos}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{acos()}{acos()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga3e153d59c4289ef07db75cda1957c20d} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double acos (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga3e153d59c4289ef07db75cda1957c20d}{acos()} function computes the principal value of the arc cosine of {\itshape x}. The returned value is in the range \mbox{[}0, pi\mbox{]} radians or NaN. \Hypertarget{group__avr__math_ga24915fc08171672ff05fc732c7d37c77}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!acosf@{acosf}}
+\index{acosf@{acosf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{acosf()}{acosf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga24915fc08171672ff05fc732c7d37c77} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float acosf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga24915fc08171672ff05fc732c7d37c77}{acosf()} function computes the principal value of the arc cosine of {\itshape x}. The returned value is in the range \mbox{[}0, pi\mbox{]} radians. A domain error occurs for arguments not in the range \mbox{[}-1, +1\mbox{]}. \Hypertarget{group__avr__math_gac693b385a70687849c33286a62aeeced}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!acosl@{acosl}}
+\index{acosl@{acosl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{acosl()}{acosl()}}
+{\footnotesize\ttfamily \label{group__avr__math_gac693b385a70687849c33286a62aeeced} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double acosl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gac693b385a70687849c33286a62aeeced}{acosl()} function computes the principal value of the arc cosine of {\itshape x}. The returned value is in the range \mbox{[}0, pi\mbox{]} radians or NaN. \Hypertarget{group__avr__math_gad133ddfc3157049ed5382d515208fae1}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!asin@{asin}}
+\index{asin@{asin}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{asin()}{asin()}}
+{\footnotesize\ttfamily \label{group__avr__math_gad133ddfc3157049ed5382d515208fae1} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double asin (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gad133ddfc3157049ed5382d515208fae1}{asin()} function computes the principal value of the arc sine of {\itshape x}. The returned value is in the range \mbox{[}-pi/2, pi/2\mbox{]} radians or NaN. \Hypertarget{group__avr__math_ga912ff00c8be67d7fa690f87543c398d1}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!asinf@{asinf}}
+\index{asinf@{asinf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{asinf()}{asinf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga912ff00c8be67d7fa690f87543c398d1} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float asinf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga912ff00c8be67d7fa690f87543c398d1}{asinf()} function computes the principal value of the arc sine of {\itshape x}. The returned value is in the range \mbox{[}-pi/2, pi/2\mbox{]} radians. A domain error occurs for arguments not in the range \mbox{[}-1, +1\mbox{]}. \Hypertarget{group__avr__math_gaa885ece645b524c5a106702f85cd65fa}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!asinl@{asinl}}
+\index{asinl@{asinl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{asinl()}{asinl()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaa885ece645b524c5a106702f85cd65fa} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double asinl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gaa885ece645b524c5a106702f85cd65fa}{asinl()} function computes the principal value of the arc sine of {\itshape x}. The returned value is in the range \mbox{[}-pi/2, pi/2\mbox{]} radians or NaN. \Hypertarget{group__avr__math_gacc70ea78f03ecbea7da55c0b44bc5b90}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!atan@{atan}}
+\index{atan@{atan}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{atan()}{atan()}}
+{\footnotesize\ttfamily \label{group__avr__math_gacc70ea78f03ecbea7da55c0b44bc5b90} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double atan (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gacc70ea78f03ecbea7da55c0b44bc5b90}{atan()} function computes the principal value of the arc tangent of {\itshape x}. The returned value is in the range \mbox{[}-pi/2, pi/2\mbox{]} radians. \Hypertarget{group__avr__math_ga54b91ab6ab575de319a9554e06401c8f}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!atan2@{atan2}}
+\index{atan2@{atan2}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{atan2()}{atan2()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga54b91ab6ab575de319a9554e06401c8f} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double atan2 (\begin{DoxyParamCaption}\item[{double}]{y}{, }\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga54b91ab6ab575de319a9554e06401c8f}{atan2()} function computes the principal value of the arc tangent of {\itshape y / x}, using the signs of both arguments to determine the quadrant of the return value. The returned value is in the range \mbox{[}-pi, +pi\mbox{]} radians. \Hypertarget{group__avr__math_ga89b6444faf7a697d849bb80454f757ec}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!atan2f@{atan2f}}
+\index{atan2f@{atan2f}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{atan2f()}{atan2f()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga89b6444faf7a697d849bb80454f757ec} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float atan2f (\begin{DoxyParamCaption}\item[{float}]{y}{, }\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga89b6444faf7a697d849bb80454f757ec}{atan2f()} function computes the principal value of the arc tangent of {\itshape y / x}, using the signs of both arguments to determine the quadrant of the return value. The returned value is in the range \mbox{[}-pi, +pi\mbox{]} radians. \Hypertarget{group__avr__math_ga27ddbe5ab9dc5a0ea2fa31ba7e99d660}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!atan2l@{atan2l}}
+\index{atan2l@{atan2l}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{atan2l()}{atan2l()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga27ddbe5ab9dc5a0ea2fa31ba7e99d660} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double atan2l (\begin{DoxyParamCaption}\item[{long double}]{y}{, }\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga27ddbe5ab9dc5a0ea2fa31ba7e99d660}{atan2l()} function computes the principal value of the arc tangent of {\itshape y / x}, using the signs of both arguments to determine the quadrant of the return value. The returned value is in the range \mbox{[}-pi, +pi\mbox{]} radians. \Hypertarget{group__avr__math_ga4df4f762f5a03b78ad647d4f81e92c3b}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!atanf@{atanf}}
+\index{atanf@{atanf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{atanf()}{atanf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga4df4f762f5a03b78ad647d4f81e92c3b} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float atanf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga4df4f762f5a03b78ad647d4f81e92c3b}{atanf()} function computes the principal value of the arc tangent of {\itshape x}. The returned value is in the range \mbox{[}-pi/2, pi/2\mbox{]} radians. \Hypertarget{group__avr__math_ga65001aa25bf34b99fd4a0f388eab295e}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!atanl@{atanl}}
+\index{atanl@{atanl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{atanl()}{atanl()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga65001aa25bf34b99fd4a0f388eab295e} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double atanl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga65001aa25bf34b99fd4a0f388eab295e}{atanl()} function computes the principal value of the arc tangent of {\itshape x}. The returned value is in the range \mbox{[}-pi/2, pi/2\mbox{]} radians. \Hypertarget{group__avr__math_ga280985a01ed6676c6e3c21e1173661f4}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!cbrt@{cbrt}}
+\index{cbrt@{cbrt}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{cbrt()}{cbrt()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga280985a01ed6676c6e3c21e1173661f4} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double cbrt (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga280985a01ed6676c6e3c21e1173661f4}{cbrt()} function returns the cube root of {\itshape x}. \Hypertarget{group__avr__math_gab13d5ddc8ab8cbf77b2db0d0eb002656}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!cbrtf@{cbrtf}}
+\index{cbrtf@{cbrtf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{cbrtf()}{cbrtf()}}
+{\footnotesize\ttfamily \label{group__avr__math_gab13d5ddc8ab8cbf77b2db0d0eb002656} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float cbrtf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gab13d5ddc8ab8cbf77b2db0d0eb002656}{cbrtf()} function returns the cube root of {\itshape x}. \Hypertarget{group__avr__math_ga19f4ec078e24e3d56f981c51a1c0472a}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!cbrtl@{cbrtl}}
+\index{cbrtl@{cbrtl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{cbrtl()}{cbrtl()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga19f4ec078e24e3d56f981c51a1c0472a} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double cbrtl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga19f4ec078e24e3d56f981c51a1c0472a}{cbrtl()} function returns the cube root of {\itshape x}. \Hypertarget{group__avr__math_ga7a42e7177368eb7e2f9a13561ccf9f25}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!ceil@{ceil}}
+\index{ceil@{ceil}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{ceil()}{ceil()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga7a42e7177368eb7e2f9a13561ccf9f25} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double ceil (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga7a42e7177368eb7e2f9a13561ccf9f25}{ceil()} function returns the smallest integral value greater than or equal to {\itshape x}, expressed as a floating-\/point number. \Hypertarget{group__avr__math_gaf21607bb7987aa89d66e0c4ff7585abd}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!ceilf@{ceilf}}
+\index{ceilf@{ceilf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{ceilf()}{ceilf()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaf21607bb7987aa89d66e0c4ff7585abd} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float ceilf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gaf21607bb7987aa89d66e0c4ff7585abd}{ceilf()} function returns the smallest integral value greater than or equal to {\itshape x}, expressed as a floating-\/point number. \Hypertarget{group__avr__math_ga24aa14ab716b08f2425f0b548cb9ed8c}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!ceill@{ceill}}
+\index{ceill@{ceill}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{ceill()}{ceill()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga24aa14ab716b08f2425f0b548cb9ed8c} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double ceill (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga24aa14ab716b08f2425f0b548cb9ed8c}{ceill()} function returns the smallest integral value greater than or equal to {\itshape x}, expressed as a floating-\/point number. \Hypertarget{group__avr__math_ga4cf60e57c73ad6313a2b65457a72b150}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!cos@{cos}}
+\index{cos@{cos}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{cos()}{cos()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga4cf60e57c73ad6313a2b65457a72b150} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double cos (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga4cf60e57c73ad6313a2b65457a72b150}{cos()} function returns the cosine of {\itshape x}, measured in radians. \Hypertarget{group__avr__math_ga624524835ddde7390307e4851e82cacb}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!cosf@{cosf}}
+\index{cosf@{cosf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{cosf()}{cosf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga624524835ddde7390307e4851e82cacb} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float cosf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga624524835ddde7390307e4851e82cacb}{cosf()} function returns the cosine of {\itshape x}, measured in radians. \Hypertarget{group__avr__math_gab48b0b4564c3b64a1803c19f8f1f31a5}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!cosh@{cosh}}
+\index{cosh@{cosh}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{cosh()}{cosh()}}
+{\footnotesize\ttfamily \label{group__avr__math_gab48b0b4564c3b64a1803c19f8f1f31a5} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double cosh (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gab48b0b4564c3b64a1803c19f8f1f31a5}{cosh()} function returns the hyperbolic cosine of {\itshape x}. \Hypertarget{group__avr__math_gaba7b046da0961a05469e8abec9c69e95}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!coshf@{coshf}}
+\index{coshf@{coshf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{coshf()}{coshf()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaba7b046da0961a05469e8abec9c69e95} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float coshf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gaba7b046da0961a05469e8abec9c69e95}{coshf()} function returns the hyperbolic cosine of {\itshape x}. \Hypertarget{group__avr__math_ga2c31d1e9bff88e59e89214ff176b8d62}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!coshl@{coshl}}
+\index{coshl@{coshl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{coshl()}{coshl()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga2c31d1e9bff88e59e89214ff176b8d62} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double coshl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga2c31d1e9bff88e59e89214ff176b8d62}{coshl()} function returns the hyperbolic cosine of {\itshape x}. \Hypertarget{group__avr__math_ga387745124476e7e69a6b6dab8c96144c}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!cosl@{cosl}}
+\index{cosl@{cosl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{cosl()}{cosl()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga387745124476e7e69a6b6dab8c96144c} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double cosl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga387745124476e7e69a6b6dab8c96144c}{cosl()} function returns the cosine of {\itshape x}, measured in radians. \Hypertarget{group__avr__math_gaf2098d93bde92f600d14285822b60ab2}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!exp@{exp}}
+\index{exp@{exp}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{exp()}{exp()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaf2098d93bde92f600d14285822b60ab2} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double exp (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gaf2098d93bde92f600d14285822b60ab2}{exp()} function returns the exponential value of {\itshape x}. \Hypertarget{group__avr__math_gad6a4aefeed9717d7e8787bf11bf8e37d}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!expf@{expf}}
+\index{expf@{expf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{expf()}{expf()}}
+{\footnotesize\ttfamily \label{group__avr__math_gad6a4aefeed9717d7e8787bf11bf8e37d} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float expf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gad6a4aefeed9717d7e8787bf11bf8e37d}{expf()} function returns the exponential value of {\itshape x}. \Hypertarget{group__avr__math_gaa09200cbf266ac9049c1fe80a8484812}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!expl@{expl}}
+\index{expl@{expl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{expl()}{expl()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaa09200cbf266ac9049c1fe80a8484812} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double expl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gaa09200cbf266ac9049c1fe80a8484812}{expl()} function returns the exponential value of {\itshape x}. \Hypertarget{group__avr__math_ga278132e2639eff6ac59a4aa25aeeb6ad}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!fdim@{fdim}}
+\index{fdim@{fdim}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{fdim()}{fdim()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga278132e2639eff6ac59a4aa25aeeb6ad} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double fdim (\begin{DoxyParamCaption}\item[{double}]{x}{, }\item[{double}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga278132e2639eff6ac59a4aa25aeeb6ad}{fdim()} function returns {\itshape max(x - y, 0)}. If {\itshape x} or {\itshape y} or both are NaN, NaN is returned. \Hypertarget{group__avr__math_ga0a2a416eb52dc46bae089432f4613611}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!fdimf@{fdimf}}
+\index{fdimf@{fdimf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{fdimf()}{fdimf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga0a2a416eb52dc46bae089432f4613611} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float fdimf (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{float}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga0a2a416eb52dc46bae089432f4613611}{fdimf()} function returns {\itshape max(x - y, 0)}. If {\itshape x} or {\itshape y} or both are NaN, NaN is returned. \Hypertarget{group__avr__math_ga0b1f925b5c7011ed269d552e0f6b7b86}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!fdiml@{fdiml}}
+\index{fdiml@{fdiml}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{fdiml()}{fdiml()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga0b1f925b5c7011ed269d552e0f6b7b86} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double fdiml (\begin{DoxyParamCaption}\item[{long double}]{x}{, }\item[{long double}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga0b1f925b5c7011ed269d552e0f6b7b86}{fdiml()} function returns {\itshape max(x - y, 0)}. If {\itshape x} or {\itshape y} or both are NaN, NaN is returned. \Hypertarget{group__avr__math_gabbe071911500f77dfe6b4ec32aa84c89}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!floor@{floor}}
+\index{floor@{floor}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{floor()}{floor()}}
+{\footnotesize\ttfamily \label{group__avr__math_gabbe071911500f77dfe6b4ec32aa84c89} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double floor (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gabbe071911500f77dfe6b4ec32aa84c89}{floor()} function returns the largest integral value less than or equal to {\itshape x}, expressed as a floating-\/point number. \Hypertarget{group__avr__math_ga8affecaf11ed1bcb97a4180fed43daab}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!floorf@{floorf}}
+\index{floorf@{floorf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{floorf()}{floorf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga8affecaf11ed1bcb97a4180fed43daab} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float floorf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga8affecaf11ed1bcb97a4180fed43daab}{floorf()} function returns the largest integral value less than or equal to {\itshape x}, expressed as a floating-\/point number. \Hypertarget{group__avr__math_ga96d6950e8dcbf3138b899f69183f16ce}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!floorl@{floorl}}
+\index{floorl@{floorl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{floorl()}{floorl()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga96d6950e8dcbf3138b899f69183f16ce} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double floorl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga96d6950e8dcbf3138b899f69183f16ce}{floorl()} function returns the largest integral value less than or equal to {\itshape x}, expressed as a floating-\/point number. \Hypertarget{group__avr__math_ga17d4dd131db22d8f9c70adcc8d18bfcf}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!fma@{fma}}
+\index{fma@{fma}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{fma()}{fma()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga17d4dd131db22d8f9c70adcc8d18bfcf} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double fma (\begin{DoxyParamCaption}\item[{double}]{x}{, }\item[{double}]{y}{, }\item[{double}]{z}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga17d4dd131db22d8f9c70adcc8d18bfcf}{fma()} function performs floating-\/point multiply-\/add. This is the operation {\itshape (x \texorpdfstring{$\ast$}{*} y) + z}, but the intermediate result is not rounded to the destination type. This can sometimes improve the precision of a calculation. \Hypertarget{group__avr__math_ga6ec0952c4f484eb7a7315d57fe78c10e}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!fmaf@{fmaf}}
+\index{fmaf@{fmaf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{fmaf()}{fmaf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga6ec0952c4f484eb7a7315d57fe78c10e} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float fmaf (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{float}]{y}{, }\item[{float}]{z}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga6ec0952c4f484eb7a7315d57fe78c10e}{fmaf()} function performs floating-\/point multiply-\/add. This is the operation {\itshape (x \texorpdfstring{$\ast$}{*} y) + z}, but the intermediate result is not rounded to the destination type. This can sometimes improve the precision of a calculation. \Hypertarget{group__avr__math_ga52275bef93d27ff8bd51014396dcb929}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!fmal@{fmal}}
+\index{fmal@{fmal}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{fmal()}{fmal()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga52275bef93d27ff8bd51014396dcb929} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double fmal (\begin{DoxyParamCaption}\item[{long double}]{x}{, }\item[{long double}]{y}{, }\item[{long double}]{z}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga52275bef93d27ff8bd51014396dcb929}{fmal()} function performs floating-\/point multiply-\/add. This is the operation {\itshape (x \texorpdfstring{$\ast$}{*} y) + z}, but the intermediate result is not rounded to the destination type. This can sometimes improve the precision of a calculation. \Hypertarget{group__avr__math_gaf0e843e1322c88b6d9d38249a352bdb7}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!fmax@{fmax}}
+\index{fmax@{fmax}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{fmax()}{fmax()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaf0e843e1322c88b6d9d38249a352bdb7} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double fmax (\begin{DoxyParamCaption}\item[{double}]{x}{, }\item[{double}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gaf0e843e1322c88b6d9d38249a352bdb7}{fmax()} function returns the greater of the two values {\itshape x} and {\itshape y}. If an argument is NaN, the other argument is returned. If both arguments are NaN, NaN is returned. \Hypertarget{group__avr__math_ga7e806ec3ba05906ee4ceef3fac840648}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!fmaxf@{fmaxf}}
+\index{fmaxf@{fmaxf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{fmaxf()}{fmaxf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga7e806ec3ba05906ee4ceef3fac840648} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float fmaxf (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{float}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga7e806ec3ba05906ee4ceef3fac840648}{fmaxf()} function returns the greater of the two values {\itshape x} and {\itshape y}. If an argument is NaN, the other argument is returned. If both arguments are NaN, NaN is returned. \Hypertarget{group__avr__math_gaf0ddafb2b760cb7a0a0a6b570dace9ec}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!fmaxl@{fmaxl}}
+\index{fmaxl@{fmaxl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{fmaxl()}{fmaxl()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaf0ddafb2b760cb7a0a0a6b570dace9ec} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double fmaxl (\begin{DoxyParamCaption}\item[{long double}]{x}{, }\item[{long double}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gaf0ddafb2b760cb7a0a0a6b570dace9ec}{fmaxl()} function returns the greater of the two values {\itshape x} and {\itshape y}. If an argument is NaN, the other argument is returned. If both arguments are NaN, NaN is returned. \Hypertarget{group__avr__math_ga8be0fa6afeae43ed9d7f276506e2519a}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!fmin@{fmin}}
+\index{fmin@{fmin}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{fmin()}{fmin()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga8be0fa6afeae43ed9d7f276506e2519a} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double fmin (\begin{DoxyParamCaption}\item[{double}]{x}{, }\item[{double}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga8be0fa6afeae43ed9d7f276506e2519a}{fmin()} function returns the lesser of the two values {\itshape x} and {\itshape y}. If an argument is NaN, the other argument is returned. If both arguments are NaN, NaN is returned. \Hypertarget{group__avr__math_ga67234a1b42dfd0b3931bef088f7dcc7a}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!fminf@{fminf}}
+\index{fminf@{fminf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{fminf()}{fminf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga67234a1b42dfd0b3931bef088f7dcc7a} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float fminf (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{float}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga67234a1b42dfd0b3931bef088f7dcc7a}{fminf()} function returns the lesser of the two values {\itshape x} and {\itshape y}. If an argument is NaN, the other argument is returned. If both arguments are NaN, NaN is returned. \Hypertarget{group__avr__math_ga6e959686a81afe8ac5552bfef416ae84}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!fminl@{fminl}}
+\index{fminl@{fminl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{fminl()}{fminl()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga6e959686a81afe8ac5552bfef416ae84} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double fminl (\begin{DoxyParamCaption}\item[{long double}]{x}{, }\item[{long double}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga6e959686a81afe8ac5552bfef416ae84}{fminl()} function returns the lesser of the two values {\itshape x} and {\itshape y}. If an argument is NaN, the other argument is returned. If both arguments are NaN, NaN is returned. \Hypertarget{group__avr__math_ga5734107d5987159018b2301e28356e0b}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!fmod@{fmod}}
+\index{fmod@{fmod}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{fmod()}{fmod()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga5734107d5987159018b2301e28356e0b} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double fmod (\begin{DoxyParamCaption}\item[{double}]{x}{, }\item[{double}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The function \doxylink{group__avr__math_ga5734107d5987159018b2301e28356e0b}{fmod()} returns the floating-\/point remainder of {\itshape x / y}. \Hypertarget{group__avr__math_gae7f10c1914cc72c5f01b938e9d9698fa}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!fmodf@{fmodf}}
+\index{fmodf@{fmodf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{fmodf()}{fmodf()}}
+{\footnotesize\ttfamily \label{group__avr__math_gae7f10c1914cc72c5f01b938e9d9698fa} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float fmodf (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{float}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The function \doxylink{group__avr__math_gae7f10c1914cc72c5f01b938e9d9698fa}{fmodf()} returns the floating-\/point remainder of {\itshape x / y}. \Hypertarget{group__avr__math_ga39667f4c48ab4a37e96a3a687f9d379a}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!fmodl@{fmodl}}
+\index{fmodl@{fmodl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{fmodl()}{fmodl()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga39667f4c48ab4a37e96a3a687f9d379a} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double fmodl (\begin{DoxyParamCaption}\item[{long double}]{x}{, }\item[{long double}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The function \doxylink{group__avr__math_ga39667f4c48ab4a37e96a3a687f9d379a}{fmodl()} returns the floating-\/point remainder of {\itshape x / y}. \Hypertarget{group__avr__math_ga9021d58f426a8fe6975ff5a8c5fad748}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!frexp@{frexp}}
+\index{frexp@{frexp}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{frexp()}{frexp()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga9021d58f426a8fe6975ff5a8c5fad748} 
+double frexp (\begin{DoxyParamCaption}\item[{double}]{x}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{pexp}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga9021d58f426a8fe6975ff5a8c5fad748}{frexp()} function breaks a floating-\/point number into a normalized fraction and an integral power of 2. It stores the integer in the {\ttfamily int} object pointed to by {\itshape pexp}.
+
+If {\itshape x} is a normal float point number, the \doxylink{group__avr__math_ga9021d58f426a8fe6975ff5a8c5fad748}{frexp()} function returns the value {\ttfamily v}, such that {\ttfamily v} has a magnitude in the interval \mbox{[}1/2, 1) or zero, and {\itshape x} equals {\ttfamily v} times 2 raised to the power {\itshape pexp}. If {\itshape x} is zero, both parts of the result are zero. If {\itshape x} is not a finite number, the \doxylink{group__avr__math_ga9021d58f426a8fe6975ff5a8c5fad748}{frexp()} returns {\itshape x} as is and stores 0 by {\itshape pexp}. \Hypertarget{group__avr__math_gaa903401f31809c2007484cc268fffe17}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!frexpf@{frexpf}}
+\index{frexpf@{frexpf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{frexpf()}{frexpf()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaa903401f31809c2007484cc268fffe17} 
+float frexpf (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{pexp}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gaa903401f31809c2007484cc268fffe17}{frexpf()} function breaks a floating-\/point number into a normalized fraction and an integral power of 2. It stores the integer in the {\ttfamily int} object pointed to by {\itshape pexp}.
+
+If {\itshape x} is a normal float point number, the \doxylink{group__avr__math_gaa903401f31809c2007484cc268fffe17}{frexpf()} function returns the value {\ttfamily v}, such that {\ttfamily v} has a magnitude in the interval \mbox{[}1/2, 1) or zero, and {\itshape x} equals {\ttfamily v} times 2 raised to the power {\itshape pexp}. If {\itshape x} is zero, both parts of the result are zero. If {\itshape x} is not a finite number, the \doxylink{group__avr__math_gaa903401f31809c2007484cc268fffe17}{frexpf()} returns {\itshape x} as is and stores 0 by {\itshape pexp}.
+
+\begin{DoxyNote}{Note}
+This implementation permits a zero pointer as a directive to skip a storing the exponent. 
+\end{DoxyNote}
+\Hypertarget{group__avr__math_ga4caa878fa965baea202b7246b430487f}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!frexpl@{frexpl}}
+\index{frexpl@{frexpl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{frexpl()}{frexpl()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga4caa878fa965baea202b7246b430487f} 
+long double frexpl (\begin{DoxyParamCaption}\item[{long double}]{x}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{pexp}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga4caa878fa965baea202b7246b430487f}{frexpl()} function breaks a floating-\/point number into a normalized fraction and an integral power of 2. It stores the integer in the {\ttfamily int} object pointed to by {\itshape pexp}.
+
+If {\itshape x} is a normal float point number, the \doxylink{group__avr__math_ga4caa878fa965baea202b7246b430487f}{frexpl()} function returns the value {\ttfamily v}, such that {\ttfamily v} has a magnitude in the interval \mbox{[}1/2, 1) or zero, and {\itshape x} equals {\ttfamily v} times 2 raised to the power {\itshape pexp}. If {\itshape x} is zero, both parts of the result are zero. If {\itshape x} is not a finite number, the \doxylink{group__avr__math_ga4caa878fa965baea202b7246b430487f}{frexpl()} returns {\itshape x} as is and stores 0 by {\itshape pexp}. \Hypertarget{group__avr__math_ga087a11bee0a847c1dbe7509e25f2b091}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!hypot@{hypot}}
+\index{hypot@{hypot}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{hypot()}{hypot()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga087a11bee0a847c1dbe7509e25f2b091} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double hypot (\begin{DoxyParamCaption}\item[{double}]{x}{, }\item[{double}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga087a11bee0a847c1dbe7509e25f2b091}{hypot()} function returns {\itshape sqrt(x\texorpdfstring{$\ast$}{*}x + y\texorpdfstring{$\ast$}{*}y)}. This is the length of the hypotenuse of a right triangle with sides of length {\itshape x} and {\itshape y}, or the distance of the point ({\itshape x}, {\itshape y}) from the origin. Using this function instead of the direct formula is wise, since the error is much smaller. No underflow with small {\itshape x} and {\itshape y}. No overflow if result is in range. \Hypertarget{group__avr__math_gadfb02800d2b8e3019fa7a1a0f89ccee3}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!hypotf@{hypotf}}
+\index{hypotf@{hypotf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{hypotf()}{hypotf()}}
+{\footnotesize\ttfamily \label{group__avr__math_gadfb02800d2b8e3019fa7a1a0f89ccee3} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float hypotf (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{float}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gadfb02800d2b8e3019fa7a1a0f89ccee3}{hypotf()} function returns {\itshape sqrtf(x\texorpdfstring{$\ast$}{*}x + y\texorpdfstring{$\ast$}{*}y)}. This is the length of the hypotenuse of a right triangle with sides of length {\itshape x} and {\itshape y}, or the distance of the point ({\itshape x}, {\itshape y}) from the origin. Using this function instead of the direct formula is wise, since the error is much smaller. No underflow with small {\itshape x} and {\itshape y}. No overflow if result is in range. \Hypertarget{group__avr__math_ga8e81b587c4ebf31d38849f6078b371d7}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!hypotl@{hypotl}}
+\index{hypotl@{hypotl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{hypotl()}{hypotl()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga8e81b587c4ebf31d38849f6078b371d7} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double hypotl (\begin{DoxyParamCaption}\item[{long double}]{x}{, }\item[{long double}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga8e81b587c4ebf31d38849f6078b371d7}{hypotl()} function returns {\itshape sqrtl(x\texorpdfstring{$\ast$}{*}x + y\texorpdfstring{$\ast$}{*}y)}. This is the length of the hypotenuse of a right triangle with sides of length {\itshape x} and {\itshape y}, or the distance of the point ({\itshape x}, {\itshape y}) from the origin. Using this function instead of the direct formula is wise, since the error is much smaller. No underflow with small {\itshape x} and {\itshape y}. No overflow if result is in range. \Hypertarget{group__avr__math_ga33b7ce84d700c27c0cefc7052eea1517}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!isinf@{isinf}}
+\index{isinf@{isinf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{isinf()}{isinf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga33b7ce84d700c27c0cefc7052eea1517} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int isinf (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The function \doxylink{group__avr__math_ga33b7ce84d700c27c0cefc7052eea1517}{isinf()} returns 1 if the argument {\itshape x} is positive infinity, -1 if {\itshape x} is negative infinity, and 0 otherwise. \Hypertarget{group__avr__math_ga0cce525f2be532ae86d6d7f44ef0d5da}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!isinff@{isinff}}
+\index{isinff@{isinff}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{isinff()}{isinff()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga0cce525f2be532ae86d6d7f44ef0d5da} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int isinff (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The function \doxylink{group__avr__math_ga0cce525f2be532ae86d6d7f44ef0d5da}{isinff()} returns 1 if the argument {\itshape x} is positive infinity, -1 if {\itshape x} is negative infinity, and 0 otherwise. \Hypertarget{group__avr__math_gad0562962fb8b5d62de61d12f29f7421a}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!isinfl@{isinfl}}
+\index{isinfl@{isinfl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{isinfl()}{isinfl()}}
+{\footnotesize\ttfamily \label{group__avr__math_gad0562962fb8b5d62de61d12f29f7421a} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int isinfl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The function \doxylink{group__avr__math_gad0562962fb8b5d62de61d12f29f7421a}{isinfl()} returns 1 if the argument {\itshape x} is positive infinity, -1 if {\itshape x} is negative infinity, and 0 otherwise. \Hypertarget{group__avr__math_gad2d86899220ac72fdc3639bedf0bd07c}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!isnan@{isnan}}
+\index{isnan@{isnan}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{isnan()}{isnan()}}
+{\footnotesize\ttfamily \label{group__avr__math_gad2d86899220ac72fdc3639bedf0bd07c} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int isnan (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The function \doxylink{group__avr__math_gad2d86899220ac72fdc3639bedf0bd07c}{isnan()} returns 1 if the argument {\itshape x} represents a "{}not-\/a-\/number"{} (NaN) object, otherwise 0. \Hypertarget{group__avr__math_ga5bd82c14c9c2c9942059f1afea0d214d}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!isnanf@{isnanf}}
+\index{isnanf@{isnanf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{isnanf()}{isnanf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga5bd82c14c9c2c9942059f1afea0d214d} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int isnanf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The function \doxylink{group__avr__math_ga5bd82c14c9c2c9942059f1afea0d214d}{isnanf()} returns 1 if the argument {\itshape x} represents a "{}not-\/a-\/number"{} (NaN) object, otherwise 0. \Hypertarget{group__avr__math_gafc019d1c123f4a2cd6d839e00eff8ba3}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!isnanl@{isnanl}}
+\index{isnanl@{isnanl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{isnanl()}{isnanl()}}
+{\footnotesize\ttfamily \label{group__avr__math_gafc019d1c123f4a2cd6d839e00eff8ba3} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int isnanl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The function \doxylink{group__avr__math_gafc019d1c123f4a2cd6d839e00eff8ba3}{isnanl()} returns 1 if the argument {\itshape x} represents a "{}not-\/a-\/number"{} (NaN) object, otherwise 0. \Hypertarget{group__avr__math_ga20eb94a95edbe72b8bf421327c26e30b}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!ldexp@{ldexp}}
+\index{ldexp@{ldexp}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{ldexp()}{ldexp()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga20eb94a95edbe72b8bf421327c26e30b} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double ldexp (\begin{DoxyParamCaption}\item[{double}]{x}{, }\item[{int}]{iexp}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga20eb94a95edbe72b8bf421327c26e30b}{ldexp()} function multiplies a floating-\/point number by an integral power of 2. It returns the value of {\itshape x} times 2 raised to the power {\itshape iexp}. \Hypertarget{group__avr__math_gaf74603eba6d4f21448355e32c52ce80a}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!ldexpf@{ldexpf}}
+\index{ldexpf@{ldexpf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{ldexpf()}{ldexpf()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaf74603eba6d4f21448355e32c52ce80a} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float ldexpf (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{int}]{iexp}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gaf74603eba6d4f21448355e32c52ce80a}{ldexpf()} function multiplies a floating-\/point number by an integral power of 2. It returns the value of {\itshape x} times 2 raised to the power {\itshape iexp}. \Hypertarget{group__avr__math_gaffa0f718da063fe9528aada729200f08}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!ldexpl@{ldexpl}}
+\index{ldexpl@{ldexpl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{ldexpl()}{ldexpl()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaffa0f718da063fe9528aada729200f08} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double ldexpl (\begin{DoxyParamCaption}\item[{long double}]{x}{, }\item[{int}]{iexp}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gaffa0f718da063fe9528aada729200f08}{ldexpl()} function multiplies a floating-\/point number by an integral power of 2. It returns the value of {\itshape x} times 2 raised to the power {\itshape iexp}. \Hypertarget{group__avr__math_ga0b4360584aaf34c052c64a9888577d4b}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!log@{log}}
+\index{log@{log}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{log()}{log()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga0b4360584aaf34c052c64a9888577d4b} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double log (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga0b4360584aaf34c052c64a9888577d4b}{log()} function returns the natural logarithm of argument {\itshape x}. \Hypertarget{group__avr__math_ga4ac9fda4ac6d8d678819abed951e5d89}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!log10@{log10}}
+\index{log10@{log10}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{log10()}{log10()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga4ac9fda4ac6d8d678819abed951e5d89} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double log10 (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga4ac9fda4ac6d8d678819abed951e5d89}{log10()} function returns the logarithm of argument {\itshape x} to base 10. \Hypertarget{group__avr__math_ga11a087ca5192ba7a21c8bcd1eee9809a}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!log10f@{log10f}}
+\index{log10f@{log10f}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{log10f()}{log10f()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga11a087ca5192ba7a21c8bcd1eee9809a} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float log10f (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga11a087ca5192ba7a21c8bcd1eee9809a}{log10f()} function returns the logarithm of argument {\itshape x} to base 10. \Hypertarget{group__avr__math_gad6a4d0e0b56ad1e05b39d5f8214506d6}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!log10l@{log10l}}
+\index{log10l@{log10l}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{log10l()}{log10l()}}
+{\footnotesize\ttfamily \label{group__avr__math_gad6a4d0e0b56ad1e05b39d5f8214506d6} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double log10l (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gad6a4d0e0b56ad1e05b39d5f8214506d6}{log10l()} function returns the logarithm of argument {\itshape x} to base 10. \Hypertarget{group__avr__math_gab5cf7487073e8def45c2ff796ab48412}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!logf@{logf}}
+\index{logf@{logf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{logf()}{logf()}}
+{\footnotesize\ttfamily \label{group__avr__math_gab5cf7487073e8def45c2ff796ab48412} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float logf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gab5cf7487073e8def45c2ff796ab48412}{logf()} function returns the natural logarithm of argument {\itshape x}. \Hypertarget{group__avr__math_gaae1fe9fecdb9c572d9fe98f4fa4b5643}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!logl@{logl}}
+\index{logl@{logl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{logl()}{logl()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaae1fe9fecdb9c572d9fe98f4fa4b5643} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double logl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gaae1fe9fecdb9c572d9fe98f4fa4b5643}{logl()} function returns the natural logarithm of argument {\itshape x}. \Hypertarget{group__avr__math_gab663a564a6ed7473ecc7c50857850b4f}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!lrint@{lrint}}
+\index{lrint@{lrint}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{lrint()}{lrint()}}
+{\footnotesize\ttfamily \label{group__avr__math_gab663a564a6ed7473ecc7c50857850b4f} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long lrint (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gab663a564a6ed7473ecc7c50857850b4f}{lrint()} function rounds {\itshape x} to the nearest integer, rounding the halfway cases to the even integer direction. (That is both 1.\+5 and 2.\+5 values are rounded to 2). This function is similar to rint() function, but it differs in type of return value and in that an overflow is possible.
+
+\begin{DoxyReturn}{Returns}
+The rounded long integer value. If {\itshape x} is not a finite number or an overflow was, this realization returns the {\ttfamily LONG\+\_\+\+MIN} value (0x80000000). 
+\end{DoxyReturn}
+\Hypertarget{group__avr__math_ga6df5d09e4bde576e419383348c272044}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!lrintf@{lrintf}}
+\index{lrintf@{lrintf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{lrintf()}{lrintf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga6df5d09e4bde576e419383348c272044} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long lrintf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga6df5d09e4bde576e419383348c272044}{lrintf()} function rounds {\itshape x} to the nearest integer, rounding the halfway cases to the even integer direction. (That is both 1.\+5 and 2.\+5 values are rounded to 2). This function is similar to rintf() function, but it differs in type of return value and in that an overflow is possible.
+
+\begin{DoxyReturn}{Returns}
+The rounded long integer value. If {\itshape x} is not a finite number or an overflow was, this realization returns the {\ttfamily LONG\+\_\+\+MIN} value (0x80000000). 
+\end{DoxyReturn}
+\Hypertarget{group__avr__math_ga7150daf218d55c02a17faa3a3d613893}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!lrintl@{lrintl}}
+\index{lrintl@{lrintl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{lrintl()}{lrintl()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga7150daf218d55c02a17faa3a3d613893} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long lrintl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga7150daf218d55c02a17faa3a3d613893}{lrintl()} function rounds {\itshape x} to the nearest integer, rounding the halfway cases to the even integer direction. (That is both 1.\+5 and 2.\+5 values are rounded to 2). This function is similar to rintl() function, but it differs in type of return value and in that an overflow is possible.
+
+\begin{DoxyReturn}{Returns}
+The rounded long integer value. If {\itshape x} is not a finite number or an overflow was, this realization returns the {\ttfamily LONG\+\_\+\+MIN} value (0x80000000). 
+\end{DoxyReturn}
+\Hypertarget{group__avr__math_ga0e76934602f1630b74b707e7cd508187}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!lround@{lround}}
+\index{lround@{lround}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{lround()}{lround()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga0e76934602f1630b74b707e7cd508187} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long lround (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga0e76934602f1630b74b707e7cd508187}{lround()} function rounds {\itshape x} to the nearest integer, but rounds halfway cases away from zero (instead of to the nearest even integer). This function is similar to \doxylink{group__avr__math_ga858e8db5aba167f8ed756399e146632b}{round()} function, but it differs in type of return value and in that an overflow is possible.
+
+\begin{DoxyReturn}{Returns}
+The rounded long integer value. If {\itshape x} is not a finite number or an overflow was, this realization returns the {\ttfamily LONG\+\_\+\+MIN} value (0x80000000). 
+\end{DoxyReturn}
+\Hypertarget{group__avr__math_ga68a0632efd216a40aa8a1d62ed5357f9}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!lroundf@{lroundf}}
+\index{lroundf@{lroundf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{lroundf()}{lroundf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga68a0632efd216a40aa8a1d62ed5357f9} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long lroundf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga68a0632efd216a40aa8a1d62ed5357f9}{lroundf()} function rounds {\itshape x} to the nearest integer, but rounds halfway cases away from zero (instead of to the nearest even integer). This function is similar to \doxylink{group__avr__math_ga858e8db5aba167f8ed756399e146632b}{round()} function, but it differs in type of return value and in that an overflow is possible.
+
+\begin{DoxyReturn}{Returns}
+The rounded long integer value. If {\itshape x} is not a finite number or an overflow was, this realization returns the {\ttfamily LONG\+\_\+\+MIN} value (0x80000000). 
+\end{DoxyReturn}
+\Hypertarget{group__avr__math_gad2f6ea95acc2b4c8cedb32824c2dff85}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!lroundl@{lroundl}}
+\index{lroundl@{lroundl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{lroundl()}{lroundl()}}
+{\footnotesize\ttfamily \label{group__avr__math_gad2f6ea95acc2b4c8cedb32824c2dff85} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long lroundl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gad2f6ea95acc2b4c8cedb32824c2dff85}{lroundl()} function rounds {\itshape x} to the nearest integer, but rounds halfway cases away from zero (instead of to the nearest even integer). This function is similar to \doxylink{group__avr__math_ga858e8db5aba167f8ed756399e146632b}{round()} function, but it differs in type of return value and in that an overflow is possible.
+
+\begin{DoxyReturn}{Returns}
+The rounded long integer value. If {\itshape x} is not a finite number or an overflow was, this realization returns the {\ttfamily LONG\+\_\+\+MIN} value (0x80000000). 
+\end{DoxyReturn}
+\Hypertarget{group__avr__math_gafcfe25b77e975450988866fea9d3c9f0}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!modf@{modf}}
+\index{modf@{modf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{modf()}{modf()}}
+{\footnotesize\ttfamily \label{group__avr__math_gafcfe25b77e975450988866fea9d3c9f0} 
+double modf (\begin{DoxyParamCaption}\item[{double}]{x}{, }\item[{double \texorpdfstring{$\ast$}{*}}]{iptr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gafcfe25b77e975450988866fea9d3c9f0}{modf()} function breaks the argument {\itshape x} into integral and fractional parts, each of which has the same sign as the argument. It stores the integral part as a {\ttfamily double} in the object pointed to by {\itshape iptr}.
+
+The \doxylink{group__avr__math_gafcfe25b77e975450988866fea9d3c9f0}{modf()} function returns the signed fractional part of {\itshape x}. \Hypertarget{group__avr__math_gad8314f66dfe8603f3a166eb466261ce1}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!modff@{modff}}
+\index{modff@{modff}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{modff()}{modff()}}
+{\footnotesize\ttfamily \label{group__avr__math_gad8314f66dfe8603f3a166eb466261ce1} 
+float modff (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{iptr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gad8314f66dfe8603f3a166eb466261ce1}{modff()} function breaks the argument {\itshape x} into integral and fractional parts, each of which has the same sign as the argument. It stores the integral part as a {\ttfamily float} in the object pointed to by {\itshape iptr}.
+
+The \doxylink{group__avr__math_gad8314f66dfe8603f3a166eb466261ce1}{modff()} function returns the signed fractional part of {\itshape x}.
+
+\begin{DoxyNote}{Note}
+This implementation skips writing by zero pointer. However, the GCC 4.\+3 can replace this function with inline code that does not permit to use NULL address for the avoiding of storing. 
+\end{DoxyNote}
+\Hypertarget{group__avr__math_gabacf3b74f8d7e30a70da8ae47c8e4e3e}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!modfl@{modfl}}
+\index{modfl@{modfl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{modfl()}{modfl()}}
+{\footnotesize\ttfamily \label{group__avr__math_gabacf3b74f8d7e30a70da8ae47c8e4e3e} 
+long double modfl (\begin{DoxyParamCaption}\item[{long double}]{x}{, }\item[{long double \texorpdfstring{$\ast$}{*}}]{iptr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gabacf3b74f8d7e30a70da8ae47c8e4e3e}{modfl()} function breaks the argument {\itshape x} into integral and fractional parts, each of which has the same sign as the argument. It stores the integral part as a {\ttfamily long} {\ttfamily double} in the object pointed to by {\itshape iptr}.
+
+The \doxylink{group__avr__math_gafcfe25b77e975450988866fea9d3c9f0}{modf()} function returns the signed fractional part of {\itshape x}. \Hypertarget{group__avr__math_ga4b71cbc47ec776bb5622a66f393e5b29}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!pow@{pow}}
+\index{pow@{pow}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{pow()}{pow()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga4b71cbc47ec776bb5622a66f393e5b29} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double pow (\begin{DoxyParamCaption}\item[{double}]{x}{, }\item[{double}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The function \doxylink{group__avr__math_ga4b71cbc47ec776bb5622a66f393e5b29}{pow()} returns the value of {\itshape x} to the exponent {\itshape y}. ~\newline
+ Notice that for integer exponents, there is the more efficient {\ttfamily double \+\_\+\+\_\+builtin\+\_\+powi(double x, int y)}. \Hypertarget{group__avr__math_ga02f2dacf5e4c09a22413c3291f64e9f1}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!powf@{powf}}
+\index{powf@{powf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{powf()}{powf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga02f2dacf5e4c09a22413c3291f64e9f1} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float powf (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{float}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The function \doxylink{group__avr__math_ga02f2dacf5e4c09a22413c3291f64e9f1}{powf()} returns the value of {\itshape x} to the exponent {\itshape y}. ~\newline
+ Notice that for integer exponents, there is the more efficient {\ttfamily float \+\_\+\+\_\+builtin\+\_\+powif(float x, int y)}. \Hypertarget{group__avr__math_gaafcddc8bb59abd846e3dabb37f42b468}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!powl@{powl}}
+\index{powl@{powl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{powl()}{powl()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaafcddc8bb59abd846e3dabb37f42b468} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double powl (\begin{DoxyParamCaption}\item[{long double}]{x}{, }\item[{long double}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The function \doxylink{group__avr__math_gaafcddc8bb59abd846e3dabb37f42b468}{powl()} returns the value of {\itshape x} to the exponent {\itshape y}. ~\newline
+ Notice that for integer exponents, there is the more efficient {\ttfamily long double \+\_\+\+\_\+builtin\+\_\+powil(long double x, int y)}. \Hypertarget{group__avr__math_ga858e8db5aba167f8ed756399e146632b}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!round@{round}}
+\index{round@{round}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{round()}{round()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga858e8db5aba167f8ed756399e146632b} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double round (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga858e8db5aba167f8ed756399e146632b}{round()} function rounds {\itshape x} to the nearest integer, but rounds halfway cases away from zero (instead of to the nearest even integer). Overflow is impossible.
+
+\begin{DoxyReturn}{Returns}
+The rounded value. If {\itshape x} is an integral or infinite, {\itshape x} itself is returned. If {\itshape x} is {\ttfamily NaN}, then {\ttfamily NaN} is returned. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__math_gae6734c4e883dad58d1c6ea224fafe8df}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!roundf@{roundf}}
+\index{roundf@{roundf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{roundf()}{roundf()}}
+{\footnotesize\ttfamily \label{group__avr__math_gae6734c4e883dad58d1c6ea224fafe8df} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float roundf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gae6734c4e883dad58d1c6ea224fafe8df}{roundf()} function rounds {\itshape x} to the nearest integer, but rounds halfway cases away from zero (instead of to the nearest even integer). Overflow is impossible.
+
+\begin{DoxyReturn}{Returns}
+The rounded value. If {\itshape x} is an integral or infinite, {\itshape x} itself is returned. If {\itshape x} is {\ttfamily NaN}, then {\ttfamily NaN} is returned. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__math_gad17d57a5a18c72547a50a47efe1aed5b}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!roundl@{roundl}}
+\index{roundl@{roundl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{roundl()}{roundl()}}
+{\footnotesize\ttfamily \label{group__avr__math_gad17d57a5a18c72547a50a47efe1aed5b} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double roundl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gad17d57a5a18c72547a50a47efe1aed5b}{roundl()} function rounds {\itshape x} to the nearest integer, but rounds halfway cases away from zero (instead of to the nearest even integer). Overflow is impossible.
+
+\begin{DoxyReturn}{Returns}
+The rounded value. If {\itshape x} is an integral or infinite, {\itshape x} itself is returned. If {\itshape x} is {\ttfamily NaN}, then {\ttfamily NaN} is returned. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__math_ga81e27b240061203b759e8ae99263e5d2}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!signbit@{signbit}}
+\index{signbit@{signbit}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{signbit()}{signbit()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga81e27b240061203b759e8ae99263e5d2} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int signbit (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga81e27b240061203b759e8ae99263e5d2}{signbit()} function returns a nonzero value if the value of {\itshape x} has its sign bit set. This is not the same as `{\itshape x} \texorpdfstring{$<$}{<} 0.\+0', because IEEE 754 floating point allows zero to be signed. The comparison \textquotesingle{}-0.\+0 \texorpdfstring{$<$}{<} 0.\+0\textquotesingle{} is false, but `signbit (-0.\+0)' will return a nonzero value. \Hypertarget{group__avr__math_gad0dd470b297dc0dc170711e0be2ba67c}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!signbitf@{signbitf}}
+\index{signbitf@{signbitf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{signbitf()}{signbitf()}}
+{\footnotesize\ttfamily \label{group__avr__math_gad0dd470b297dc0dc170711e0be2ba67c} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int signbitf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gad0dd470b297dc0dc170711e0be2ba67c}{signbitf()} function returns a nonzero value if the value of {\itshape x} has its sign bit set. This is not the same as `{\itshape x} \texorpdfstring{$<$}{<} 0.\+0', because IEEE 754 floating point allows zero to be signed. The comparison \textquotesingle{}-0.\+0 \texorpdfstring{$<$}{<} 0.\+0\textquotesingle{} is false, but `signbit (-0.\+0)' will return a nonzero value. \Hypertarget{group__avr__math_gaa9b5b5ba8ceb62403b3db3d63203d825}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!signbitl@{signbitl}}
+\index{signbitl@{signbitl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{signbitl()}{signbitl()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaa9b5b5ba8ceb62403b3db3d63203d825} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ int signbitl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gaa9b5b5ba8ceb62403b3db3d63203d825}{signbitl()} function returns a nonzero value if the value of {\itshape x} has its sign bit set. This is not the same as `{\itshape x} \texorpdfstring{$<$}{<} 0.\+0', because IEEE 754 floating point allows zero to be signed. The comparison \textquotesingle{}-0.\+0 \texorpdfstring{$<$}{<} 0.\+0\textquotesingle{} is false, but `signbit (-0.\+0)' will return a nonzero value. \Hypertarget{group__avr__math_ga0ab9638c8ba3de7329eda36264e1a5e9}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!sin@{sin}}
+\index{sin@{sin}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{sin()}{sin()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga0ab9638c8ba3de7329eda36264e1a5e9} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double sin (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga0ab9638c8ba3de7329eda36264e1a5e9}{sin()} function returns the sine of {\itshape x}, measured in radians. \Hypertarget{group__avr__math_ga16b3af0e99c11381b7e6eb800943d929}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!sinf@{sinf}}
+\index{sinf@{sinf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{sinf()}{sinf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga16b3af0e99c11381b7e6eb800943d929} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float sinf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga16b3af0e99c11381b7e6eb800943d929}{sinf()} function returns the sine of {\itshape x}, measured in radians. \Hypertarget{group__avr__math_gaf595918b49cf2cd2ce67376cd0cf724a}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!sinh@{sinh}}
+\index{sinh@{sinh}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{sinh()}{sinh()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaf595918b49cf2cd2ce67376cd0cf724a} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double sinh (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gaf595918b49cf2cd2ce67376cd0cf724a}{sinh()} function returns the hyperbolic sine of {\itshape x}. \Hypertarget{group__avr__math_ga9a62e14810999100230186f17712b96a}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!sinhf@{sinhf}}
+\index{sinhf@{sinhf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{sinhf()}{sinhf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga9a62e14810999100230186f17712b96a} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float sinhf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga9a62e14810999100230186f17712b96a}{sinhf()} function returns the hyperbolic sine of {\itshape x}. \Hypertarget{group__avr__math_gace1718ddaecc2650344e71bba8c10ac9}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!sinhl@{sinhl}}
+\index{sinhl@{sinhl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{sinhl()}{sinhl()}}
+{\footnotesize\ttfamily \label{group__avr__math_gace1718ddaecc2650344e71bba8c10ac9} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double sinhl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gace1718ddaecc2650344e71bba8c10ac9}{sinhl()} function returns the hyperbolic sine of {\itshape x}. \Hypertarget{group__avr__math_ga5399b239c8597923869460a2305ff0d9}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!sinl@{sinl}}
+\index{sinl@{sinl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{sinl()}{sinl()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga5399b239c8597923869460a2305ff0d9} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double sinl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga5399b239c8597923869460a2305ff0d9}{sinl()} function returns the sine of {\itshape x}, measured in radians. \Hypertarget{group__avr__math_gaa7ffa6e185ae649a62a692319b1ceff6}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!sqrt@{sqrt}}
+\index{sqrt@{sqrt}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{sqrt()}{sqrt()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaa7ffa6e185ae649a62a692319b1ceff6} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double sqrt (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gaa7ffa6e185ae649a62a692319b1ceff6}{sqrt()} function returns the non-\/negative square root of {\itshape x}. \Hypertarget{group__avr__math_gaa5ef2111007a6c9a01839b69fca7e857}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!sqrtf@{sqrtf}}
+\index{sqrtf@{sqrtf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{sqrtf()}{sqrtf()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaa5ef2111007a6c9a01839b69fca7e857} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float sqrtf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gaa5ef2111007a6c9a01839b69fca7e857}{sqrtf()} function returns the non-\/negative square root of {\itshape x}. \Hypertarget{group__avr__math_gacd27a508b1fc5258d257f8aa3d7a90e3}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!sqrtl@{sqrtl}}
+\index{sqrtl@{sqrtl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{sqrtl()}{sqrtl()}}
+{\footnotesize\ttfamily \label{group__avr__math_gacd27a508b1fc5258d257f8aa3d7a90e3} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double sqrtl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gacd27a508b1fc5258d257f8aa3d7a90e3}{sqrtl()} function returns the non-\/negative square root of {\itshape x}. \Hypertarget{group__avr__math_ga2e2b0c777640fc0477ed4dcdcec50b23}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!square@{square}}
+\index{square@{square}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{square()}{square()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga2e2b0c777640fc0477ed4dcdcec50b23} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double square (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The function \doxylink{group__avr__math_ga2e2b0c777640fc0477ed4dcdcec50b23}{square()} returns {\itshape x \texorpdfstring{$\ast$}{*} x}. \begin{DoxyNote}{Note}
+This function does not belong to the C standard definition. 
+\end{DoxyNote}
+\Hypertarget{group__avr__math_ga692b47b6c1afdb282b2b674044f4055b}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!squaref@{squaref}}
+\index{squaref@{squaref}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{squaref()}{squaref()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga692b47b6c1afdb282b2b674044f4055b} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float squaref (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The function \doxylink{group__avr__math_ga692b47b6c1afdb282b2b674044f4055b}{squaref()} returns {\itshape x \texorpdfstring{$\ast$}{*} x}. \begin{DoxyNote}{Note}
+This function does not belong to the C standard definition. 
+\end{DoxyNote}
+\Hypertarget{group__avr__math_gab0a06f642c527496f1df49b8b3f60ca1}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!squarel@{squarel}}
+\index{squarel@{squarel}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{squarel()}{squarel()}}
+{\footnotesize\ttfamily \label{group__avr__math_gab0a06f642c527496f1df49b8b3f60ca1} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double squarel (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The function \doxylink{group__avr__math_gab0a06f642c527496f1df49b8b3f60ca1}{squarel()} returns {\itshape x \texorpdfstring{$\ast$}{*} x}. \begin{DoxyNote}{Note}
+This function does not belong to the C standard definition. 
+\end{DoxyNote}
+\Hypertarget{group__avr__math_ga8888d2b9c3e91e9afe8a1458c5218804}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!tan@{tan}}
+\index{tan@{tan}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{tan()}{tan()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga8888d2b9c3e91e9afe8a1458c5218804} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double tan (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga8888d2b9c3e91e9afe8a1458c5218804}{tan()} function returns the tangent of {\itshape x}, measured in radians. \Hypertarget{group__avr__math_ga051afb6aa3120c619090e674bf522aae}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!tanf@{tanf}}
+\index{tanf@{tanf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{tanf()}{tanf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga051afb6aa3120c619090e674bf522aae} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float tanf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga051afb6aa3120c619090e674bf522aae}{tanf()} function returns the tangent of {\itshape x}, measured in radians. \Hypertarget{group__avr__math_gadedfd29c2a3794cc08ed1ec166592942}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!tanh@{tanh}}
+\index{tanh@{tanh}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{tanh()}{tanh()}}
+{\footnotesize\ttfamily \label{group__avr__math_gadedfd29c2a3794cc08ed1ec166592942} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double tanh (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gadedfd29c2a3794cc08ed1ec166592942}{tanh()} function returns the hyperbolic tangent of {\itshape x}. \Hypertarget{group__avr__math_gaa36427c661f8466a793afd1f7cfcb449}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!tanhf@{tanhf}}
+\index{tanhf@{tanhf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{tanhf()}{tanhf()}}
+{\footnotesize\ttfamily \label{group__avr__math_gaa36427c661f8466a793afd1f7cfcb449} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float tanhf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gaa36427c661f8466a793afd1f7cfcb449}{tanhf()} function returns the hyperbolic tangent of {\itshape x}. \Hypertarget{group__avr__math_ga45741bf2c2309fd84d17e6eb879a0bf1}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!tanhl@{tanhl}}
+\index{tanhl@{tanhl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{tanhl()}{tanhl()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga45741bf2c2309fd84d17e6eb879a0bf1} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double tanhl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga45741bf2c2309fd84d17e6eb879a0bf1}{tanhl()} function returns the hyperbolic tangent of {\itshape x}. \Hypertarget{group__avr__math_ga26ea2bfaa66de392169e82dfd303a33a}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!tanl@{tanl}}
+\index{tanl@{tanl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{tanl()}{tanl()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga26ea2bfaa66de392169e82dfd303a33a} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double tanl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga26ea2bfaa66de392169e82dfd303a33a}{tanl()} function returns the tangent of {\itshape x}, measured in radians. \Hypertarget{group__avr__math_ga89e4e70ef4ae8fb9861f0b5622ab60ad}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!trunc@{trunc}}
+\index{trunc@{trunc}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{trunc()}{trunc()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga89e4e70ef4ae8fb9861f0b5622ab60ad} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ double trunc (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga89e4e70ef4ae8fb9861f0b5622ab60ad}{trunc()} function rounds {\itshape x} to the nearest integer not larger in absolute value. \Hypertarget{group__avr__math_ga484ad502daf7ec6af6774cbdb1e99959}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!truncf@{truncf}}
+\index{truncf@{truncf}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{truncf()}{truncf()}}
+{\footnotesize\ttfamily \label{group__avr__math_ga484ad502daf7ec6af6774cbdb1e99959} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ float truncf (\begin{DoxyParamCaption}\item[{float}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_ga484ad502daf7ec6af6774cbdb1e99959}{truncf()} function rounds {\itshape x} to the nearest integer not larger in absolute value. \Hypertarget{group__avr__math_gadd8ba78e242b95040e20ab743c47ca47}\index{$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}!truncl@{truncl}}
+\index{truncl@{truncl}!$<$math.h$>$: Mathematics@{$<$math.h$>$: Mathematics}}
+\doxysubsubsection{\texorpdfstring{truncl()}{truncl()}}
+{\footnotesize\ttfamily \label{group__avr__math_gadd8ba78e242b95040e20ab743c47ca47} 
+\+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+ long double truncl (\begin{DoxyParamCaption}\item[{long double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__math_gadd8ba78e242b95040e20ab743c47ca47}{truncl()} function rounds {\itshape x} to the nearest integer not larger in absolute value. 

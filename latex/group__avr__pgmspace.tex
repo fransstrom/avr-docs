@@ -1,0 +1,1113 @@
+\doxysection{\texorpdfstring{$<$}{<}avr/pgmspace.\+h\texorpdfstring{$>$}{>}\+: Program Space Utilities }
+\hypertarget{group__avr__pgmspace}{}\label{group__avr__pgmspace}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_gae59d3b5091405672ec394d3903ee60c5}{PROGMEM\+\_\+\+FAR}}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+section\+\_\+\+\_\+("{}.progmemx.\+data"{})))
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga296eb4a3e03c26b13e6207ccd15dcb1e}{pgm\+\_\+read\+\_\+byte\+\_\+near}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga5a46ba5b6638df8c254964424f10c0fb}{pgm\+\_\+read\+\_\+word\+\_\+near}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga289488b882ba92d0364a9bf65f5dc472}{pgm\+\_\+read\+\_\+dword\+\_\+near}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga22f9d07729cb6af716ec449a129756c3}{pgm\+\_\+read\+\_\+qword\+\_\+near}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga93b33ee6ceaf1dd3ebcfa6f4c96f8b27}{pgm\+\_\+read\+\_\+float\+\_\+near}}(addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga59f916fc92569eed66b43f3b55286fdf}{pgm\+\_\+read\+\_\+ptr\+\_\+near}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga7e89771ca773d9a2eb7bd1696a23af8d}{pgm\+\_\+read\+\_\+byte\+\_\+far}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_gaa77cd8c6f7c2a4c32c62b69463009700}{pgm\+\_\+read\+\_\+word\+\_\+far}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga2ce625d37bbc5280d7cd316e8b273a4d}{pgm\+\_\+read\+\_\+dword\+\_\+far}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga8f304a81b2123b85026c72960c81c51c}{pgm\+\_\+read\+\_\+qword\+\_\+far}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga5d88a95758ece5f8805cf7c2d04b03cf}{pgm\+\_\+read\+\_\+ptr\+\_\+far}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_gae89a4ff0b5a887888fcf83c4701b310b}{pgm\+\_\+read\+\_\+byte}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga5336313575dfe47dd73f0847fcd21fed}{pgm\+\_\+read\+\_\+word}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga7d4e9a766022085445c2d5c7f83606c8}{pgm\+\_\+read\+\_\+dword}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga4a8ba8129bb0d60d76e04e003bbcf6c5}{pgm\+\_\+read\+\_\+qword}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga8e93d1e5bf48f30fd1e30adeb4b7cc0f}{pgm\+\_\+read\+\_\+ptr}}(\+\_\+\+\_\+addr)
+\item 
+\#define \mbox{\hyperlink{group__avr__pgmspace_ga8ddf0e398bde8078aa9395ac77c83f0a}{pgm\+\_\+get\+\_\+far\+\_\+address}}(var)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+const void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga4738653f8e09ba93ceeaa5eaf2dd7e07}{memchr\+\_\+P}} (const void \texorpdfstring{$\ast$}{*}, int \+\_\+\+\_\+val, size\+\_\+t \+\_\+\+\_\+len) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Scan flash memory for a character. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__pgmspace_gab1b0b56685303c2452e98914e7e5d6d0}{memcmp\+\_\+P}} (const void \texorpdfstring{$\ast$}{*}, const void \texorpdfstring{$\ast$}{*}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare memory areas. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga469016cff9c68b19838ad26e099b0fc3}{memccpy\+\_\+P}} (void \texorpdfstring{$\ast$}{*}, const void \texorpdfstring{$\ast$}{*}, int \+\_\+\+\_\+val, size\+\_\+t)
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_gad92fa2ebe26e65fa424051047d21a0eb}{memcpy\+\_\+P}} (void \texorpdfstring{$\ast$}{*}, const void \texorpdfstring{$\ast$}{*}, size\+\_\+t)
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_gaee844cc0ac8f736e6599dbaae1fba328}{memmem\+\_\+P}} (const void \texorpdfstring{$\ast$}{*}, size\+\_\+t, const void \texorpdfstring{$\ast$}{*}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+const void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga36f01133bf4041927eafc20fc9ae5883}{memrchr\+\_\+P}} (const void \texorpdfstring{$\ast$}{*}, int \+\_\+\+\_\+val, size\+\_\+t \+\_\+\+\_\+len) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga5c1bae2b20f7d5ec00411c6378b8ed70}{strcat\+\_\+P}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*})
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_gad40721417fe4ed5db866811ba544a153}{strchr\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, int \+\_\+\+\_\+val) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Locate character in program space string. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga36ebbec7c4ff58994f532fad01833e92}{strchrnul\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, int \+\_\+\+\_\+val) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\item 
+int \mbox{\hyperlink{group__avr__pgmspace_gab0c75b8cce460448b747c29231da847c}{strcmp\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga5749897c91c479d02054fc02128de482}{strcpy\+\_\+P}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*})
+\item 
+int \mbox{\hyperlink{group__avr__pgmspace_ga4b2a918fb5938763024b3818ee89fbef}{strcasecmp\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare two strings ignoring case. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_gabf84fa847bf164ae7eee355a808e76fb}{strcasestr\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_ga8afa4577f8ce7241a948af61e6991c67}{strcspn\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+reject) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_ga85328d5e578db3c60f9753cb1769dc96}{strlcat\+\_\+P}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t)
+\begin{DoxyCompactList}\small\item\em Concatenate two strings. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_gab95a4e6a4b527ee389c72bdabb991e08}{strlcpy\+\_\+P}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t)
+\begin{DoxyCompactList}\small\item\em Copy a string from progmem to RAM. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_gae49af6f37458622ef579ded4149076fb}{strnlen\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Determine the length of a fixed-\/size string. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__pgmspace_ga3139220accf77b43102c23b58d249ee9}{strncmp\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+int \mbox{\hyperlink{group__avr__pgmspace_ga7a9100487dc0a7e5c501966c94e0ecdb}{strncasecmp\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare two strings ignoring case. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga8641381919448f62d9caa5bd81b84fbf}{strncat\+\_\+P}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t)
+\begin{DoxyCompactList}\small\item\em Concatenate two strings. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga1ed6a0ea90901b8ee8478b86d1b1c99a}{strncpy\+\_\+P}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_gaf5e195114dcded1be939a278122fa91f}{strpbrk\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+accept) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_gaca68c29f5e1de8e20ac22708ddd9574d}{strrchr\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, int \+\_\+\+\_\+val) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Locate character in string. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga150a5b9ebbf493789834679bdc734857}{strsep\+\_\+P}} (char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\+\_\+\+\_\+sp, const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+delim)
+\begin{DoxyCompactList}\small\item\em Parse a string into tokens. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_ga9813accb359f237457b8dc97763ccc9f}{strspn\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+accept) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_gaa0f5fff512c8e23adc06844aa73c557b}{strstr\+\_\+P}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Locate a substring. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga9c3f78c82b898b95834b7f1d695eb95e}{strtok\+\_\+P}} (char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+delim)
+\begin{DoxyCompactList}\small\item\em Parses the string into tokens. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga48e69ae320350218ad89b18f01df120d}{strtok\+\_\+rP}} (char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+delim, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\+\_\+\+\_\+last)
+\begin{DoxyCompactList}\small\item\em Parses string into tokens. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_ga81b51d7846b5afc721c9415fae4aa37a}{strlen\+\_\+\+PF}} (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Obtain the length of a string. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_gad41f841e17b0f0af09b3fdb3f0e2fac9}{strnlen\+\_\+\+PF}} (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src, size\+\_\+t len) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Determine the length of a fixed-\/size string. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga13cc6cd0692aeccaac2789350a16412b}{memcpy\+\_\+\+PF}} (void \texorpdfstring{$\ast$}{*}dest, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src, size\+\_\+t len)
+\begin{DoxyCompactList}\small\item\em Copy a memory block from flash to SRAM. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_gacd5af73767ca6defbec02736072dfb30}{strcpy\+\_\+\+PF}} (char \texorpdfstring{$\ast$}{*}dest, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src)
+\begin{DoxyCompactList}\small\item\em Duplicate a string. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga4ae01ef4b7da280c394f6d2ca37597b8}{strncpy\+\_\+\+PF}} (char \texorpdfstring{$\ast$}{*}dest, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src, size\+\_\+t len)
+\begin{DoxyCompactList}\small\item\em Duplicate a string until a limited length. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga9530b4f628b49635c4085c269da8867a}{strcat\+\_\+\+PF}} (char \texorpdfstring{$\ast$}{*}dest, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src)
+\begin{DoxyCompactList}\small\item\em Concatenates two strings. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_gaf632b479b04d0c98caf94de85dc11f3e}{strlcat\+\_\+\+PF}} (char \texorpdfstring{$\ast$}{*}dst, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src, size\+\_\+t siz)
+\begin{DoxyCompactList}\small\item\em Concatenate two strings. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga903fbfd9dcf93630e7a5da710d170da0}{strncat\+\_\+\+PF}} (char \texorpdfstring{$\ast$}{*}dest, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src, size\+\_\+t len)
+\begin{DoxyCompactList}\small\item\em Concatenate two strings. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__pgmspace_gad34d5b7d040fcb97939e939f19d88a5f}{strcmp\+\_\+\+PF}} (const char \texorpdfstring{$\ast$}{*}s1, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} s2) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compares two strings. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__pgmspace_ga31c3d78d72e8dc80e192d4bd6a65529e}{strncmp\+\_\+\+PF}} (const char \texorpdfstring{$\ast$}{*}s1, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} s2, size\+\_\+t n) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare two strings with limited length. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__pgmspace_ga319ec42a66ba8333213fa10dbe06a606}{strcasecmp\+\_\+\+PF}} (const char \texorpdfstring{$\ast$}{*}s1, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} s2) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare two strings ignoring case. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__pgmspace_ga086db857a2372e4c84cc16204ac5292c}{strncasecmp\+\_\+\+PF}} (const char \texorpdfstring{$\ast$}{*}s1, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} s2, size\+\_\+t n) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare two strings ignoring case. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} \mbox{\hyperlink{group__avr__pgmspace_ga5abb7394b94bfb5f0882516a61886ba6}{strchr\+\_\+\+PF}} (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}, int \+\_\+\+\_\+val) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Locate character in far program space string. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__pgmspace_ga0786ca7dc919f41f4586689aa77b04ef}{strstr\+\_\+\+PF}} (const char \texorpdfstring{$\ast$}{*}s1, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} s2)
+\begin{DoxyCompactList}\small\item\em Locate a substring. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__pgmspace_ga6674a08f95d5daedce3079b96be63008}{strlcpy\+\_\+\+PF}} (char \texorpdfstring{$\ast$}{*}dst, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} src, size\+\_\+t siz)
+\begin{DoxyCompactList}\small\item\em Copy a string from progmem to RAM. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__pgmspace_ga80332272d69f05daab5f177723380175}{memcmp\+\_\+\+PF}} (const void \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare memory areas. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{io_8h}{avr/io.h}}>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{pgmspace_8h}{avr/pgmspace.h}}>}}
+
+\end{DoxyCode}
+
+
+The functions in this module provide interfaces for a program to access data stored in program space (flash memory) of the device.
+
+\begin{DoxyNote}{Note}
+These functions are an attempt to provide some compatibility with header files that come with IAR C, to make porting applications between different compilers easier. This is not 100\% compatibility though (GCC does not have full support for multiple address spaces yet).
+
+If you are working with strings which are completely based in RAM, use the standard string functions described in \doxylink{group__avr__string}{\texorpdfstring{$<$}{<}string.\+h\texorpdfstring{$>$}{>}\+: Strings}.
+
+If possible, put your constant tables in the lower 64 KB and use \doxylink{group__avr__pgmspace_ga296eb4a3e03c26b13e6207ccd15dcb1e}{pgm\+\_\+read\+\_\+byte\+\_\+near()} or \doxylink{group__avr__pgmspace_ga5a46ba5b6638df8c254964424f10c0fb}{pgm\+\_\+read\+\_\+word\+\_\+near()} instead of \doxylink{group__avr__pgmspace_ga7e89771ca773d9a2eb7bd1696a23af8d}{pgm\+\_\+read\+\_\+byte\+\_\+far()} or \doxylink{group__avr__pgmspace_gaa77cd8c6f7c2a4c32c62b69463009700}{pgm\+\_\+read\+\_\+word\+\_\+far()} since it is more efficient that way, and you can still use the upper 64K for executable code. All functions that are suffixed with a {\ttfamily \+\_\+P} {\itshape require} their arguments to be in the lower 64 KB of the flash ROM, as they do not use ELPM instructions. This is normally not a big concern as the linker setup arranges any program space constants declared using the macros from this header file so they are placed right after the interrupt vectors, and in front of any executable code. However, it can become a problem if there are too many of these constants, or for bootloaders on devices with more than 64 KB of ROM. {\itshape All these functions will not work in that situation.}
+
+For {\bfseries{Xmega}} devices, make sure the NVM controller command register ({\ttfamily NVM.\+CMD} or {\ttfamily NVM\+\_\+\+CMD}) is set to 0x00 (NOP) before using any of these functions. 
+\end{DoxyNote}
+
+
+\label{doc-define-members}
+\Hypertarget{group__avr__pgmspace_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{group__avr__pgmspace_ga8ddf0e398bde8078aa9395ac77c83f0a}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_get\_far\_address@{pgm\_get\_far\_address}}
+\index{pgm\_get\_far\_address@{pgm\_get\_far\_address}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_get\_far\_address}{pgm\_get\_far\_address}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga8ddf0e398bde8078aa9395ac77c83f0a} 
+\#define pgm\+\_\+get\+\_\+far\+\_\+address(\begin{DoxyParamCaption}\item[{}]{var}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_tmp;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ldi\ \ \ \ \%A0,\ lo8(\%1)"{}}\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ldi\ \ \ \ \%B0,\ hi8(\%1)"{}}\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ldi\ \ \ \ \%C0,\ hh8(\%1)"{}}\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}clr\ \ \ \ \%D0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \textcolor{stringliteral}{"{}=d"{}}\ (\_\_tmp)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ :\ \ \ \textcolor{stringliteral}{"{}i"{}}\ \ (\&(var))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_tmp;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}))}
+
+\end{DoxyCode}
+This macro evaluates to a \doxylink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t} 32-\/bit "{}far"{} pointer (only 24 bits used) to data even beyond the 64 KiB limit for the 16-\/bit ordinary pointer. It is similar to the \textquotesingle{}\&\textquotesingle{} operator, with some limitations. Example\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{pgmspace_8h}{avr/pgmspace.h}}>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{//\ Section\ .progmemx.data\ is\ located\ after\ all\ the\ code\ sections.}}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__pgmspace_gae59d3b5091405672ec394d3903ee60c5}{PROGMEM\_FAR}}}
+\DoxyCodeLine{\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ data[]\ =\ \{\ 2,\ 3,\ 5,\ 7,\ 9,\ 11\ \};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ get\_data\ (uint8\_t\ idx)}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ pdata\ =\ \mbox{\hyperlink{group__avr__pgmspace_ga8ddf0e398bde8078aa9395ac77c83f0a}{pgm\_get\_far\_address}}\ (data[0]);}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ pgm\_read\_int\_far\ (pdata\ +\ idx\ *\ \textcolor{keyword}{sizeof}(\textcolor{keywordtype}{int}));}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+Comments\+:
+
+
+\begin{DoxyItemize}
+\item The overhead is minimal and it\textquotesingle{}s mainly due to the 32-\/bit size operation.
+\item 24 bit sizes guarantees the code compatibility for use in future devices.
+\item {\ttfamily var} has to be resolved at link-\/time as an existing symbol, i.\+e. a simple variable name, an array name, or an array or structure element provided the offset is known at compile-\/time, and {\ttfamily var} is located in static storage, etc. 
+\end{DoxyItemize}\Hypertarget{group__avr__pgmspace_gae89a4ff0b5a887888fcf83c4701b310b}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_read\_byte@{pgm\_read\_byte}}
+\index{pgm\_read\_byte@{pgm\_read\_byte}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_read\_byte}{pgm\_read\_byte}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gae89a4ff0b5a887888fcf83c4701b310b} 
+\#define pgm\+\_\+read\+\_\+byte(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__pgmspace_ga296eb4a3e03c26b13e6207ccd15dcb1e}{pgm\_read\_byte\_near}}(\_\_addr)}
+
+\end{DoxyCode}
+Read a byte from the program space with a 16-\/bit (near) nyte-\/address. \Hypertarget{group__avr__pgmspace_ga7e89771ca773d9a2eb7bd1696a23af8d}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_read\_byte\_far@{pgm\_read\_byte\_far}}
+\index{pgm\_read\_byte\_far@{pgm\_read\_byte\_far}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_read\_byte\_far}{pgm\_read\_byte\_far}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga7e89771ca773d9a2eb7bd1696a23af8d} 
+\#define pgm\+\_\+read\+\_\+byte\+\_\+far(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_ELPM\ (\_\_addr)}
+
+\end{DoxyCode}
+Read a byte from the program space with a 32-\/bit (far) byte-\/address. \Hypertarget{group__avr__pgmspace_ga296eb4a3e03c26b13e6207ccd15dcb1e}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_read\_byte\_near@{pgm\_read\_byte\_near}}
+\index{pgm\_read\_byte\_near@{pgm\_read\_byte\_near}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_read\_byte\_near}{pgm\_read\_byte\_near}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga296eb4a3e03c26b13e6207ccd15dcb1e} 
+\#define pgm\+\_\+read\+\_\+byte\+\_\+near(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_LPM\ ((uint16\_t)(\_\_addr))}
+
+\end{DoxyCode}
+Read a byte from the program space with a 16-\/bit (near) byte-\/address. \Hypertarget{group__avr__pgmspace_ga7d4e9a766022085445c2d5c7f83606c8}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_read\_dword@{pgm\_read\_dword}}
+\index{pgm\_read\_dword@{pgm\_read\_dword}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_read\_dword}{pgm\_read\_dword}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga7d4e9a766022085445c2d5c7f83606c8} 
+\#define pgm\+\_\+read\+\_\+dword(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__pgmspace_ga289488b882ba92d0364a9bf65f5dc472}{pgm\_read\_dword\_near}}(\_\_addr)}
+
+\end{DoxyCode}
+Read a double word from the program space with a 16-\/bit (near) byte-\/address. \Hypertarget{group__avr__pgmspace_ga2ce625d37bbc5280d7cd316e8b273a4d}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_read\_dword\_far@{pgm\_read\_dword\_far}}
+\index{pgm\_read\_dword\_far@{pgm\_read\_dword\_far}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_read\_dword\_far}{pgm\_read\_dword\_far}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga2ce625d37bbc5280d7cd316e8b273a4d} 
+\#define pgm\+\_\+read\+\_\+dword\+\_\+far(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_ELPM\_dword\ (\_\_addr)}
+
+\end{DoxyCode}
+Read a double word from the program space with a 32-\/bit (far) byte-\/address. \Hypertarget{group__avr__pgmspace_ga289488b882ba92d0364a9bf65f5dc472}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_read\_dword\_near@{pgm\_read\_dword\_near}}
+\index{pgm\_read\_dword\_near@{pgm\_read\_dword\_near}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_read\_dword\_near}{pgm\_read\_dword\_near}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga289488b882ba92d0364a9bf65f5dc472} 
+\#define pgm\+\_\+read\+\_\+dword\+\_\+near(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \_\_LPM\_dword\ ((uint16\_t)(\_\_addr))}
+
+\end{DoxyCode}
+Read a double word from the program space with a 16-\/bit (near) byte-\/address. \Hypertarget{group__avr__pgmspace_ga93b33ee6ceaf1dd3ebcfa6f4c96f8b27}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_read\_float\_near@{pgm\_read\_float\_near}}
+\index{pgm\_read\_float\_near@{pgm\_read\_float\_near}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_read\_float\_near}{pgm\_read\_float\_near}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga93b33ee6ceaf1dd3ebcfa6f4c96f8b27} 
+\#define pgm\+\_\+read\+\_\+float\+\_\+near(\begin{DoxyParamCaption}\item[{}]{addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pgm\_read\_float\ (addr)}
+
+\end{DoxyCode}
+Read a {\ttfamily float} from the program space with a 16-\/bit (near) byte-\/address. \Hypertarget{group__avr__pgmspace_ga8e93d1e5bf48f30fd1e30adeb4b7cc0f}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_read\_ptr@{pgm\_read\_ptr}}
+\index{pgm\_read\_ptr@{pgm\_read\_ptr}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_read\_ptr}{pgm\_read\_ptr}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga8e93d1e5bf48f30fd1e30adeb4b7cc0f} 
+\#define pgm\+\_\+read\+\_\+ptr(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__pgmspace_ga59f916fc92569eed66b43f3b55286fdf}{pgm\_read\_ptr\_near}}(\_\_addr)}
+
+\end{DoxyCode}
+Read a pointer from the program space with a 16-\/bit (near) byte-\/address. \Hypertarget{group__avr__pgmspace_ga5d88a95758ece5f8805cf7c2d04b03cf}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_read\_ptr\_far@{pgm\_read\_ptr\_far}}
+\index{pgm\_read\_ptr\_far@{pgm\_read\_ptr\_far}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_read\_ptr\_far}{pgm\_read\_ptr\_far}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga5d88a95758ece5f8805cf7c2d04b03cf} 
+\#define pgm\+\_\+read\+\_\+ptr\+\_\+far(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((\textcolor{keywordtype}{void}*)\ \_\_ELPM\_word\ (\_\_addr))}
+
+\end{DoxyCode}
+Read a pointer from the program space with a 32-\/bit (far) byte-\/address. \Hypertarget{group__avr__pgmspace_ga59f916fc92569eed66b43f3b55286fdf}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_read\_ptr\_near@{pgm\_read\_ptr\_near}}
+\index{pgm\_read\_ptr\_near@{pgm\_read\_ptr\_near}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_read\_ptr\_near}{pgm\_read\_ptr\_near}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga59f916fc92569eed66b43f3b55286fdf} 
+\#define pgm\+\_\+read\+\_\+ptr\+\_\+near(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ ((\textcolor{keywordtype}{void}*)\ \_\_LPM\_word\ ((uint16\_t)(\_\_addr)))}
+
+\end{DoxyCode}
+Read a pointer from the program space with a 16-\/bit (near) byte-\/address. \Hypertarget{group__avr__pgmspace_ga4a8ba8129bb0d60d76e04e003bbcf6c5}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_read\_qword@{pgm\_read\_qword}}
+\index{pgm\_read\_qword@{pgm\_read\_qword}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_read\_qword}{pgm\_read\_qword}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga4a8ba8129bb0d60d76e04e003bbcf6c5} 
+\#define pgm\+\_\+read\+\_\+qword(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__pgmspace_ga22f9d07729cb6af716ec449a129756c3}{pgm\_read\_qword\_near}}(\_\_addr)}
+
+\end{DoxyCode}
+Read a quad-\/word from the program space with a 16-\/bit (near) byte-\/address. \Hypertarget{group__avr__pgmspace_ga8f304a81b2123b85026c72960c81c51c}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_read\_qword\_far@{pgm\_read\_qword\_far}}
+\index{pgm\_read\_qword\_far@{pgm\_read\_qword\_far}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_read\_qword\_far}{pgm\_read\_qword\_far}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga8f304a81b2123b85026c72960c81c51c} 
+\#define pgm\+\_\+read\+\_\+qword\+\_\+far(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_ELPM\_qword\ (\_\_addr)}
+
+\end{DoxyCode}
+Read a quad-\/word from the program space with a 32-\/bit (far) byte-\/address. \Hypertarget{group__avr__pgmspace_ga22f9d07729cb6af716ec449a129756c3}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_read\_qword\_near@{pgm\_read\_qword\_near}}
+\index{pgm\_read\_qword\_near@{pgm\_read\_qword\_near}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_read\_qword\_near}{pgm\_read\_qword\_near}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga22f9d07729cb6af716ec449a129756c3} 
+\#define pgm\+\_\+read\+\_\+qword\+\_\+near(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_LPM\_qword\ ((uint16\_t)(\_\_addr))}
+
+\end{DoxyCode}
+Read a quad-\/word from the program space with a 16-\/bit (near) byte-\/address. \Hypertarget{group__avr__pgmspace_ga5336313575dfe47dd73f0847fcd21fed}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_read\_word@{pgm\_read\_word}}
+\index{pgm\_read\_word@{pgm\_read\_word}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_read\_word}{pgm\_read\_word}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga5336313575dfe47dd73f0847fcd21fed} 
+\#define pgm\+\_\+read\+\_\+word(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__pgmspace_ga5a46ba5b6638df8c254964424f10c0fb}{pgm\_read\_word\_near}}(\_\_addr)}
+
+\end{DoxyCode}
+Read a word from the program space with a 16-\/bit (near) byte-\/address. \Hypertarget{group__avr__pgmspace_gaa77cd8c6f7c2a4c32c62b69463009700}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_read\_word\_far@{pgm\_read\_word\_far}}
+\index{pgm\_read\_word\_far@{pgm\_read\_word\_far}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_read\_word\_far}{pgm\_read\_word\_far}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gaa77cd8c6f7c2a4c32c62b69463009700} 
+\#define pgm\+\_\+read\+\_\+word\+\_\+far(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_ELPM\_word\ (\_\_addr)}
+
+\end{DoxyCode}
+Read a word from the program space with a 32-\/bit (far) byte-\/address. \Hypertarget{group__avr__pgmspace_ga5a46ba5b6638df8c254964424f10c0fb}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!pgm\_read\_word\_near@{pgm\_read\_word\_near}}
+\index{pgm\_read\_word\_near@{pgm\_read\_word\_near}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{pgm\_read\_word\_near}{pgm\_read\_word\_near}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga5a46ba5b6638df8c254964424f10c0fb} 
+\#define pgm\+\_\+read\+\_\+word\+\_\+near(\begin{DoxyParamCaption}\item[{}]{\+\_\+\+\_\+addr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_LPM\_word\ ((uint16\_t)(\_\_addr))}
+
+\end{DoxyCode}
+Read a word from the program space with a 16-\/bit (near) byte-\/address. \Hypertarget{group__avr__pgmspace_gae59d3b5091405672ec394d3903ee60c5}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!PROGMEM\_FAR@{PROGMEM\_FAR}}
+\index{PROGMEM\_FAR@{PROGMEM\_FAR}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{PROGMEM\_FAR}{PROGMEM\_FAR}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gae59d3b5091405672ec394d3903ee60c5} 
+\#define PROGMEM\+\_\+\+FAR~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+section\+\_\+\+\_\+("{}.progmemx.\+data"{})))}
+
+Attribute to use in order to declare an object being located in far flash ROM. This is similar to \#\+PROGMEM, except that it puts the static storage object in section {\ttfamily .progmemx.data}. In order to access the object, the {\ttfamily pgm\+\_\+read\+\_\+\texorpdfstring{$\ast$}{*}\+\_\+far} and {\ttfamily \+\_\+\+PF} functions declare in this header can be used. In order to get its address, see \doxylink{group__avr__pgmspace_ga8ddf0e398bde8078aa9395ac77c83f0a}{pgm\+\_\+get\+\_\+far\+\_\+address()}.
+
+It only makes sense to put read-\/only objects in this section, though the compiler does not diagnose when this is not the case. 
+
+\label{doc-func-members}
+\Hypertarget{group__avr__pgmspace_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group__avr__pgmspace_ga469016cff9c68b19838ad26e099b0fc3}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!memccpy\_P@{memccpy\_P}}
+\index{memccpy\_P@{memccpy\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{memccpy\_P()}{memccpy\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga469016cff9c68b19838ad26e099b0fc3} 
+void \texorpdfstring{$\ast$}{*} memccpy\+\_\+P (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{int}]{val}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+This function is similar to \doxylink{group__avr__string_ga8f2913a691990ae107e9687b8949b553}{memccpy()} except that {\ttfamily src} is pointer to a string in program space. \Hypertarget{group__avr__pgmspace_ga4738653f8e09ba93ceeaa5eaf2dd7e07}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!memchr\_P@{memchr\_P}}
+\index{memchr\_P@{memchr\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{memchr\_P()}{memchr\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga4738653f8e09ba93ceeaa5eaf2dd7e07} 
+const void \texorpdfstring{$\ast$}{*} memchr\+\_\+P (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{int}]{val}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Scan flash memory for a character. 
+
+The \doxylink{group__avr__pgmspace_ga4738653f8e09ba93ceeaa5eaf2dd7e07}{memchr\+\_\+\+P()} function scans the first {\ttfamily len} bytes of the flash memory area pointed to by {\ttfamily s} for the character {\ttfamily val}. The first byte to match {\ttfamily val} (interpreted as an unsigned character) stops the operation.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga4738653f8e09ba93ceeaa5eaf2dd7e07}{memchr\+\_\+\+P()} function returns a pointer to the matching byte or {\ttfamily NULL} if the character does not occur in the given memory area. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_gab1b0b56685303c2452e98914e7e5d6d0}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!memcmp\_P@{memcmp\_P}}
+\index{memcmp\_P@{memcmp\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{memcmp\_P()}{memcmp\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gab1b0b56685303c2452e98914e7e5d6d0} 
+int memcmp\+\_\+P (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{s2}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Compare memory areas. 
+
+The \doxylink{group__avr__pgmspace_gab1b0b56685303c2452e98914e7e5d6d0}{memcmp\+\_\+\+P()} function compares the first {\ttfamily len} bytes of the memory areas {\ttfamily s1} and flash {\ttfamily s2}. The comparision is performed using unsigned char operations.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_gab1b0b56685303c2452e98914e7e5d6d0}{memcmp\+\_\+\+P()} function returns an integer less than, equal to, or greater than zero if the first {\ttfamily len} bytes of {\ttfamily s1} is found, respectively, to be less than, to match, or be greater than the first {\ttfamily len} bytes of {\ttfamily s2}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga80332272d69f05daab5f177723380175}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!memcmp\_PF@{memcmp\_PF}}
+\index{memcmp\_PF@{memcmp\_PF}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{memcmp\_PF()}{memcmp\_PF()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga80332272d69f05daab5f177723380175} 
+int memcmp\+\_\+\+PF (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}}]{s2}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Compare memory areas. 
+
+The \doxylink{group__avr__pgmspace_ga80332272d69f05daab5f177723380175}{memcmp\+\_\+\+PF()} function compares the first {\ttfamily len} bytes of the memory areas {\ttfamily s1} and flash {\ttfamily s2}. The comparision is performed using unsigned char operations. It is an equivalent of \doxylink{group__avr__pgmspace_gab1b0b56685303c2452e98914e7e5d6d0}{memcmp\+\_\+\+P()} function, except that it is capable working on all FLASH including the exteded area above 64kB.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga80332272d69f05daab5f177723380175}{memcmp\+\_\+\+PF()} function returns an integer less than, equal to, or greater than zero if the first {\ttfamily len} bytes of {\ttfamily s1} is found, respectively, to be less than, to match, or be greater than the first {\ttfamily len} bytes of {\ttfamily s2}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_gad92fa2ebe26e65fa424051047d21a0eb}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!memcpy\_P@{memcpy\_P}}
+\index{memcpy\_P@{memcpy\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{memcpy\_P()}{memcpy\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gad92fa2ebe26e65fa424051047d21a0eb} 
+void \texorpdfstring{$\ast$}{*} memcpy\+\_\+P (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{size\+\_\+t}]{n}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__pgmspace_gad92fa2ebe26e65fa424051047d21a0eb}{memcpy\+\_\+\+P()} function is similar to \doxylink{group__avr__string_ga5f60008005ea7557430149926cf583d7}{memcpy()}, except the src string resides in program space.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_gad92fa2ebe26e65fa424051047d21a0eb}{memcpy\+\_\+\+P()} function returns a pointer to dest. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga13cc6cd0692aeccaac2789350a16412b}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!memcpy\_PF@{memcpy\_PF}}
+\index{memcpy\_PF@{memcpy\_PF}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{memcpy\_PF()}{memcpy\_PF()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga13cc6cd0692aeccaac2789350a16412b} 
+void \texorpdfstring{$\ast$}{*} memcpy\+\_\+\+PF (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}}]{src}{, }\item[{size\+\_\+t}]{n}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Copy a memory block from flash to SRAM. 
+
+The \doxylink{group__avr__pgmspace_ga13cc6cd0692aeccaac2789350a16412b}{memcpy\+\_\+\+PF()} function is similar to \doxylink{group__avr__string_ga5f60008005ea7557430149926cf583d7}{memcpy()}, except the data is copied from the program space and is addressed using a far pointer.
+
+
+\begin{DoxyParams}{Parameters}
+{\em dest} & A pointer to the destination buffer \\
+\hline
+{\em src} & A far pointer to the origin of data in flash memory \\
+\hline
+{\em n} & The number of bytes to be copied\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga13cc6cd0692aeccaac2789350a16412b}{memcpy\+\_\+\+PF()} function returns a pointer to {\itshape dst}. The contents of RAMPZ SFR are undefined when the function returns. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_gaee844cc0ac8f736e6599dbaae1fba328}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!memmem\_P@{memmem\_P}}
+\index{memmem\_P@{memmem\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{memmem\_P()}{memmem\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gaee844cc0ac8f736e6599dbaae1fba328} 
+void \texorpdfstring{$\ast$}{*} memmem\+\_\+P (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{size\+\_\+t}]{len1}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{s2}{, }\item[{size\+\_\+t}]{len2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__pgmspace_gaee844cc0ac8f736e6599dbaae1fba328}{memmem\+\_\+\+P()} function is similar to \doxylink{group__avr__string_ga1c22a39c9d936f18aa0764e331e3cddc}{memmem()} except that {\ttfamily s2} is pointer to a string in program space. \Hypertarget{group__avr__pgmspace_ga36f01133bf4041927eafc20fc9ae5883}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!memrchr\_P@{memrchr\_P}}
+\index{memrchr\_P@{memrchr\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{memrchr\_P()}{memrchr\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga36f01133bf4041927eafc20fc9ae5883} 
+const void \texorpdfstring{$\ast$}{*} memrchr\+\_\+P (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{int}]{val}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__pgmspace_ga36f01133bf4041927eafc20fc9ae5883}{memrchr\+\_\+\+P()} function is like the \doxylink{group__avr__pgmspace_ga4738653f8e09ba93ceeaa5eaf2dd7e07}{memchr\+\_\+\+P()} function, except that it searches backwards from the end of the {\ttfamily len} bytes pointed to by {\ttfamily src} instead of forwards from the front. (Glibc, GNU extension.)
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga36f01133bf4041927eafc20fc9ae5883}{memrchr\+\_\+\+P()} function returns a pointer to the matching byte or {\ttfamily NULL} if the character does not occur in the given memory area. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga4b2a918fb5938763024b3818ee89fbef}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strcasecmp\_P@{strcasecmp\_P}}
+\index{strcasecmp\_P@{strcasecmp\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strcasecmp\_P()}{strcasecmp\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga4b2a918fb5938763024b3818ee89fbef} 
+int strcasecmp\+\_\+P (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{s2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Compare two strings ignoring case. 
+
+The \doxylink{group__avr__pgmspace_ga4b2a918fb5938763024b3818ee89fbef}{strcasecmp\+\_\+\+P()} function compares the two strings {\ttfamily s1} and {\ttfamily s2}, ignoring the case of the characters.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s1} & A pointer to a string in the devices SRAM. \\
+\hline
+{\em s2} & A pointer to a string in the devices Flash.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga4b2a918fb5938763024b3818ee89fbef}{strcasecmp\+\_\+\+P()} function returns an integer less than, equal to, or greater than zero if {\ttfamily s1} is found, respectively, to be less than, to match, or be greater than {\ttfamily s2}. A consequence of the ordering used by \doxylink{group__avr__pgmspace_ga4b2a918fb5938763024b3818ee89fbef}{strcasecmp\+\_\+\+P()} is that if {\ttfamily s1} is an initial substring of {\ttfamily s2}, then {\ttfamily s1} is considered to be "{}less than"{} {\ttfamily s2}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga319ec42a66ba8333213fa10dbe06a606}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strcasecmp\_PF@{strcasecmp\_PF}}
+\index{strcasecmp\_PF@{strcasecmp\_PF}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strcasecmp\_PF()}{strcasecmp\_PF()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga319ec42a66ba8333213fa10dbe06a606} 
+int strcasecmp\+\_\+\+PF (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}}]{s2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Compare two strings ignoring case. 
+
+The \doxylink{group__avr__pgmspace_ga319ec42a66ba8333213fa10dbe06a606}{strcasecmp\+\_\+\+PF()} function compares the two strings {\itshape s1} and {\itshape s2}, ignoring the case of the characters.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s1} & A pointer to the first string in SRAM \\
+\hline
+{\em s2} & A far pointer to the second string in Flash\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga319ec42a66ba8333213fa10dbe06a606}{strcasecmp\+\_\+\+PF()} function returns an integer less than, equal to, or greater than zero if {\itshape s1} is found, respectively, to be less than, to match, or be greater than {\itshape s2}. The contents of RAMPZ SFR are undefined when the function returns. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_gabf84fa847bf164ae7eee355a808e76fb}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strcasestr\_P@{strcasestr\_P}}
+\index{strcasestr\_P@{strcasestr\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strcasestr\_P()}{strcasestr\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gabf84fa847bf164ae7eee355a808e76fb} 
+char \texorpdfstring{$\ast$}{*} strcasestr\+\_\+P (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{s2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+This funtion is similar to \doxylink{group__avr__string_gae240697c78aee7b9c47cb2c9452526ea}{strcasestr()} except that {\ttfamily s2} is pointer to a string in program space. \Hypertarget{group__avr__pgmspace_ga5c1bae2b20f7d5ec00411c6378b8ed70}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strcat\_P@{strcat\_P}}
+\index{strcat\_P@{strcat\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strcat\_P()}{strcat\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga5c1bae2b20f7d5ec00411c6378b8ed70} 
+char \texorpdfstring{$\ast$}{*} strcat\+\_\+P (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__pgmspace_ga5c1bae2b20f7d5ec00411c6378b8ed70}{strcat\+\_\+\+P()} function is similar to \doxylink{group__avr__string_ga1fd2a6e188f02599e5eeb17519f67f3e}{strcat()} except that the {\itshape src} string must be located in program space (flash).
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga1fd2a6e188f02599e5eeb17519f67f3e}{strcat()} function returns a pointer to the resulting string {\itshape dest}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga9530b4f628b49635c4085c269da8867a}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strcat\_PF@{strcat\_PF}}
+\index{strcat\_PF@{strcat\_PF}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strcat\_PF()}{strcat\_PF()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga9530b4f628b49635c4085c269da8867a} 
+char \texorpdfstring{$\ast$}{*} strcat\+\_\+\+PF (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dst}{, }\item[{\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}}]{src}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Concatenates two strings. 
+
+The \doxylink{group__avr__pgmspace_ga9530b4f628b49635c4085c269da8867a}{strcat\+\_\+\+PF()} function is similar to \doxylink{group__avr__string_ga1fd2a6e188f02599e5eeb17519f67f3e}{strcat()} except that the {\itshape src} string must be located in program space (flash) and is addressed using a far pointer
+
+
+\begin{DoxyParams}{Parameters}
+{\em dst} & A pointer to the destination string in SRAM \\
+\hline
+{\em src} & A far pointer to the string to be appended in Flash\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga9530b4f628b49635c4085c269da8867a}{strcat\+\_\+\+PF()} function returns a pointer to the resulting string {\itshape dst}. The contents of RAMPZ SFR are undefined when the function returns 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_gad40721417fe4ed5db866811ba544a153}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strchr\_P@{strchr\_P}}
+\index{strchr\_P@{strchr\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strchr\_P()}{strchr\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gad40721417fe4ed5db866811ba544a153} 
+const char \texorpdfstring{$\ast$}{*} strchr\+\_\+P (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{int}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Locate character in program space string. 
+
+The \doxylink{group__avr__pgmspace_gad40721417fe4ed5db866811ba544a153}{strchr\+\_\+\+P()} function locates the first occurrence of {\ttfamily val} (converted to a char) in the string pointed to by {\ttfamily s} in program space. The terminating null character is considered to be part of the string.
+
+The \doxylink{group__avr__pgmspace_gad40721417fe4ed5db866811ba544a153}{strchr\+\_\+\+P()} function is similar to \doxylink{group__avr__string_ga4a03589020c79fa0b93673634bef711b}{strchr()} except that {\ttfamily s} is pointer to a string in program space.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_gad40721417fe4ed5db866811ba544a153}{strchr\+\_\+\+P()} function returns a pointer to the matched character or {\ttfamily NULL} if the character is not found. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga5abb7394b94bfb5f0882516a61886ba6}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strchr\_PF@{strchr\_PF}}
+\index{strchr\_PF@{strchr\_PF}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strchr\_PF()}{strchr\_PF()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga5abb7394b94bfb5f0882516a61886ba6} 
+\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}} strchr\+\_\+\+PF (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}}]{s}{, }\item[{int}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Locate character in far program space string. 
+
+The \doxylink{group__avr__pgmspace_ga5abb7394b94bfb5f0882516a61886ba6}{strchr\+\_\+\+PF()} function locates the first occurrence of {\ttfamily val} (converted to a char) in the string pointed to by {\ttfamily s} in far program space. The terminating null character is considered to be part of the string.
+
+The \doxylink{group__avr__pgmspace_ga5abb7394b94bfb5f0882516a61886ba6}{strchr\+\_\+\+PF()} function is similar to \doxylink{group__avr__string_ga4a03589020c79fa0b93673634bef711b}{strchr()} except that {\ttfamily s} is a far pointer to a string in program space that\textquotesingle{}s {\itshape not} {\itshape required} to be located in the lower 64 KiB block like it is the case for \doxylink{group__avr__pgmspace_gad40721417fe4ed5db866811ba544a153}{strchr\+\_\+\+P()}.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga5abb7394b94bfb5f0882516a61886ba6}{strchr\+\_\+\+PF()} function returns a far pointer to the matched character or {\ttfamily 0} if the character is not found. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga36ebbec7c4ff58994f532fad01833e92}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strchrnul\_P@{strchrnul\_P}}
+\index{strchrnul\_P@{strchrnul\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strchrnul\_P()}{strchrnul\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga36ebbec7c4ff58994f532fad01833e92} 
+const char \texorpdfstring{$\ast$}{*} strchrnul\+\_\+P (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{int}]{c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__pgmspace_ga36ebbec7c4ff58994f532fad01833e92}{strchrnul\+\_\+\+P()} function is like \doxylink{group__avr__pgmspace_gad40721417fe4ed5db866811ba544a153}{strchr\+\_\+\+P()} except that if {\ttfamily c} is not found in {\ttfamily s}, then it returns a pointer to the null byte at the end of {\ttfamily s}, rather than {\ttfamily NULL}. (Glibc, GNU extension.)
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga36ebbec7c4ff58994f532fad01833e92}{strchrnul\+\_\+\+P()} function returns a pointer to the matched character, or a pointer to the null byte at the end of {\ttfamily s} (i.\+e., {\ttfamily s+strlen}(s)) if the character is not found. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_gab0c75b8cce460448b747c29231da847c}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strcmp\_P@{strcmp\_P}}
+\index{strcmp\_P@{strcmp\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strcmp\_P()}{strcmp\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gab0c75b8cce460448b747c29231da847c} 
+int strcmp\+\_\+P (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{s2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__pgmspace_gab0c75b8cce460448b747c29231da847c}{strcmp\+\_\+\+P()} function is similar to \doxylink{group__avr__string_ga46f3cbd2de457c0fb340a1f379fc33ba}{strcmp()} except that {\ttfamily s2} is pointer to a string in program space.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_gab0c75b8cce460448b747c29231da847c}{strcmp\+\_\+\+P()} function returns an integer less than, equal to, or greater than zero if {\ttfamily s1} is found, respectively, to be less than, to match, or be greater than {\ttfamily s2}. A consequence of the ordering used by \doxylink{group__avr__pgmspace_gab0c75b8cce460448b747c29231da847c}{strcmp\+\_\+\+P()} is that if {\ttfamily s1} is an initial substring of {\ttfamily s2}, then {\ttfamily s1} is considered to be "{}less than"{} {\ttfamily s2}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_gad34d5b7d040fcb97939e939f19d88a5f}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strcmp\_PF@{strcmp\_PF}}
+\index{strcmp\_PF@{strcmp\_PF}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strcmp\_PF()}{strcmp\_PF()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gad34d5b7d040fcb97939e939f19d88a5f} 
+int strcmp\+\_\+\+PF (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}}]{s2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Compares two strings. 
+
+The \doxylink{group__avr__pgmspace_gad34d5b7d040fcb97939e939f19d88a5f}{strcmp\+\_\+\+PF()} function is similar to \doxylink{group__avr__string_ga46f3cbd2de457c0fb340a1f379fc33ba}{strcmp()} except that {\itshape s2} is a far pointer to a string in program space.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s1} & A pointer to the first string in SRAM \\
+\hline
+{\em s2} & A far pointer to the second string in Flash\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_gad34d5b7d040fcb97939e939f19d88a5f}{strcmp\+\_\+\+PF()} function returns an integer less than, equal to, or greater than zero if {\itshape s1} is found, respectively, to be less than, to match, or be greater than {\itshape s2}. The contents of RAMPZ SFR are undefined when the function returns. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga5749897c91c479d02054fc02128de482}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strcpy\_P@{strcpy\_P}}
+\index{strcpy\_P@{strcpy\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strcpy\_P()}{strcpy\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga5749897c91c479d02054fc02128de482} 
+char \texorpdfstring{$\ast$}{*} strcpy\+\_\+P (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__pgmspace_ga5749897c91c479d02054fc02128de482}{strcpy\+\_\+\+P()} function is similar to \doxylink{group__avr__string_ga54e4f23104fa6f722f9459d2673a1eba}{strcpy()} except that src is a pointer to a string in program space.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga5749897c91c479d02054fc02128de482}{strcpy\+\_\+\+P()} function returns a pointer to the destination string dest. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_gacd5af73767ca6defbec02736072dfb30}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strcpy\_PF@{strcpy\_PF}}
+\index{strcpy\_PF@{strcpy\_PF}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strcpy\_PF()}{strcpy\_PF()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gacd5af73767ca6defbec02736072dfb30} 
+char \texorpdfstring{$\ast$}{*} strcpy\+\_\+\+PF (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dst}{, }\item[{\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}}]{src}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Duplicate a string. 
+
+The \doxylink{group__avr__pgmspace_gacd5af73767ca6defbec02736072dfb30}{strcpy\+\_\+\+PF()} function is similar to \doxylink{group__avr__string_ga54e4f23104fa6f722f9459d2673a1eba}{strcpy()} except that {\itshape src} is a far pointer to a string in program space.
+
+
+\begin{DoxyParams}{Parameters}
+{\em dst} & A pointer to the destination string in SRAM \\
+\hline
+{\em src} & A far pointer to the source string in Flash\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_gacd5af73767ca6defbec02736072dfb30}{strcpy\+\_\+\+PF()} function returns a pointer to the destination string {\itshape dst}. The contents of RAMPZ SFR are undefined when the funcion returns. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga8afa4577f8ce7241a948af61e6991c67}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strcspn\_P@{strcspn\_P}}
+\index{strcspn\_P@{strcspn\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strcspn\_P()}{strcspn\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga8afa4577f8ce7241a948af61e6991c67} 
+size\+\_\+t strcspn\+\_\+P (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{reject}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__pgmspace_ga8afa4577f8ce7241a948af61e6991c67}{strcspn\+\_\+\+P()} function calculates the length of the initial segment of {\ttfamily s} which consists entirely of characters not in {\ttfamily reject}. This function is similar to \doxylink{group__avr__string_ga53e212c1732d63bc80f649e542aff120}{strcspn()} except that {\ttfamily reject} is a pointer to a string in program space.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga8afa4577f8ce7241a948af61e6991c67}{strcspn\+\_\+\+P()} function returns the number of characters in the initial segment of {\ttfamily s} which are not in the string {\ttfamily reject}. The terminating zero is not considered as a part of string. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga85328d5e578db3c60f9753cb1769dc96}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strlcat\_P@{strlcat\_P}}
+\index{strlcat\_P@{strlcat\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strlcat\_P()}{strlcat\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga85328d5e578db3c60f9753cb1769dc96} 
+size\+\_\+t strlcat\+\_\+P (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dst}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{size\+\_\+t}]{siz}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Concatenate two strings. 
+
+The \doxylink{group__avr__pgmspace_ga85328d5e578db3c60f9753cb1769dc96}{strlcat\+\_\+\+P()} function is similar to \doxylink{group__avr__string_ga63e609bfa0d354dcd7e35b297c2e6fdd}{strlcat()}, except that the {\ttfamily src} string must be located in program space (flash).
+
+Appends {\ttfamily src} to string {\ttfamily dst} of size {\ttfamily siz} (unlike \doxylink{group__avr__string_gafa4a8701698b766f40180c735726cfe7}{strncat()}, {\ttfamily siz} is the full size of {\ttfamily dst}, not space left). At most {\ttfamily siz-\/1} characters will be copied. Always NULL terminates (unless {\ttfamily siz} \texorpdfstring{$<$}{<}= {\ttfamily strlen(dst)}).
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga85328d5e578db3c60f9753cb1769dc96}{strlcat\+\_\+\+P()} function returns strlen(src) + MIN(siz, strlen(initial dst)). If retval \texorpdfstring{$>$}{>}= siz, truncation occurred. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_gaf632b479b04d0c98caf94de85dc11f3e}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strlcat\_PF@{strlcat\_PF}}
+\index{strlcat\_PF@{strlcat\_PF}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strlcat\_PF()}{strlcat\_PF()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gaf632b479b04d0c98caf94de85dc11f3e} 
+size\+\_\+t strlcat\+\_\+\+PF (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dst}{, }\item[{\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}}]{src}{, }\item[{size\+\_\+t}]{n}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Concatenate two strings. 
+
+The \doxylink{group__avr__pgmspace_gaf632b479b04d0c98caf94de85dc11f3e}{strlcat\+\_\+\+PF()} function is similar to \doxylink{group__avr__string_ga63e609bfa0d354dcd7e35b297c2e6fdd}{strlcat()}, except that the {\itshape src} string must be located in program space (flash) and is addressed using a far pointer.
+
+Appends src to string dst of size {\itshape n} (unlike \doxylink{group__avr__string_gafa4a8701698b766f40180c735726cfe7}{strncat()}, {\itshape n} is the full size of {\itshape dst}, not space left). At most {\itshape n-\/1} characters will be copied. Always NULL terminates (unless {\itshape n} \texorpdfstring{$<$}{<}= strlen({\itshape dst})).
+
+
+\begin{DoxyParams}{Parameters}
+{\em dst} & A pointer to the destination string in SRAM \\
+\hline
+{\em src} & A far pointer to the source string in Flash \\
+\hline
+{\em n} & The total number of bytes allocated to the destination string\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_gaf632b479b04d0c98caf94de85dc11f3e}{strlcat\+\_\+\+PF()} function returns strlen({\itshape src}) + MIN({\itshape n}, strlen(initial {\itshape dst})). If retval \texorpdfstring{$>$}{>}= {\itshape n}, truncation occurred. The contents of RAMPZ SFR are undefined when the funcion returns. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_gab95a4e6a4b527ee389c72bdabb991e08}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strlcpy\_P@{strlcpy\_P}}
+\index{strlcpy\_P@{strlcpy\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strlcpy\_P()}{strlcpy\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gab95a4e6a4b527ee389c72bdabb991e08} 
+size\+\_\+t strlcpy\+\_\+P (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dst}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{size\+\_\+t}]{siz}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Copy a string from progmem to RAM. 
+
+Copy {\ttfamily src} to string {\ttfamily dst} of size {\ttfamily siz}. At most {\ttfamily siz-\/1} characters will be copied. Always NULL terminates (unless {\ttfamily siz} == 0). The \doxylink{group__avr__pgmspace_gab95a4e6a4b527ee389c72bdabb991e08}{strlcpy\+\_\+\+P()} function is similar to \doxylink{group__avr__string_ga64bc119cf084d1ecfd95098994597f12}{strlcpy()} except that the {\ttfamily src} is pointer to a string in memory space.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_gab95a4e6a4b527ee389c72bdabb991e08}{strlcpy\+\_\+\+P()} function returns strlen(src). If retval \texorpdfstring{$>$}{>}= siz, truncation occurred. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga6674a08f95d5daedce3079b96be63008}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strlcpy\_PF@{strlcpy\_PF}}
+\index{strlcpy\_PF@{strlcpy\_PF}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strlcpy\_PF()}{strlcpy\_PF()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga6674a08f95d5daedce3079b96be63008} 
+size\+\_\+t strlcpy\+\_\+\+PF (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dst}{, }\item[{\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}}]{src}{, }\item[{size\+\_\+t}]{siz}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Copy a string from progmem to RAM. 
+
+Copy src to string dst of size siz. At most siz-\/1 characters will be copied. Always NULL terminates (unless siz == 0).
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga6674a08f95d5daedce3079b96be63008}{strlcpy\+\_\+\+PF()} function returns strlen(src). If retval \texorpdfstring{$>$}{>}= siz, truncation occurred. The contents of RAMPZ SFR are undefined when the function returns. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga81b51d7846b5afc721c9415fae4aa37a}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strlen\_PF@{strlen\_PF}}
+\index{strlen\_PF@{strlen\_PF}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strlen\_PF()}{strlen\_PF()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga81b51d7846b5afc721c9415fae4aa37a} 
+size\+\_\+t strlen\+\_\+\+PF (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}}]{s}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Obtain the length of a string. 
+
+The \doxylink{group__avr__pgmspace_ga81b51d7846b5afc721c9415fae4aa37a}{strlen\+\_\+\+PF()} function is similar to \doxylink{group__avr__string_ga7fd4936b86eb6b87e98587044c562715}{strlen()}, except that {\itshape s} is a far pointer to a string in program space.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & A far pointer to the string in flash\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga81b51d7846b5afc721c9415fae4aa37a}{strlen\+\_\+\+PF()} function returns the number of characters in {\itshape s}. The contents of RAMPZ SFR are undefined when the function returns. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga7a9100487dc0a7e5c501966c94e0ecdb}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strncasecmp\_P@{strncasecmp\_P}}
+\index{strncasecmp\_P@{strncasecmp\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strncasecmp\_P()}{strncasecmp\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga7a9100487dc0a7e5c501966c94e0ecdb} 
+int strncasecmp\+\_\+P (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{s2}{, }\item[{size\+\_\+t}]{n}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Compare two strings ignoring case. 
+
+The \doxylink{group__avr__pgmspace_ga7a9100487dc0a7e5c501966c94e0ecdb}{strncasecmp\+\_\+\+P()} function is similar to \doxylink{group__avr__pgmspace_ga4b2a918fb5938763024b3818ee89fbef}{strcasecmp\+\_\+\+P()}, except it only compares the first {\ttfamily n} characters of {\ttfamily s1}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s1} & A pointer to a string in the devices SRAM. \\
+\hline
+{\em s2} & A pointer to a string in the devices Flash. \\
+\hline
+{\em n} & The maximum number of bytes to compare.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga7a9100487dc0a7e5c501966c94e0ecdb}{strncasecmp\+\_\+\+P()} function returns an integer less than, equal to, or greater than zero if {\ttfamily s1} (or the first {\ttfamily n} bytes thereof) is found, respectively, to be less than, to match, or be greater than {\ttfamily s2}. A consequence of the ordering used by \doxylink{group__avr__pgmspace_ga7a9100487dc0a7e5c501966c94e0ecdb}{strncasecmp\+\_\+\+P()} is that if {\ttfamily s1} is an initial substring of {\ttfamily s2}, then {\ttfamily s1} is considered to be "{}less than"{} {\ttfamily s2}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga086db857a2372e4c84cc16204ac5292c}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strncasecmp\_PF@{strncasecmp\_PF}}
+\index{strncasecmp\_PF@{strncasecmp\_PF}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strncasecmp\_PF()}{strncasecmp\_PF()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga086db857a2372e4c84cc16204ac5292c} 
+int strncasecmp\+\_\+\+PF (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}}]{s2}{, }\item[{size\+\_\+t}]{n}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Compare two strings ignoring case. 
+
+The \doxylink{group__avr__pgmspace_ga086db857a2372e4c84cc16204ac5292c}{strncasecmp\+\_\+\+PF()} function is similar to \doxylink{group__avr__pgmspace_ga319ec42a66ba8333213fa10dbe06a606}{strcasecmp\+\_\+\+PF()}, except it only compares the first {\itshape n} characters of {\itshape s1} and the string in flash is addressed using a far pointer.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s1} & A pointer to a string in SRAM \\
+\hline
+{\em s2} & A far pointer to a string in Flash \\
+\hline
+{\em n} & The maximum number of bytes to compare\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga086db857a2372e4c84cc16204ac5292c}{strncasecmp\+\_\+\+PF()} function returns an integer less than, equal to, or greater than zero if {\itshape s1} (or the first {\itshape n} bytes thereof) is found, respectively, to be less than, to match, or be greater than {\itshape s2}. The contents of RAMPZ SFR are undefined when the function returns. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga8641381919448f62d9caa5bd81b84fbf}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strncat\_P@{strncat\_P}}
+\index{strncat\_P@{strncat\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strncat\_P()}{strncat\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga8641381919448f62d9caa5bd81b84fbf} 
+char \texorpdfstring{$\ast$}{*} strncat\+\_\+P (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Concatenate two strings. 
+
+The \doxylink{group__avr__pgmspace_ga8641381919448f62d9caa5bd81b84fbf}{strncat\+\_\+\+P()} function is similar to \doxylink{group__avr__string_gafa4a8701698b766f40180c735726cfe7}{strncat()}, except that the {\itshape src} string must be located in program space (flash).
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga8641381919448f62d9caa5bd81b84fbf}{strncat\+\_\+\+P()} function returns a pointer to the resulting string dest. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga903fbfd9dcf93630e7a5da710d170da0}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strncat\_PF@{strncat\_PF}}
+\index{strncat\_PF@{strncat\_PF}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strncat\_PF()}{strncat\_PF()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga903fbfd9dcf93630e7a5da710d170da0} 
+char \texorpdfstring{$\ast$}{*} strncat\+\_\+\+PF (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dst}{, }\item[{\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}}]{src}{, }\item[{size\+\_\+t}]{n}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Concatenate two strings. 
+
+The \doxylink{group__avr__pgmspace_ga903fbfd9dcf93630e7a5da710d170da0}{strncat\+\_\+\+PF()} function is similar to \doxylink{group__avr__string_gafa4a8701698b766f40180c735726cfe7}{strncat()}, except that the {\itshape src} string must be located in program space (flash) and is addressed using a far pointer.
+
+
+\begin{DoxyParams}{Parameters}
+{\em dst} & A pointer to the destination string in SRAM \\
+\hline
+{\em src} & A far pointer to the source string in Flash \\
+\hline
+{\em n} & The maximum number of bytes to append\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga903fbfd9dcf93630e7a5da710d170da0}{strncat\+\_\+\+PF()} function returns a pointer to the resulting string {\itshape dst}. The contents of RAMPZ SFR are undefined when the function returns. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga3139220accf77b43102c23b58d249ee9}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strncmp\_P@{strncmp\_P}}
+\index{strncmp\_P@{strncmp\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strncmp\_P()}{strncmp\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga3139220accf77b43102c23b58d249ee9} 
+int strncmp\+\_\+P (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{s2}{, }\item[{size\+\_\+t}]{n}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__pgmspace_ga3139220accf77b43102c23b58d249ee9}{strncmp\+\_\+\+P()} function is similar to \doxylink{group__avr__pgmspace_gab0c75b8cce460448b747c29231da847c}{strcmp\+\_\+\+P()} except it only compares the first (at most) n characters of s1 and s2.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga3139220accf77b43102c23b58d249ee9}{strncmp\+\_\+\+P()} function returns an integer less than, equal to, or greater than zero if s1 (or the first n bytes thereof) is found, respectively, to be less than, to match, or be greater than s2. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga31c3d78d72e8dc80e192d4bd6a65529e}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strncmp\_PF@{strncmp\_PF}}
+\index{strncmp\_PF@{strncmp\_PF}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strncmp\_PF()}{strncmp\_PF()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga31c3d78d72e8dc80e192d4bd6a65529e} 
+int strncmp\+\_\+\+PF (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}}]{s2}{, }\item[{size\+\_\+t}]{n}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Compare two strings with limited length. 
+
+The \doxylink{group__avr__pgmspace_ga31c3d78d72e8dc80e192d4bd6a65529e}{strncmp\+\_\+\+PF()} function is similar to \doxylink{group__avr__pgmspace_gad34d5b7d040fcb97939e939f19d88a5f}{strcmp\+\_\+\+PF()} except it only compares the first (at most) {\itshape n} characters of {\itshape s1} and {\itshape s2}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s1} & A pointer to the first string in SRAM \\
+\hline
+{\em s2} & A far pointer to the second string in Flash \\
+\hline
+{\em n} & The maximum number of bytes to compare\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga31c3d78d72e8dc80e192d4bd6a65529e}{strncmp\+\_\+\+PF()} function returns an integer less than, equal to, or greater than zero if {\itshape s1} (or the first {\itshape n} bytes thereof) is found, respectively, to be less than, to match, or be greater than {\itshape s2}. The contents of RAMPZ SFR are undefined when the function returns. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga1ed6a0ea90901b8ee8478b86d1b1c99a}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strncpy\_P@{strncpy\_P}}
+\index{strncpy\_P@{strncpy\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strncpy\_P()}{strncpy\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga1ed6a0ea90901b8ee8478b86d1b1c99a} 
+char \texorpdfstring{$\ast$}{*} strncpy\+\_\+P (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{size\+\_\+t}]{n}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__pgmspace_ga1ed6a0ea90901b8ee8478b86d1b1c99a}{strncpy\+\_\+\+P()} function is similar to \doxylink{group__avr__pgmspace_ga5749897c91c479d02054fc02128de482}{strcpy\+\_\+\+P()} except that not more than n bytes of src are copied. Thus, if there is no null byte among the first n bytes of src, the result will not be null-\/terminated.
+
+In the case where the length of src is less than that of n, the remainder of dest will be padded with nulls.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga1ed6a0ea90901b8ee8478b86d1b1c99a}{strncpy\+\_\+\+P()} function returns a pointer to the destination string dest. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga4ae01ef4b7da280c394f6d2ca37597b8}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strncpy\_PF@{strncpy\_PF}}
+\index{strncpy\_PF@{strncpy\_PF}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strncpy\_PF()}{strncpy\_PF()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga4ae01ef4b7da280c394f6d2ca37597b8} 
+char \texorpdfstring{$\ast$}{*} strncpy\+\_\+\+PF (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dst}{, }\item[{\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}}]{src}{, }\item[{size\+\_\+t}]{n}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Duplicate a string until a limited length. 
+
+The \doxylink{group__avr__pgmspace_ga4ae01ef4b7da280c394f6d2ca37597b8}{strncpy\+\_\+\+PF()} function is similar to \doxylink{group__avr__pgmspace_gacd5af73767ca6defbec02736072dfb30}{strcpy\+\_\+\+PF()} except that not more than {\itshape n} bytes of {\itshape src} are copied. Thus, if there is no null byte among the first {\itshape n} bytes of {\itshape src}, the result will not be null-\/terminated.
+
+In the case where the length of {\itshape src} is less than that of {\itshape n}, the remainder of {\itshape dst} will be padded with nulls.
+
+
+\begin{DoxyParams}{Parameters}
+{\em dst} & A pointer to the destination string in SRAM \\
+\hline
+{\em src} & A far pointer to the source string in Flash \\
+\hline
+{\em n} & The maximum number of bytes to copy\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga4ae01ef4b7da280c394f6d2ca37597b8}{strncpy\+\_\+\+PF()} function returns a pointer to the destination string {\itshape dst}. The contents of RAMPZ SFR are undefined when the function returns. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_gae49af6f37458622ef579ded4149076fb}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strnlen\_P@{strnlen\_P}}
+\index{strnlen\_P@{strnlen\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strnlen\_P()}{strnlen\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gae49af6f37458622ef579ded4149076fb} 
+size\+\_\+t strnlen\+\_\+P (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Determine the length of a fixed-\/size string. 
+
+The \doxylink{group__avr__pgmspace_gae49af6f37458622ef579ded4149076fb}{strnlen\+\_\+\+P()} function is similar to \doxylink{group__avr__string_ga3d3e512a095039a7e2f86859537d761b}{strnlen()}, except that {\ttfamily src} is a pointer to a string in program space.
+
+\begin{DoxyReturn}{Returns}
+The strnlen\+\_\+P function returns strlen\+\_\+\+P(src), if that is less than {\ttfamily len}, or {\ttfamily len} if there is no \textquotesingle{}\textbackslash{}0\textquotesingle{} character among the first {\ttfamily len} characters pointed to by {\ttfamily src}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_gad41f841e17b0f0af09b3fdb3f0e2fac9}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strnlen\_PF@{strnlen\_PF}}
+\index{strnlen\_PF@{strnlen\_PF}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strnlen\_PF()}{strnlen\_PF()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gad41f841e17b0f0af09b3fdb3f0e2fac9} 
+size\+\_\+t strnlen\+\_\+\+PF (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}}]{s}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Determine the length of a fixed-\/size string. 
+
+The \doxylink{group__avr__pgmspace_gad41f841e17b0f0af09b3fdb3f0e2fac9}{strnlen\+\_\+\+PF()} function is similar to \doxylink{group__avr__string_ga3d3e512a095039a7e2f86859537d761b}{strnlen()}, except that {\itshape s} is a far pointer to a string in program space.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & A far pointer to the string in Flash \\
+\hline
+{\em len} & The maximum number of length to return\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The strnlen\+\_\+\+PF function returns strlen\+\_\+P({\itshape s}), if that is less than {\itshape len}, or {\itshape len} if there is no \textquotesingle{}\textbackslash{}0\textquotesingle{} character among the first {\itshape len} characters pointed to by {\itshape s}. The contents of RAMPZ SFR are undefined when the function returns. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_gaf5e195114dcded1be939a278122fa91f}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strpbrk\_P@{strpbrk\_P}}
+\index{strpbrk\_P@{strpbrk\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strpbrk\_P()}{strpbrk\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gaf5e195114dcded1be939a278122fa91f} 
+char \texorpdfstring{$\ast$}{*} strpbrk\+\_\+P (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{accept}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__pgmspace_gaf5e195114dcded1be939a278122fa91f}{strpbrk\+\_\+\+P()} function locates the first occurrence in the string {\ttfamily s} of any of the characters in the flash string {\ttfamily accept}. This function is similar to \doxylink{group__avr__string_ga386481b53df5f2437a1da78b400b6440}{strpbrk()} except that {\ttfamily accept} is a pointer to a string in program space.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_gaf5e195114dcded1be939a278122fa91f}{strpbrk\+\_\+\+P()} function returns a pointer to the character in {\ttfamily s} that matches one of the characters in {\ttfamily accept}, or {\ttfamily NULL} if no such character is found. The terminating zero is not considered as a part of string\+: if one or both args are empty, the result will {\ttfamily NULL}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_gaca68c29f5e1de8e20ac22708ddd9574d}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strrchr\_P@{strrchr\_P}}
+\index{strrchr\_P@{strrchr\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strrchr\_P()}{strrchr\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gaca68c29f5e1de8e20ac22708ddd9574d} 
+const char \texorpdfstring{$\ast$}{*} strrchr\+\_\+P (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{int}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Locate character in string. 
+
+The \doxylink{group__avr__pgmspace_gaca68c29f5e1de8e20ac22708ddd9574d}{strrchr\+\_\+\+P()} function returns a pointer to the last occurrence of the character {\ttfamily val} in the flash string {\ttfamily s}.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_gaca68c29f5e1de8e20ac22708ddd9574d}{strrchr\+\_\+\+P()} function returns a pointer to the matched character or {\ttfamily NULL} if the character is not found. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga150a5b9ebbf493789834679bdc734857}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strsep\_P@{strsep\_P}}
+\index{strsep\_P@{strsep\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strsep\_P()}{strsep\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga150a5b9ebbf493789834679bdc734857} 
+char \texorpdfstring{$\ast$}{*} strsep\+\_\+P (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{sp}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{delim}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Parse a string into tokens. 
+
+The \doxylink{group__avr__pgmspace_ga150a5b9ebbf493789834679bdc734857}{strsep\+\_\+\+P()} function locates, in the string referenced by {\ttfamily \texorpdfstring{$\ast$}{*}sp}, the first occurrence of any character in the string {\ttfamily delim} (or the terminating \textquotesingle{}\textbackslash{}0\textquotesingle{} character) and replaces it with a \textquotesingle{}\textbackslash{}0\textquotesingle{}. The location of the next character after the delimiter character (or {\ttfamily NULL}, if the end of the string was reached) is stored in {\ttfamily \texorpdfstring{$\ast$}{*}sp}. An \`{}`empty'\textquotesingle{} field, i.\+e. one caused by two adjacent delimiter characters, can be detected by comparing the location referenced by the pointer returned in {\ttfamily \texorpdfstring{$\ast$}{*}sp} to \textquotesingle{}\textbackslash{}0\textquotesingle{}. This function is similar to \doxylink{group__avr__string_gaff88adec2ad0446259766197ec3863de}{strsep()} except that {\ttfamily delim} is a pointer to a string in program space.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga150a5b9ebbf493789834679bdc734857}{strsep\+\_\+\+P()} function returns a pointer to the original value of {\ttfamily \texorpdfstring{$\ast$}{*}sp}. If {\ttfamily \texorpdfstring{$\ast$}{*}sp} is initially {\ttfamily NULL}, \doxylink{group__avr__pgmspace_ga150a5b9ebbf493789834679bdc734857}{strsep\+\_\+\+P()} returns {\ttfamily NULL}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga9813accb359f237457b8dc97763ccc9f}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strspn\_P@{strspn\_P}}
+\index{strspn\_P@{strspn\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strspn\_P()}{strspn\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga9813accb359f237457b8dc97763ccc9f} 
+size\+\_\+t strspn\+\_\+P (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{accept}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__pgmspace_ga9813accb359f237457b8dc97763ccc9f}{strspn\+\_\+\+P()} function calculates the length of the initial segment of {\ttfamily s} which consists entirely of characters in {\ttfamily accept}. This function is similar to \doxylink{group__avr__string_gacbc51d76d5f8f4cacf27238494d866d8}{strspn()} except that {\ttfamily accept} is a pointer to a string in program space.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga9813accb359f237457b8dc97763ccc9f}{strspn\+\_\+\+P()} function returns the number of characters in the initial segment of {\ttfamily s} which consist only of characters from {\ttfamily accept}. The terminating zero is not considered as a part of string. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_gaa0f5fff512c8e23adc06844aa73c557b}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strstr\_P@{strstr\_P}}
+\index{strstr\_P@{strstr\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strstr\_P()}{strstr\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_gaa0f5fff512c8e23adc06844aa73c557b} 
+char \texorpdfstring{$\ast$}{*} strstr\+\_\+P (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{s2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Locate a substring. 
+
+The \doxylink{group__avr__pgmspace_gaa0f5fff512c8e23adc06844aa73c557b}{strstr\+\_\+\+P()} function finds the first occurrence of the substring {\ttfamily s2} in the string {\ttfamily s1}. The terminating \textquotesingle{}\textbackslash{}0\textquotesingle{} characters are not compared. The \doxylink{group__avr__pgmspace_gaa0f5fff512c8e23adc06844aa73c557b}{strstr\+\_\+\+P()} function is similar to \doxylink{group__avr__string_ga6a441da9211eb85881d99c60b1003552}{strstr()} except that {\ttfamily s2} is pointer to a string in program space.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_gaa0f5fff512c8e23adc06844aa73c557b}{strstr\+\_\+\+P()} function returns a pointer to the beginning of the substring, or NULL if the substring is not found. If {\ttfamily s2} points to a string of zero length, the function returns {\ttfamily s1}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga0786ca7dc919f41f4586689aa77b04ef}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strstr\_PF@{strstr\_PF}}
+\index{strstr\_PF@{strstr\_PF}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strstr\_PF()}{strstr\_PF()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga0786ca7dc919f41f4586689aa77b04ef} 
+char \texorpdfstring{$\ast$}{*} strstr\+\_\+\+PF (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\+\_\+farptr\+\_\+t}}}]{s2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Locate a substring. 
+
+The \doxylink{group__avr__pgmspace_ga0786ca7dc919f41f4586689aa77b04ef}{strstr\+\_\+\+PF()} function finds the first occurrence of the substring {\ttfamily s2} in the string {\ttfamily s1}. The terminating \textquotesingle{}\textbackslash{}0\textquotesingle{} characters are not compared. The \doxylink{group__avr__pgmspace_ga0786ca7dc919f41f4586689aa77b04ef}{strstr\+\_\+\+PF()} function is similar to \doxylink{group__avr__string_ga6a441da9211eb85881d99c60b1003552}{strstr()} except that {\ttfamily s2} is a far pointer to a string in program space.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga0786ca7dc919f41f4586689aa77b04ef}{strstr\+\_\+\+PF()} function returns a pointer to the beginning of the substring, or NULL if the substring is not found. If {\ttfamily s2} points to a string of zero length, the function returns {\ttfamily s1}. The contents of RAMPZ SFR are undefined when the function returns. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__pgmspace_ga9c3f78c82b898b95834b7f1d695eb95e}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strtok\_P@{strtok\_P}}
+\index{strtok\_P@{strtok\_P}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strtok\_P()}{strtok\_P()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga9c3f78c82b898b95834b7f1d695eb95e} 
+char \texorpdfstring{$\ast$}{*} strtok\+\_\+P (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{delim}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Parses the string into tokens. 
+
+\doxylink{group__avr__pgmspace_ga9c3f78c82b898b95834b7f1d695eb95e}{strtok\+\_\+\+P()} parses the string {\ttfamily s} into tokens. The first call to \doxylink{group__avr__pgmspace_ga9c3f78c82b898b95834b7f1d695eb95e}{strtok\+\_\+\+P()} should have {\ttfamily s} as its first argument. Subsequent calls should have the first argument set to NULL. If a token ends with a delimiter, this delimiting character is overwritten with a \textquotesingle{}\textbackslash{}0\textquotesingle{} and a pointer to the next character is saved for the next call to \doxylink{group__avr__pgmspace_ga9c3f78c82b898b95834b7f1d695eb95e}{strtok\+\_\+\+P()}. The delimiter string {\ttfamily delim} may be different for each call.
+
+The \doxylink{group__avr__pgmspace_ga9c3f78c82b898b95834b7f1d695eb95e}{strtok\+\_\+\+P()} function is similar to \doxylink{group__avr__string_ga6ace85338eafe22a0ff52c00eb9779b8}{strtok()} except that {\ttfamily delim} is pointer to a string in program space.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga9c3f78c82b898b95834b7f1d695eb95e}{strtok\+\_\+\+P()} function returns a pointer to the next token or NULL when no more tokens are found.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+\doxylink{group__avr__pgmspace_ga9c3f78c82b898b95834b7f1d695eb95e}{strtok\+\_\+\+P()} is NOT reentrant. For a reentrant version of this function see \doxylink{group__avr__pgmspace_ga48e69ae320350218ad89b18f01df120d}{strtok\+\_\+r\+P()}. 
+\end{DoxyNote}
+\Hypertarget{group__avr__pgmspace_ga48e69ae320350218ad89b18f01df120d}\index{$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}!strtok\_rP@{strtok\_rP}}
+\index{strtok\_rP@{strtok\_rP}!$<$avr/pgmspace.h$>$: Program Space Utilities@{$<$avr/pgmspace.h$>$: Program Space Utilities}}
+\doxysubsubsection{\texorpdfstring{strtok\_rP()}{strtok\_rP()}}
+{\footnotesize\ttfamily \label{group__avr__pgmspace_ga48e69ae320350218ad89b18f01df120d} 
+char \texorpdfstring{$\ast$}{*} strtok\+\_\+rP (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{string}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{delim}{, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{last}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Parses string into tokens. 
+
+The \doxylink{group__avr__pgmspace_ga48e69ae320350218ad89b18f01df120d}{strtok\+\_\+r\+P()} function parses {\ttfamily string} into tokens. The first call to \doxylink{group__avr__pgmspace_ga48e69ae320350218ad89b18f01df120d}{strtok\+\_\+r\+P()} should have string as its first argument. Subsequent calls should have the first argument set to NULL. If a token ends with a delimiter, this delimiting character is overwritten with a \textquotesingle{}\textbackslash{}0\textquotesingle{} and a pointer to the next character is saved for the next call to \doxylink{group__avr__pgmspace_ga48e69ae320350218ad89b18f01df120d}{strtok\+\_\+r\+P()}. The delimiter string {\ttfamily delim} may be different for each call. {\ttfamily last} is a user allocated char\texorpdfstring{$\ast$}{*} pointer. It must be the same while parsing the same string. \doxylink{group__avr__pgmspace_ga48e69ae320350218ad89b18f01df120d}{strtok\+\_\+r\+P()} is a reentrant version of \doxylink{group__avr__pgmspace_ga9c3f78c82b898b95834b7f1d695eb95e}{strtok\+\_\+\+P()}.
+
+The \doxylink{group__avr__pgmspace_ga48e69ae320350218ad89b18f01df120d}{strtok\+\_\+r\+P()} function is similar to \doxylink{group__avr__string_gac0dbc25e8b202114031a4aa2a7c5177b}{strtok\+\_\+r()} except that {\ttfamily delim} is pointer to a string in program space.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__pgmspace_ga48e69ae320350218ad89b18f01df120d}{strtok\+\_\+r\+P()} function returns a pointer to the next token or NULL when no more tokens are found. 
+\end{DoxyReturn}

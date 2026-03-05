@@ -1,0 +1,100 @@
+\doxysection{lock.\+h}
+\hypertarget{lock_8h_source}{}\label{lock_8h_source}\index{/usr/avr/include/avr/lock.h@{/usr/avr/include/avr/lock.h}}
+\mbox{\hyperlink{lock_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2007,\ Atmel\ Corporation}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00018\ \textcolor{comment}{}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{/*\ avr/lock.h\ -\/\ Lock\ Bits\ API\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#ifndef\ \_AVR\_LOCK\_H\_}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ \_AVR\_LOCK\_H\_\ \ 1}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\#if\ !(defined(\_\_ASSEMBLER\_\_)\ ||\ defined(\_\_DOXYGEN\_\_))}}
+\DoxyCodeLine{00188\ }
+\DoxyCodeLine{00189\ \textcolor{preprocessor}{\#ifndef\ LOCKMEM}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#define\ LOCKMEM\ \ \_\_attribute\_\_((\_\_used\_\_,\ \_\_section\_\_\ ("{}.lock"{})))}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00193\ \textcolor{preprocessor}{\#ifndef\ LOCKBITS}}
+\DoxyCodeLine{00194\ \textcolor{preprocessor}{\#define\ LOCKBITS\ unsigned\ char\ \_\_lock\ LOCKMEM}}
+\DoxyCodeLine{00195\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00197\ \textcolor{comment}{/*\ Lock\ Bit\ Modes\ */}}
+\DoxyCodeLine{00198\ \textcolor{preprocessor}{\#if\ defined(\_\_LOCK\_BITS\_EXIST)}}
+\DoxyCodeLine{00199\ \textcolor{preprocessor}{\#define\ LB\_MODE\_1\ \ (0xFF)}}
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\#define\ LB\_MODE\_2\ \ (0xFE)}}
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\#define\ LB\_MODE\_3\ \ (0xFC)}}
+\DoxyCodeLine{00202\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \textcolor{preprocessor}{\#if\ defined(\_\_BOOT\_LOCK\_BITS\_0\_EXIST)}}
+\DoxyCodeLine{00205\ \textcolor{preprocessor}{\#define\ BLB0\_MODE\_1\ \ (0xFF)}}
+\DoxyCodeLine{00206\ \textcolor{preprocessor}{\#define\ BLB0\_MODE\_2\ \ (0xFB)}}
+\DoxyCodeLine{00207\ \textcolor{preprocessor}{\#define\ BLB0\_MODE\_3\ \ (0xF3)}}
+\DoxyCodeLine{00208\ \textcolor{preprocessor}{\#define\ BLB0\_MODE\_4\ \ (0xF7)}}
+\DoxyCodeLine{00209\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00211\ \textcolor{preprocessor}{\#if\ defined(\_\_BOOT\_LOCK\_BITS\_1\_EXIST)}}
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\#define\ BLB1\_MODE\_1\ \ (0xFF)}}
+\DoxyCodeLine{00213\ \textcolor{preprocessor}{\#define\ BLB1\_MODE\_2\ \ (0xEF)}}
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#define\ BLB1\_MODE\_3\ \ (0xCF)}}
+\DoxyCodeLine{00215\ \textcolor{preprocessor}{\#define\ BLB1\_MODE\_4\ \ (0xDF)}}
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00217\ }
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#if\ defined(\_\_BOOT\_LOCK\_APPLICATION\_TABLE\_BITS\_EXIST)}}
+\DoxyCodeLine{00219\ \textcolor{preprocessor}{\#define\ BLBAT0\ \string~\_BV(2)}}
+\DoxyCodeLine{00220\ \textcolor{preprocessor}{\#define\ BLBAT1\ \string~\_BV(3)}}
+\DoxyCodeLine{00221\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ \textcolor{preprocessor}{\#if\ defined(\_\_BOOT\_LOCK\_APPLICATION\_BITS\_EXIST)}}
+\DoxyCodeLine{00224\ \textcolor{preprocessor}{\#define\ BLBA0\ \string~\_BV(4)}}
+\DoxyCodeLine{00225\ \textcolor{preprocessor}{\#define\ BLBA1\ \string~\_BV(5)}}
+\DoxyCodeLine{00226\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00227\ }
+\DoxyCodeLine{00228\ \textcolor{preprocessor}{\#if\ defined(\_\_BOOT\_LOCK\_BOOT\_BITS\_EXIST)}}
+\DoxyCodeLine{00229\ \textcolor{preprocessor}{\#define\ BLBB0\ \string~\_BV(6)}}
+\DoxyCodeLine{00230\ \textcolor{preprocessor}{\#define\ BLBB1\ \string~\_BV(7)}}
+\DoxyCodeLine{00231\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00232\ }
+\DoxyCodeLine{00233\ \textcolor{preprocessor}{\#ifndef\ LOCKBITS\_DEFAULT}}
+\DoxyCodeLine{00234\ \textcolor{preprocessor}{\#define\ LOCKBITS\_DEFAULT\ (0xFF)}}
+\DoxyCodeLine{00235\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ !(\_\_ASSEMBLER\ ||\ \_\_DOXYGEN\_\_)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00239\ }
+\DoxyCodeLine{00240\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_AVR\_LOCK\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

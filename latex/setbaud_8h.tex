@@ -1,0 +1,20 @@
+\doxysection{/usr/avr/include/util/setbaud.h File Reference}
+\hypertarget{setbaud_8h}{}\label{setbaud_8h}\index{/usr/avr/include/util/setbaud.h@{/usr/avr/include/util/setbaud.h}}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{setbaud_8h_addaa61b72aca51ed4835978d500f8755}\label{setbaud_8h_addaa61b72aca51ed4835978d500f8755} 
+\#define {\bfseries BAUD\+\_\+\+TOL}~2
+\item 
+\Hypertarget{setbaud_8h_a0b029ff580b042a27aaac4bd2ec925e2}\label{setbaud_8h_a0b029ff580b042a27aaac4bd2ec925e2} 
+\#define {\bfseries UBRR\+\_\+\+VALUE}~(((\mbox{\hyperlink{group__util__delay_ga43bafb28b29491ec7f871319b5a3b2f8}{F\+\_\+\+CPU}}) + 8UL \texorpdfstring{$\ast$}{*} (BAUD)) / (16UL \texorpdfstring{$\ast$}{*} (BAUD)) -\/1UL)
+\item 
+\Hypertarget{setbaud_8h_a6977ce48ae3197f3f016b85d98380509}\label{setbaud_8h_a6977ce48ae3197f3f016b85d98380509} 
+\#define {\bfseries USE\+\_\+2X}~0
+\item 
+\Hypertarget{setbaud_8h_a39ebec5d04e582b7b6ed9a72b973983c}\label{setbaud_8h_a39ebec5d04e582b7b6ed9a72b973983c} 
+\#define {\bfseries UBRRL\+\_\+\+VALUE}~(UBRR\+\_\+\+VALUE \& 0xff)
+\item 
+\Hypertarget{setbaud_8h_a8188daef772f5eb3fc81dfee168905e2}\label{setbaud_8h_a8188daef772f5eb3fc81dfee168905e2} 
+\#define {\bfseries UBRRH\+\_\+\+VALUE}~(UBRR\+\_\+\+VALUE $>$$>$ 8)
+\end{DoxyCompactItemize}

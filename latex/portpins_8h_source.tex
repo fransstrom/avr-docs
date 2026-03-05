@@ -1,0 +1,555 @@
+\doxysection{portpins.\+h}
+\hypertarget{portpins_8h_source}{}\label{portpins_8h_source}\index{/usr/avr/include/avr/portpins.h@{/usr/avr/include/avr/portpins.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2003\ \ Theodore\ A.\ Roth}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00018\ \textcolor{comment}{}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#ifndef\ \_AVR\_PORTPINS\_H\_}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ \_AVR\_PORTPINS\_H\_\ 1}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{comment}{/*\ This\ file\ should\ only\ be\ included\ from\ <avr/io.h>,\ never\ directly.\ */}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#ifndef\ \_AVR\_IO\_H\_}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#\ \ error\ "{}Include\ <avr/io.h>\ instead\ of\ this\ file."{}}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{comment}{/*\ Define\ Generic\ PORTn,\ DDn,\ and\ PINn\ values.\ */}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{comment}{/*\ Port\ Data\ Register\ (generic)\ */}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ \ \ \ PORT7\ \ \ \ \ \ \ \ 7}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#define\ \ \ \ PORT6\ \ \ \ \ \ \ \ 6}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#define\ \ \ \ PORT5\ \ \ \ \ \ \ \ 5}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#define\ \ \ \ PORT4\ \ \ \ \ \ \ \ 4}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#define\ \ \ \ PORT3\ \ \ \ \ \ \ \ 3}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#define\ \ \ \ PORT2\ \ \ \ \ \ \ \ 2}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#define\ \ \ \ PORT1\ \ \ \ \ \ \ \ 1}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#define\ \ \ \ PORT0\ \ \ \ \ \ \ \ 0}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{comment}{/*\ Port\ Data\ Direction\ Register\ (generic)\ */}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#define\ \ \ \ DD7\ \ \ \ \ \ \ \ \ \ 7}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#define\ \ \ \ DD6\ \ \ \ \ \ \ \ \ \ 6}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#define\ \ \ \ DD5\ \ \ \ \ \ \ \ \ \ 5}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#define\ \ \ \ DD4\ \ \ \ \ \ \ \ \ \ 4}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ \ \ \ DD3\ \ \ \ \ \ \ \ \ \ 3}}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#define\ \ \ \ DD2\ \ \ \ \ \ \ \ \ \ 2}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#define\ \ \ \ DD1\ \ \ \ \ \ \ \ \ \ 1}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#define\ \ \ \ DD0\ \ \ \ \ \ \ \ \ \ 0}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \textcolor{comment}{/*\ Port\ Input\ Pins\ (generic)\ */}}
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#define\ \ \ \ PIN7\ \ \ \ \ \ \ \ \ 7}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ \ \ \ PIN6\ \ \ \ \ \ \ \ \ 6}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#define\ \ \ \ PIN5\ \ \ \ \ \ \ \ \ 5}}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#define\ \ \ \ PIN4\ \ \ \ \ \ \ \ \ 4}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ \ \ \ PIN3\ \ \ \ \ \ \ \ \ 3}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#define\ \ \ \ PIN2\ \ \ \ \ \ \ \ \ 2}}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#define\ \ \ \ PIN1\ \ \ \ \ \ \ \ \ 1}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#define\ \ \ \ PIN0\ \ \ \ \ \ \ \ \ 0}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \textcolor{comment}{/*\ Define\ PORTxn\ an\ Pxn\ values\ for\ all\ possible\ port\ pins\ if\ not\ defined\ already\ by\ io.h.\ */}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \textcolor{comment}{/*\ PORT\ A\ */}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#if\ defined(PA0)\ \&\&\ !defined(PORTA0)}}
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#\ \ define\ PORTA0\ PA0}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#elif\ defined(PORTA0)\ \&\&\ !defined(PA0)}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#\ \ define\ PA0\ PORTA0}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#if\ defined(PA1)\ \&\&\ !defined(PORTA1)}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#\ \ define\ PORTA1\ PA1}}
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#elif\ defined(PORTA1)\ \&\&\ !defined(PA1)}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#\ \ define\ PA1\ PORTA1}}
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#if\ defined(PA2)\ \&\&\ !defined(PORTA2)}}
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#\ \ define\ PORTA2\ PA2}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#elif\ defined(PORTA2)\ \&\&\ !defined(PA2)}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#\ \ define\ PA2\ PORTA2}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#if\ defined(PA3)\ \&\&\ !defined(PORTA3)}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#\ \ define\ PORTA3\ PA3}}
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#elif\ defined(PORTA3)\ \&\&\ !defined(PA3)}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#\ \ define\ PA3\ PORTA3}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#if\ defined(PA4)\ \&\&\ !defined(PORTA4)}}
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#\ \ define\ PORTA4\ PA4}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#elif\ defined(PORTA4)\ \&\&\ !defined(PA4)}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#\ \ define\ PA4\ PORTA4}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#if\ defined(PA5)\ \&\&\ !defined(PORTA5)}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#\ \ define\ PORTA5\ PA5}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#elif\ defined(PORTA5)\ \&\&\ !defined(PA5)}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#\ \ define\ PA5\ PORTA5}}
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#if\ defined(PA6)\ \&\&\ !defined(PORTA6)}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#\ \ define\ PORTA6\ PA6}}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#elif\ defined(PORTA6)\ \&\&\ !defined(PA6)}}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#\ \ define\ PA6\ PORTA6}}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#if\ defined(PA7)\ \&\&\ !defined(PORTA7)}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#\ \ define\ PORTA7\ PA7}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#elif\ defined(PORTA7)\ \&\&\ !defined(PA7)}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#\ \ define\ PA7\ PORTA7}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \textcolor{comment}{/*\ PORT\ B\ */}}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#if\ defined(PB0)\ \&\&\ !defined(PORTB0)}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#\ \ define\ PORTB0\ PB0}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#elif\ defined(PORTB0)\ \&\&\ !defined(PB0)}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#\ \ define\ PB0\ PORTB0}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#if\ defined(PB1)\ \&\&\ !defined(PORTB1)}}
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#\ \ define\ PORTB1\ PB1}}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#elif\ defined(PORTB1)\ \&\&\ !defined(PB1)}}
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#\ \ define\ PB1\ PORTB1}}
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#if\ defined(PB2)\ \&\&\ !defined(PORTB2)}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#\ \ define\ PORTB2\ PB2}}
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#elif\ defined(PORTB2)\ \&\&\ !defined(PB2)}}
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#\ \ define\ PB2\ PORTB2}}
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#if\ defined(PB3)\ \&\&\ !defined(PORTB3)}}
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\#\ \ define\ PORTB3\ PB3}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#elif\ defined(PORTB3)\ \&\&\ !defined(PB3)}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#\ \ define\ PB3\ PORTB3}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#if\ defined(PB4)\ \&\&\ !defined(PORTB4)}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#\ \ define\ PORTB4\ PB4}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#elif\ defined(PORTB4)\ \&\&\ !defined(PB4)}}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#\ \ define\ PB4\ PORTB4}}
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#if\ defined(PB5)\ \&\&\ !defined(PORTB5)}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#\ \ define\ PORTB5\ PB5}}
+\DoxyCodeLine{00148\ \textcolor{preprocessor}{\#elif\ defined(PORTB5)\ \&\&\ !defined(PB5)}}
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#\ \ define\ PB5\ PORTB5}}
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\#if\ defined(PB6)\ \&\&\ !defined(PORTB6)}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\#\ \ define\ PORTB6\ PB6}}
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#elif\ defined(PORTB6)\ \&\&\ !defined(PB6)}}
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#\ \ define\ PB6\ PORTB6}}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#if\ defined(PB7)\ \&\&\ !defined(PORTB7)}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#\ \ define\ PORTB7\ PB7}}
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\#elif\ defined(PORTB7)\ \&\&\ !defined(PB7)}}
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#\ \ define\ PB7\ PORTB7}}
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00162\ \textcolor{comment}{/*\ PORT\ C\ */}}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ \textcolor{preprocessor}{\#if\ defined(PC0)\ \&\&\ !defined(PORTC0)}}
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#\ \ define\ PORTC0\ PC0}}
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\#elif\ defined(PORTC0)\ \&\&\ !defined(PC0)}}
+\DoxyCodeLine{00167\ \textcolor{preprocessor}{\#\ \ define\ PC0\ PORTC0}}
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00169\ \textcolor{preprocessor}{\#if\ defined(PC1)\ \&\&\ !defined(PORTC1)}}
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#\ \ define\ PORTC1\ PC1}}
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#elif\ defined(PORTC1)\ \&\&\ !defined(PC1)}}
+\DoxyCodeLine{00172\ \textcolor{preprocessor}{\#\ \ define\ PC1\ PORTC1}}
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#if\ defined(PC2)\ \&\&\ !defined(PORTC2)}}
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#\ \ define\ PORTC2\ PC2}}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\#elif\ defined(PORTC2)\ \&\&\ !defined(PC2)}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#\ \ define\ PC2\ PORTC2}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#if\ defined(PC3)\ \&\&\ !defined(PORTC3)}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#\ \ define\ PORTC3\ PC3}}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#elif\ defined(PORTC3)\ \&\&\ !defined(PC3)}}
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#\ \ define\ PC3\ PORTC3}}
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\#if\ defined(PC4)\ \&\&\ !defined(PORTC4)}}
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#\ \ define\ PORTC4\ PC4}}
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#elif\ defined(PORTC4)\ \&\&\ !defined(PC4)}}
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\#\ \ define\ PC4\ PORTC4}}
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00189\ \textcolor{preprocessor}{\#if\ defined(PC5)\ \&\&\ !defined(PORTC5)}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#\ \ define\ PORTC5\ PC5}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\#elif\ defined(PORTC5)\ \&\&\ !defined(PC5)}}
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\#\ \ define\ PC5\ PORTC5}}
+\DoxyCodeLine{00193\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00194\ \textcolor{preprocessor}{\#if\ defined(PC6)\ \&\&\ !defined(PORTC6)}}
+\DoxyCodeLine{00195\ \textcolor{preprocessor}{\#\ \ define\ PORTC6\ PC6}}
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\#elif\ defined(PORTC6)\ \&\&\ !defined(PC6)}}
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\#\ \ define\ PC6\ PORTC6}}
+\DoxyCodeLine{00198\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00199\ \textcolor{preprocessor}{\#if\ defined(PC7)\ \&\&\ !defined(PORTC7)}}
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\#\ \ define\ PORTC7\ PC7}}
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\#elif\ defined(PORTC7)\ \&\&\ !defined(PC7)}}
+\DoxyCodeLine{00202\ \textcolor{preprocessor}{\#\ \ define\ PC7\ PORTC7}}
+\DoxyCodeLine{00203\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00205\ \textcolor{comment}{/*\ PORT\ D\ */}}
+\DoxyCodeLine{00206\ }
+\DoxyCodeLine{00207\ \textcolor{preprocessor}{\#if\ defined(PD0)\ \&\&\ !defined(PORTD0)}}
+\DoxyCodeLine{00208\ \textcolor{preprocessor}{\#\ \ define\ PORTD0\ PD0}}
+\DoxyCodeLine{00209\ \textcolor{preprocessor}{\#elif\ defined(PORTD0)\ \&\&\ !defined(PD0)}}
+\DoxyCodeLine{00210\ \textcolor{preprocessor}{\#\ \ define\ PD0\ PORTD0}}
+\DoxyCodeLine{00211\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\#if\ defined(PD1)\ \&\&\ !defined(PORTD1)}}
+\DoxyCodeLine{00213\ \textcolor{preprocessor}{\#\ \ define\ PORTD1\ PD1}}
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#elif\ defined(PORTD1)\ \&\&\ !defined(PD1)}}
+\DoxyCodeLine{00215\ \textcolor{preprocessor}{\#\ \ define\ PD1\ PORTD1}}
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00217\ \textcolor{preprocessor}{\#if\ defined(PD2)\ \&\&\ !defined(PORTD2)}}
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#\ \ define\ PORTD2\ PD2}}
+\DoxyCodeLine{00219\ \textcolor{preprocessor}{\#elif\ defined(PORTD2)\ \&\&\ !defined(PD2)}}
+\DoxyCodeLine{00220\ \textcolor{preprocessor}{\#\ \ define\ PD2\ PORTD2}}
+\DoxyCodeLine{00221\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00222\ \textcolor{preprocessor}{\#if\ defined(PD3)\ \&\&\ !defined(PORTD3)}}
+\DoxyCodeLine{00223\ \textcolor{preprocessor}{\#\ \ define\ PORTD3\ PD3}}
+\DoxyCodeLine{00224\ \textcolor{preprocessor}{\#elif\ defined(PORTD3)\ \&\&\ !defined(PD3)}}
+\DoxyCodeLine{00225\ \textcolor{preprocessor}{\#\ \ define\ PD3\ PORTD3}}
+\DoxyCodeLine{00226\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00227\ \textcolor{preprocessor}{\#if\ defined(PD4)\ \&\&\ !defined(PORTD4)}}
+\DoxyCodeLine{00228\ \textcolor{preprocessor}{\#\ \ define\ PORTD4\ PD4}}
+\DoxyCodeLine{00229\ \textcolor{preprocessor}{\#elif\ defined(PORTD4)\ \&\&\ !defined(PD4)}}
+\DoxyCodeLine{00230\ \textcolor{preprocessor}{\#\ \ define\ PD4\ PORTD4}}
+\DoxyCodeLine{00231\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00232\ \textcolor{preprocessor}{\#if\ defined(PD5)\ \&\&\ !defined(PORTD5)}}
+\DoxyCodeLine{00233\ \textcolor{preprocessor}{\#\ \ define\ PORTD5\ PD5}}
+\DoxyCodeLine{00234\ \textcolor{preprocessor}{\#elif\ defined(PORTD5)\ \&\&\ !defined(PD5)}}
+\DoxyCodeLine{00235\ \textcolor{preprocessor}{\#\ \ define\ PD5\ PORTD5}}
+\DoxyCodeLine{00236\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00237\ \textcolor{preprocessor}{\#if\ defined(PD6)\ \&\&\ !defined(PORTD6)}}
+\DoxyCodeLine{00238\ \textcolor{preprocessor}{\#\ \ define\ PORTD6\ PD6}}
+\DoxyCodeLine{00239\ \textcolor{preprocessor}{\#elif\ defined(PORTD6)\ \&\&\ !defined(PD6)}}
+\DoxyCodeLine{00240\ \textcolor{preprocessor}{\#\ \ define\ PD6\ PORTD6}}
+\DoxyCodeLine{00241\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00242\ \textcolor{preprocessor}{\#if\ defined(PD7)\ \&\&\ !defined(PORTD7)}}
+\DoxyCodeLine{00243\ \textcolor{preprocessor}{\#\ \ define\ PORTD7\ PD7}}
+\DoxyCodeLine{00244\ \textcolor{preprocessor}{\#elif\ defined(PORTD7)\ \&\&\ !defined(PD7)}}
+\DoxyCodeLine{00245\ \textcolor{preprocessor}{\#\ \ define\ PD7\ PORTD7}}
+\DoxyCodeLine{00246\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00247\ }
+\DoxyCodeLine{00248\ \textcolor{comment}{/*\ PORT\ E\ */}}
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00250\ \textcolor{preprocessor}{\#if\ defined(PE0)\ \&\&\ !defined(PORTE0)}}
+\DoxyCodeLine{00251\ \textcolor{preprocessor}{\#\ \ define\ PORTE0\ PE0}}
+\DoxyCodeLine{00252\ \textcolor{preprocessor}{\#elif\ defined(PORTE0)\ \&\&\ !defined(PE0)}}
+\DoxyCodeLine{00253\ \textcolor{preprocessor}{\#\ \ define\ PE0\ PORTE0}}
+\DoxyCodeLine{00254\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00255\ \textcolor{preprocessor}{\#if\ defined(PE1)\ \&\&\ !defined(PORTE1)}}
+\DoxyCodeLine{00256\ \textcolor{preprocessor}{\#\ \ define\ PORTE1\ PE1}}
+\DoxyCodeLine{00257\ \textcolor{preprocessor}{\#elif\ defined(PORTE1)\ \&\&\ !defined(PE1)}}
+\DoxyCodeLine{00258\ \textcolor{preprocessor}{\#\ \ define\ PE1\ PORTE1}}
+\DoxyCodeLine{00259\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00260\ \textcolor{preprocessor}{\#if\ defined(PE2)\ \&\&\ !defined(PORTE2)}}
+\DoxyCodeLine{00261\ \textcolor{preprocessor}{\#\ \ define\ PORTE2\ PE2}}
+\DoxyCodeLine{00262\ \textcolor{preprocessor}{\#elif\ defined(PORTE2)\ \&\&\ !defined(PE2)}}
+\DoxyCodeLine{00263\ \textcolor{preprocessor}{\#\ \ define\ PE2\ PORTE2}}
+\DoxyCodeLine{00264\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00265\ \textcolor{preprocessor}{\#if\ defined(PE3)\ \&\&\ !defined(PORTE3)}}
+\DoxyCodeLine{00266\ \textcolor{preprocessor}{\#\ \ define\ PORTE3\ PE3}}
+\DoxyCodeLine{00267\ \textcolor{preprocessor}{\#elif\ defined(PORTE3)\ \&\&\ !defined(PE3)}}
+\DoxyCodeLine{00268\ \textcolor{preprocessor}{\#\ \ define\ PE3\ PORTE3}}
+\DoxyCodeLine{00269\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00270\ \textcolor{preprocessor}{\#if\ defined(PE4)\ \&\&\ !defined(PORTE4)}}
+\DoxyCodeLine{00271\ \textcolor{preprocessor}{\#\ \ define\ PORTE4\ PE4}}
+\DoxyCodeLine{00272\ \textcolor{preprocessor}{\#elif\ defined(PORTE4)\ \&\&\ !defined(PE4)}}
+\DoxyCodeLine{00273\ \textcolor{preprocessor}{\#\ \ define\ PE4\ PORTE4}}
+\DoxyCodeLine{00274\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00275\ \textcolor{preprocessor}{\#if\ defined(PE5)\ \&\&\ !defined(PORTE5)}}
+\DoxyCodeLine{00276\ \textcolor{preprocessor}{\#\ \ define\ PORTE5\ PE5}}
+\DoxyCodeLine{00277\ \textcolor{preprocessor}{\#elif\ defined(PORTE5)\ \&\&\ !defined(PE5)}}
+\DoxyCodeLine{00278\ \textcolor{preprocessor}{\#\ \ define\ PE5\ PORTE5}}
+\DoxyCodeLine{00279\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00280\ \textcolor{preprocessor}{\#if\ defined(PE6)\ \&\&\ !defined(PORTE6)}}
+\DoxyCodeLine{00281\ \textcolor{preprocessor}{\#\ \ define\ PORTE6\ PE6}}
+\DoxyCodeLine{00282\ \textcolor{preprocessor}{\#elif\ defined(PORTE6)\ \&\&\ !defined(PE6)}}
+\DoxyCodeLine{00283\ \textcolor{preprocessor}{\#\ \ define\ PE6\ PORTE6}}
+\DoxyCodeLine{00284\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00285\ \textcolor{preprocessor}{\#if\ defined(PE7)\ \&\&\ !defined(PORTE7)}}
+\DoxyCodeLine{00286\ \textcolor{preprocessor}{\#\ \ define\ PORTE7\ PE7}}
+\DoxyCodeLine{00287\ \textcolor{preprocessor}{\#elif\ defined(PORTE7)\ \&\&\ !defined(PE7)}}
+\DoxyCodeLine{00288\ \textcolor{preprocessor}{\#\ \ define\ PE7\ PORTE7}}
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00290\ }
+\DoxyCodeLine{00291\ \textcolor{comment}{/*\ PORT\ F\ */}}
+\DoxyCodeLine{00292\ }
+\DoxyCodeLine{00293\ \textcolor{preprocessor}{\#if\ defined(PF0)\ \&\&\ !defined(PORTF0)}}
+\DoxyCodeLine{00294\ \textcolor{preprocessor}{\#\ \ define\ PORTF0\ PF0}}
+\DoxyCodeLine{00295\ \textcolor{preprocessor}{\#elif\ defined(PORTF0)\ \&\&\ !defined(PF0)}}
+\DoxyCodeLine{00296\ \textcolor{preprocessor}{\#\ \ define\ PF0\ PORTF0}}
+\DoxyCodeLine{00297\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00298\ \textcolor{preprocessor}{\#if\ defined(PF1)\ \&\&\ !defined(PORTF1)}}
+\DoxyCodeLine{00299\ \textcolor{preprocessor}{\#\ \ define\ PORTF1\ PF1}}
+\DoxyCodeLine{00300\ \textcolor{preprocessor}{\#elif\ defined(PORTF1)\ \&\&\ !defined(PF1)}}
+\DoxyCodeLine{00301\ \textcolor{preprocessor}{\#\ \ define\ PF1\ PORTF1}}
+\DoxyCodeLine{00302\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00303\ \textcolor{preprocessor}{\#if\ defined(PF2)\ \&\&\ !defined(PORTF2)}}
+\DoxyCodeLine{00304\ \textcolor{preprocessor}{\#\ \ define\ PORTF2\ PF2}}
+\DoxyCodeLine{00305\ \textcolor{preprocessor}{\#elif\ defined(PORTF2)\ \&\&\ !defined(PF2)}}
+\DoxyCodeLine{00306\ \textcolor{preprocessor}{\#\ \ define\ PF2\ PORTF2}}
+\DoxyCodeLine{00307\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00308\ \textcolor{preprocessor}{\#if\ defined(PF3)\ \&\&\ !defined(PORTF3)}}
+\DoxyCodeLine{00309\ \textcolor{preprocessor}{\#\ \ define\ PORTF3\ PF3}}
+\DoxyCodeLine{00310\ \textcolor{preprocessor}{\#elif\ defined(PORTF3)\ \&\&\ !defined(PF3)}}
+\DoxyCodeLine{00311\ \textcolor{preprocessor}{\#\ \ define\ PF3\ PORTF3}}
+\DoxyCodeLine{00312\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00313\ \textcolor{preprocessor}{\#if\ defined(PF4)\ \&\&\ !defined(PORTF4)}}
+\DoxyCodeLine{00314\ \textcolor{preprocessor}{\#\ \ define\ PORTF4\ PF4}}
+\DoxyCodeLine{00315\ \textcolor{preprocessor}{\#elif\ defined(PORTF4)\ \&\&\ !defined(PF4)}}
+\DoxyCodeLine{00316\ \textcolor{preprocessor}{\#\ \ define\ PF4\ PORTF4}}
+\DoxyCodeLine{00317\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00318\ \textcolor{preprocessor}{\#if\ defined(PF5)\ \&\&\ !defined(PORTF5)}}
+\DoxyCodeLine{00319\ \textcolor{preprocessor}{\#\ \ define\ PORTF5\ PF5}}
+\DoxyCodeLine{00320\ \textcolor{preprocessor}{\#elif\ defined(PORTF5)\ \&\&\ !defined(PF5)}}
+\DoxyCodeLine{00321\ \textcolor{preprocessor}{\#\ \ define\ PF5\ PORTF5}}
+\DoxyCodeLine{00322\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00323\ \textcolor{preprocessor}{\#if\ defined(PF6)\ \&\&\ !defined(PORTF6)}}
+\DoxyCodeLine{00324\ \textcolor{preprocessor}{\#\ \ define\ PORTF6\ PF6}}
+\DoxyCodeLine{00325\ \textcolor{preprocessor}{\#elif\ defined(PORTF6)\ \&\&\ !defined(PF6)}}
+\DoxyCodeLine{00326\ \textcolor{preprocessor}{\#\ \ define\ PF6\ PORTF6}}
+\DoxyCodeLine{00327\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00328\ \textcolor{preprocessor}{\#if\ defined(PF7)\ \&\&\ !defined(PORTF7)}}
+\DoxyCodeLine{00329\ \textcolor{preprocessor}{\#\ \ define\ PORTF7\ PF7}}
+\DoxyCodeLine{00330\ \textcolor{preprocessor}{\#elif\ defined(PORTF7)\ \&\&\ !defined(PF7)}}
+\DoxyCodeLine{00331\ \textcolor{preprocessor}{\#\ \ define\ PF7\ PORTF7}}
+\DoxyCodeLine{00332\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00333\ }
+\DoxyCodeLine{00334\ \textcolor{comment}{/*\ PORT\ G\ */}}
+\DoxyCodeLine{00335\ }
+\DoxyCodeLine{00336\ \textcolor{preprocessor}{\#if\ defined(PG0)\ \&\&\ !defined(PORTG0)}}
+\DoxyCodeLine{00337\ \textcolor{preprocessor}{\#\ \ define\ PORTG0\ PG0}}
+\DoxyCodeLine{00338\ \textcolor{preprocessor}{\#elif\ defined(PORTG0)\ \&\&\ !defined(PG0)}}
+\DoxyCodeLine{00339\ \textcolor{preprocessor}{\#\ \ define\ PG0\ PORTG0}}
+\DoxyCodeLine{00340\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00341\ \textcolor{preprocessor}{\#if\ defined(PG1)\ \&\&\ !defined(PORTG1)}}
+\DoxyCodeLine{00342\ \textcolor{preprocessor}{\#\ \ define\ PORTG1\ PG1}}
+\DoxyCodeLine{00343\ \textcolor{preprocessor}{\#elif\ defined(PORTG1)\ \&\&\ !defined(PG1)}}
+\DoxyCodeLine{00344\ \textcolor{preprocessor}{\#\ \ define\ PG1\ PORTG1}}
+\DoxyCodeLine{00345\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00346\ \textcolor{preprocessor}{\#if\ defined(PG2)\ \&\&\ !defined(PORTG2)}}
+\DoxyCodeLine{00347\ \textcolor{preprocessor}{\#\ \ define\ PORTG2\ PG2}}
+\DoxyCodeLine{00348\ \textcolor{preprocessor}{\#elif\ defined(PORTG2)\ \&\&\ !defined(PG2)}}
+\DoxyCodeLine{00349\ \textcolor{preprocessor}{\#\ \ define\ PG2\ PORTG2}}
+\DoxyCodeLine{00350\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00351\ \textcolor{preprocessor}{\#if\ defined(PG3)\ \&\&\ !defined(PORTG3)}}
+\DoxyCodeLine{00352\ \textcolor{preprocessor}{\#\ \ define\ PORTG3\ PG3}}
+\DoxyCodeLine{00353\ \textcolor{preprocessor}{\#elif\ defined(PORTG3)\ \&\&\ !defined(PG3)}}
+\DoxyCodeLine{00354\ \textcolor{preprocessor}{\#\ \ define\ PG3\ PORTG3}}
+\DoxyCodeLine{00355\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00356\ \textcolor{preprocessor}{\#if\ defined(PG4)\ \&\&\ !defined(PORTG4)}}
+\DoxyCodeLine{00357\ \textcolor{preprocessor}{\#\ \ define\ PORTG4\ PG4}}
+\DoxyCodeLine{00358\ \textcolor{preprocessor}{\#elif\ defined(PORTG4)\ \&\&\ !defined(PG4)}}
+\DoxyCodeLine{00359\ \textcolor{preprocessor}{\#\ \ define\ PG4\ PORTG4}}
+\DoxyCodeLine{00360\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00361\ \textcolor{preprocessor}{\#if\ defined(PG5)\ \&\&\ !defined(PORTG5)}}
+\DoxyCodeLine{00362\ \textcolor{preprocessor}{\#\ \ define\ PORTG5\ PG5}}
+\DoxyCodeLine{00363\ \textcolor{preprocessor}{\#elif\ defined(PORTG5)\ \&\&\ !defined(PG5)}}
+\DoxyCodeLine{00364\ \textcolor{preprocessor}{\#\ \ define\ PG5\ PORTG5}}
+\DoxyCodeLine{00365\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00366\ \textcolor{preprocessor}{\#if\ defined(PG6)\ \&\&\ !defined(PORTG6)}}
+\DoxyCodeLine{00367\ \textcolor{preprocessor}{\#\ \ define\ PORTG6\ PG6}}
+\DoxyCodeLine{00368\ \textcolor{preprocessor}{\#elif\ defined(PORTG6)\ \&\&\ !defined(PG6)}}
+\DoxyCodeLine{00369\ \textcolor{preprocessor}{\#\ \ define\ PG6\ PORTG6}}
+\DoxyCodeLine{00370\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00371\ \textcolor{preprocessor}{\#if\ defined(PG7)\ \&\&\ !defined(PORTG7)}}
+\DoxyCodeLine{00372\ \textcolor{preprocessor}{\#\ \ define\ PORTG7\ PG7}}
+\DoxyCodeLine{00373\ \textcolor{preprocessor}{\#elif\ defined(PORTG7)\ \&\&\ !defined(PG7)}}
+\DoxyCodeLine{00374\ \textcolor{preprocessor}{\#\ \ define\ PG7\ PORTG7}}
+\DoxyCodeLine{00375\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00376\ }
+\DoxyCodeLine{00377\ \textcolor{comment}{/*\ PORT\ H\ */}}
+\DoxyCodeLine{00378\ }
+\DoxyCodeLine{00379\ \textcolor{preprocessor}{\#if\ defined(PH0)\ \&\&\ !defined(PORTH0)}}
+\DoxyCodeLine{00380\ \textcolor{preprocessor}{\#\ \ define\ PORTH0\ PH0}}
+\DoxyCodeLine{00381\ \textcolor{preprocessor}{\#elif\ defined(PORTH0)\ \&\&\ !defined(PH0)}}
+\DoxyCodeLine{00382\ \textcolor{preprocessor}{\#\ \ define\ PH0\ PORTH0}}
+\DoxyCodeLine{00383\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00384\ \textcolor{preprocessor}{\#if\ defined(PH1)\ \&\&\ !defined(PORTH1)}}
+\DoxyCodeLine{00385\ \textcolor{preprocessor}{\#\ \ define\ PORTH1\ PH1}}
+\DoxyCodeLine{00386\ \textcolor{preprocessor}{\#elif\ defined(PORTH1)\ \&\&\ !defined(PH1)}}
+\DoxyCodeLine{00387\ \textcolor{preprocessor}{\#\ \ define\ PH1\ PORTH1}}
+\DoxyCodeLine{00388\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00389\ \textcolor{preprocessor}{\#if\ defined(PH2)\ \&\&\ !defined(PORTH2)}}
+\DoxyCodeLine{00390\ \textcolor{preprocessor}{\#\ \ define\ PORTH2\ PH2}}
+\DoxyCodeLine{00391\ \textcolor{preprocessor}{\#elif\ defined(PORTH2)\ \&\&\ !defined(PH2)}}
+\DoxyCodeLine{00392\ \textcolor{preprocessor}{\#\ \ define\ PH2\ PORTH2}}
+\DoxyCodeLine{00393\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00394\ \textcolor{preprocessor}{\#if\ defined(PH3)\ \&\&\ !defined(PORTH3)}}
+\DoxyCodeLine{00395\ \textcolor{preprocessor}{\#\ \ define\ PORTH3\ PH3}}
+\DoxyCodeLine{00396\ \textcolor{preprocessor}{\#elif\ defined(PORTH3)\ \&\&\ !defined(PH3)}}
+\DoxyCodeLine{00397\ \textcolor{preprocessor}{\#\ \ define\ PH3\ PORTH3}}
+\DoxyCodeLine{00398\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00399\ \textcolor{preprocessor}{\#if\ defined(PH4)\ \&\&\ !defined(PORTH4)}}
+\DoxyCodeLine{00400\ \textcolor{preprocessor}{\#\ \ define\ PORTH4\ PH4}}
+\DoxyCodeLine{00401\ \textcolor{preprocessor}{\#elif\ defined(PORTH4)\ \&\&\ !defined(PH4)}}
+\DoxyCodeLine{00402\ \textcolor{preprocessor}{\#\ \ define\ PH4\ PORTH4}}
+\DoxyCodeLine{00403\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00404\ \textcolor{preprocessor}{\#if\ defined(PH5)\ \&\&\ !defined(PORTH5)}}
+\DoxyCodeLine{00405\ \textcolor{preprocessor}{\#\ \ define\ PORTH5\ PH5}}
+\DoxyCodeLine{00406\ \textcolor{preprocessor}{\#elif\ defined(PORTH5)\ \&\&\ !defined(PH5)}}
+\DoxyCodeLine{00407\ \textcolor{preprocessor}{\#\ \ define\ PH5\ PORTH5}}
+\DoxyCodeLine{00408\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00409\ \textcolor{preprocessor}{\#if\ defined(PH6)\ \&\&\ !defined(PORTH6)}}
+\DoxyCodeLine{00410\ \textcolor{preprocessor}{\#\ \ define\ PORTH6\ PH6}}
+\DoxyCodeLine{00411\ \textcolor{preprocessor}{\#elif\ defined(PORTH6)\ \&\&\ !defined(PH6)}}
+\DoxyCodeLine{00412\ \textcolor{preprocessor}{\#\ \ define\ PH6\ PORTH6}}
+\DoxyCodeLine{00413\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00414\ \textcolor{preprocessor}{\#if\ defined(PH7)\ \&\&\ !defined(PORTH7)}}
+\DoxyCodeLine{00415\ \textcolor{preprocessor}{\#\ \ define\ PORTH7\ PH7}}
+\DoxyCodeLine{00416\ \textcolor{preprocessor}{\#elif\ defined(PORTH7)\ \&\&\ !defined(PH7)}}
+\DoxyCodeLine{00417\ \textcolor{preprocessor}{\#\ \ define\ PH7\ PORTH7}}
+\DoxyCodeLine{00418\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00419\ }
+\DoxyCodeLine{00420\ \textcolor{comment}{/*\ PORT\ J\ */}}
+\DoxyCodeLine{00421\ }
+\DoxyCodeLine{00422\ \textcolor{preprocessor}{\#if\ defined(PJ0)\ \&\&\ !defined(PORTJ0)}}
+\DoxyCodeLine{00423\ \textcolor{preprocessor}{\#\ \ define\ PORTJ0\ PJ0}}
+\DoxyCodeLine{00424\ \textcolor{preprocessor}{\#elif\ defined(PORTJ0)\ \&\&\ !defined(PJ0)}}
+\DoxyCodeLine{00425\ \textcolor{preprocessor}{\#\ \ define\ PJ0\ PORTJ0}}
+\DoxyCodeLine{00426\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00427\ \textcolor{preprocessor}{\#if\ defined(PJ1)\ \&\&\ !defined(PORTJ1)}}
+\DoxyCodeLine{00428\ \textcolor{preprocessor}{\#\ \ define\ PORTJ1\ PJ1}}
+\DoxyCodeLine{00429\ \textcolor{preprocessor}{\#elif\ defined(PORTJ1)\ \&\&\ !defined(PJ1)}}
+\DoxyCodeLine{00430\ \textcolor{preprocessor}{\#\ \ define\ PJ1\ PORTJ1}}
+\DoxyCodeLine{00431\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00432\ \textcolor{preprocessor}{\#if\ defined(PJ2)\ \&\&\ !defined(PORTJ2)}}
+\DoxyCodeLine{00433\ \textcolor{preprocessor}{\#\ \ define\ PORTJ2\ PJ2}}
+\DoxyCodeLine{00434\ \textcolor{preprocessor}{\#elif\ defined(PORTJ2)\ \&\&\ !defined(PJ2)}}
+\DoxyCodeLine{00435\ \textcolor{preprocessor}{\#\ \ define\ PJ2\ PORTJ2}}
+\DoxyCodeLine{00436\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00437\ \textcolor{preprocessor}{\#if\ defined(PJ3)\ \&\&\ !defined(PORTJ3)}}
+\DoxyCodeLine{00438\ \textcolor{preprocessor}{\#\ \ define\ PORTJ3\ PJ3}}
+\DoxyCodeLine{00439\ \textcolor{preprocessor}{\#elif\ defined(PORTJ3)\ \&\&\ !defined(PJ3)}}
+\DoxyCodeLine{00440\ \textcolor{preprocessor}{\#\ \ define\ PJ3\ PORTJ3}}
+\DoxyCodeLine{00441\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00442\ \textcolor{preprocessor}{\#if\ defined(PJ4)\ \&\&\ !defined(PORTJ4)}}
+\DoxyCodeLine{00443\ \textcolor{preprocessor}{\#\ \ define\ PORTJ4\ PJ4}}
+\DoxyCodeLine{00444\ \textcolor{preprocessor}{\#elif\ defined(PORTJ4)\ \&\&\ !defined(PJ4)}}
+\DoxyCodeLine{00445\ \textcolor{preprocessor}{\#\ \ define\ PJ4\ PORTJ4}}
+\DoxyCodeLine{00446\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00447\ \textcolor{preprocessor}{\#if\ defined(PJ5)\ \&\&\ !defined(PORTJ5)}}
+\DoxyCodeLine{00448\ \textcolor{preprocessor}{\#\ \ define\ PORTJ5\ PJ5}}
+\DoxyCodeLine{00449\ \textcolor{preprocessor}{\#elif\ defined(PORTJ5)\ \&\&\ !defined(PJ5)}}
+\DoxyCodeLine{00450\ \textcolor{preprocessor}{\#\ \ define\ PJ5\ PORTJ5}}
+\DoxyCodeLine{00451\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00452\ \textcolor{preprocessor}{\#if\ defined(PJ6)\ \&\&\ !defined(PORTJ6)}}
+\DoxyCodeLine{00453\ \textcolor{preprocessor}{\#\ \ define\ PORTJ6\ PJ6}}
+\DoxyCodeLine{00454\ \textcolor{preprocessor}{\#elif\ defined(PORTJ6)\ \&\&\ !defined(PJ6)}}
+\DoxyCodeLine{00455\ \textcolor{preprocessor}{\#\ \ define\ PJ6\ PORTJ6}}
+\DoxyCodeLine{00456\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00457\ \textcolor{preprocessor}{\#if\ defined(PJ7)\ \&\&\ !defined(PORTJ7)}}
+\DoxyCodeLine{00458\ \textcolor{preprocessor}{\#\ \ define\ PORTJ7\ PJ7}}
+\DoxyCodeLine{00459\ \textcolor{preprocessor}{\#elif\ defined(PORTJ7)\ \&\&\ !defined(PJ7)}}
+\DoxyCodeLine{00460\ \textcolor{preprocessor}{\#\ \ define\ PJ7\ PORTJ7}}
+\DoxyCodeLine{00461\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00462\ }
+\DoxyCodeLine{00463\ \textcolor{comment}{/*\ PORT\ K\ */}}
+\DoxyCodeLine{00464\ }
+\DoxyCodeLine{00465\ \textcolor{preprocessor}{\#if\ defined(PK0)\ \&\&\ !defined(PORTK0)}}
+\DoxyCodeLine{00466\ \textcolor{preprocessor}{\#\ \ define\ PORTK0\ PK0}}
+\DoxyCodeLine{00467\ \textcolor{preprocessor}{\#elif\ defined(PORTK0)\ \&\&\ !defined(PK0)}}
+\DoxyCodeLine{00468\ \textcolor{preprocessor}{\#\ \ define\ PK0\ PORTK0}}
+\DoxyCodeLine{00469\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00470\ \textcolor{preprocessor}{\#if\ defined(PK1)\ \&\&\ !defined(PORTK1)}}
+\DoxyCodeLine{00471\ \textcolor{preprocessor}{\#\ \ define\ PORTK1\ PK1}}
+\DoxyCodeLine{00472\ \textcolor{preprocessor}{\#elif\ defined(PORTK1)\ \&\&\ !defined(PK1)}}
+\DoxyCodeLine{00473\ \textcolor{preprocessor}{\#\ \ define\ PK1\ PORTK1}}
+\DoxyCodeLine{00474\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00475\ \textcolor{preprocessor}{\#if\ defined(PK2)\ \&\&\ !defined(PORTK2)}}
+\DoxyCodeLine{00476\ \textcolor{preprocessor}{\#\ \ define\ PORTK2\ PK2}}
+\DoxyCodeLine{00477\ \textcolor{preprocessor}{\#elif\ defined(PORTK2)\ \&\&\ !defined(PK2)}}
+\DoxyCodeLine{00478\ \textcolor{preprocessor}{\#\ \ define\ PK2\ PORTK2}}
+\DoxyCodeLine{00479\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00480\ \textcolor{preprocessor}{\#if\ defined(PK3)\ \&\&\ !defined(PORTK3)}}
+\DoxyCodeLine{00481\ \textcolor{preprocessor}{\#\ \ define\ PORTK3\ PK3}}
+\DoxyCodeLine{00482\ \textcolor{preprocessor}{\#elif\ defined(PORTK3)\ \&\&\ !defined(PK3)}}
+\DoxyCodeLine{00483\ \textcolor{preprocessor}{\#\ \ define\ PK3\ PORTK3}}
+\DoxyCodeLine{00484\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00485\ \textcolor{preprocessor}{\#if\ defined(PK4)\ \&\&\ !defined(PORTK4)}}
+\DoxyCodeLine{00486\ \textcolor{preprocessor}{\#\ \ define\ PORTK4\ PK4}}
+\DoxyCodeLine{00487\ \textcolor{preprocessor}{\#elif\ defined(PORTK4)\ \&\&\ !defined(PK4)}}
+\DoxyCodeLine{00488\ \textcolor{preprocessor}{\#\ \ define\ PK4\ PORTK4}}
+\DoxyCodeLine{00489\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00490\ \textcolor{preprocessor}{\#if\ defined(PK5)\ \&\&\ !defined(PORTK5)}}
+\DoxyCodeLine{00491\ \textcolor{preprocessor}{\#\ \ define\ PORTK5\ PK5}}
+\DoxyCodeLine{00492\ \textcolor{preprocessor}{\#elif\ defined(PORTK5)\ \&\&\ !defined(PK5)}}
+\DoxyCodeLine{00493\ \textcolor{preprocessor}{\#\ \ define\ PK5\ PORTK5}}
+\DoxyCodeLine{00494\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00495\ \textcolor{preprocessor}{\#if\ defined(PK6)\ \&\&\ !defined(PORTK6)}}
+\DoxyCodeLine{00496\ \textcolor{preprocessor}{\#\ \ define\ PORTK6\ PK6}}
+\DoxyCodeLine{00497\ \textcolor{preprocessor}{\#elif\ defined(PORTK6)\ \&\&\ !defined(PK6)}}
+\DoxyCodeLine{00498\ \textcolor{preprocessor}{\#\ \ define\ PK6\ PORTK6}}
+\DoxyCodeLine{00499\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00500\ \textcolor{preprocessor}{\#if\ defined(PK7)\ \&\&\ !defined(PORTK7)}}
+\DoxyCodeLine{00501\ \textcolor{preprocessor}{\#\ \ define\ PORTK7\ PK7}}
+\DoxyCodeLine{00502\ \textcolor{preprocessor}{\#elif\ defined(PORTK7)\ \&\&\ !defined(PK7)}}
+\DoxyCodeLine{00503\ \textcolor{preprocessor}{\#\ \ define\ PK7\ PORTK7}}
+\DoxyCodeLine{00504\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00505\ }
+\DoxyCodeLine{00506\ \textcolor{comment}{/*\ PORT\ L\ */}}
+\DoxyCodeLine{00507\ }
+\DoxyCodeLine{00508\ \textcolor{preprocessor}{\#if\ defined(PL0)\ \&\&\ !defined(PORTL0)}}
+\DoxyCodeLine{00509\ \textcolor{preprocessor}{\#\ \ define\ PORTL0\ PL0}}
+\DoxyCodeLine{00510\ \textcolor{preprocessor}{\#elif\ defined(PORTL0)\ \&\&\ !defined(PL0)}}
+\DoxyCodeLine{00511\ \textcolor{preprocessor}{\#\ \ define\ PL0\ PORTL0}}
+\DoxyCodeLine{00512\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00513\ \textcolor{preprocessor}{\#if\ defined(PL1)\ \&\&\ !defined(PORTL1)}}
+\DoxyCodeLine{00514\ \textcolor{preprocessor}{\#\ \ define\ PORTL1\ PL1}}
+\DoxyCodeLine{00515\ \textcolor{preprocessor}{\#elif\ defined(PORTL1)\ \&\&\ !defined(PL1)}}
+\DoxyCodeLine{00516\ \textcolor{preprocessor}{\#\ \ define\ PL1\ PORTL1}}
+\DoxyCodeLine{00517\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00518\ \textcolor{preprocessor}{\#if\ defined(PL2)\ \&\&\ !defined(PORTL2)}}
+\DoxyCodeLine{00519\ \textcolor{preprocessor}{\#\ \ define\ PORTL2\ PL2}}
+\DoxyCodeLine{00520\ \textcolor{preprocessor}{\#elif\ defined(PORTL2)\ \&\&\ !defined(PL2)}}
+\DoxyCodeLine{00521\ \textcolor{preprocessor}{\#\ \ define\ PL2\ PORTL2}}
+\DoxyCodeLine{00522\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00523\ \textcolor{preprocessor}{\#if\ defined(PL3)\ \&\&\ !defined(PORTL3)}}
+\DoxyCodeLine{00524\ \textcolor{preprocessor}{\#\ \ define\ PORTL3\ PL3}}
+\DoxyCodeLine{00525\ \textcolor{preprocessor}{\#elif\ defined(PORTL3)\ \&\&\ !defined(PL3)}}
+\DoxyCodeLine{00526\ \textcolor{preprocessor}{\#\ \ define\ PL3\ PORTL3}}
+\DoxyCodeLine{00527\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00528\ \textcolor{preprocessor}{\#if\ defined(PL4)\ \&\&\ !defined(PORTL4)}}
+\DoxyCodeLine{00529\ \textcolor{preprocessor}{\#\ \ define\ PORTL4\ PL4}}
+\DoxyCodeLine{00530\ \textcolor{preprocessor}{\#elif\ defined(PORTL4)\ \&\&\ !defined(PL4)}}
+\DoxyCodeLine{00531\ \textcolor{preprocessor}{\#\ \ define\ PL4\ PORTL4}}
+\DoxyCodeLine{00532\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00533\ \textcolor{preprocessor}{\#if\ defined(PL5)\ \&\&\ !defined(PORTL5)}}
+\DoxyCodeLine{00534\ \textcolor{preprocessor}{\#\ \ define\ PORTL5\ PL5}}
+\DoxyCodeLine{00535\ \textcolor{preprocessor}{\#elif\ defined(PORTL5)\ \&\&\ !defined(PL5)}}
+\DoxyCodeLine{00536\ \textcolor{preprocessor}{\#\ \ define\ PL5\ PORTL5}}
+\DoxyCodeLine{00537\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00538\ \textcolor{preprocessor}{\#if\ defined(PL6)\ \&\&\ !defined(PORTL6)}}
+\DoxyCodeLine{00539\ \textcolor{preprocessor}{\#\ \ define\ PORTL6\ PL6}}
+\DoxyCodeLine{00540\ \textcolor{preprocessor}{\#elif\ defined(PORTL6)\ \&\&\ !defined(PL6)}}
+\DoxyCodeLine{00541\ \textcolor{preprocessor}{\#\ \ define\ PL6\ PORTL6}}
+\DoxyCodeLine{00542\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00543\ \textcolor{preprocessor}{\#if\ defined(PL7)\ \&\&\ !defined(PORTL7)}}
+\DoxyCodeLine{00544\ \textcolor{preprocessor}{\#\ \ define\ PORTL7\ PL7}}
+\DoxyCodeLine{00545\ \textcolor{preprocessor}{\#elif\ defined(PORTL7)\ \&\&\ !defined(PL7)}}
+\DoxyCodeLine{00546\ \textcolor{preprocessor}{\#\ \ define\ PL7\ PORTL7}}
+\DoxyCodeLine{00547\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00548\ }
+\DoxyCodeLine{00549\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_AVR\_PORTPINS\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

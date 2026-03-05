@@ -1,0 +1,154 @@
+\doxysection{/usr/avr/include/stdlib.h File Reference}
+\hypertarget{stdlib_8h}{}\label{stdlib_8h}\index{/usr/avr/include/stdlib.h@{/usr/avr/include/stdlib.h}}
+{\ttfamily \#include $<$stddef.\+h$>$}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structdiv__t}{div\+\_\+t}}
+\item 
+struct \mbox{\hyperlink{structldiv__t}{ldiv\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{stdlib_8h_a6c27666e43b87c08fa8b2e8aa324601c}\label{stdlib_8h_a6c27666e43b87c08fa8b2e8aa324601c} 
+\#define {\bfseries \+\_\+\+\_\+need\+\_\+\+NULL}
+\item 
+\Hypertarget{stdlib_8h_a2898830827f947f003d187388f7e6c72}\label{stdlib_8h_a2898830827f947f003d187388f7e6c72} 
+\#define {\bfseries \+\_\+\+\_\+need\+\_\+size\+\_\+t}
+\item 
+\Hypertarget{stdlib_8h_a6171e467aa571bcff475ecf0402330e3}\label{stdlib_8h_a6171e467aa571bcff475ecf0402330e3} 
+\#define {\bfseries \+\_\+\+\_\+need\+\_\+wchar\+\_\+t}
+\item 
+\Hypertarget{stdlib_8h_a97c2ff9da355218a9f2cefb0e9097855}\label{stdlib_8h_a97c2ff9da355218a9f2cefb0e9097855} 
+\#define {\bfseries \+\_\+\+\_\+ptr\+\_\+t}~void \texorpdfstring{$\ast$}{*}
+\item 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+const\+\_\+\+\_\+))
+\item 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+MALLOC\+\_\+\+\_\+}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+malloc\+\_\+\+\_\+))
+\item 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+NORETURN\+\_\+\+\_\+}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+noreturn\+\_\+\+\_\+))
+\item 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+pure\+\_\+\+\_\+))
+\item 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+GNU\+\_\+\+INLINE\+\_\+\+\_\+}
+\item 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+ALWAYS\+\_\+\+INLINE\+\_\+\+\_\+}~\+\_\+\+\_\+inline\+\_\+\+\_\+ \+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+always\+\_\+inline\+\_\+\+\_\+))
+\item 
+\#define \mbox{\hyperlink{group__avr__stdlib_ga690f251553b39fd4f31894826141b61a}{RAND\+\_\+\+MAX}}~0x7\+FFF
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga35e28bfcc8d641e0eebd66f4dc559a3f}{\+\_\+\+\_\+compar\+\_\+fn\+\_\+t}}) (const void \texorpdfstring{$\ast$}{*}, const void \texorpdfstring{$\ast$}{*})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{group__avr__stdlib_ga63e28bec3592384b44606f011634c5a8}{abort}} (void) \+\_\+\+\_\+\+ATTR\+\_\+\+NORETURN\+\_\+\+\_\+
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_gaf6f6b867ea6ce0dc4de2b01e949ac3d5}{bsearch}} (const void \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+key, const void \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+base, size\+\_\+t \+\_\+\+\_\+nmemb, size\+\_\+t \+\_\+\+\_\+size, int(\texorpdfstring{$\ast$}{*}\+\_\+\+\_\+compar)(const void \texorpdfstring{$\ast$}{*}, const void \texorpdfstring{$\ast$}{*}))
+\item 
+\mbox{\hyperlink{structdiv__t}{div\+\_\+t}} \mbox{\hyperlink{group__avr__stdlib_ga63314983c7ee996c09f9e521eda5d399}{div}} (int \+\_\+\+\_\+num, int \+\_\+\+\_\+denom) \+\_\+\+\_\+asm\+\_\+\+\_\+("{}\+\_\+\+\_\+divmodhi4"{}) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\item 
+\mbox{\hyperlink{structldiv__t}{ldiv\+\_\+t}} \mbox{\hyperlink{group__avr__stdlib_ga51399546cb1492103d553abf43ff6bd6}{ldiv}} (long \+\_\+\+\_\+num, long \+\_\+\+\_\+denom) \+\_\+\+\_\+asm\+\_\+\+\_\+("{}\+\_\+\+\_\+divmodsi4"{}) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\item 
+void \mbox{\hyperlink{group__avr__stdlib_gafd4bf2faec43342e7ad3d2ab37bac1fe}{qsort}} (void \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+base, size\+\_\+t \+\_\+\+\_\+nmemb, size\+\_\+t \+\_\+\+\_\+size, \mbox{\hyperlink{group__avr__stdlib_ga35e28bfcc8d641e0eebd66f4dc559a3f}{\+\_\+\+\_\+compar\+\_\+fn\+\_\+t}} \+\_\+\+\_\+compar)
+\item 
+long \mbox{\hyperlink{group__avr__stdlib_gaf8ce3b8dae3d45c34c3b172de503f7b3}{strtol}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+nptr, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\+\_\+\+\_\+endptr, int \+\_\+\+\_\+base)
+\item 
+unsigned long \mbox{\hyperlink{group__avr__stdlib_gaea44aa48bda8261f794dcb2d1e7ab2b2}{strtoul}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+nptr, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\+\_\+\+\_\+endptr, int \+\_\+\+\_\+base)
+\item 
+long \mbox{\hyperlink{group__avr__stdlib_ga764de49bd918caf24ce1caf3a10b3823}{atol}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+int \mbox{\hyperlink{group__avr__stdlib_ga3a1fe00c1327bbabc76688a7a1d73370}{atoi}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+void \mbox{\hyperlink{group__avr__stdlib_ga137096a48cc0c731052cadfb69c39b34}{exit}} (int \+\_\+\+\_\+status) \+\_\+\+\_\+\+ATTR\+\_\+\+NORETURN\+\_\+\+\_\+
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8}{malloc}} (size\+\_\+t \+\_\+\+\_\+size) \+\_\+\+\_\+\+ATTR\+\_\+\+MALLOC\+\_\+\+\_\+
+\item 
+void \mbox{\hyperlink{group__avr__stdlib_gafb8699abb1f51d920a176e695ff3be8a}{free}} (void \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+ptr)
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_gae790b88051861a89ba5f4a458922fc02}{calloc}} (size\+\_\+t \+\_\+\+\_\+nele, size\+\_\+t \+\_\+\+\_\+size) \+\_\+\+\_\+\+ATTR\+\_\+\+MALLOC\+\_\+\+\_\+
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga4f1abeeee826968fbe32221e055a975e}{realloc}} (void \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+ptr, size\+\_\+t \+\_\+\+\_\+size) \+\_\+\+\_\+\+ATTR\+\_\+\+MALLOC\+\_\+\+\_\+
+\item 
+float {\bfseries strtof} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+nptr, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\+\_\+\+\_\+endptr)
+\item 
+double \mbox{\hyperlink{group__avr__stdlib_ga5ee4d110a3bb55d2eadda05e3ebedf8a}{strtod}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+nptr, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\+\_\+\+\_\+endptr)
+\item 
+long double \mbox{\hyperlink{group__avr__stdlib_ga61043ae34c33c61780a2d9c52f065782}{strtold}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+nptr, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\+\_\+\+\_\+endptr)
+\item 
+int \mbox{\hyperlink{group__avr__stdlib_ga7fd89c82095df80e5e12d6b2834a2acc}{atexit}} (void(\texorpdfstring{$\ast$}{*}func)(void))
+\item 
+float \mbox{\hyperlink{group__avr__stdlib_gae4ac57d05ab8e485c697da461745fb64}{atoff}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+nptr)
+\item 
+double \mbox{\hyperlink{group__avr__stdlib_ga689c9d3c4c04463aa31d329937789d06}{atof}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+nptr)
+\item 
+long double \mbox{\hyperlink{group__avr__stdlib_ga2c75fbb14d85d07354609ac96d7aa7d3}{atofl}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+nptr)
+\item 
+int \mbox{\hyperlink{group__avr__stdlib_gae23144bcbb8e3742b00eb687c36654d1}{rand}} (void)
+\item 
+void \mbox{\hyperlink{group__avr__stdlib_gacceff9dc95bb3c5562dc9e61fc3d9075}{srand}} (unsigned int \+\_\+\+\_\+seed)
+\item 
+int \mbox{\hyperlink{group__avr__stdlib_gaf5085001be836a0f2a5d3269a7c9fd04}{rand\+\_\+r}} (unsigned long \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+ctx)
+\item 
+\Hypertarget{stdlib_8h_acc83831a3c113aad520e966b931821b4}\label{stdlib_8h_acc83831a3c113aad520e966b931821b4} 
+int {\bfseries system} (const char \texorpdfstring{$\ast$}{*})
+\item 
+\Hypertarget{stdlib_8h_af7a35798497c81c66a20d35ad74c19e6}\label{stdlib_8h_af7a35798497c81c66a20d35ad74c19e6} 
+char \texorpdfstring{$\ast$}{*} {\bfseries getenv} (const char \texorpdfstring{$\ast$}{*})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__stdlib_gaffadd67736fd340e893fb22c207de597}{\+\_\+\+\_\+malloc\+\_\+margin}}
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga9310042b3956282440c091d20cb98c5f}{\+\_\+\+\_\+malloc\+\_\+heap\+\_\+start}}
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga4d7b1bf0f75d529cc75229a266132115}{\+\_\+\+\_\+malloc\+\_\+heap\+\_\+end}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Non-\/standard (i.\+e. non-\/\+ISO C) functions.}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__avr__stdlib_ga3bd31f0d9a9127548b734e7ca03cc6df}{RANDOM\+\_\+\+MAX}}~0x7\+FFFFFFF
+\item 
+\+\_\+\+\_\+inline\+\_\+\+\_\+ \+\_\+\+\_\+\+ATTR\+\_\+\+GNU\+\_\+\+INLINE\+\_\+\+\_\+ char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_gab019c39ef8d7b5e34e663f86b5c8f85b}{itoa}} (int \+\_\+\+\_\+val, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, int \+\_\+\+\_\+radix)
+\begin{DoxyCompactList}\small\item\em Convert an integer to a string. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+inline\+\_\+\+\_\+ \+\_\+\+\_\+\+ATTR\+\_\+\+GNU\+\_\+\+INLINE\+\_\+\+\_\+ char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga33fd8ed85bcc53e8519e9b2f7c9cfbee}{ltoa}} (long \+\_\+\+\_\+val, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, int \+\_\+\+\_\+radix)
+\begin{DoxyCompactList}\small\item\em Convert a long integer to a string. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+inline\+\_\+\+\_\+ \+\_\+\+\_\+\+ATTR\+\_\+\+GNU\+\_\+\+INLINE\+\_\+\+\_\+ char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_gaa02734f086363e58f248dc849b6657b1}{utoa}} (unsigned int \+\_\+\+\_\+val, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, int \+\_\+\+\_\+radix)
+\begin{DoxyCompactList}\small\item\em Convert an unsigned integer to a string. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+inline\+\_\+\+\_\+ \+\_\+\+\_\+\+ATTR\+\_\+\+GNU\+\_\+\+INLINE\+\_\+\+\_\+ char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga3d5d535720639cf3e50cb3984a3cb7db}{ultoa}} (unsigned long \+\_\+\+\_\+val, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, int \+\_\+\+\_\+radix)
+\begin{DoxyCompactList}\small\item\em Convert an unsigned long integer to a string. \end{DoxyCompactList}\item 
+long \mbox{\hyperlink{group__avr__stdlib_ga114aeb1751119382aaf3340355b22cfd}{random}} (void)
+\item 
+void \mbox{\hyperlink{group__avr__stdlib_ga4fca27496ca29c0a723d197696641eff}{srandom}} (unsigned long \+\_\+\+\_\+seed)
+\item 
+long \mbox{\hyperlink{group__avr__stdlib_gaa99a0733f06d2b9960a1401c2721af1e}{random\+\_\+r}} (unsigned long \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+ctx)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Conversion functions for double arguments.}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__avr__stdlib_ga815d0d26e215d9b78af1cb2288d22361}{DTOSTR\+\_\+\+ALWAYS\+\_\+\+SIGN}}~0x01        /\texorpdfstring{$\ast$}{*} put \textquotesingle{}+\textquotesingle{} or \textquotesingle{} \textquotesingle{} for positives \texorpdfstring{$\ast$}{*}/
+\item 
+\#define \mbox{\hyperlink{group__avr__stdlib_ga268774f80047812307365f3113109767}{DTOSTR\+\_\+\+PLUS\+\_\+\+SIGN}}~0x02        /\texorpdfstring{$\ast$}{*} put \textquotesingle{}+\textquotesingle{} rather than \textquotesingle{} \textquotesingle{} \texorpdfstring{$\ast$}{*}/
+\item 
+\#define \mbox{\hyperlink{group__avr__stdlib_ga125348f1e1fed1793426f4c4dc6fb2f7}{DTOSTR\+\_\+\+UPPERCASE}}~0x04        /\texorpdfstring{$\ast$}{*} put \textquotesingle{}E\textquotesingle{} rather \textquotesingle{}e\textquotesingle{} \texorpdfstring{$\ast$}{*}/
+\item 
+\#define \mbox{\hyperlink{group__avr__stdlib_ga687984f47d8cce148d1b914d2b79612a}{EXIT\+\_\+\+SUCCESS}}~0
+\item 
+\#define \mbox{\hyperlink{group__avr__stdlib_ga73efe787c131b385070f25d18b7c9aa4}{EXIT\+\_\+\+FAILURE}}~1
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga0ae16bbdf51c0be563cfff9d6c05d8f1}{ftostre}} (float \+\_\+\+\_\+val, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, unsigned char \+\_\+\+\_\+prec, unsigned char \+\_\+\+\_\+flags)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga3f07a282f28b2754b0e1d23679fc92c5}{dtostre}} (double \+\_\+\+\_\+val, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, unsigned char \+\_\+\+\_\+prec, unsigned char \+\_\+\+\_\+flags)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga8741c23a75d598221ca983f7599bce0f}{ldtostre}} (long double \+\_\+\+\_\+val, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, unsigned char \+\_\+\+\_\+prec, unsigned char \+\_\+\+\_\+flags)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_gadc15e117d82b6b613b2d3874d5ad951b}{ftostrf}} (float \+\_\+\+\_\+val, signed char \+\_\+\+\_\+width, unsigned char \+\_\+\+\_\+prec, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga7c4fb1dcdd7424b5fb1ad197a9ac2992}{dtostrf}} (double \+\_\+\+\_\+val, signed char \+\_\+\+\_\+width, unsigned char \+\_\+\+\_\+prec, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga0b8b4fe3639157dbb90ea78d480b01fb}{ldtostrf}} (long double \+\_\+\+\_\+val, signed char \+\_\+\+\_\+width, unsigned char \+\_\+\+\_\+prec, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s)
+\end{DoxyCompactItemize}

@@ -1,0 +1,1367 @@
+\doxysection{power.\+h}
+\hypertarget{power_8h_source}{}\label{power_8h_source}\index{/usr/avr/include/avr/power.h@{/usr/avr/include/avr/power.h}}
+\mbox{\hyperlink{power_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2006,\ 2007,\ 2008\ \ Eric\ B.\ Weddington}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2011\ Frédéric\ Nadeau}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#ifndef\ \_AVR\_POWER\_H\_}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#define\ \_AVR\_POWER\_H\_\ \ \ 1}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{io_8h}{avr/io.h}}>}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{stdint_8h}{stdint.h}}>}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#ifndef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#ifndef\ \_\_ATTR\_ALWAYS\_INLINE\_\_}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#define\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \_\_inline\_\_\ \_\_attribute\_\_((\_\_always\_inline\_\_))}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ !\ DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00452\ }
+\DoxyCodeLine{00453\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRADC)}}
+\DoxyCodeLine{00454\ \textcolor{preprocessor}{\#define\ power\_adc\_enable()\ \ \ \ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRADC))}}
+\DoxyCodeLine{00455\ \textcolor{preprocessor}{\#define\ power\_adc\_disable()\ \ \ \ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRADC))}}
+\DoxyCodeLine{00456\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00457\ }
+\DoxyCodeLine{00458\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRCAN)}}
+\DoxyCodeLine{00459\ \textcolor{preprocessor}{\#define\ power\_can\_enable()\ \ \ \ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRCAN))}}
+\DoxyCodeLine{00460\ \textcolor{preprocessor}{\#define\ power\_can\_disable()\ \ \ \ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRCAN))}}
+\DoxyCodeLine{00461\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00462\ }
+\DoxyCodeLine{00463\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRLCD)}}
+\DoxyCodeLine{00464\ \textcolor{preprocessor}{\#define\ power\_lcd\_enable()\ \ \ \ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRLCD))}}
+\DoxyCodeLine{00465\ \textcolor{preprocessor}{\#define\ power\_lcd\_disable()\ \ \ \ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRLCD))}}
+\DoxyCodeLine{00466\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00467\ }
+\DoxyCodeLine{00468\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRLIN)}}
+\DoxyCodeLine{00469\ \textcolor{preprocessor}{\#define\ power\_lin\_enable()\ \ \ \ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRLIN))}}
+\DoxyCodeLine{00470\ \textcolor{preprocessor}{\#define\ power\_lin\_disable()\ \ \ \ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRLIN))}}
+\DoxyCodeLine{00471\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00472\ }
+\DoxyCodeLine{00473\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRPSC)}}
+\DoxyCodeLine{00474\ \textcolor{preprocessor}{\#define\ power\_psc\_enable()\ \ \ \ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRPSC))}}
+\DoxyCodeLine{00475\ \textcolor{preprocessor}{\#define\ power\_psc\_disable()\ \ \ \ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRPSC))}}
+\DoxyCodeLine{00476\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00477\ }
+\DoxyCodeLine{00478\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRPSC0)}}
+\DoxyCodeLine{00479\ \textcolor{preprocessor}{\#define\ power\_psc0\_enable()\ \ \ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRPSC0))}}
+\DoxyCodeLine{00480\ \textcolor{preprocessor}{\#define\ power\_psc0\_disable()\ \ \ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRPSC0))}}
+\DoxyCodeLine{00481\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00482\ }
+\DoxyCodeLine{00483\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRPSC1)}}
+\DoxyCodeLine{00484\ \textcolor{preprocessor}{\#define\ power\_psc1\_enable()\ \ \ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRPSC1))}}
+\DoxyCodeLine{00485\ \textcolor{preprocessor}{\#define\ power\_psc1\_disable()\ \ \ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRPSC1))}}
+\DoxyCodeLine{00486\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00487\ }
+\DoxyCodeLine{00488\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRPSC2)}}
+\DoxyCodeLine{00489\ \textcolor{preprocessor}{\#define\ power\_psc2\_enable()\ \ \ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRPSC2))}}
+\DoxyCodeLine{00490\ \textcolor{preprocessor}{\#define\ power\_psc2\_disable()\ \ \ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRPSC2))}}
+\DoxyCodeLine{00491\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00492\ }
+\DoxyCodeLine{00493\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRPSCR)}}
+\DoxyCodeLine{00494\ \textcolor{preprocessor}{\#define\ power\_pscr\_enable()\ \ \ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRPSCR))}}
+\DoxyCodeLine{00495\ \textcolor{preprocessor}{\#define\ power\_pscr\_disable()\ \ \ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRPSCR))}}
+\DoxyCodeLine{00496\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00497\ }
+\DoxyCodeLine{00498\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRSPI)}}
+\DoxyCodeLine{00499\ \textcolor{preprocessor}{\#define\ power\_spi\_enable()\ \ \ \ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRSPI))}}
+\DoxyCodeLine{00500\ \textcolor{preprocessor}{\#define\ power\_spi\_disable()\ \ \ \ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRSPI))}}
+\DoxyCodeLine{00501\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00502\ }
+\DoxyCodeLine{00503\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRTIM0)}}
+\DoxyCodeLine{00504\ \textcolor{preprocessor}{\#define\ power\_timer0\_enable()\ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRTIM0))}}
+\DoxyCodeLine{00505\ \textcolor{preprocessor}{\#define\ power\_timer0\_disable()\ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRTIM0))}}
+\DoxyCodeLine{00506\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00507\ }
+\DoxyCodeLine{00508\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRTIM1)}}
+\DoxyCodeLine{00509\ \textcolor{preprocessor}{\#define\ power\_timer1\_enable()\ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRTIM1))}}
+\DoxyCodeLine{00510\ \textcolor{preprocessor}{\#define\ power\_timer1\_disable()\ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRTIM1))}}
+\DoxyCodeLine{00511\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00512\ }
+\DoxyCodeLine{00513\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRTIM2)}}
+\DoxyCodeLine{00514\ \textcolor{preprocessor}{\#define\ power\_timer2\_enable()\ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRTIM2))}}
+\DoxyCodeLine{00515\ \textcolor{preprocessor}{\#define\ power\_timer2\_disable()\ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRTIM2))}}
+\DoxyCodeLine{00516\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00517\ }
+\DoxyCodeLine{00518\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRTWI)}}
+\DoxyCodeLine{00519\ \textcolor{preprocessor}{\#define\ power\_twi\_enable()\ \ \ \ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRTWI))}}
+\DoxyCodeLine{00520\ \textcolor{preprocessor}{\#define\ power\_twi\_disable()\ \ \ \ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRTWI))}}
+\DoxyCodeLine{00521\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00522\ }
+\DoxyCodeLine{00523\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRUSART)}}
+\DoxyCodeLine{00524\ \textcolor{preprocessor}{\#define\ power\_usart\_enable()\ \ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRUSART))}}
+\DoxyCodeLine{00525\ \textcolor{preprocessor}{\#define\ power\_usart\_disable()\ \ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRUSART))}}
+\DoxyCodeLine{00526\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00527\ }
+\DoxyCodeLine{00528\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRUSART0)}}
+\DoxyCodeLine{00529\ \textcolor{preprocessor}{\#define\ power\_usart0\_enable()\ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRUSART0))}}
+\DoxyCodeLine{00530\ \textcolor{preprocessor}{\#define\ power\_usart0\_disable()\ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRUSART0))}}
+\DoxyCodeLine{00531\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00532\ }
+\DoxyCodeLine{00533\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRUSART1)}}
+\DoxyCodeLine{00534\ \textcolor{preprocessor}{\#define\ power\_usart1\_enable()\ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRUSART1))}}
+\DoxyCodeLine{00535\ \textcolor{preprocessor}{\#define\ power\_usart1\_disable()\ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRUSART1))}}
+\DoxyCodeLine{00536\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00537\ }
+\DoxyCodeLine{00538\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR\_PRUSI)}}
+\DoxyCodeLine{00539\ \textcolor{preprocessor}{\#define\ power\_usi\_enable()\ \ \ \ \ \ (PRR\ \&=\ (uint8\_t)\string~(1\ <<\ PRUSI))}}
+\DoxyCodeLine{00540\ \textcolor{preprocessor}{\#define\ power\_usi\_disable()\ \ \ \ \ (PRR\ |=\ (uint8\_t)(1\ <<\ PRUSI))}}
+\DoxyCodeLine{00541\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00542\ }
+\DoxyCodeLine{00543\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRADC)}}
+\DoxyCodeLine{00544\ \textcolor{preprocessor}{\#define\ power\_adc\_enable()\ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRADC))}}
+\DoxyCodeLine{00545\ \textcolor{preprocessor}{\#define\ power\_adc\_disable()\ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRADC))}}
+\DoxyCodeLine{00546\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00547\ }
+\DoxyCodeLine{00548\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRC0)}}
+\DoxyCodeLine{00549\ \textcolor{preprocessor}{\#define\ power\_clock\_output\_enable()\ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRCO))}}
+\DoxyCodeLine{00550\ \textcolor{preprocessor}{\#define\ power\_clock\_output\_disable()\ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRCO))}}
+\DoxyCodeLine{00551\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00552\ }
+\DoxyCodeLine{00553\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRCRC)}}
+\DoxyCodeLine{00554\ \textcolor{preprocessor}{\#define\ power\_crc\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRCRC))}}
+\DoxyCodeLine{00555\ \textcolor{preprocessor}{\#define\ power\_crc\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRCRC))}}
+\DoxyCodeLine{00556\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00557\ }
+\DoxyCodeLine{00558\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRCU)}}
+\DoxyCodeLine{00559\ \textcolor{preprocessor}{\#define\ power\_crypto\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRCU))}}
+\DoxyCodeLine{00560\ \textcolor{preprocessor}{\#define\ power\_crypto\_disable()\ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRCU))}}
+\DoxyCodeLine{00561\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00562\ }
+\DoxyCodeLine{00563\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRDS)}}
+\DoxyCodeLine{00564\ \textcolor{preprocessor}{\#define\ power\_irdriver\_enable()\ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRDS))}}
+\DoxyCodeLine{00565\ \textcolor{preprocessor}{\#define\ power\_irdriver\_disable()\ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRDS))}}
+\DoxyCodeLine{00566\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00567\ }
+\DoxyCodeLine{00568\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRLFR)}}
+\DoxyCodeLine{00569\ \textcolor{preprocessor}{\#define\ power\_lfreceiver\_enable()\ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRLFR))}}
+\DoxyCodeLine{00570\ \textcolor{preprocessor}{\#define\ power\_lfreceiver\_disable()\ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRLFR))}}
+\DoxyCodeLine{00571\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00572\ }
+\DoxyCodeLine{00573\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRLFRS)}}
+\DoxyCodeLine{00574\ \textcolor{preprocessor}{\#define\ power\_lfrs\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRLFRS))}}
+\DoxyCodeLine{00575\ \textcolor{preprocessor}{\#define\ power\_lfrs\_disable()\ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRLFRS))}}
+\DoxyCodeLine{00576\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00577\ }
+\DoxyCodeLine{00578\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRLIN)}}
+\DoxyCodeLine{00579\ \textcolor{preprocessor}{\#define\ power\_lin\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRLIN))}}
+\DoxyCodeLine{00580\ \textcolor{preprocessor}{\#define\ power\_lin\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRLIN))}}
+\DoxyCodeLine{00581\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00582\ }
+\DoxyCodeLine{00583\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRPGA)}}
+\DoxyCodeLine{00584\ \textcolor{preprocessor}{\#define\ power\_pga\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRPGA))}}
+\DoxyCodeLine{00585\ \textcolor{preprocessor}{\#define\ power\_pga\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRPGA))}}
+\DoxyCodeLine{00586\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00587\ }
+\DoxyCodeLine{00588\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRRXDC)}}
+\DoxyCodeLine{00589\ \textcolor{preprocessor}{\#define\ power\_receive\_dsp\_control\_enable()\ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRRXDC))}}
+\DoxyCodeLine{00590\ \textcolor{preprocessor}{\#define\ power\_receive\_dsp\_control\_disable()\ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRRXDC))}}
+\DoxyCodeLine{00591\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00592\ }
+\DoxyCodeLine{00593\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRSPI)}}
+\DoxyCodeLine{00594\ \textcolor{preprocessor}{\#define\ power\_spi\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRSPI))}}
+\DoxyCodeLine{00595\ \textcolor{preprocessor}{\#define\ power\_spi\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRSPI))}}
+\DoxyCodeLine{00596\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00597\ }
+\DoxyCodeLine{00598\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRT0)}}
+\DoxyCodeLine{00599\ \textcolor{preprocessor}{\#define\ power\_timer0\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRT0))}}
+\DoxyCodeLine{00600\ \textcolor{preprocessor}{\#define\ power\_timer0\_disable()\ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRT0))}}
+\DoxyCodeLine{00601\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00602\ }
+\DoxyCodeLine{00603\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRTIM0)}}
+\DoxyCodeLine{00604\ \textcolor{preprocessor}{\#define\ power\_timer0\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRTIM0))}}
+\DoxyCodeLine{00605\ \textcolor{preprocessor}{\#define\ power\_timer0\_disable()\ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRTIM0))}}
+\DoxyCodeLine{00606\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00607\ }
+\DoxyCodeLine{00608\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRT1)}}
+\DoxyCodeLine{00609\ \textcolor{preprocessor}{\#define\ power\_timer1\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRT1))}}
+\DoxyCodeLine{00610\ \textcolor{preprocessor}{\#define\ power\_timer1\_disable()\ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRT1))}}
+\DoxyCodeLine{00611\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00612\ }
+\DoxyCodeLine{00613\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRTIM1)}}
+\DoxyCodeLine{00614\ \textcolor{preprocessor}{\#define\ power\_timer1\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRTIM1))}}
+\DoxyCodeLine{00615\ \textcolor{preprocessor}{\#define\ power\_timer1\_disable()\ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRTIM1))}}
+\DoxyCodeLine{00616\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00617\ }
+\DoxyCodeLine{00618\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRT2)}}
+\DoxyCodeLine{00619\ \textcolor{preprocessor}{\#define\ power\_timer2\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRT2))}}
+\DoxyCodeLine{00620\ \textcolor{preprocessor}{\#define\ power\_timer2\_disable()\ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRT2))}}
+\DoxyCodeLine{00621\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00622\ }
+\DoxyCodeLine{00623\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRTIM2)}}
+\DoxyCodeLine{00624\ \textcolor{preprocessor}{\#define\ power\_timer2\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRTIM2))}}
+\DoxyCodeLine{00625\ \textcolor{preprocessor}{\#define\ power\_timer2\_disable()\ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRTIM2))}}
+\DoxyCodeLine{00626\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00627\ }
+\DoxyCodeLine{00628\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRT3)}}
+\DoxyCodeLine{00629\ \textcolor{preprocessor}{\#define\ power\_timer3\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRT3))}}
+\DoxyCodeLine{00630\ \textcolor{preprocessor}{\#define\ power\_timer3\_disable()\ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRT3))}}
+\DoxyCodeLine{00631\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00632\ }
+\DoxyCodeLine{00633\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRTM)}}
+\DoxyCodeLine{00634\ \textcolor{preprocessor}{\#define\ power\_timermodulator\_enable()\ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRTM))}}
+\DoxyCodeLine{00635\ \textcolor{preprocessor}{\#define\ power\_timermodulator\_disable()\ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRTM))}}
+\DoxyCodeLine{00636\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00637\ }
+\DoxyCodeLine{00638\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRTWI)}}
+\DoxyCodeLine{00639\ \textcolor{preprocessor}{\#define\ power\_twi\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRTWI))}}
+\DoxyCodeLine{00640\ \textcolor{preprocessor}{\#define\ power\_twi\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRTWI))}}
+\DoxyCodeLine{00641\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00642\ }
+\DoxyCodeLine{00643\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRTWI1)}}
+\DoxyCodeLine{00644\ \textcolor{preprocessor}{\#define\ power\_twi1\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRTWI1))}}
+\DoxyCodeLine{00645\ \textcolor{preprocessor}{\#define\ power\_twi1\_disable()\ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRTWI1))}}
+\DoxyCodeLine{00646\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00647\ }
+\DoxyCodeLine{00648\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRTXDC)}}
+\DoxyCodeLine{00649\ \textcolor{preprocessor}{\#define\ power\_transmit\_dsp\_control\_enable()\ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRTXDC))}}
+\DoxyCodeLine{00650\ \textcolor{preprocessor}{\#define\ power\_transmit\_dsp\_control\_disable()\ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRTXDC))}}
+\DoxyCodeLine{00651\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00652\ }
+\DoxyCodeLine{00653\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRUSART0)}}
+\DoxyCodeLine{00654\ \textcolor{preprocessor}{\#define\ power\_usart0\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRUSART0))}}
+\DoxyCodeLine{00655\ \textcolor{preprocessor}{\#define\ power\_usart0\_disable()\ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRUSART0))}}
+\DoxyCodeLine{00656\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00657\ }
+\DoxyCodeLine{00658\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRUSART1)}}
+\DoxyCodeLine{00659\ \textcolor{preprocessor}{\#define\ power\_usart1\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRUSART1))}}
+\DoxyCodeLine{00660\ \textcolor{preprocessor}{\#define\ power\_usart1\_disable()\ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRUSART1))}}
+\DoxyCodeLine{00661\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00662\ }
+\DoxyCodeLine{00663\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRVADC)}}
+\DoxyCodeLine{00664\ \textcolor{preprocessor}{\#define\ power\_vadc\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRVADC))}}
+\DoxyCodeLine{00665\ \textcolor{preprocessor}{\#define\ power\_vadc\_disable()\ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRVADC))}}
+\DoxyCodeLine{00666\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00667\ }
+\DoxyCodeLine{00668\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRVM)}}
+\DoxyCodeLine{00669\ \textcolor{preprocessor}{\#define\ power\_voltage\_monitor\_enable()\ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRVM))}}
+\DoxyCodeLine{00670\ \textcolor{preprocessor}{\#define\ power\_voltage\_monitor\_disable()\ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRVM))}}
+\DoxyCodeLine{00671\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00672\ }
+\DoxyCodeLine{00673\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR0\_PRVRM)}}
+\DoxyCodeLine{00674\ \textcolor{preprocessor}{\#define\ power\_vrm\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ \&=\ (uint8\_t)\string~(1\ <<\ PRVRM))}}
+\DoxyCodeLine{00675\ \textcolor{preprocessor}{\#define\ power\_vrm\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR0\ |=\ (uint8\_t)(1\ <<\ PRVRM))}}
+\DoxyCodeLine{00676\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00677\ }
+\DoxyCodeLine{00678\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRAES)}}
+\DoxyCodeLine{00679\ \textcolor{preprocessor}{\#define\ power\_aes\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRAES))}}
+\DoxyCodeLine{00680\ \textcolor{preprocessor}{\#define\ power\_aes\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRAES))}}
+\DoxyCodeLine{00681\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00682\ }
+\DoxyCodeLine{00683\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRCI)}}
+\DoxyCodeLine{00684\ \textcolor{preprocessor}{\#define\ power\_cinterface\_enable()\ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRCI))}}
+\DoxyCodeLine{00685\ \textcolor{preprocessor}{\#define\ power\_cinterface\_disable()\ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRCI))}}
+\DoxyCodeLine{00686\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00687\ }
+\DoxyCodeLine{00688\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRHSSPI)}}
+\DoxyCodeLine{00689\ \textcolor{preprocessor}{\#define\ power\_hsspi\_enable()\ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRHSSPI))}}
+\DoxyCodeLine{00690\ \textcolor{preprocessor}{\#define\ power\_hsspi\_disable()\ \ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRHSSPI))}}
+\DoxyCodeLine{00691\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00692\ }
+\DoxyCodeLine{00693\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRKB)}}
+\DoxyCodeLine{00694\ \textcolor{preprocessor}{\#define\ power\_kb\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRKB))}}
+\DoxyCodeLine{00695\ \textcolor{preprocessor}{\#define\ power\_kb\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRKB))}}
+\DoxyCodeLine{00696\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00697\ }
+\DoxyCodeLine{00698\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRLFPH)}}
+\DoxyCodeLine{00699\ \textcolor{preprocessor}{\#define\ power\_lfph\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRLFPH))}}
+\DoxyCodeLine{00700\ \textcolor{preprocessor}{\#define\ power\_lfph\_disable()\ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRLFPH))}}
+\DoxyCodeLine{00701\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00702\ }
+\DoxyCodeLine{00703\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRLFR)}}
+\DoxyCodeLine{00704\ \textcolor{preprocessor}{\#define\ power\_lfreceiver\_enable()\ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRLFR))\ \ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00705\ \textcolor{preprocessor}{\#define\ power\_lfreceiver\_disable()\ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRLFR))\ \ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00706\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00707\ }
+\DoxyCodeLine{00708\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRLFTP)}}
+\DoxyCodeLine{00709\ \textcolor{preprocessor}{\#define\ power\_lftp\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRLFTP))}}
+\DoxyCodeLine{00710\ \textcolor{preprocessor}{\#define\ power\_lftp\_disable()\ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRLFTP))}}
+\DoxyCodeLine{00711\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00712\ }
+\DoxyCodeLine{00713\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRSCI)}}
+\DoxyCodeLine{00714\ \textcolor{preprocessor}{\#define\ power\_sci\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRSCI))}}
+\DoxyCodeLine{00715\ \textcolor{preprocessor}{\#define\ power\_sci\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRSCI))}}
+\DoxyCodeLine{00716\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00717\ }
+\DoxyCodeLine{00718\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRSPI)}}
+\DoxyCodeLine{00719\ \textcolor{preprocessor}{\#define\ power\_spi\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRSPI))}}
+\DoxyCodeLine{00720\ \textcolor{preprocessor}{\#define\ power\_spi\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRSPI))}}
+\DoxyCodeLine{00721\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00722\ }
+\DoxyCodeLine{00723\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRT1)}}
+\DoxyCodeLine{00724\ \textcolor{preprocessor}{\#define\ power\_timer1\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRT1))}}
+\DoxyCodeLine{00725\ \textcolor{preprocessor}{\#define\ power\_timer1\_disable()\ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRT1))}}
+\DoxyCodeLine{00726\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00727\ }
+\DoxyCodeLine{00728\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRT2)}}
+\DoxyCodeLine{00729\ \textcolor{preprocessor}{\#define\ power\_timer2\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRT2))}}
+\DoxyCodeLine{00730\ \textcolor{preprocessor}{\#define\ power\_timer2\_disable()\ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRT2))}}
+\DoxyCodeLine{00731\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00732\ }
+\DoxyCodeLine{00733\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRT3)}}
+\DoxyCodeLine{00734\ \textcolor{preprocessor}{\#define\ power\_timer3\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRT3))}}
+\DoxyCodeLine{00735\ \textcolor{preprocessor}{\#define\ power\_timer3\_disable()\ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRT3))}}
+\DoxyCodeLine{00736\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00737\ }
+\DoxyCodeLine{00738\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRT4)}}
+\DoxyCodeLine{00739\ \textcolor{preprocessor}{\#define\ power\_timer4\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRT4))}}
+\DoxyCodeLine{00740\ \textcolor{preprocessor}{\#define\ power\_timer4\_disable()\ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRT4))}}
+\DoxyCodeLine{00741\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00742\ }
+\DoxyCodeLine{00743\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRT5)}}
+\DoxyCodeLine{00744\ \textcolor{preprocessor}{\#define\ power\_timer5\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRT5))}}
+\DoxyCodeLine{00745\ \textcolor{preprocessor}{\#define\ power\_timer5\_disable()\ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRT5))}}
+\DoxyCodeLine{00746\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00747\ }
+\DoxyCodeLine{00748\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRTIM3)}}
+\DoxyCodeLine{00749\ \textcolor{preprocessor}{\#define\ power\_timer3\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRTIM3))}}
+\DoxyCodeLine{00750\ \textcolor{preprocessor}{\#define\ power\_timer3\_disable()\ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRTIM3))}}
+\DoxyCodeLine{00751\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00752\ }
+\DoxyCodeLine{00753\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRTIM4)}}
+\DoxyCodeLine{00754\ \textcolor{preprocessor}{\#define\ power\_timer4\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRTIM4))}}
+\DoxyCodeLine{00755\ \textcolor{preprocessor}{\#define\ power\_timer4\_disable()\ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRTIM4))}}
+\DoxyCodeLine{00756\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00757\ }
+\DoxyCodeLine{00758\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRTIM5)}}
+\DoxyCodeLine{00759\ \textcolor{preprocessor}{\#define\ power\_timer5\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRTIM5))}}
+\DoxyCodeLine{00760\ \textcolor{preprocessor}{\#define\ power\_timer5\_disable()\ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRTIM5))}}
+\DoxyCodeLine{00761\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00762\ }
+\DoxyCodeLine{00763\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRTRX24)}}
+\DoxyCodeLine{00764\ \textcolor{preprocessor}{\#define\ power\_transceiver\_enable()\ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRTRX24))}}
+\DoxyCodeLine{00765\ \textcolor{preprocessor}{\#define\ power\_transceiver\_disable()\ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRTRX24))}}
+\DoxyCodeLine{00766\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00767\ }
+\DoxyCodeLine{00768\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRUSART1)}}
+\DoxyCodeLine{00769\ \textcolor{preprocessor}{\#define\ power\_usart1\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRUSART1))}}
+\DoxyCodeLine{00770\ \textcolor{preprocessor}{\#define\ power\_usart1\_disable()\ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRUSART1))}}
+\DoxyCodeLine{00771\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00772\ }
+\DoxyCodeLine{00773\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRUSART2)}}
+\DoxyCodeLine{00774\ \textcolor{preprocessor}{\#define\ power\_usart2\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRUSART2))}}
+\DoxyCodeLine{00775\ \textcolor{preprocessor}{\#define\ power\_usart2\_disable()\ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRUSART2))}}
+\DoxyCodeLine{00776\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00777\ }
+\DoxyCodeLine{00778\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRUSART3)}}
+\DoxyCodeLine{00779\ \textcolor{preprocessor}{\#define\ power\_usart3\_enable()\ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRUSART3))}}
+\DoxyCodeLine{00780\ \textcolor{preprocessor}{\#define\ power\_usart3\_disable()\ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRUSART3))}}
+\DoxyCodeLine{00781\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00782\ }
+\DoxyCodeLine{00783\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRUSB)}}
+\DoxyCodeLine{00784\ \textcolor{preprocessor}{\#define\ power\_usb\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRUSB))}}
+\DoxyCodeLine{00785\ \textcolor{preprocessor}{\#define\ power\_usb\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRUSB))}}
+\DoxyCodeLine{00786\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00787\ }
+\DoxyCodeLine{00788\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR1\_PRUSBH)}}
+\DoxyCodeLine{00789\ \textcolor{preprocessor}{\#define\ power\_usbh\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ \&=\ (uint8\_t)\string~(1\ <<\ PRUSBH))}}
+\DoxyCodeLine{00790\ \textcolor{preprocessor}{\#define\ power\_usbh\_disable()\ \ \ \ \ \ \ \ \ \ \ \ (PRR1\ |=\ (uint8\_t)(1\ <<\ PRUSBH))}}
+\DoxyCodeLine{00791\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00792\ }
+\DoxyCodeLine{00793\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR2\_PRDF)}}
+\DoxyCodeLine{00794\ \textcolor{preprocessor}{\#define\ power\_data\_fifo\_enable()\ \ \ \ \ \ \ \ (PRR2\ \&=\ (uint8\_t)\string~(1\ <<\ PRDF))}}
+\DoxyCodeLine{00795\ \textcolor{preprocessor}{\#define\ power\_data\_fifo\_disable()\ \ \ \ \ \ \ (PRR2\ |=\ (uint8\_t)(1\ <<\ PRDF))}}
+\DoxyCodeLine{00796\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00797\ }
+\DoxyCodeLine{00798\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR2\_PRIDS)}}
+\DoxyCodeLine{00799\ \textcolor{preprocessor}{\#define\ power\_id\_scan\_enable()\ \ \ \ \ \ \ \ \ \ (PRR2\ \&=\ (uint8\_t)\string~(1\ <<\ PRIDS))}}
+\DoxyCodeLine{00800\ \textcolor{preprocessor}{\#define\ power\_id\_scan\_disable()\ \ \ \ \ \ \ \ \ (PRR2\ |=\ (uint8\_t)(1\ <<\ PRIDS))}}
+\DoxyCodeLine{00801\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00802\ }
+\DoxyCodeLine{00803\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR2\_PRRAM0)}}
+\DoxyCodeLine{00804\ \textcolor{preprocessor}{\#define\ power\_ram0\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR2\ \&=\ (uint8\_t)\string~(1\ <<\ PRRAM0))}}
+\DoxyCodeLine{00805\ \textcolor{preprocessor}{\#define\ power\_ram0\_disable()\ \ \ \ \ \ \ \ \ \ \ \ (PRR2\ |=\ (uint8\_t)(1\ <<\ PRRAM0))}}
+\DoxyCodeLine{00806\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00807\ }
+\DoxyCodeLine{00808\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR2\_PRRAM1)}}
+\DoxyCodeLine{00809\ \textcolor{preprocessor}{\#define\ power\_ram1\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR2\ \&=\ (uint8\_t)\string~(1\ <<\ PRRAM1))}}
+\DoxyCodeLine{00810\ \textcolor{preprocessor}{\#define\ power\_ram1\_disable()\ \ \ \ \ \ \ \ \ \ \ \ (PRR2\ |=\ (uint8\_t)(1\ <<\ PRRAM1))}}
+\DoxyCodeLine{00811\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00812\ }
+\DoxyCodeLine{00813\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR2\_PRRAM2)}}
+\DoxyCodeLine{00814\ \textcolor{preprocessor}{\#define\ power\_ram2\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR2\ \&=\ (uint8\_t)\string~(1\ <<\ PRRAM2))}}
+\DoxyCodeLine{00815\ \textcolor{preprocessor}{\#define\ power\_ram2\_disable()\ \ \ \ \ \ \ \ \ \ \ \ (PRR2\ |=\ (uint8\_t)(1\ <<\ PRRAM2))}}
+\DoxyCodeLine{00816\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00817\ }
+\DoxyCodeLine{00818\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR2\_PRRAM3)}}
+\DoxyCodeLine{00819\ \textcolor{preprocessor}{\#define\ power\_ram3\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR2\ \&=\ (uint8\_t)\string~(1\ <<\ PRRAM3))}}
+\DoxyCodeLine{00820\ \textcolor{preprocessor}{\#define\ power\_ram3\_disable()\ \ \ \ \ \ \ \ \ \ \ \ (PRR2\ |=\ (uint8\_t)(1\ <<\ PRRAM3))}}
+\DoxyCodeLine{00821\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00822\ }
+\DoxyCodeLine{00823\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR2\_PRRS)}}
+\DoxyCodeLine{00824\ \textcolor{preprocessor}{\#define\ power\_rssi\_buffer\_enable()\ \ \ \ \ \ (PRR2\ \&=\ (uint8\_t)\string~(1\ <<\ PRRS))}}
+\DoxyCodeLine{00825\ \textcolor{preprocessor}{\#define\ power\_rssi\_buffer\_disable()\ \ \ \ \ (PRR2\ |=\ (uint8\_t)(1\ <<\ PRRS))}}
+\DoxyCodeLine{00826\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00827\ }
+\DoxyCodeLine{00828\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR2\_PRSF)}}
+\DoxyCodeLine{00829\ \textcolor{preprocessor}{\#define\ power\_preamble\_rssi\_fifo\_enable()\ \ \ \ \ \ \ (PRR2\ \&=\ (uint8\_t)\string~(1\ <<\ PRSF))}}
+\DoxyCodeLine{00830\ \textcolor{preprocessor}{\#define\ power\_preamble\_rssi\_fifo\_disable()\ \ \ \ \ \ (PRR2\ |=\ (uint8\_t)(1\ <<\ PRSF))}}
+\DoxyCodeLine{00831\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00832\ }
+\DoxyCodeLine{00833\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR2\_PRSPI2)}}
+\DoxyCodeLine{00834\ \textcolor{preprocessor}{\#define\ power\_spi2\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR2\ \&=\ (uint8\_t)\string~(1\ <<\ PRSPI2))}}
+\DoxyCodeLine{00835\ \textcolor{preprocessor}{\#define\ power\_spi2\_disable()\ \ \ \ \ \ \ \ \ \ \ \ (PRR2\ |=\ (uint8\_t)(1\ <<\ PRSPI2))}}
+\DoxyCodeLine{00836\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00837\ }
+\DoxyCodeLine{00838\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR2\_PRSSM)}}
+\DoxyCodeLine{00839\ \textcolor{preprocessor}{\#define\ power\_sequencer\_state\_machine\_enable()\ \ (PRR2\ \&=\ (uint8\_t)\string~(1\ <<\ PRSSM))}}
+\DoxyCodeLine{00840\ \textcolor{preprocessor}{\#define\ power\_sequencer\_state\_machine\_disable()\ (PRR2\ |=\ (uint8\_t)(1\ <<\ PRSSM))}}
+\DoxyCodeLine{00841\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00842\ }
+\DoxyCodeLine{00843\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR2\_PRTM)}}
+\DoxyCodeLine{00844\ \textcolor{preprocessor}{\#define\ power\_tx\_modulator\_enable()\ \ \ \ \ (PRR2\ \&=\ (uint8\_t)\string~(1\ <<\ PRTM))}}
+\DoxyCodeLine{00845\ \textcolor{preprocessor}{\#define\ power\_tx\_modulator\_disable()\ \ \ \ (PRR2\ |=\ (uint8\_t)(1\ <<\ PRTM))}}
+\DoxyCodeLine{00846\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00847\ }
+\DoxyCodeLine{00848\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR2\_PRTWI2)}}
+\DoxyCodeLine{00849\ \textcolor{preprocessor}{\#define\ power\_twi2\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PRR2\ \&=\ (uint8\_t)\string~(1\ <<\ PRTWI2))}}
+\DoxyCodeLine{00850\ \textcolor{preprocessor}{\#define\ power\_twi2\_disable()\ \ \ \ \ \ \ \ \ \ \ \ (PRR2\ |=\ (uint8\_t)(1\ <<\ PRTWI2))}}
+\DoxyCodeLine{00851\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00852\ }
+\DoxyCodeLine{00853\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR2\_PRXA)}}
+\DoxyCodeLine{00854\ \textcolor{preprocessor}{\#define\ power\_rx\_buffer\_A\_enable()\ \ \ \ \ \ (PRR2\ \&=\ (uint8\_t)\string~(1\ <<\ PRXA))}}
+\DoxyCodeLine{00855\ \textcolor{preprocessor}{\#define\ power\_rx\_buffer\_A\_disable()\ \ \ \ \ (PRR2\ |=\ (uint8\_t)(1\ <<\ PRXA))}}
+\DoxyCodeLine{00856\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00857\ }
+\DoxyCodeLine{00858\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRR2\_PRXB)}}
+\DoxyCodeLine{00859\ \textcolor{preprocessor}{\#define\ power\_rx\_buffer\_B\_enable()\ \ \ \ \ \ (PRR2\ \&=\ (uint8\_t)\string~(1\ <<\ PRXB))}}
+\DoxyCodeLine{00860\ \textcolor{preprocessor}{\#define\ power\_rx\_buffer\_B\_disable()\ \ \ \ \ (PRR2\ |=\ (uint8\_t)(1\ <<\ PRXB))}}
+\DoxyCodeLine{00861\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00862\ }
+\DoxyCodeLine{00863\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRGEN\_AES)}}
+\DoxyCodeLine{00864\ \textcolor{preprocessor}{\#define\ power\_aes\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ \&=\ (uint8\_t)\string~(PR\_AES\_bm))}}
+\DoxyCodeLine{00865\ \textcolor{preprocessor}{\#define\ power\_aes\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ |=\ (uint8\_t)PR\_AES\_bm)}}
+\DoxyCodeLine{00866\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00867\ }
+\DoxyCodeLine{00868\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRGEN\_DMA)}}
+\DoxyCodeLine{00869\ \textcolor{preprocessor}{\#define\ power\_dma\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ \&=\ (uint8\_t)\string~(PR\_DMA\_bm))}}
+\DoxyCodeLine{00870\ \textcolor{preprocessor}{\#define\ power\_dma\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ |=\ (uint8\_t)PR\_DMA\_bm)}}
+\DoxyCodeLine{00871\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00872\ }
+\DoxyCodeLine{00873\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRGEN\_EBI)}}
+\DoxyCodeLine{00874\ \textcolor{preprocessor}{\#define\ power\_ebi\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ \&=\ (uint8\_t)\string~(PR\_EBI\_bm))}}
+\DoxyCodeLine{00875\ \textcolor{preprocessor}{\#define\ power\_ebi\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ |=\ (uint8\_t)PR\_EBI\_bm)}}
+\DoxyCodeLine{00876\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00877\ }
+\DoxyCodeLine{00878\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRGEN\_EDMA)}}
+\DoxyCodeLine{00879\ \textcolor{preprocessor}{\#define\ power\_edma\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ \&=\ (uint8\_t)\string~(PR\_EDMA\_bm))}}
+\DoxyCodeLine{00880\ \textcolor{preprocessor}{\#define\ power\_edma\_disable()\ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ |=\ (uint8\_t)PR\_EDMA\_bm)}}
+\DoxyCodeLine{00881\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00882\ }
+\DoxyCodeLine{00883\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRGEN\_EVSYS)}}
+\DoxyCodeLine{00884\ \textcolor{preprocessor}{\#define\ power\_evsys\_enable()\ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ \&=\ (uint8\_t)\string~(PR\_EVSYS\_bm))}}
+\DoxyCodeLine{00885\ \textcolor{preprocessor}{\#define\ power\_evsys\_disable()\ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ |=\ (uint8\_t)PR\_EVSYS\_bm)}}
+\DoxyCodeLine{00886\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00887\ }
+\DoxyCodeLine{00888\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRGEN\_LCD)}}
+\DoxyCodeLine{00889\ \textcolor{preprocessor}{\#define\ power\_lcd\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ \&=\ (uint8\_t)\string~(PR\_LCD\_bm))}}
+\DoxyCodeLine{00890\ \textcolor{preprocessor}{\#define\ power\_lcd\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ |=\ (uint8\_t)PR\_LCD\_bm)}}
+\DoxyCodeLine{00891\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00892\ }
+\DoxyCodeLine{00893\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRGEN\_RTC)}}
+\DoxyCodeLine{00894\ \textcolor{preprocessor}{\#define\ power\_rtc\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ \&=\ (uint8\_t)\string~(PR\_RTC\_bm))}}
+\DoxyCodeLine{00895\ \textcolor{preprocessor}{\#define\ power\_rtc\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ |=\ (uint8\_t)PR\_RTC\_bm)}}
+\DoxyCodeLine{00896\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00897\ }
+\DoxyCodeLine{00898\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRGEN\_USB)}}
+\DoxyCodeLine{00899\ \textcolor{preprocessor}{\#define\ power\_usb\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ \&=\ (uint8\_t)\string~(PR\_USB\_bm))}}
+\DoxyCodeLine{00900\ \textcolor{preprocessor}{\#define\ power\_usb\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ \&=\ (uint8\_t)(PR\_USB\_bm))}}
+\DoxyCodeLine{00901\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00902\ }
+\DoxyCodeLine{00903\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRGEN\_XCL)}}
+\DoxyCodeLine{00904\ \textcolor{preprocessor}{\#define\ power\_xcl\_enable()\ \ \ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ \&=\ (uint8\_t)\string~(PR\_XCL\_bm))}}
+\DoxyCodeLine{00905\ \textcolor{preprocessor}{\#define\ power\_xcl\_disable()\ \ \ \ \ \ \ \ \ \ \ \ \ (PR\_PRGEN\ |=\ (uint8\_t)PR\_XCL\_bm)}}
+\DoxyCodeLine{00906\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00907\ }
+\DoxyCodeLine{00908\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPA\_AC)}}
+\DoxyCodeLine{00909\ \textcolor{preprocessor}{\#define\ power\_aca\_enable()\ \ \ \ \ \ (PR\_PRPA\ \&=\ (uint8\_t)\string~(PR\_AC\_bm))}}
+\DoxyCodeLine{00910\ \textcolor{preprocessor}{\#define\ power\_aca\_disable()\ \ \ \ \ (PR\_PRPA\ |=\ (uint8\_t)PR\_AC\_bm)}}
+\DoxyCodeLine{00911\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00912\ }
+\DoxyCodeLine{00913\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPA\_ADC)}}
+\DoxyCodeLine{00914\ \textcolor{preprocessor}{\#define\ power\_adca\_enable()\ \ \ \ \ (PR\_PRPA\ \&=\ (uint8\_t)\string~(PR\_ADC\_bm))}}
+\DoxyCodeLine{00915\ \textcolor{preprocessor}{\#define\ power\_adca\_disable()\ \ \ \ (PR\_PRPA\ |=\ (uint8\_t)PR\_ADC\_bm)}}
+\DoxyCodeLine{00916\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00917\ }
+\DoxyCodeLine{00918\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPA\_DAC)}}
+\DoxyCodeLine{00919\ \textcolor{preprocessor}{\#define\ power\_daca\_enable()\ \ \ \ \ (PR\_PRPA\ \&=\ (uint8\_t)\string~(PR\_DAC\_bm))}}
+\DoxyCodeLine{00920\ \textcolor{preprocessor}{\#define\ power\_daca\_disable()\ \ \ \ (PR\_PRPA\ |=\ (uint8\_t)PR\_DAC\_bm)}}
+\DoxyCodeLine{00921\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00922\ }
+\DoxyCodeLine{00923\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPB\_AC)}}
+\DoxyCodeLine{00924\ \textcolor{preprocessor}{\#define\ power\_acb\_enable()\ \ \ \ \ \ (PR\_PRPB\ \&=\ (uint8\_t)\string~(PR\_AC\_bm))}}
+\DoxyCodeLine{00925\ \textcolor{preprocessor}{\#define\ power\_acb\_disable()\ \ \ \ \ (PR\_PRPB\ |=\ (uint8\_t)PR\_AC\_bm)}}
+\DoxyCodeLine{00926\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00927\ }
+\DoxyCodeLine{00928\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPB\_ADC)}}
+\DoxyCodeLine{00929\ \textcolor{preprocessor}{\#define\ power\_adcb\_enable()\ \ \ \ \ (PR\_PRPB\ \&=\ (uint8\_t)\string~(PR\_ADC\_bm))}}
+\DoxyCodeLine{00930\ \textcolor{preprocessor}{\#define\ power\_adcb\_disable()\ \ \ \ (PR\_PRPB\ |=\ (uint8\_t)PR\_ADC\_bm)}}
+\DoxyCodeLine{00931\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00932\ }
+\DoxyCodeLine{00933\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPB\_DAC)}}
+\DoxyCodeLine{00934\ \textcolor{preprocessor}{\#define\ power\_dacb\_enable()\ \ \ \ \ (PR\_PRPB\ \&=\ (uint8\_t)\string~(PR\_DAC\_bm))}}
+\DoxyCodeLine{00935\ \textcolor{preprocessor}{\#define\ power\_dacb\_disable()\ \ \ \ (PR\_PRPB\ |=\ (uint8\_t)PR\_DAC\_bm)}}
+\DoxyCodeLine{00936\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00937\ }
+\DoxyCodeLine{00938\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPC\_HIRES)}}
+\DoxyCodeLine{00939\ \textcolor{preprocessor}{\#define\ power\_hiresc\_enable()\ \ \ (PR\_PRPC\ \&=\ (uint8\_t)\string~(PR\_HIRES\_bm))}}
+\DoxyCodeLine{00940\ \textcolor{preprocessor}{\#define\ power\_hiresc\_disable()\ \ (PR\_PRPC\ |=\ (uint8\_t)PR\_HIRES\_bm)}}
+\DoxyCodeLine{00941\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00942\ }
+\DoxyCodeLine{00943\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPC\_SPI)}}
+\DoxyCodeLine{00944\ \textcolor{preprocessor}{\#define\ power\_spic\_enable()\ \ \ \ \ (PR\_PRPC\ \&=\ (uint8\_t)\string~(PR\_SPI\_bm))}}
+\DoxyCodeLine{00945\ \textcolor{preprocessor}{\#define\ power\_spic\_disable()\ \ \ \ (PR\_PRPC\ |=\ (uint8\_t)PR\_SPI\_bm)}}
+\DoxyCodeLine{00946\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00947\ }
+\DoxyCodeLine{00948\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPC\_TC0)}}
+\DoxyCodeLine{00949\ \textcolor{preprocessor}{\#define\ power\_tc0c\_enable()\ \ \ \ \ (PR\_PRPC\ \&=\ (uint8\_t)\string~(PR\_TC0\_bm))}}
+\DoxyCodeLine{00950\ \textcolor{preprocessor}{\#define\ power\_tc0c\_disable()\ \ \ \ (PR\_PRPC\ |=\ (uint8\_t)PR\_TC0\_bm)}}
+\DoxyCodeLine{00951\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00952\ }
+\DoxyCodeLine{00953\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPC\_TC1)}}
+\DoxyCodeLine{00954\ \textcolor{preprocessor}{\#define\ power\_tc1c\_enable()\ \ \ \ \ (PR\_PRPC\ \&=\ (uint8\_t)\string~(PR\_TC1\_bm))}}
+\DoxyCodeLine{00955\ \textcolor{preprocessor}{\#define\ power\_tc1c\_disable()\ \ \ \ (PR\_PRPC\ |=\ (uint8\_t)PR\_TC1\_bm)}}
+\DoxyCodeLine{00956\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00957\ }
+\DoxyCodeLine{00958\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPC\_TC4)}}
+\DoxyCodeLine{00959\ \textcolor{preprocessor}{\#define\ power\_tc4c\_enable()\ \ \ \ \ (PR\_PRPC\ \ \&=\ (uint8\_t)\string~(PR\_TC4\_bm))}}
+\DoxyCodeLine{00960\ \textcolor{preprocessor}{\#define\ power\_tc4c\_disable()\ \ \ \ (PR\_PRPC\ \ |=\ (uint8\_t)PR\_TC4\_bm)}}
+\DoxyCodeLine{00961\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00962\ }
+\DoxyCodeLine{00963\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPC\_TC5)}}
+\DoxyCodeLine{00964\ \textcolor{preprocessor}{\#define\ power\_tc5c\_enable()\ \ \ \ \ (PR\_PRPC\ \ \&=\ (uint8\_t)\string~(PR\_TC5\_bm))}}
+\DoxyCodeLine{00965\ \textcolor{preprocessor}{\#define\ power\_tc5c\_disable()\ \ \ \ (PR\_PRPC\ \ |=\ (uint8\_t)PR\_TC5\_bm)}}
+\DoxyCodeLine{00966\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00967\ }
+\DoxyCodeLine{00968\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPC\_TWI)}}
+\DoxyCodeLine{00969\ \textcolor{preprocessor}{\#define\ power\_twic\_enable()\ \ \ \ \ (PR\_PRPC\ \&=\ (uint8\_t)\string~(PR\_TWI\_bm))}}
+\DoxyCodeLine{00970\ \textcolor{preprocessor}{\#define\ power\_twic\_disable()\ \ \ \ (PR\_PRPC\ |=\ (uint8\_t)PR\_TWI\_bm)}}
+\DoxyCodeLine{00971\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00972\ }
+\DoxyCodeLine{00973\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPC\_USART0)}}
+\DoxyCodeLine{00974\ \textcolor{preprocessor}{\#define\ power\_usartc0\_enable()\ \ (PR\_PRPC\ \&=\ (uint8\_t)\string~(PR\_USART0\_bm))}}
+\DoxyCodeLine{00975\ \textcolor{preprocessor}{\#define\ power\_usartc0\_disable()\ (PR\_PRPC\ |=\ (uint8\_t)PR\_USART0\_bm)}}
+\DoxyCodeLine{00976\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00977\ }
+\DoxyCodeLine{00978\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPC\_USART1)}}
+\DoxyCodeLine{00979\ \textcolor{preprocessor}{\#define\ power\_usartc1\_enable()\ \ (PR\_PRPC\ \&=\ (uint8\_t)\string~(PR\_USART1\_bm))}}
+\DoxyCodeLine{00980\ \textcolor{preprocessor}{\#define\ power\_usartc1\_disable()\ (PR\_PRPC\ |=\ (uint8\_t)PR\_USART1\_bm)}}
+\DoxyCodeLine{00981\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00982\ }
+\DoxyCodeLine{00983\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPD\_HIRES)}}
+\DoxyCodeLine{00984\ \textcolor{preprocessor}{\#define\ power\_hiresd\_enable()\ \ \ (PR\_PRPD\ \&=\ (uint8\_t)\string~(PR\_HIRES\_bm))}}
+\DoxyCodeLine{00985\ \textcolor{preprocessor}{\#define\ power\_hiresd\_disable()\ \ (PR\_PRPD\ |=\ (uint8\_t)PR\_HIRES\_bm)}}
+\DoxyCodeLine{00986\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00987\ }
+\DoxyCodeLine{00988\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPD\_SPI)}}
+\DoxyCodeLine{00989\ \textcolor{preprocessor}{\#define\ power\_spid\_enable()\ \ \ \ \ (PR\_PRPD\ \&=\ (uint8\_t)\string~(PR\_SPI\_bm))}}
+\DoxyCodeLine{00990\ \textcolor{preprocessor}{\#define\ power\_spid\_disable()\ \ \ \ (PR\_PRPD\ |=\ (uint8\_t)PR\_SPI\_bm)}}
+\DoxyCodeLine{00991\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00992\ }
+\DoxyCodeLine{00993\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPD\_TC0)}}
+\DoxyCodeLine{00994\ \textcolor{preprocessor}{\#define\ power\_tc0d\_enable()\ \ \ \ \ (PR\_PRPD\ \&=\ (uint8\_t)\string~(PR\_TC0\_bm))}}
+\DoxyCodeLine{00995\ \textcolor{preprocessor}{\#define\ power\_tc0d\_disable()\ \ \ \ (PR\_PRPD\ |=\ (uint8\_t)PR\_TC0\_bm)}}
+\DoxyCodeLine{00996\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00997\ }
+\DoxyCodeLine{00998\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPD\_TC1)}}
+\DoxyCodeLine{00999\ \textcolor{preprocessor}{\#define\ power\_tc1d\_enable()\ \ \ \ \ (PR\_PRPD\ \&=\ (uint8\_t)\string~(PR\_TC1\_bm))}}
+\DoxyCodeLine{01000\ \textcolor{preprocessor}{\#define\ power\_tc1d\_disable()\ \ \ \ (PR\_PRPD\ |=\ (uint8\_t)PR\_TC1\_bm)}}
+\DoxyCodeLine{01001\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01002\ }
+\DoxyCodeLine{01003\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPD\_TC5)}}
+\DoxyCodeLine{01004\ \textcolor{preprocessor}{\#define\ power\_tc5d\_enable()\ \ \ \ \ (PR\_PRPD\ \ \&=\ (uint8\_t)\string~(PR\_TC5\_bm))}}
+\DoxyCodeLine{01005\ \textcolor{preprocessor}{\#define\ power\_tc5d\_disable()\ \ \ \ (PR\_PRPD\ \ |=\ (uint8\_t)PR\_TC5\_bm)}}
+\DoxyCodeLine{01006\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01007\ }
+\DoxyCodeLine{01008\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPD\_TWI)}}
+\DoxyCodeLine{01009\ \textcolor{preprocessor}{\#define\ power\_twid\_enable()\ \ \ \ \ (PR\_PRPD\ \&=\ (uint8\_t)\string~(PR\_TWI\_bm))}}
+\DoxyCodeLine{01010\ \textcolor{preprocessor}{\#define\ power\_twid\_disable()\ \ \ \ (PR\_PRPD\ |=\ (uint8\_t)PR\_TWI\_bm)}}
+\DoxyCodeLine{01011\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01012\ }
+\DoxyCodeLine{01013\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPD\_USART0)}}
+\DoxyCodeLine{01014\ \textcolor{preprocessor}{\#define\ power\_usartd0\_enable()\ \ (PR\_PRPD\ \&=\ (uint8\_t)\string~(PR\_USART0\_bm))}}
+\DoxyCodeLine{01015\ \textcolor{preprocessor}{\#define\ power\_usartd0\_disable()\ (PR\_PRPD\ |=\ (uint8\_t)PR\_USART0\_bm)}}
+\DoxyCodeLine{01016\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01017\ }
+\DoxyCodeLine{01018\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPD\_USART1)}}
+\DoxyCodeLine{01019\ \textcolor{preprocessor}{\#define\ power\_usartd1\_enable()\ \ (PR\_PRPD\ \&=\ (uint8\_t)\string~(PR\_USART1\_bm))}}
+\DoxyCodeLine{01020\ \textcolor{preprocessor}{\#define\ power\_usartd1\_disable()\ (PR\_PRPD\ |=\ (uint8\_t)PR\_USART1\_bm)}}
+\DoxyCodeLine{01021\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01022\ }
+\DoxyCodeLine{01023\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPE\_HIRES)}}
+\DoxyCodeLine{01024\ \textcolor{preprocessor}{\#define\ power\_hirese\_enable()\ \ \ (PR\_PRPE\ \&=\ (uint8\_t)\string~(PR\_HIRES\_bm))}}
+\DoxyCodeLine{01025\ \textcolor{preprocessor}{\#define\ power\_hirese\_disable()\ \ (PR\_PRPE\ |=\ (uint8\_t)PR\_HIRES\_bm)}}
+\DoxyCodeLine{01026\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01027\ }
+\DoxyCodeLine{01028\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPE\_SPI)}}
+\DoxyCodeLine{01029\ \textcolor{preprocessor}{\#define\ power\_spie\_enable()\ \ \ \ \ (PR\_PRPE\ \&=\ (uint8\_t)\string~(PR\_SPI\_bm))}}
+\DoxyCodeLine{01030\ \textcolor{preprocessor}{\#define\ power\_spie\_disable()\ \ \ \ (PR\_PRPE\ |=\ (uint8\_t)PR\_SPI\_bm)}}
+\DoxyCodeLine{01031\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01032\ }
+\DoxyCodeLine{01033\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPE\_TC0)}}
+\DoxyCodeLine{01034\ \textcolor{preprocessor}{\#define\ power\_tc0e\_enable()\ \ \ \ \ (PR\_PRPE\ \&=\ (uint8\_t)\string~(PR\_TC0\_bm))}}
+\DoxyCodeLine{01035\ \textcolor{preprocessor}{\#define\ power\_tc0e\_disable()\ \ \ \ (PR\_PRPE\ |=\ (uint8\_t)PR\_TC0\_bm)}}
+\DoxyCodeLine{01036\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01037\ }
+\DoxyCodeLine{01038\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPE\_TC1)}}
+\DoxyCodeLine{01039\ \textcolor{preprocessor}{\#define\ power\_tc1e\_enable()\ \ \ \ \ (PR\_PRPE\ \&=\ (uint8\_t)\string~(PR\_TC1\_bm))}}
+\DoxyCodeLine{01040\ \textcolor{preprocessor}{\#define\ power\_tc1e\_disable()\ \ \ \ (PR\_PRPE\ |=\ (uint8\_t)PR\_TC1\_bm)}}
+\DoxyCodeLine{01041\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01042\ }
+\DoxyCodeLine{01043\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPE\_TWI)}}
+\DoxyCodeLine{01044\ \textcolor{preprocessor}{\#define\ power\_twie\_enable()\ \ \ \ \ (PR\_PRPE\ \&=\ (uint8\_t)\string~(PR\_TWI\_bm))}}
+\DoxyCodeLine{01045\ \textcolor{preprocessor}{\#define\ power\_twie\_disable()\ \ \ \ (PR\_PRPE\ |=\ (uint8\_t)PR\_TWI\_bm)}}
+\DoxyCodeLine{01046\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01047\ }
+\DoxyCodeLine{01048\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPE\_USART0)}}
+\DoxyCodeLine{01049\ \textcolor{preprocessor}{\#define\ power\_usarte0\_enable()\ \ (PR\_PRPE\ \&=\ (uint8\_t)\string~(PR\_USART0\_bm))}}
+\DoxyCodeLine{01050\ \textcolor{preprocessor}{\#define\ power\_usarte0\_disable()\ (PR\_PRPE\ |=\ (uint8\_t)PR\_USART0\_bm)}}
+\DoxyCodeLine{01051\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01052\ }
+\DoxyCodeLine{01053\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPE\_USART1)}}
+\DoxyCodeLine{01054\ \textcolor{preprocessor}{\#define\ power\_usarte1\_enable()\ \ (PR\_PRPE\ \&=\ (uint8\_t)\string~(PR\_USART1\_bm))}}
+\DoxyCodeLine{01055\ \textcolor{preprocessor}{\#define\ power\_usarte1\_disable()\ (PR\_PRPE\ |=\ (uint8\_t)PR\_USART1\_bm)}}
+\DoxyCodeLine{01056\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01057\ }
+\DoxyCodeLine{01058\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPF\_HIRES)}}
+\DoxyCodeLine{01059\ \textcolor{preprocessor}{\#define\ power\_hiresf\_enable()\ \ \ (PR\_PRPF\ \&=\ (uint8\_t)\string~(PR\_HIRES\_bm))}}
+\DoxyCodeLine{01060\ \textcolor{preprocessor}{\#define\ power\_hiresf\_disable()\ \ (PR\_PRPF\ |=\ (uint8\_t)PR\_HIRES\_bm)}}
+\DoxyCodeLine{01061\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01062\ }
+\DoxyCodeLine{01063\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPF\_SPI)}}
+\DoxyCodeLine{01064\ \textcolor{preprocessor}{\#define\ power\_spif\_enable()\ \ \ \ \ (PR\_PRPF\ \&=\ (uint8\_t)\string~(PR\_SPI\_bm))}}
+\DoxyCodeLine{01065\ \textcolor{preprocessor}{\#define\ power\_spif\_disable()\ \ \ \ (PR\_PRPF\ |=\ (uint8\_t)PR\_SPI\_bm)}}
+\DoxyCodeLine{01066\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01067\ }
+\DoxyCodeLine{01068\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPF\_TC0)}}
+\DoxyCodeLine{01069\ \textcolor{preprocessor}{\#define\ power\_tc0f\_enable()\ \ \ \ \ (PR\_PRPF\ \&=\ (uint8\_t)\string~(PR\_TC0\_bm))}}
+\DoxyCodeLine{01070\ \textcolor{preprocessor}{\#define\ power\_tc0f\_disable()\ \ \ \ (PR\_PRPF\ |=\ (uint8\_t)PR\_TC0\_bm)}}
+\DoxyCodeLine{01071\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01072\ }
+\DoxyCodeLine{01073\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPF\_TC1)}}
+\DoxyCodeLine{01074\ \textcolor{preprocessor}{\#define\ power\_tc1f\_enable()\ \ \ \ \ (PR\_PRPF\ \&=\ (uint8\_t)\string~(PR\_TC1\_bm))}}
+\DoxyCodeLine{01075\ \textcolor{preprocessor}{\#define\ power\_tc1f\_disable()\ \ \ \ (PR\_PRPF\ |=\ (uint8\_t)PR\_TC1\_bm)}}
+\DoxyCodeLine{01076\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01077\ }
+\DoxyCodeLine{01078\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPF\_TWI)}}
+\DoxyCodeLine{01079\ \textcolor{preprocessor}{\#define\ power\_twif\_enable()\ \ \ \ \ (PR\_PRPF\ \&=\ (uint8\_t)\string~(PR\_TWI\_bm))}}
+\DoxyCodeLine{01080\ \textcolor{preprocessor}{\#define\ power\_twif\_disable()\ \ \ \ (PR\_PRPF\ |=\ (uint8\_t)PR\_TWI\_bm)}}
+\DoxyCodeLine{01081\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01082\ }
+\DoxyCodeLine{01083\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPF\_USART0)}}
+\DoxyCodeLine{01084\ \textcolor{preprocessor}{\#define\ power\_usartf0\_enable()\ \ (PR\_PRPF\ \&=\ (uint8\_t)\string~(PR\_USART0\_bm))}}
+\DoxyCodeLine{01085\ \textcolor{preprocessor}{\#define\ power\_usartf0\_disable()\ (PR\_PRPF\ |=\ (uint8\_t)PR\_USART0\_bm)}}
+\DoxyCodeLine{01086\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01087\ }
+\DoxyCodeLine{01088\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_PRPF\_USART1)}}
+\DoxyCodeLine{01089\ \textcolor{preprocessor}{\#define\ power\_usartf1\_enable()\ \ (PR\_PRPF\ \&=\ (uint8\_t)\string~(PR\_USART1\_bm))}}
+\DoxyCodeLine{01090\ \textcolor{preprocessor}{\#define\ power\_usartf1\_disable()\ (PR\_PRPF\ |=\ (uint8\_t)PR\_USART1\_bm)}}
+\DoxyCodeLine{01091\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01092\ }
+\DoxyCodeLine{01093\ \textcolor{preprocessor}{\#ifdef\ \_\_DOXYGEN\_\_}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01099\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{void}\ power\_all\_enable();}
+\DoxyCodeLine{01100\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{01101\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{void}\ \_\_power\_all\_enable()}
+\DoxyCodeLine{01102\ \{}
+\DoxyCodeLine{01103\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRR}}
+\DoxyCodeLine{01104\ \ \ \ \ PRR\ \&=\ (uint8\_t)\string~(\_\_AVR\_HAVE\_PRR);}
+\DoxyCodeLine{01105\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01106\ }
+\DoxyCodeLine{01107\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRR0}}
+\DoxyCodeLine{01108\ \ \ \ \ PRR0\ \&=\ (uint8\_t)\string~(\_\_AVR\_HAVE\_PRR0);}
+\DoxyCodeLine{01109\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01110\ }
+\DoxyCodeLine{01111\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRR1}}
+\DoxyCodeLine{01112\ \ \ \ \ PRR1\ \&=\ (uint8\_t)\string~(\_\_AVR\_HAVE\_PRR1);}
+\DoxyCodeLine{01113\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01114\ }
+\DoxyCodeLine{01115\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRR2}}
+\DoxyCodeLine{01116\ \ \ \ PRR2\ \&=\ (uint8\_t)\string~(\_\_AVR\_HAVE\_PRR2);}
+\DoxyCodeLine{01117\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01118\ }
+\DoxyCodeLine{01119\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRGEN}}
+\DoxyCodeLine{01120\ \ \ \ \ PR\_PRGEN\ \&=\ (uint8\_t)\string~(\_\_AVR\_HAVE\_PRGEN);}
+\DoxyCodeLine{01121\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01122\ }
+\DoxyCodeLine{01123\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRPA}}
+\DoxyCodeLine{01124\ \ \ \ \ PR\_PRPA\ \&=\ (uint8\_t)\string~(\_\_AVR\_HAVE\_PRPA);}
+\DoxyCodeLine{01125\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01126\ }
+\DoxyCodeLine{01127\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRPB}}
+\DoxyCodeLine{01128\ \ \ \ \ PR\_PRPB\ \&=\ (uint8\_t)\string~(\_\_AVR\_HAVE\_PRPB);}
+\DoxyCodeLine{01129\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01130\ }
+\DoxyCodeLine{01131\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRPC}}
+\DoxyCodeLine{01132\ \ \ \ \ PR\_PRPC\ \&=\ (uint8\_t)\string~(\_\_AVR\_HAVE\_PRPC);}
+\DoxyCodeLine{01133\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01134\ }
+\DoxyCodeLine{01135\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRPD}}
+\DoxyCodeLine{01136\ \ \ \ \ PR\_PRPD\ \&=\ (uint8\_t)\string~(\_\_AVR\_HAVE\_PRPD);}
+\DoxyCodeLine{01137\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01138\ }
+\DoxyCodeLine{01139\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRPE}}
+\DoxyCodeLine{01140\ \ \ \ \ PR\_PRPE\ \&=\ (uint8\_t)\string~(\_\_AVR\_HAVE\_PRPE);}
+\DoxyCodeLine{01141\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01142\ }
+\DoxyCodeLine{01143\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRPF}}
+\DoxyCodeLine{01144\ \ \ \ \ PR\_PRPF\ \&=\ (uint8\_t)\string~(\_\_AVR\_HAVE\_PRPF);}
+\DoxyCodeLine{01145\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01146\ \}}
+\DoxyCodeLine{01147\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_\_DOXYGEN\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01148\ }
+\DoxyCodeLine{01149\ \textcolor{preprocessor}{\#ifdef\ \_\_DOXYGEN\_\_}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01155\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{void}\ power\_all\_disable();}
+\DoxyCodeLine{01156\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{01157\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{void}\ \_\_power\_all\_disable()}
+\DoxyCodeLine{01158\ \{}
+\DoxyCodeLine{01159\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRR}}
+\DoxyCodeLine{01160\ \ \ \ \ PRR\ |=\ (uint8\_t)(\_\_AVR\_HAVE\_PRR);}
+\DoxyCodeLine{01161\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01162\ }
+\DoxyCodeLine{01163\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRR0}}
+\DoxyCodeLine{01164\ \ \ \ \ PRR0\ |=\ (uint8\_t)(\_\_AVR\_HAVE\_PRR0);}
+\DoxyCodeLine{01165\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01166\ }
+\DoxyCodeLine{01167\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRR1}}
+\DoxyCodeLine{01168\ \ \ \ \ PRR1\ |=\ (uint8\_t)(\_\_AVR\_HAVE\_PRR1);}
+\DoxyCodeLine{01169\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01170\ }
+\DoxyCodeLine{01171\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRR2}}
+\DoxyCodeLine{01172\ \ \ \ \ PRR2\ |=\ (uint8\_t)(\_\_AVR\_HAVE\_PRR2);}
+\DoxyCodeLine{01173\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01174\ }
+\DoxyCodeLine{01175\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRGEN}}
+\DoxyCodeLine{01176\ \ \ \ \ PR\_PRGEN\ |=\ (uint8\_t)(\_\_AVR\_HAVE\_PRGEN);}
+\DoxyCodeLine{01177\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01178\ }
+\DoxyCodeLine{01179\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRPA}}
+\DoxyCodeLine{01180\ \ \ \ \ PR\_PRPA\ |=\ (uint8\_t)(\_\_AVR\_HAVE\_PRPA);}
+\DoxyCodeLine{01181\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01182\ }
+\DoxyCodeLine{01183\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRPB}}
+\DoxyCodeLine{01184\ \ \ \ \ PR\_PRPB\ |=\ (uint8\_t)(\_\_AVR\_HAVE\_PRPB);}
+\DoxyCodeLine{01185\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01186\ }
+\DoxyCodeLine{01187\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRPC}}
+\DoxyCodeLine{01188\ \ \ \ \ PR\_PRPC\ |=\ (uint8\_t)(\_\_AVR\_HAVE\_PRPC);}
+\DoxyCodeLine{01189\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01190\ }
+\DoxyCodeLine{01191\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRPD}}
+\DoxyCodeLine{01192\ \ \ \ \ PR\_PRPD\ |=\ (uint8\_t)(\_\_AVR\_HAVE\_PRPD);}
+\DoxyCodeLine{01193\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01194\ }
+\DoxyCodeLine{01195\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRPE}}
+\DoxyCodeLine{01196\ \ \ \ \ PR\_PRPE\ |=\ (uint8\_t)(\_\_AVR\_HAVE\_PRPE);}
+\DoxyCodeLine{01197\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01198\ }
+\DoxyCodeLine{01199\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_PRPF}}
+\DoxyCodeLine{01200\ \ \ \ \ PR\_PRPF\ |=\ (uint8\_t)(\_\_AVR\_HAVE\_PRPF);}
+\DoxyCodeLine{01201\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01202\ \}}
+\DoxyCodeLine{01203\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_\_DOXYGEN\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01204\ }
+\DoxyCodeLine{01205\ \textcolor{preprocessor}{\#ifndef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{01206\ \textcolor{preprocessor}{\#ifndef\ power\_all\_enable}}
+\DoxyCodeLine{01207\ \textcolor{preprocessor}{\#define\ power\_all\_enable()\ \_\_power\_all\_enable()}}
+\DoxyCodeLine{01208\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01209\ }
+\DoxyCodeLine{01210\ \textcolor{preprocessor}{\#ifndef\ power\_all\_disable}}
+\DoxyCodeLine{01211\ \textcolor{preprocessor}{\#define\ power\_all\_disable()\ \_\_power\_all\_disable()}}
+\DoxyCodeLine{01212\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01213\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ !\_\_DOXYGEN\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01214\ }
+\DoxyCodeLine{01215\ }
+\DoxyCodeLine{01216\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01217\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90CAN32\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01218\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90CAN64\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01219\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90CAN128\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01220\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90PWM1\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01221\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90PWM2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01222\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90PWM2B\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01223\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90PWM3\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01224\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90PWM3B\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01225\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90PWM81\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01226\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90PWM161\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01227\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90PWM216\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01228\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90PWM316\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01229\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90SCR100\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01230\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90USB646\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01231\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90USB647\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01232\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90USB82\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01233\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90USB1286\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01234\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90USB1287\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01235\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_AT90USB162\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01236\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATA5505\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01237\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATA5272\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01238\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega1280\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01239\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega1281\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01240\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega1284\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01241\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega128RFA1\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01242\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega1284RFR2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01243\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega128RFR2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01244\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega1284P\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01245\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega162\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01246\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega164A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01247\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega164P\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01248\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega164PA\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01249\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega165\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01250\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega165A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01251\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega165P\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01252\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega165PA\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01253\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega168\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01254\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega168P\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01255\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega168A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01256\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega168PA\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01257\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega168PB\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01258\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega169\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01259\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega169A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01260\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega169P\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01261\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega169PA\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01262\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega16M1\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01263\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega16U2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01264\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega16U4\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01265\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega2560\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01266\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega2561\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01267\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega2564RFR2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01268\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega256RFR2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01269\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega324A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01270\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega324P\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01271\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega324PA\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01272\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega324PB\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01273\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega325\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01274\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega325A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01275\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega325PA\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01276\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega3250\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01277\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega3250A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01278\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega3250PA\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01279\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega328\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01280\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega328P\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01281\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega328PB\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01282\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega329\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01283\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega329A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01284\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega329P\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01285\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega329PA\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01286\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega3290\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01287\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega3290A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01288\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega3290P\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01289\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega3290PA\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01290\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega32C1\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01291\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega32M1\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01292\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega32U2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01293\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega32U4\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01294\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega32U6\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01295\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega48\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01296\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega48A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01297\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega48PA\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01298\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega48P\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01299\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega640\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01300\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega649P\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01301\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega644\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01302\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega644A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01303\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega644P\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01304\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega644PA\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01305\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega645\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01306\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega645A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01307\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega645P\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01308\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega6450\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01309\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega6450A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01310\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega6450P\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01311\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega649\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01312\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega649A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01313\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega64M1\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01314\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega64C1\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01315\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega6490\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01316\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega6490A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01317\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega6490P\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01318\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega644RFR2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01319\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega64RFR2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01320\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega88\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01321\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega88A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01322\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega88P\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01323\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega88PA\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01324\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega8U2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01325\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega16U2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01326\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega32U2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01327\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny48\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01328\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny88\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01329\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny87\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01330\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny167\_\_)}}
+\DoxyCodeLine{01331\ }
+\DoxyCodeLine{01332\ }
+\DoxyCodeLine{01383\ \textcolor{preprocessor}{\#ifndef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{01384\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{01385\ \{}
+\DoxyCodeLine{01386\ \ \ \ \ clock\_div\_1\ =\ 0,}
+\DoxyCodeLine{01387\ \ \ \ \ clock\_div\_2\ =\ 1,}
+\DoxyCodeLine{01388\ \ \ \ \ clock\_div\_4\ =\ 2,}
+\DoxyCodeLine{01389\ \ \ \ \ clock\_div\_8\ =\ 3,}
+\DoxyCodeLine{01390\ \ \ \ \ clock\_div\_16\ =\ 4,}
+\DoxyCodeLine{01391\ \ \ \ \ clock\_div\_32\ =\ 5,}
+\DoxyCodeLine{01392\ \ \ \ \ clock\_div\_64\ =\ 6,}
+\DoxyCodeLine{01393\ \ \ \ \ clock\_div\_128\ =\ 7,}
+\DoxyCodeLine{01394\ \ \ \ \ clock\_div\_256\ =\ 8}
+\DoxyCodeLine{01395\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_ATmega128RFA1\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01396\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega2564RFR2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01397\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega1284RFR2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01398\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega644RFR2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01399\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega256RFR2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01400\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega128RFR2\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01401\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega64RFR2\_\_)}}
+\DoxyCodeLine{01402\ \ \ \ \ ,\ clock\_div\_1\_rc\ =\ 15}
+\DoxyCodeLine{01403\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01404\ \}\ clock\_div\_t;}
+\DoxyCodeLine{01405\ }
+\DoxyCodeLine{01406\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{void}\ clock\_prescale\_set(clock\_div\_t);}
+\DoxyCodeLine{01407\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ !\_\_DOXYGEN\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01408\ }
+\DoxyCodeLine{01422\ \textcolor{keywordtype}{void}\ clock\_prescale\_set(clock\_div\_t\ \_\_x)}
+\DoxyCodeLine{01423\ \{}
+\DoxyCodeLine{01424\ \ \ \ \ uint8\_t\ \_\_tmp\ =\ \_BV(CLKPCE);}
+\DoxyCodeLine{01425\ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (}
+\DoxyCodeLine{01426\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}in\ \_\_tmp\_reg\_\_,\_\_SREG\_\_"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01427\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}cli"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01428\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \%1,\ \%0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01429\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \%1,\ \%2"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01430\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \_\_SREG\_\_,\ \_\_tmp\_reg\_\_"{}}}
+\DoxyCodeLine{01431\ \ \ \ \ \ \ \ \ :\ \textcolor{comment}{/*\ no\ outputs\ */}}
+\DoxyCodeLine{01432\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}d"{}}\ (\_\_tmp),}
+\DoxyCodeLine{01433\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}M"{}}\ (\_SFR\_MEM\_ADDR(CLKPR)),}
+\DoxyCodeLine{01434\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}d"{}}\ (\_\_x)}
+\DoxyCodeLine{01435\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}});}
+\DoxyCodeLine{01436\ \}}
+\DoxyCodeLine{01437\ }
+\DoxyCodeLine{01447\ \textcolor{preprocessor}{\#define\ clock\_prescale\_get()\ \ (clock\_div\_t)(CLKPR\ \&\ (uint8\_t)((1<<CLKPS0)|(1<<CLKPS1)|(1<<CLKPS2)|(1<<CLKPS3)))}}
+\DoxyCodeLine{01448\ }
+\DoxyCodeLine{01449\ \textcolor{preprocessor}{\#elif\ defined(\_\_AVR\_ATmega16HVB\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01450\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega16HVBREVB\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01451\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega32HVB\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01452\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega32HVBREVB\_\_)}}
+\DoxyCodeLine{01453\ }
+\DoxyCodeLine{01454\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{01455\ \{}
+\DoxyCodeLine{01456\ \ \ \ \ clock\_div\_1\ =\ 0,}
+\DoxyCodeLine{01457\ \ \ \ \ clock\_div\_2\ =\ 1,}
+\DoxyCodeLine{01458\ \ \ \ \ clock\_div\_4\ =\ 2,}
+\DoxyCodeLine{01459\ \ \ \ \ clock\_div\_8\ =\ 3}
+\DoxyCodeLine{01460\ \}\ clock\_div\_t;}
+\DoxyCodeLine{01461\ }
+\DoxyCodeLine{01462\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{void}\ clock\_prescale\_set(clock\_div\_t);}
+\DoxyCodeLine{01463\ }
+\DoxyCodeLine{01464\ \textcolor{keywordtype}{void}\ clock\_prescale\_set(clock\_div\_t\ \_\_x)}
+\DoxyCodeLine{01465\ \{}
+\DoxyCodeLine{01466\ \ \ \ \ uint8\_t\ \_\_tmp\ =\ \_BV(CLKPCE);}
+\DoxyCodeLine{01467\ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (}
+\DoxyCodeLine{01468\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}in\ \_\_tmp\_reg\_\_,\_\_SREG\_\_"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01469\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}cli"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01470\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \%1,\ \%0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01471\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \%1,\ \%2"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01472\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \_\_SREG\_\_,\ \_\_tmp\_reg\_\_"{}}}
+\DoxyCodeLine{01473\ \ \ \ \ \ \ \ \ :\ \textcolor{comment}{/*\ no\ outputs\ */}}
+\DoxyCodeLine{01474\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}d"{}}\ (\_\_tmp),}
+\DoxyCodeLine{01475\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}M"{}}\ (\_SFR\_MEM\_ADDR(CLKPR)),}
+\DoxyCodeLine{01476\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}d"{}}\ (\_\_x)}
+\DoxyCodeLine{01477\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}});}
+\DoxyCodeLine{01478\ \}}
+\DoxyCodeLine{01479\ }
+\DoxyCodeLine{01480\ \textcolor{preprocessor}{\#define\ clock\_prescale\_get()\ \ (clock\_div\_t)(CLKPR\ \&\ (uint8\_t)((1<<CLKPS0)|(1<<CLKPS1)))}}
+\DoxyCodeLine{01481\ }
+\DoxyCodeLine{01482\ \textcolor{preprocessor}{\#elif\ defined(\_\_AVR\_ATA5790\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01483\ \textcolor{preprocessor}{||\ defined\ (\_\_AVR\_ATA5795\_\_)}}
+\DoxyCodeLine{01484\ }
+\DoxyCodeLine{01485\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{01486\ \{}
+\DoxyCodeLine{01487\ \ \ \ \ clock\_div\_1\ =\ 0,}
+\DoxyCodeLine{01488\ \ \ \ \ clock\_div\_2\ =\ 1,}
+\DoxyCodeLine{01489\ \ \ \ \ clock\_div\_4\ =\ 2,}
+\DoxyCodeLine{01490\ \ \ \ \ clock\_div\_8\ =\ 3,}
+\DoxyCodeLine{01491\ \ \ \ \ clock\_div\_16\ =\ 4,}
+\DoxyCodeLine{01492\ \ \ \ \ clock\_div\_32\ =\ 5,}
+\DoxyCodeLine{01493\ \ \ \ \ clock\_div\_64\ =\ 6,}
+\DoxyCodeLine{01494\ \ \ \ \ clock\_div\_128\ =\ 7,}
+\DoxyCodeLine{01495\ \}\ clock\_div\_t;}
+\DoxyCodeLine{01496\ }
+\DoxyCodeLine{01497\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{void}\ system\_clock\_prescale\_set(clock\_div\_t);}
+\DoxyCodeLine{01498\ }
+\DoxyCodeLine{01499\ \textcolor{keywordtype}{void}\ system\_clock\_prescale\_set(clock\_div\_t\ \_\_x)}
+\DoxyCodeLine{01500\ \{}
+\DoxyCodeLine{01501\ \ \ \ \ uint8\_t\ \_\_tmp\ =\ \_BV(CLKPCE);}
+\DoxyCodeLine{01502\ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (}
+\DoxyCodeLine{01503\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}in\ \_\_tmp\_reg\_\_,\_\_SREG\_\_"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01504\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}cli"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01505\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \%1,\ \%0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01506\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \%1,\ \%2"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01507\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \_\_SREG\_\_,\ \_\_tmp\_reg\_\_"{}}}
+\DoxyCodeLine{01508\ \ \ \ \ \ \ \ \ :\ \textcolor{comment}{/*\ no\ outputs\ */}}
+\DoxyCodeLine{01509\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}d"{}}\ (\_\_tmp),}
+\DoxyCodeLine{01510\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}I"{}}\ (\_SFR\_IO\_ADDR(CLKPR)),}
+\DoxyCodeLine{01511\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}d"{}}\ (\_\_x)}
+\DoxyCodeLine{01512\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}});}
+\DoxyCodeLine{01513\ \}}
+\DoxyCodeLine{01514\ }
+\DoxyCodeLine{01515\ \textcolor{preprocessor}{\#define\ system\_clock\_prescale\_get()\ \ (clock\_div\_t)(CLKPR\ \&\ (uint8\_t)((1<<CLKPS0)|(1<<CLKPS1)|(1<<CLKPS2)))}}
+\DoxyCodeLine{01516\ }
+\DoxyCodeLine{01517\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{01518\ \{}
+\DoxyCodeLine{01519\ \ \ \ \ timer\_clock\_div\_reset\ =\ 0,}
+\DoxyCodeLine{01520\ \ \ \ \ timer\_clock\_div\_1\ =\ 1,}
+\DoxyCodeLine{01521\ \ \ \ \ timer\_clock\_div\_2\ =\ 2,}
+\DoxyCodeLine{01522\ \ \ \ \ timer\_clock\_div\_4\ =\ 3,}
+\DoxyCodeLine{01523\ \ \ \ \ timer\_clock\_div\_8\ =\ 4,}
+\DoxyCodeLine{01524\ \ \ \ \ timer\_clock\_div\_16\ =\ 5,}
+\DoxyCodeLine{01525\ \ \ \ \ timer\_clock\_div\_32\ =\ 6,}
+\DoxyCodeLine{01526\ \ \ \ \ timer\_clock\_div\_64\ =\ 7}
+\DoxyCodeLine{01527\ \}\ timer\_clock\_div\_t;}
+\DoxyCodeLine{01528\ }
+\DoxyCodeLine{01529\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{void}\ timer\_clock\_prescale\_set(timer\_clock\_div\_t);}
+\DoxyCodeLine{01530\ }
+\DoxyCodeLine{01531\ \textcolor{keywordtype}{void}\ timer\_clock\_prescale\_set(timer\_clock\_div\_t\ \_\_x)}
+\DoxyCodeLine{01532\ \{}
+\DoxyCodeLine{01533\ \ \ \ \ uint8\_t\ \_\_t;}
+\DoxyCodeLine{01534\ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (}
+\DoxyCodeLine{01535\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}in\ \_\_tmp\_reg\_\_,\_\_SREG\_\_"{}}\ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01536\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}cli"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01537\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}in\ \%[temp],\%[clkpr]"{}}\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01538\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \%[clkpr],\%[enable]"{}}\ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01539\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}andi\ \%[temp],\%[not\_CLTPS]"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01540\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}or\ \%[temp],\ \%[set\_value]"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01541\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \%[clkpr],\%[temp]"{}}\ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01542\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \_\_SREG\_\_,\_\_tmp\_reg\_\_"{}}}
+\DoxyCodeLine{01543\ \ \ \ \ \ \ \ \ :\ [temp]\ \textcolor{stringliteral}{"{}=d"{}}\ (\_\_t)}
+\DoxyCodeLine{01544\ \ \ \ \ \ \ \ \ :\ [clkpr]\ \textcolor{stringliteral}{"{}I"{}}\ (\_SFR\_IO\_ADDR(CLKPR)),}
+\DoxyCodeLine{01545\ \ \ \ \ \ \ \ \ \ \ [enable]\ \textcolor{stringliteral}{"{}r"{}}\ (\_BV(CLKPCE)),}
+\DoxyCodeLine{01546\ \ \ \ \ \ \ \ \ \ \ [not\_CLTPS]\ \textcolor{stringliteral}{"{}M"{}}\ (0xFF\ \&\ (\string~\ ((1\ <<\ CLTPS2)\ |\ (1\ <<\ CLTPS1)\ |\ (1\ <<\ CLTPS0)))),}
+\DoxyCodeLine{01547\ \ \ \ \ \ \ \ \ \ \ [set\_value]\ \textcolor{stringliteral}{"{}r"{}}\ ((\_\_x\ \&\ 7)\ <<\ 3)}
+\DoxyCodeLine{01548\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}});}
+\DoxyCodeLine{01549\ \}}
+\DoxyCodeLine{01550\ }
+\DoxyCodeLine{01551\ \textcolor{preprocessor}{\#define\ timer\_clock\_prescale\_get()\ \ (timer\_clock\_div\_t)(CLKPR\ \&\ (uint8\_t)((1<<CLTPS0)|(1<<CLTPS1)|(1<<CLTPS2)))}}
+\DoxyCodeLine{01552\ }
+\DoxyCodeLine{01553\ \textcolor{preprocessor}{\#elif\ defined(\_\_AVR\_ATA6285\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01554\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATA6286\_\_)}}
+\DoxyCodeLine{01555\ }
+\DoxyCodeLine{01556\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{01557\ \{}
+\DoxyCodeLine{01558\ \ \ \ \ clock\_div\_1\ =\ 0,}
+\DoxyCodeLine{01559\ \ \ \ \ clock\_div\_2\ =\ 1,}
+\DoxyCodeLine{01560\ \ \ \ \ clock\_div\_4\ =\ 2,}
+\DoxyCodeLine{01561\ \ \ \ \ clock\_div\_8\ =\ 3,}
+\DoxyCodeLine{01562\ \ \ \ \ clock\_div\_16\ =\ 4,}
+\DoxyCodeLine{01563\ \ \ \ \ clock\_div\_32\ =\ 5,}
+\DoxyCodeLine{01564\ \ \ \ \ clock\_div\_64\ =\ 6,}
+\DoxyCodeLine{01565\ \ \ \ \ clock\_div\_128\ =\ 7}
+\DoxyCodeLine{01566\ \}\ clock\_div\_t;}
+\DoxyCodeLine{01567\ }
+\DoxyCodeLine{01568\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{void}\ system\_clock\_prescale\_set(clock\_div\_t);}
+\DoxyCodeLine{01569\ }
+\DoxyCodeLine{01570\ \textcolor{keywordtype}{void}\ system\_clock\_prescale\_set(clock\_div\_t\ \_\_x)}
+\DoxyCodeLine{01571\ \{}
+\DoxyCodeLine{01572\ \ \ \ \ uint8\_t\ \_\_t;}
+\DoxyCodeLine{01573\ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (}
+\DoxyCodeLine{01574\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}in\ \_\_tmp\_reg\_\_,\_\_SREG\_\_"{}}\ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01575\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}cli"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01576\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}in\ \%[temp],\%[clpr]"{}}\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01577\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \%[clpr],\%[enable]"{}}\ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01578\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}andi\ \%[temp],\%[not\_CLKPS]"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01579\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}or\ \%[temp],\ \%[set\_value]"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01580\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \%[clpr],\%[temp]"{}}\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01581\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \_\_SREG\_\_,\_\_tmp\_reg\_\_"{}}}
+\DoxyCodeLine{01582\ \ \ \ \ \ \ \ \ :\ [temp]\ \textcolor{stringliteral}{"{}=d"{}}\ (\_\_t)}
+\DoxyCodeLine{01583\ \ \ \ \ \ \ \ \ :\ [clpr]\ \textcolor{stringliteral}{"{}I"{}}\ (\_SFR\_IO\_ADDR(CLKPR)),}
+\DoxyCodeLine{01584\ \ \ \ \ \ \ \ \ \ \ [enable]\ \textcolor{stringliteral}{"{}r"{}}\ \_BV(CLPCE),}
+\DoxyCodeLine{01585\ \ \ \ \ \ \ \ \ \ \ [not\_CLKPS]\ \textcolor{stringliteral}{"{}M"{}}\ (0xFF\ \&\ (\string~\ ((1\ <<\ CLKPS2)\ |\ (1\ <<\ CLKPS1)\ |\ (1\ <<\ CLKPS0)))),}
+\DoxyCodeLine{01586\ \ \ \ \ \ \ \ \ \ \ [set\_value]\ \textcolor{stringliteral}{"{}r"{}}\ (\_\_x\ \&\ 7)}
+\DoxyCodeLine{01587\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}});}
+\DoxyCodeLine{01588\ \}}
+\DoxyCodeLine{01589\ }
+\DoxyCodeLine{01590\ \textcolor{preprocessor}{\#define\ system\_clock\_prescale\_get()\ \ (clock\_div\_t)(CLKPR\ \&\ (uint8\_t)((1<<CLKPS0)|(1<<CLKPS1)|(1<<CLKPS2)))}}
+\DoxyCodeLine{01591\ }
+\DoxyCodeLine{01592\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{01593\ \{}
+\DoxyCodeLine{01594\ \ \ \ \ timer\_clock\_div\_reset\ =\ 0,}
+\DoxyCodeLine{01595\ \ \ \ \ timer\_clock\_div\_1\ =\ 1,}
+\DoxyCodeLine{01596\ \ \ \ \ timer\_clock\_div\_2\ =\ 2,}
+\DoxyCodeLine{01597\ \ \ \ \ timer\_clock\_div\_4\ =\ 3,}
+\DoxyCodeLine{01598\ \ \ \ \ timer\_clock\_div\_8\ =\ 4,}
+\DoxyCodeLine{01599\ \ \ \ \ timer\_clock\_div\_16\ =\ 5,}
+\DoxyCodeLine{01600\ \ \ \ \ timer\_clock\_div\_32\ =\ 6,}
+\DoxyCodeLine{01601\ \ \ \ \ timer\_clock\_div\_64\ =\ 7}
+\DoxyCodeLine{01602\ \}\ timer\_clock\_div\_t;}
+\DoxyCodeLine{01603\ }
+\DoxyCodeLine{01604\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{void}\ timer\_clock\_prescale\_set(timer\_clock\_div\_t);}
+\DoxyCodeLine{01605\ }
+\DoxyCodeLine{01606\ \textcolor{keywordtype}{void}\ timer\_clock\_prescale\_set(timer\_clock\_div\_t\ \_\_x)}
+\DoxyCodeLine{01607\ \{}
+\DoxyCodeLine{01608\ \ \ \ \ uint8\_t\ \_\_t;}
+\DoxyCodeLine{01609\ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (}
+\DoxyCodeLine{01610\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}in\ \_\_tmp\_reg\_\_,\_\_SREG\_\_"{}}\ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01611\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}cli"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01612\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}in\ \%[temp],\%[clpr]"{}}\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01613\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \%[clpr],\%[enable]"{}}\ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01614\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}andi\ \%[temp],\%[not\_CLTPS]"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01615\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}or\ \%[temp],\ \%[set\_value]"{}}\ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01616\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \%[clpr],\%[temp]"{}}\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01617\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \_\_SREG\_\_,\_\_tmp\_reg\_\_"{}}}
+\DoxyCodeLine{01618\ \ \ \ \ \ \ \ \ :\ [temp]\ \textcolor{stringliteral}{"{}=d"{}}\ (\_\_t)}
+\DoxyCodeLine{01619\ \ \ \ \ \ \ \ \ :\ [clpr]\ \textcolor{stringliteral}{"{}I"{}}\ (\_SFR\_IO\_ADDR(CLKPR)),}
+\DoxyCodeLine{01620\ \ \ \ \ \ \ \ \ \ \ [enable]\ \textcolor{stringliteral}{"{}r"{}}\ (\_BV(CLPCE)),}
+\DoxyCodeLine{01621\ \ \ \ \ \ \ \ \ \ \ [not\_CLTPS]\ \textcolor{stringliteral}{"{}M"{}}\ (0xFF\ \&\ (\string~\ ((1\ <<\ CLTPS2)\ |\ (1\ <<\ CLTPS1)\ |\ (1\ <<\ CLTPS0)))),}
+\DoxyCodeLine{01622\ \ \ \ \ \ \ \ \ \ \ [set\_value]\ \textcolor{stringliteral}{"{}r"{}}\ ((\_\_x\ \&\ 7)\ <<\ 3)}
+\DoxyCodeLine{01623\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}});}
+\DoxyCodeLine{01624\ \}}
+\DoxyCodeLine{01625\ }
+\DoxyCodeLine{01626\ \textcolor{preprocessor}{\#define\ timer\_clock\_prescale\_get()\ \ (timer\_clock\_div\_t)(CLKPR\ \&\ (uint8\_t)((1<<CLTPS0)|(1<<CLTPS1)|(1<<CLTPS2)))}}
+\DoxyCodeLine{01627\ }
+\DoxyCodeLine{01628\ \textcolor{preprocessor}{\#elif\ defined(\_\_AVR\_ATtiny24\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01629\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny24A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01630\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny44\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01631\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny44A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01632\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny84\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01633\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny84A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01634\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny25\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01635\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny45\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01636\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny85\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01637\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny261A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01638\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny261\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01639\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny461\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01640\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny461A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01641\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny861\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01642\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny861A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01643\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny2313\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01644\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny2313A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01645\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny4313\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01646\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny13\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01647\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny13A\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01648\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny43U\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01649\ \textcolor{preprocessor}{}}
+\DoxyCodeLine{01650\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{01651\ \{}
+\DoxyCodeLine{01652\ \ \ \ \ clock\_div\_1\ =\ 0,}
+\DoxyCodeLine{01653\ \ \ \ \ clock\_div\_2\ =\ 1,}
+\DoxyCodeLine{01654\ \ \ \ \ clock\_div\_4\ =\ 2,}
+\DoxyCodeLine{01655\ \ \ \ \ clock\_div\_8\ =\ 3,}
+\DoxyCodeLine{01656\ \ \ \ \ clock\_div\_16\ =\ 4,}
+\DoxyCodeLine{01657\ \ \ \ \ clock\_div\_32\ =\ 5,}
+\DoxyCodeLine{01658\ \ \ \ \ clock\_div\_64\ =\ 6,}
+\DoxyCodeLine{01659\ \ \ \ \ clock\_div\_128\ =\ 7,}
+\DoxyCodeLine{01660\ \ \ \ \ clock\_div\_256\ =\ 8}
+\DoxyCodeLine{01661\ \}\ clock\_div\_t;}
+\DoxyCodeLine{01662\ }
+\DoxyCodeLine{01663\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{void}\ clock\_prescale\_set(clock\_div\_t);}
+\DoxyCodeLine{01664\ }
+\DoxyCodeLine{01665\ \textcolor{keywordtype}{void}\ clock\_prescale\_set(clock\_div\_t\ \_\_x)}
+\DoxyCodeLine{01666\ \{}
+\DoxyCodeLine{01667\ \ \ \ \ uint8\_t\ \_\_tmp\ =\ \_BV(CLKPCE);}
+\DoxyCodeLine{01668\ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (}
+\DoxyCodeLine{01669\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}in\ \_\_tmp\_reg\_\_,\_\_SREG\_\_"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01670\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}cli"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01671\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \%1,\ \%0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01672\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \%1,\ \%2"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01673\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \_\_SREG\_\_,\ \_\_tmp\_reg\_\_"{}}}
+\DoxyCodeLine{01674\ \ \ \ \ \ \ \ \ :\ \textcolor{comment}{/*\ no\ outputs\ */}}
+\DoxyCodeLine{01675\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}d"{}}\ (\_\_tmp),}
+\DoxyCodeLine{01676\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}I"{}}\ (\_SFR\_IO\_ADDR(CLKPR)),}
+\DoxyCodeLine{01677\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}d"{}}\ (\_\_x)}
+\DoxyCodeLine{01678\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}});}
+\DoxyCodeLine{01679\ \}}
+\DoxyCodeLine{01680\ }
+\DoxyCodeLine{01681\ }
+\DoxyCodeLine{01682\ \textcolor{preprocessor}{\#define\ clock\_prescale\_get()\ \ (clock\_div\_t)(CLKPR\ \&\ (uint8\_t)((1<<CLKPS0)|(1<<CLKPS1)|(1<<CLKPS2)|(1<<CLKPS3)))}}
+\DoxyCodeLine{01683\ }
+\DoxyCodeLine{01684\ \textcolor{preprocessor}{\#elif\ defined(\_\_AVR\_ATtiny441\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01685\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny841\_\_)}}
+\DoxyCodeLine{01686\ }
+\DoxyCodeLine{01687\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{01688\ \{}
+\DoxyCodeLine{01689\ \ \ \ \ clock\_div\_1\ =\ 0,}
+\DoxyCodeLine{01690\ \ \ \ \ clock\_div\_2\ =\ 1,}
+\DoxyCodeLine{01691\ \ \ \ \ clock\_div\_4\ =\ 2,}
+\DoxyCodeLine{01692\ \ \ \ \ clock\_div\_8\ =\ 3,}
+\DoxyCodeLine{01693\ \ \ \ \ clock\_div\_16\ =\ 4,}
+\DoxyCodeLine{01694\ \ \ \ \ clock\_div\_32\ =\ 5,}
+\DoxyCodeLine{01695\ \ \ \ \ clock\_div\_64\ =\ 6,}
+\DoxyCodeLine{01696\ \ \ \ \ clock\_div\_128\ =\ 7,}
+\DoxyCodeLine{01697\ \ \ \ \ clock\_div\_256\ =\ 8}
+\DoxyCodeLine{01698\ \}\ clock\_div\_t;}
+\DoxyCodeLine{01699\ }
+\DoxyCodeLine{01700\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{void}\ clock\_prescale\_set\ (clock\_div\_t);}
+\DoxyCodeLine{01701\ }
+\DoxyCodeLine{01702\ \textcolor{keywordtype}{void}\ clock\_prescale\_set\ (clock\_div\_t\ \_\_x)}
+\DoxyCodeLine{01703\ \{}
+\DoxyCodeLine{01704\ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (}
+\DoxyCodeLine{01705\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}in\ \_\_tmp\_reg\_\_,\_\_SREG\_\_"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01706\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}cli"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01707\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \%2,\ \%3"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01708\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sts\ \%1,\ \%0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01709\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \_\_SREG\_\_,\ \_\_tmp\_reg\_\_"{}}}
+\DoxyCodeLine{01710\ \ \ \ \ \ \ \ \ :\ \textcolor{comment}{/*\ no\ outputs\ */}}
+\DoxyCodeLine{01711\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r"{}}\ (\_\_x),}
+\DoxyCodeLine{01712\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}n"{}}\ (\_SFR\_MEM\_ADDR(CLKPR)),}
+\DoxyCodeLine{01713\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}n"{}}\ (\_SFR\_MEM\_ADDR(CCP)),}
+\DoxyCodeLine{01714\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}r"{}}\ ((uint8\_t)\ 0xD8)}
+\DoxyCodeLine{01715\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}});}
+\DoxyCodeLine{01716\ \}}
+\DoxyCodeLine{01717\ }
+\DoxyCodeLine{01718\ \textcolor{preprocessor}{\#define\ clock\_prescale\_get()\ \ (clock\_div\_t)\ (CLKPR\ \&\ (uint8\_t)((1<<CLKPS0)|(1<<CLKPS1)|(1<<CLKPS2)|(1<<CLKPS3)))}}
+\DoxyCodeLine{01719\ }
+\DoxyCodeLine{01720\ \textcolor{preprocessor}{\#elif\ defined(\_\_AVR\_ATmega64\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01721\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega103\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01722\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATmega128\_\_)}}
+\DoxyCodeLine{01723\ }
+\DoxyCodeLine{01724\ \textcolor{comment}{//Enum\ is\ declared\ for\ code\ compatibility}}
+\DoxyCodeLine{01725\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{01726\ \{}
+\DoxyCodeLine{01727\ \ \ \ \ clock\_div\_1\ =\ 1,}
+\DoxyCodeLine{01728\ \ \ \ \ clock\_div\_2\ =\ 2,}
+\DoxyCodeLine{01729\ \ \ \ \ clock\_div\_4\ =\ 4,}
+\DoxyCodeLine{01730\ \ \ \ \ clock\_div\_8\ =\ 8,}
+\DoxyCodeLine{01731\ \ \ \ \ clock\_div\_16\ =\ 16,}
+\DoxyCodeLine{01732\ \ \ \ \ clock\_div\_32\ =\ 32,}
+\DoxyCodeLine{01733\ \ \ \ \ clock\_div\_64\ =\ 64,}
+\DoxyCodeLine{01734\ \ \ \ \ clock\_div\_128\ =\ 128}
+\DoxyCodeLine{01735\ \}\ clock\_div\_t;}
+\DoxyCodeLine{01736\ }
+\DoxyCodeLine{01737\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{void}\ clock\_prescale\_set(clock\_div\_t);}
+\DoxyCodeLine{01738\ }
+\DoxyCodeLine{01739\ \textcolor{keywordtype}{void}\ clock\_prescale\_set(clock\_div\_t\ \_\_x)}
+\DoxyCodeLine{01740\ \{}
+\DoxyCodeLine{01741\ \ \ \ \ \textcolor{keywordflow}{if}((\_\_x\ <=\ 0)\ ||\ (\_\_x\ >\ 129))}
+\DoxyCodeLine{01742\ \ \ \ \ \{}
+\DoxyCodeLine{01743\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};\textcolor{comment}{//Invalid\ value.}}
+\DoxyCodeLine{01744\ \ \ \ \ \}}
+\DoxyCodeLine{01745\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{01746\ \ \ \ \ \{}
+\DoxyCodeLine{01747\ \ \ \ \ \ \ \ \ uint8\_t\ \_\_tmp\ =\ 0;}
+\DoxyCodeLine{01748\ \ \ \ \ \ \ \ \ \textcolor{comment}{//Algo\ explained:}}
+\DoxyCodeLine{01749\ \ \ \ \ \ \ \ \ \textcolor{comment}{//1\ -\/\ Clear\ XDIV\ in\ order\ for\ it\ to\ accept\ a\ new\ value\ (actually\ only}}
+\DoxyCodeLine{01750\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ \ XDIVEN\ need\ to\ be\ cleared,\ but\ clearing\ XDIV\ is\ faster\ than}}
+\DoxyCodeLine{01751\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ \ read-\/modify-\/write\ since\ we\ will\ rewrite\ XDIV\ later\ anyway)}}
+\DoxyCodeLine{01752\ \ \ \ \ \ \ \ \ \textcolor{comment}{//2\ -\/\ wait\ 8\ clock\ cycle\ for\ stability,\ see\ datasheet\ errata}}
+\DoxyCodeLine{01753\ \ \ \ \ \ \ \ \ \textcolor{comment}{//3\ -\/\ Exit\ if\ requested\ prescaler\ is\ 1}}
+\DoxyCodeLine{01754\ \ \ \ \ \ \ \ \ \textcolor{comment}{//4\ -\/\ Calculate\ XDIV6..0\ value\ =\ 129\ -\/\ \_\_x}}
+\DoxyCodeLine{01755\ \ \ \ \ \ \ \ \ \textcolor{comment}{//5\ -\/\ Set\ XDIVEN\ bit\ in\ calculated\ value}}
+\DoxyCodeLine{01756\ \ \ \ \ \ \ \ \ \textcolor{comment}{//6\ -\/\ write\ XDIV\ with\ calculated\ value}}
+\DoxyCodeLine{01757\ \ \ \ \ \ \ \ \ \textcolor{comment}{//7\ -\/\ wait\ 8\ clock\ cycle\ for\ stability,\ see\ datasheet\ errata}}
+\DoxyCodeLine{01758\ \ \ \ \ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (}
+\DoxyCodeLine{01759\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}in\ \_\_tmp\_reg\_\_,\_\_SREG\_\_"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01760\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}cli"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01761\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \%2,\ \_\_zero\_reg\_\_"{}}\ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01762\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01763\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01764\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01765\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01766\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01767\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01768\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01769\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01770\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}cpi\ \%1,\ 0x01"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01771\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}breq\ L\_\%="{}}\ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01772\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ldi\ \%0,\ 0x81"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \textcolor{comment}{//129}}
+\DoxyCodeLine{01773\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}sub\ \%0,\ \%1"{}}\ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01774\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ori\ \%0,\ 0x80"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}\ \textcolor{comment}{//128}}
+\DoxyCodeLine{01775\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \%2,\ \%0"{}}\ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01776\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01777\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01778\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01779\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01780\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01781\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01782\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01783\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nop"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01784\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}L\_\%=:\ "{}}\ \textcolor{stringliteral}{"{}out\ \_\_SREG\_\_,\ \_\_tmp\_reg\_\_"{}}}
+\DoxyCodeLine{01785\ \ \ \ \ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}=d"{}}\ (\_\_tmp)}
+\DoxyCodeLine{01786\ \ \ \ \ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}d"{}}\ (\_\_x),}
+\DoxyCodeLine{01787\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}I"{}}\ (\_SFR\_IO\_ADDR(XDIV))}
+\DoxyCodeLine{01788\ \ \ \ \ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r0"{}});}
+\DoxyCodeLine{01789\ \ \ \ \ \}}
+\DoxyCodeLine{01790\ \}}
+\DoxyCodeLine{01791\ }
+\DoxyCodeLine{01792\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ clock\_div\_t\ clock\_prescale\_get(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{01793\ }
+\DoxyCodeLine{01794\ clock\_div\_t\ clock\_prescale\_get(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01795\ \{}
+\DoxyCodeLine{01796\ \ \ \ \ \textcolor{keywordflow}{if}\ (bit\_is\_clear(XDIV,\ XDIVEN))}
+\DoxyCodeLine{01797\ \ \ \ \ \{}
+\DoxyCodeLine{01798\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{01799\ \ \ \ \ \}}
+\DoxyCodeLine{01800\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{01801\ \ \ \ \ \{}
+\DoxyCodeLine{01802\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (clock\_div\_t)\ (129\ -\/\ (XDIV\ \&\ 0x7F));}
+\DoxyCodeLine{01803\ \ \ \ \ \}}
+\DoxyCodeLine{01804\ \}}
+\DoxyCodeLine{01805\ \ }
+\DoxyCodeLine{01806\ \textcolor{preprocessor}{\#elif\ defined(\_\_AVR\_ATtiny4\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01807\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny5\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01808\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny9\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01809\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny10\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01810\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny102\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01811\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny104\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01812\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny20\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01813\ \textcolor{preprocessor}{||\ defined(\_\_AVR\_ATtiny40\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{01814\ \textcolor{preprocessor}{}}
+\DoxyCodeLine{01815\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ }
+\DoxyCodeLine{01816\ \{\ }
+\DoxyCodeLine{01817\ \ \ \ \ clock\_div\_1\ =\ 0,\ }
+\DoxyCodeLine{01818\ \ \ \ \ clock\_div\_2\ =\ 1,\ }
+\DoxyCodeLine{01819\ \ \ \ \ clock\_div\_4\ =\ 2,\ }
+\DoxyCodeLine{01820\ \ \ \ \ clock\_div\_8\ =\ 3,\ }
+\DoxyCodeLine{01821\ \ \ \ \ clock\_div\_16\ =\ 4,\ }
+\DoxyCodeLine{01822\ \ \ \ \ clock\_div\_32\ =\ 5,\ }
+\DoxyCodeLine{01823\ \ \ \ \ clock\_div\_64\ =\ 6,\ }
+\DoxyCodeLine{01824\ \ \ \ \ clock\_div\_128\ =\ 7,\ }
+\DoxyCodeLine{01825\ \ \ \ \ clock\_div\_256\ =\ 8\ }
+\DoxyCodeLine{01826\ \}\ clock\_div\_t;\ }
+\DoxyCodeLine{01827\ }
+\DoxyCodeLine{01828\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{void}\ clock\_prescale\_set(clock\_div\_t);}
+\DoxyCodeLine{01829\ }
+\DoxyCodeLine{01830\ \textcolor{keywordtype}{void}\ clock\_prescale\_set(clock\_div\_t\ \_\_x)}
+\DoxyCodeLine{01831\ \{}
+\DoxyCodeLine{01832\ \ \ \ \ uint8\_t\ \_\_tmp\ =\ 0xD8;}
+\DoxyCodeLine{01833\ \ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (}
+\DoxyCodeLine{01834\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}in\ \_\_tmp\_reg\_\_,\_\_SREG\_\_"{}}\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01835\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}cli"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01836\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \%1,\ \%0"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01837\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \%2,\ \%3"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)t"{}}}
+\DoxyCodeLine{01838\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}out\ \_\_SREG\_\_,\ \_\_tmp\_reg\_\_"{}}}
+\DoxyCodeLine{01839\ \ \ \ \ \ \ \ \ :\ \textcolor{comment}{/*\ no\ outputs\ */}}
+\DoxyCodeLine{01840\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}d"{}}\ (\_\_tmp),}
+\DoxyCodeLine{01841\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}I"{}}\ (\_SFR\_IO\_ADDR(CCP)),}
+\DoxyCodeLine{01842\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}I"{}}\ (\_SFR\_IO\_ADDR(CLKPSR)),}
+\DoxyCodeLine{01843\ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}d"{}}\ (\_\_x)}
+\DoxyCodeLine{01844\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}r16"{}});}
+\DoxyCodeLine{01845\ \}}
+\DoxyCodeLine{01846\ }
+\DoxyCodeLine{01847\ \textcolor{preprocessor}{\#define\ clock\_prescale\_get()\ \ (clock\_div\_t)(CLKPSR\ \&\ (uint8\_t)((1<<CLKPS0)|(1<<CLKPS1)|(1<<CLKPS2)|(1<<CLKPS3)))}}
+\DoxyCodeLine{01848\ \ }
+\DoxyCodeLine{01849\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01850\ }
+\DoxyCodeLine{01851\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_AVR\_POWER\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

@@ -1,0 +1,44 @@
+\doxysection{/usr/avr/include/avr/cpufunc.h File Reference}
+\hypertarget{cpufunc_8h}{}\label{cpufunc_8h}\index{/usr/avr/include/avr/cpufunc.h@{/usr/avr/include/avr/cpufunc.h}}
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{cpufunc_8h_a46388d9db8422abfea56ae2323f7a77c}{\+\_\+\+NOP}}()
+\item 
+\#define \mbox{\hyperlink{cpufunc_8h_a1060ab52075a71b61c88636e204321b2}{\+\_\+\+Memory\+Barrier}}()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{group__avr__cpufunc_ga89d819c032df8d8ec04c5b4e2431ec0d}{ccp\+\_\+write\+\_\+io}} (volatile uint8\+\_\+t \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+ioaddr, uint8\+\_\+t \+\_\+\+\_\+value)
+\item 
+void \mbox{\hyperlink{group__avr__cpufunc_ga116f0aa57ac1b8db9a22d24469aa2624}{ccp\+\_\+write\+\_\+spm}} (volatile uint8\+\_\+t \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+ioaddr, uint8\+\_\+t \+\_\+\+\_\+value)
+\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{cpufunc_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{cpufunc_8h_a1060ab52075a71b61c88636e204321b2}\index{cpufunc.h@{cpufunc.h}!\_MemoryBarrier@{\_MemoryBarrier}}
+\index{\_MemoryBarrier@{\_MemoryBarrier}!cpufunc.h@{cpufunc.h}}
+\doxysubsubsection{\texorpdfstring{\_MemoryBarrier}{\_MemoryBarrier}}
+{\footnotesize\ttfamily \label{cpufunc_8h_a1060ab52075a71b61c88636e204321b2} 
+\#define \+\_\+\+Memory\+Barrier(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_asm\_\_\ \_\_volatile\_\_(\textcolor{stringliteral}{"{}"{}}:::\textcolor{stringliteral}{"{}memory"{}})}
+
+\end{DoxyCode}
+\Hypertarget{cpufunc_8h_a46388d9db8422abfea56ae2323f7a77c}\index{cpufunc.h@{cpufunc.h}!\_NOP@{\_NOP}}
+\index{\_NOP@{\_NOP}!cpufunc.h@{cpufunc.h}}
+\doxysubsubsection{\texorpdfstring{\_NOP}{\_NOP}}
+{\footnotesize\ttfamily \label{cpufunc_8h_a46388d9db8422abfea56ae2323f7a77c} 
+\#define \+\_\+\+NOP(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_asm\_\_\ \_\_volatile\_\_(\textcolor{stringliteral}{"{}nop"{}})}
+
+\end{DoxyCode}

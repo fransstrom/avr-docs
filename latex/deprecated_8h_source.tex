@@ -1,0 +1,102 @@
+\doxysection{deprecated.\+h}
+\hypertarget{deprecated_8h_source}{}\label{deprecated_8h_source}\index{/usr/avr/include/compat/deprecated.h@{/usr/avr/include/compat/deprecated.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2005,2006\ Joerg\ Wunsch}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00018\ \textcolor{comment}{}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#ifndef\ \_COMPAT\_DEPRECATED\_H\_}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ \_COMPAT\_DEPRECATED\_H\_}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \textcolor{comment}{/*\ Define\ common\ register\ definition\ if\ available.\ */}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#if\ defined(EIMSK)}}
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#\ \ define\ \_\_EICR\ \ EIMSK}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#elif\ defined(GIMSK)}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#\ \ define\ \_\_EICR\ \ GIMSK}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#elif\ defined(GICR)}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#\ \ define\ \_\_EICR\ \ GICR}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \textcolor{comment}{/*\ If\ common\ register\ defined,\ define\ macro.\ */}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#if\ defined(\_\_EICR)\ ||\ defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#define\ enable\_external\_int(mask)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\_\_EICR\ =\ mask)}}
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \textcolor{keyword}{static}\ \_\_inline\_\_\ \textcolor{keywordtype}{void}\ timer\_enable\_int\ (\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ ints)}
+\DoxyCodeLine{00108\ \{}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#ifdef\ TIMSK}}
+\DoxyCodeLine{00110\ \ \ \ \ TIMSK\ =\ ints;}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00112\ \}}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#if\ (\_\_GNUC\_\_\ ==\ 4\ \&\&\ \_\_GNUC\_MINOR\_\_\ >=\ 1)\ ||\ (\_\_GNUC\_\_\ >\ 4)}}
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#\ \ define\ \_\_INTR\_ATTRS\ \_\_used\_\_,\ \_\_externally\_visible\_\_}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ GCC\ <\ 4.1\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#\ \ define\ \_\_INTR\_ATTRS\ \_\_used\_\_}}
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#define\ INTERRUPT(signame)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{extern\ "{}C"{}\ void\ signame(void);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{void\ signame\ (void)\ \_\_attribute\_\_\ ((\_\_interrupt\_\_,\_\_INTR\_ATTRS));\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{void\ signame\ (void)}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#define\ INTERRUPT(signame)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{void\ signame\ (void)\ \_\_attribute\_\_\ ((\_\_interrupt\_\_,\_\_INTR\_ATTRS));\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{void\ signame\ (void)}}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#define\ inp(port)\ (port)}}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#define\ outp(val,\ port)\ (port)\ =\ (val)}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00195\ \textcolor{preprocessor}{\#define\ inb(port)\ (port)}}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00204\ \textcolor{preprocessor}{\#define\ outb(port,\ val)\ (port)\ =\ (val)}}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00213\ \textcolor{preprocessor}{\#define\ sbi(port,\ bit)\ (port)\ |=\ (1\ <<\ (bit))}}
+\DoxyCodeLine{00214\ }
+\DoxyCodeLine{00222\ \textcolor{preprocessor}{\#define\ cbi(port,\ bit)\ (port)\ \&=\ \string~(1\ <<\ (bit))}}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00225\ }
+\DoxyCodeLine{00226\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_COMPAT\_DEPRECATED\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

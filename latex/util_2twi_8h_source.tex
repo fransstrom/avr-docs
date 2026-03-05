@@ -1,0 +1,119 @@
+\doxysection{twi.\+h}
+\hypertarget{util_2twi_8h_source}{}\label{util_2twi_8h_source}\index{/usr/avr/include/util/twi.h@{/usr/avr/include/util/twi.h}}
+\mbox{\hyperlink{util_2twi_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2002,\ Marek\ Michalkiewicz}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2005,\ 2007\ Joerg\ Wunsch}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00019\ \textcolor{comment}{}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00033\ \textcolor{comment}{/*\ copied\ from:\ Id:\ avr/twi.h,v\ 1.4\ 2004/11/01\ 21:19:54\ arcanum\ Exp\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#ifndef\ \_UTIL\_TWI\_H\_}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ \_UTIL\_TWI\_H\_\ 1}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{io_8h}{avr/io.h}}>}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00057\ \textcolor{comment}{/*\ Master\ */}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#define\ TW\_START\ \ \ \ \ \ \ \ 0x08}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ TW\_REP\_START\ \ \ \ \ \ \ \ 0x10}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \textcolor{comment}{/*\ Master\ Transmitter\ */}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#define\ TW\_MT\_SLA\_ACK\ \ \ \ \ \ \ 0x18}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#define\ TW\_MT\_SLA\_NACK\ \ \ \ \ \ 0x20}}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#define\ TW\_MT\_DATA\_ACK\ \ \ \ \ \ 0x28}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#define\ TW\_MT\_DATA\_NACK\ \ \ \ \ 0x30}}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#define\ TW\_MT\_ARB\_LOST\ \ \ \ \ \ 0x38}}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \textcolor{comment}{/*\ Master\ Receiver\ */}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#define\ TW\_MR\_ARB\_LOST\ \ \ \ \ \ 0x38}}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#define\ TW\_MR\_SLA\_ACK\ \ \ \ \ \ \ 0x40}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#define\ TW\_MR\_SLA\_NACK\ \ \ \ \ \ 0x48}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#define\ TW\_MR\_DATA\_ACK\ \ \ \ \ \ 0x50}}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#define\ TW\_MR\_DATA\_NACK\ \ \ \ \ 0x58}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \textcolor{comment}{/*\ Slave\ Transmitter\ */}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#define\ TW\_ST\_SLA\_ACK\ \ \ \ \ \ \ 0xA8}}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#define\ TW\_ST\_ARB\_LOST\_SLA\_ACK\ \ 0xB0}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#define\ TW\_ST\_DATA\_ACK\ \ \ \ \ \ 0xB8}}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#define\ TW\_ST\_DATA\_NACK\ \ \ \ \ 0xC0}}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#define\ TW\_ST\_LAST\_DATA\ \ \ \ \ 0xC8}}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \textcolor{comment}{/*\ Slave\ Receiver\ */}}
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#define\ TW\_SR\_SLA\_ACK\ \ \ \ \ \ \ 0x60}}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#define\ TW\_SR\_ARB\_LOST\_SLA\_ACK\ \ 0x68}}
+\DoxyCodeLine{00156\ }
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#define\ TW\_SR\_GCALL\_ACK\ \ \ \ \ 0x70}}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#define\ TW\_SR\_ARB\_LOST\_GCALL\_ACK\ 0x78}}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#define\ TW\_SR\_DATA\_ACK\ \ \ \ \ \ 0x80}}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#define\ TW\_SR\_DATA\_NACK\ \ \ \ \ 0x88}}
+\DoxyCodeLine{00176\ }
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#define\ TW\_SR\_GCALL\_DATA\_ACK\ \ \ \ 0x90}}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#define\ TW\_SR\_GCALL\_DATA\_NACK\ \ \ 0x98}}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#define\ TW\_SR\_STOP\ \ \ \ \ \ 0xA0}}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ \textcolor{comment}{/*\ Misc\ */}}
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\#define\ TW\_NO\_INFO\ \ \ \ \ \ 0xF8}}
+\DoxyCodeLine{00197\ }
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\#define\ TW\_BUS\_ERROR\ \ \ \ \ \ \ \ 0x00}}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00210\ \textcolor{preprocessor}{\#define\ TW\_STATUS\_MASK\ \ \ \ \ \ (\_BV(TWS7)|\_BV(TWS6)|\_BV(TWS5)|\_BV(TWS4)|\(\backslash\)}}
+\DoxyCodeLine{00211\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_BV(TWS3))}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#define\ TW\_STATUS\ \ \ \ \ \ \ (TWSR\ \&\ TW\_STATUS\_MASK)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00229\ \textcolor{preprocessor}{\#define\ TW\_READ\ \ \ \ \ 1}}
+\DoxyCodeLine{00230\ }
+\DoxyCodeLine{00234\ \textcolor{preprocessor}{\#define\ TW\_WRITE\ \ \ \ 0}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ \_UTIL\_TWI\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

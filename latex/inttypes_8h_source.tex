@@ -1,0 +1,295 @@
+\doxysection{inttypes.\+h}
+\hypertarget{inttypes_8h_source}{}\label{inttypes_8h_source}\index{/usr/avr/include/inttypes.h@{/usr/avr/include/inttypes.h}}
+\mbox{\hyperlink{inttypes_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2004,2005,2007,2012\ Joerg\ Wunsch}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2005,\ Carlos\ Lamas}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00019\ \textcolor{comment}{}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#ifndef\ \_\_INTTYPES\_H\_}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#define\ \_\_INTTYPES\_H\_}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{stdint_8h}{stdint.h}}>}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00077\ \textcolor{keyword}{typedef}\ int32\_t\ \mbox{\hyperlink{group__avr__inttypes_ga5082b177b7d7b2039652c26a72b96d18}{int\_farptr\_t}};}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00083\ \textcolor{keyword}{typedef}\ uint32\_t\ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}};}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#if\ !defined(\_\_cplusplus)\ ||\ defined(\_\_STDC\_LIMIT\_MACROS)}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRId8\ \ \ \ \ \ \ \ \ \ \ "{}d"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIdLEAST8\ \ \ \ \ \ "{}d"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIdFAST8\ \ \ \ \ \ \ "{}d"{}}}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIi8\ \ \ \ \ \ \ \ \ \ \ "{}i"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIiLEAST8\ \ \ \ \ \ "{}i"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIiFAST8\ \ \ \ \ \ \ "{}i"{}}}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRId16\ \ \ \ \ \ \ \ \ \ "{}d"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIdLEAST16\ \ \ \ \ "{}d"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIdFAST16\ \ \ \ \ \ "{}d"{}}}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIi16\ \ \ \ \ \ \ \ \ \ "{}i"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIiLEAST16\ \ \ \ \ "{}i"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIiFAST16\ \ \ \ \ \ "{}i"{}}}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRId32\ \ \ \ \ \ \ \ \ \ "{}ld"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIdLEAST32\ \ \ \ \ "{}ld"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIdFAST32\ \ \ \ \ \ "{}ld"{}}}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIi32\ \ \ \ \ \ \ \ \ \ "{}li"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIiLEAST32\ \ \ \ \ "{}li"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIiFAST32\ \ \ \ \ \ "{}li"{}}}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#ifdef\ \_\_avr\_libc\_does\_not\_implement\_long\_long\_in\_printf\_or\_scanf}}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRId64\ \ \ \ \ \ \ \ \ \ "{}lld"{}}}
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIdLEAST64\ \ \ \ \ "{}lld"{}}}
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIdFAST64\ \ \ \ \ \ "{}lld"{}}}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIi64\ \ \ \ \ \ \ \ \ \ "{}lli"{}}}
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIiLEAST64\ \ \ \ \ "{}lli"{}}}
+\DoxyCodeLine{00167\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIiFAST64\ \ \ \ \ \ "{}lli"{}}}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIdMAX\ \ \ \ \ \ \ \ \ "{}lld"{}}}
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIiMAX\ \ \ \ \ \ \ \ \ "{}lli"{}}}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIdPTR\ \ \ \ \ \ \ \ \ PRId16}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIiPTR\ \ \ \ \ \ \ \ \ PRIi16}}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIo8\ \ \ \ \ \ \ \ \ \ \ "{}o"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIoLEAST8\ \ \ \ \ \ "{}o"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIoFAST8\ \ \ \ \ \ \ "{}o"{}}}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00194\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIu8\ \ \ \ \ \ \ \ \ \ \ "{}u"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIuLEAST8\ \ \ \ \ \ "{}u"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIuFAST8\ \ \ \ \ \ \ "{}u"{}}}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00204\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIx8\ \ \ \ \ \ \ \ \ \ \ "{}x"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00207\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIxLEAST8\ \ \ \ \ \ "{}x"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00210\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIxFAST8\ \ \ \ \ \ \ "{}x"{}}}
+\DoxyCodeLine{00211\ }
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIX8\ \ \ \ \ \ \ \ \ \ \ "{}X"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00217\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIXLEAST8\ \ \ \ \ \ "{}X"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00220\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIXFAST8\ \ \ \ \ \ \ "{}X"{}}}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00225\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIo16\ \ \ \ \ \ \ \ \ \ "{}o"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00228\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIoLEAST16\ \ \ \ \ "{}o"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00231\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIoFAST16\ \ \ \ \ \ "{}o"{}}}
+\DoxyCodeLine{00232\ }
+\DoxyCodeLine{00235\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIu16\ \ \ \ \ \ \ \ \ \ "{}u"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00238\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIuLEAST16\ \ \ \ \ "{}u"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00241\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIuFAST16\ \ \ \ \ \ "{}u"{}}}
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00245\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIx16\ \ \ \ \ \ \ \ \ \ "{}x"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00248\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIxLEAST16\ \ \ \ \ "{}x"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00251\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIxFAST16\ \ \ \ \ \ "{}x"{}}}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00255\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIX16\ \ \ \ \ \ \ \ \ \ "{}X"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00258\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIXLEAST16\ \ \ \ \ "{}X"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00261\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIXFAST16\ \ \ \ \ \ "{}X"{}}}
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00263\ }
+\DoxyCodeLine{00266\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIo32\ \ \ \ \ \ \ \ \ \ "{}lo"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00269\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIoLEAST32\ \ \ \ \ "{}lo"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00272\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIoFAST32\ \ \ \ \ \ "{}lo"{}}}
+\DoxyCodeLine{00273\ }
+\DoxyCodeLine{00276\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIu32\ \ \ \ \ \ \ \ \ \ "{}lu"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00279\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIuLEAST32\ \ \ \ \ "{}lu"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00282\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIuFAST32\ \ \ \ \ \ "{}lu"{}}}
+\DoxyCodeLine{00283\ }
+\DoxyCodeLine{00286\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIx32\ \ \ \ \ \ \ \ \ \ "{}lx"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIxLEAST32\ \ \ \ \ "{}lx"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00292\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIxFAST32\ \ \ \ \ \ "{}lx"{}}}
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00296\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIX32\ \ \ \ \ \ \ \ \ \ "{}lX"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00299\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIXLEAST32\ \ \ \ \ "{}lX"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00302\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIXFAST32\ \ \ \ \ \ "{}lX"{}}}
+\DoxyCodeLine{00303\ }
+\DoxyCodeLine{00304\ }
+\DoxyCodeLine{00305\ \textcolor{preprocessor}{\#ifdef\ \_\_avr\_libc\_does\_not\_implement\_long\_long\_in\_printf\_or\_scanf}}
+\DoxyCodeLine{00306\ }
+\DoxyCodeLine{00307\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIo64\ \ \ \ \ \ \ \ \ \ "{}llo"{}}}
+\DoxyCodeLine{00308\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIoLEAST64\ \ \ \ \ "{}llo"{}}}
+\DoxyCodeLine{00309\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIoFAST64\ \ \ \ \ \ "{}llo"{}}}
+\DoxyCodeLine{00310\ }
+\DoxyCodeLine{00311\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIu64\ \ \ \ \ \ \ \ \ \ "{}llu"{}}}
+\DoxyCodeLine{00312\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIuLEAST64\ \ \ \ \ "{}llu"{}}}
+\DoxyCodeLine{00313\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIuFAST64\ \ \ \ \ \ "{}llu"{}}}
+\DoxyCodeLine{00314\ }
+\DoxyCodeLine{00315\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIx64\ \ \ \ \ \ \ \ \ \ "{}llx"{}}}
+\DoxyCodeLine{00316\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIxLEAST64\ \ \ \ \ "{}llx"{}}}
+\DoxyCodeLine{00317\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIxFAST64\ \ \ \ \ \ "{}llx"{}}}
+\DoxyCodeLine{00318\ }
+\DoxyCodeLine{00319\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIX64\ \ \ \ \ \ \ \ \ \ "{}llX"{}}}
+\DoxyCodeLine{00320\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIXLEAST64\ \ \ \ \ "{}llX"{}}}
+\DoxyCodeLine{00321\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIXFAST64\ \ \ \ \ \ "{}llX"{}}}
+\DoxyCodeLine{00322\ }
+\DoxyCodeLine{00323\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIoMAX\ \ \ \ \ \ \ \ \ "{}llo"{}}}
+\DoxyCodeLine{00324\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIuMAX\ \ \ \ \ \ \ \ \ "{}llu"{}}}
+\DoxyCodeLine{00325\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIxMAX\ \ \ \ \ \ \ \ \ "{}llx"{}}}
+\DoxyCodeLine{00326\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIXMAX\ \ \ \ \ \ \ \ \ "{}llX"{}}}
+\DoxyCodeLine{00327\ }
+\DoxyCodeLine{00328\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00329\ }
+\DoxyCodeLine{00332\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIoPTR\ \ \ \ \ \ \ \ \ PRIo16}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00335\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIuPTR\ \ \ \ \ \ \ \ \ PRIu16}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00338\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIxPTR\ \ \ \ \ \ \ \ \ PRIx16}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00341\ \textcolor{preprocessor}{\#define\ \ \ \ \ PRIXPTR\ \ \ \ \ \ \ \ \ PRIX16}}
+\DoxyCodeLine{00342\ }
+\DoxyCodeLine{00343\ }
+\DoxyCodeLine{00346\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNd8\ \ \ \ \ \ \ \ \ \ \ "{}hhd"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00349\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNdLEAST8\ \ \ \ \ \ "{}hhd"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00352\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNdFAST8\ \ \ \ \ \ \ "{}hhd"{}}}
+\DoxyCodeLine{00353\ }
+\DoxyCodeLine{00356\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNi8\ \ \ \ \ \ \ \ \ \ \ "{}hhi"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00359\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNiLEAST8\ \ \ \ \ \ "{}hhi"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00362\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNiFAST8\ \ \ \ \ \ \ "{}hhi"{}}}
+\DoxyCodeLine{00363\ }
+\DoxyCodeLine{00364\ }
+\DoxyCodeLine{00367\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNd16\ \ \ \ \ \ \ \ \ \ "{}d"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00370\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNdLEAST16\ \ \ \ \ "{}d"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00373\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNdFAST16\ \ \ \ \ \ "{}d"{}}}
+\DoxyCodeLine{00374\ }
+\DoxyCodeLine{00377\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNi16\ \ \ \ \ \ \ \ \ \ "{}i"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00380\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNiLEAST16\ \ \ \ \ "{}i"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00383\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNiFAST16\ \ \ \ \ \ "{}i"{}}}
+\DoxyCodeLine{00384\ }
+\DoxyCodeLine{00385\ }
+\DoxyCodeLine{00388\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNd32\ \ \ \ \ \ \ \ \ \ "{}ld"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00391\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNdLEAST32\ \ \ \ \ "{}ld"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00394\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNdFAST32\ \ \ \ \ \ "{}ld"{}}}
+\DoxyCodeLine{00395\ }
+\DoxyCodeLine{00398\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNi32\ \ \ \ \ \ \ \ \ \ "{}li"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00401\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNiLEAST32\ \ \ \ \ "{}li"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00404\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNiFAST32\ \ \ \ \ \ "{}li"{}}}
+\DoxyCodeLine{00405\ }
+\DoxyCodeLine{00406\ }
+\DoxyCodeLine{00407\ \textcolor{preprocessor}{\#ifdef\ \_\_avr\_libc\_does\_not\_implement\_long\_long\_in\_printf\_or\_scanf}}
+\DoxyCodeLine{00408\ }
+\DoxyCodeLine{00409\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNd64\ \ \ \ \ \ \ \ \ \ "{}lld"{}}}
+\DoxyCodeLine{00410\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNdLEAST64\ \ \ \ \ "{}lld"{}}}
+\DoxyCodeLine{00411\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNdFAST64\ \ \ \ \ \ "{}lld"{}}}
+\DoxyCodeLine{00412\ }
+\DoxyCodeLine{00413\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNi64\ \ \ \ \ \ \ \ \ \ "{}lli"{}}}
+\DoxyCodeLine{00414\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNiLEAST64\ \ \ \ \ "{}lli"{}}}
+\DoxyCodeLine{00415\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNiFAST64\ \ \ \ \ \ "{}lli"{}}}
+\DoxyCodeLine{00416\ }
+\DoxyCodeLine{00417\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNdMAX\ \ \ \ \ \ \ \ \ "{}lld"{}}}
+\DoxyCodeLine{00418\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNiMAX\ \ \ \ \ \ \ \ \ "{}lli"{}}}
+\DoxyCodeLine{00419\ }
+\DoxyCodeLine{00420\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00421\ }
+\DoxyCodeLine{00424\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNdPTR\ \ \ \ \ \ \ \ \ SCNd16}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00427\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNiPTR\ \ \ \ \ \ \ \ \ SCNi16}}
+\DoxyCodeLine{00428\ }
+\DoxyCodeLine{00431\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNo8\ \ \ \ \ \ \ \ \ \ \ "{}hho"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00434\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNoLEAST8\ \ \ \ \ \ "{}hho"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00437\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNoFAST8\ \ \ \ \ \ \ "{}hho"{}}}
+\DoxyCodeLine{00438\ }
+\DoxyCodeLine{00441\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNu8\ \ \ \ \ \ \ \ \ \ \ "{}hhu"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00444\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNuLEAST8\ \ \ \ \ \ "{}hhu"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00447\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNuFAST8\ \ \ \ \ \ \ "{}hhu"{}}}
+\DoxyCodeLine{00448\ }
+\DoxyCodeLine{00451\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNx8\ \ \ \ \ \ \ \ \ \ \ "{}hhx"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00454\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNxLEAST8\ \ \ \ \ \ "{}hhx"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00457\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNxFAST8\ \ \ \ \ \ \ "{}hhx"{}}}
+\DoxyCodeLine{00458\ }
+\DoxyCodeLine{00461\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNo16\ \ \ \ \ \ \ \ \ \ "{}o"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00464\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNoLEAST16\ \ \ \ \ "{}o"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00467\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNoFAST16\ \ \ \ \ \ "{}o"{}}}
+\DoxyCodeLine{00468\ }
+\DoxyCodeLine{00471\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNu16\ \ \ \ \ \ \ \ \ \ "{}u"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00474\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNuLEAST16\ \ \ \ \ "{}u"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00477\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNuFAST16\ \ \ \ \ \ "{}u"{}}}
+\DoxyCodeLine{00478\ }
+\DoxyCodeLine{00481\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNx16\ \ \ \ \ \ \ \ \ \ "{}x"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00484\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNxLEAST16\ \ \ \ \ "{}x"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00487\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNxFAST16\ \ \ \ \ \ "{}x"{}}}
+\DoxyCodeLine{00488\ }
+\DoxyCodeLine{00489\ }
+\DoxyCodeLine{00492\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNo32\ \ \ \ \ \ \ \ \ \ "{}lo"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00495\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNoLEAST32\ \ \ \ \ "{}lo"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00498\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNoFAST32\ \ \ \ \ \ "{}lo"{}}}
+\DoxyCodeLine{00499\ }
+\DoxyCodeLine{00502\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNu32\ \ \ \ \ \ \ \ \ \ "{}lu"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00505\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNuLEAST32\ \ \ \ \ "{}lu"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00508\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNuFAST32\ \ \ \ \ \ "{}lu"{}}}
+\DoxyCodeLine{00509\ }
+\DoxyCodeLine{00512\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNx32\ \ \ \ \ \ \ \ \ \ "{}lx"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00515\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNxLEAST32\ \ \ \ \ "{}lx"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00518\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNxFAST32\ \ \ \ \ \ "{}lx"{}}}
+\DoxyCodeLine{00519\ }
+\DoxyCodeLine{00520\ }
+\DoxyCodeLine{00521\ \textcolor{preprocessor}{\#ifdef\ \_\_avr\_libc\_does\_not\_implement\_long\_long\_in\_printf\_or\_scanf}}
+\DoxyCodeLine{00522\ }
+\DoxyCodeLine{00523\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNo64\ \ \ \ \ \ \ \ \ \ "{}llo"{}}}
+\DoxyCodeLine{00524\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNoLEAST64\ \ \ \ \ "{}llo"{}}}
+\DoxyCodeLine{00525\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNoFAST64\ \ \ \ \ \ "{}llo"{}}}
+\DoxyCodeLine{00526\ }
+\DoxyCodeLine{00527\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNu64\ \ \ \ \ \ \ \ \ \ "{}llu"{}}}
+\DoxyCodeLine{00528\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNuLEAST64\ \ \ \ \ "{}llu"{}}}
+\DoxyCodeLine{00529\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNuFAST64\ \ \ \ \ \ "{}llu"{}}}
+\DoxyCodeLine{00530\ }
+\DoxyCodeLine{00531\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNx64\ \ \ \ \ \ \ \ \ \ "{}llx"{}}}
+\DoxyCodeLine{00532\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNxLEAST64\ \ \ \ \ "{}llx"{}}}
+\DoxyCodeLine{00533\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNxFAST64\ \ \ \ \ \ "{}llx"{}}}
+\DoxyCodeLine{00534\ }
+\DoxyCodeLine{00535\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNoMAX\ \ \ \ \ \ \ \ \ "{}llo"{}}}
+\DoxyCodeLine{00536\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNuMAX\ \ \ \ \ \ \ \ \ "{}llu"{}}}
+\DoxyCodeLine{00537\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNxMAX\ \ \ \ \ \ \ \ \ "{}llx"{}}}
+\DoxyCodeLine{00538\ }
+\DoxyCodeLine{00539\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00540\ }
+\DoxyCodeLine{00543\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNoPTR\ \ \ \ \ \ \ \ \ SCNo16}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00546\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNuPTR\ \ \ \ \ \ \ \ \ SCNu16}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00549\ \textcolor{preprocessor}{\#define\ \ \ \ \ SCNxPTR\ \ \ \ \ \ \ \ \ SCNx16}}
+\DoxyCodeLine{00550\ }
+\DoxyCodeLine{00552\ }
+\DoxyCodeLine{00553\ }
+\DoxyCodeLine{00554\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ !defined(\_\_cplusplus)\ ||\ defined(\_\_STDC\_LIMIT\_MACROS)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00555\ }
+\DoxyCodeLine{00556\ }
+\DoxyCodeLine{00557\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_\_INTTYPES\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

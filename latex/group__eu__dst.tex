@@ -1,0 +1,43 @@
+\doxysection{\texorpdfstring{$<$}{<}util/eu\+\_\+dst.\+h\texorpdfstring{$>$}{>}\+: Daylight Saving function for the European Union. }
+\hypertarget{group__eu__dst}{}\label{group__eu__dst}\index{$<$util/eu\_dst.h$>$: Daylight Saving function for the European Union.@{$<$util/eu\_dst.h$>$: Daylight Saving function for the European Union.}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{group__eu__dst_ga7a7950db0adb6cc83c3635a99bfa53c5}{eu\+\_\+dst}} (const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}timer, int32\+\_\+t \texorpdfstring{$\ast$}{*}z)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{eu__dst_8h}{util/eu\_dst.h}}>}\ }
+
+\end{DoxyCode}
+ Dayligh Saving Time for the European Union 
+
+\label{doc-func-members}
+\Hypertarget{group__eu__dst_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group__eu__dst_ga7a7950db0adb6cc83c3635a99bfa53c5}\index{$<$util/eu\_dst.h$>$: Daylight Saving function for the European Union.@{$<$util/eu\_dst.h$>$: Daylight Saving function for the European Union.}!eu\_dst@{eu\_dst}}
+\index{eu\_dst@{eu\_dst}!$<$util/eu\_dst.h$>$: Daylight Saving function for the European Union.@{$<$util/eu\_dst.h$>$: Daylight Saving function for the European Union.}}
+\doxysubsubsection{\texorpdfstring{eu\_dst()}{eu\_dst()}}
+{\footnotesize\ttfamily \label{group__eu__dst_ga7a7950db0adb6cc83c3635a99bfa53c5} 
+int eu\+\_\+dst (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__avr__time_ga3346b04b0420b32ccf6b706551b70762}{time\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{timer}{, }\item[{int32\+\_\+t \texorpdfstring{$\ast$}{*}}]{z}{}\end{DoxyParamCaption})}
+
+To utilize this function, call 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__time_ga3b0c7666163850cc95f0f231f388eb2c}{set\_dst}}(\mbox{\hyperlink{group__eu__dst_ga7a7950db0adb6cc83c3635a99bfa53c5}{eu\_dst}});\ }
+
+\end{DoxyCode}
+
+
+Given the time stamp and time zone parameters provided, the Daylight Saving function must return a value appropriate for the tm structures\textquotesingle{} tm\+\_\+isdst element. That is\+:
+
+
+\begin{DoxyItemize}
+\item {\ttfamily 0} \+: If Daylight Saving is not in effect.
+\item {\ttfamily -\/1} \+: If it cannot be determined if Daylight Saving is in effect.
+\item A positive integer\+: Represents the number of seconds a clock is advanced for Daylight Saving. This will typically be ONE\+\_\+\+HOUR.
+\end{DoxyItemize}
+
+Daylight Saving \textquotesingle{}rules\textquotesingle{} are subject to frequent change. For production applications it is recommended to write your own DST function, which uses \textquotesingle{}rules\textquotesingle{} obtained from, and modifiable by, the end user (perhaps stored in EEPROM). 

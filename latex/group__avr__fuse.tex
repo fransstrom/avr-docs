@@ -1,0 +1,136 @@
+\doxysection{\texorpdfstring{$<$}{<}avr/fuse.\+h\texorpdfstring{$>$}{>}\+: Fuse Support }
+\hypertarget{group__avr__fuse}{}\label{group__avr__fuse}\index{$<$avr/fuse.h$>$: Fuse Support@{$<$avr/fuse.h$>$: Fuse Support}}
+\begin{DoxyParagraph}{Introduction}
+
+\end{DoxyParagraph}
+The Fuse API allows a user to specify the fuse settings for the specific AVR device they are compiling for. These fuse settings will be placed in a special section in the ELF output file, after linking.
+
+Programming tools can take advantage of the fuse information embedded in the ELF file, by extracting this information and determining if the fuses need to be programmed before programming the Flash and EEPROM memories. This also allows a single ELF file to contain all the information needed to program an AVR.
+
+To use the Fuse API, include the \texorpdfstring{$<$}{<}\doxylink{io_8h}{avr/io.\+h}\texorpdfstring{$>$}{>} header file, which in turn automatically includes the individual I/O header file and the \texorpdfstring{$<$}{<}\doxylink{fuse_8h}{avr/fuse.\+h}\texorpdfstring{$>$}{>} file. These other two files provides everything necessary to set the AVR fuses.
+
+\begin{DoxyParagraph}{Fuse API}
+
+\end{DoxyParagraph}
+Each I/O header file must define the FUSE\+\_\+\+MEMORY\+\_\+\+SIZE macro which is defined to the number of fuse bytes that exist in the AVR device.
+
+A new type, \+\_\+\+\_\+fuse\+\_\+t, is defined as a structure. The number of fields in this structure are determined by the number of fuse bytes in the FUSE\+\_\+\+MEMORY\+\_\+\+SIZE macro.
+
+If FUSE\+\_\+\+MEMORY\+\_\+\+SIZE == 1, there is only a single field\+: byte, of type unsigned char.
+
+If FUSE\+\_\+\+MEMORY\+\_\+\+SIZE == 2, there are two fields\+: low, and high, of type unsigned char.
+
+If FUSE\+\_\+\+MEMORY\+\_\+\+SIZE == 3, there are three fields\+: low, high, and extended, of type unsigned char.
+
+If FUSE\+\_\+\+MEMORY\+\_\+\+SIZE \texorpdfstring{$>$}{>} 3, there is a single field\+: byte, which is an array of unsigned char with the size of the array being FUSE\+\_\+\+MEMORY\+\_\+\+SIZE.
+
+A convenience macro, FUSEMEM, is defined as a GCC attribute for a custom-\/named section of "{}.\+fuse"{}.
+
+A convenience macro, FUSES, is defined that declares a variable, \+\_\+\+\_\+fuse, of type \+\_\+\+\_\+fuse\+\_\+t with the attribute defined by FUSEMEM. This variable allows the end user to easily set the fuse data.
+
+\begin{DoxyNote}{Note}
+If a device-\/specific I/O header file has previously defined FUSEMEM, then FUSEMEM is not redefined. If a device-\/specific I/O header file has previously defined FUSES, then FUSES is not redefined.
+\end{DoxyNote}
+Each AVR device I/O header file has a set of defined macros which specify the actual fuse bits available on that device. The AVR fuses have inverted values, logical 1 for an unprogrammed (disabled) bit and logical 0 for a programmed (enabled) bit. The defined macros for each individual fuse bit represent this in their definition by a bit-\/wise inversion of a mask. For example, the FUSE\+\_\+\+EESAVE fuse in the ATmega128 is defined as\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ FUSE\_EESAVE\ \ \ \ \ \ \string~\_BV(3)}}
+
+\end{DoxyCode}
+ \begin{DoxyNote}{Note}
+The \+\_\+\+BV macro creates a bit mask from a bit number. It is then inverted to represent logical values for a fuse memory byte.
+\end{DoxyNote}
+To combine the fuse bits macros together to represent a whole fuse byte, use the bitwise AND operator, like so\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(FUSE\_BOOTSZ0\ \&\ FUSE\_BOOTSZ1\ \&\ FUSE\_EESAVE\ \&\ FUSE\_SPIEN\ \&\ FUSE\_JTAGEN)}
+
+\end{DoxyCode}
+
+
+Each device I/O header file also defines macros that provide default values for each fuse byte that is available. LFUSE\+\_\+\+DEFAULT is defined for a Low Fuse byte. HFUSE\+\_\+\+DEFAULT is defined for a High Fuse byte. EFUSE\+\_\+\+DEFAULT is defined for an Extended Fuse byte.
+
+If FUSE\+\_\+\+MEMORY\+\_\+\+SIZE \texorpdfstring{$>$}{>} 3, then the I/O header file defines macros that provide default values for each fuse byte like so\+: FUSE0\+\_\+\+DEFAULT FUSE1\+\_\+\+DEFAULT FUSE2\+\_\+\+DEFAULT FUSE3\+\_\+\+DEFAULT FUSE4\+\_\+\+DEFAULT ....
+
+\begin{DoxyParagraph}{API Usage Example}
+
+\end{DoxyParagraph}
+Putting all of this together is easy. Using C99\textquotesingle{}s designated initializers\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{io_8h}{avr/io.h}}>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{FUSES\ =}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ .low\ =\ LFUSE\_DEFAULT,}
+\DoxyCodeLine{\ \ \ \ .high\ =\ (FUSE\_BOOTSZ0\ \&\ FUSE\_BOOTSZ1\ \&\ FUSE\_EESAVE\ \&\ FUSE\_SPIEN\ \&\ FUSE\_JTAGEN),}
+\DoxyCodeLine{\ \ \ \ .extended\ =\ EFUSE\_DEFAULT,}
+\DoxyCodeLine{\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+Or, using the variable directly instead of the FUSES macro,
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{io_8h}{avr/io.h}}>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\_\_fuse\_t\ \_\_fuse\ \_\_attribute\_\_((section\ (\textcolor{stringliteral}{"{}.fuse"{}})))\ =}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ .low\ =\ LFUSE\_DEFAULT,}
+\DoxyCodeLine{\ \ \ \ .high\ =\ (FUSE\_BOOTSZ0\ \&\ FUSE\_BOOTSZ1\ \&\ FUSE\_EESAVE\ \&\ FUSE\_SPIEN\ \&\ FUSE\_JTAGEN),}
+\DoxyCodeLine{\ \ \ \ .extended\ =\ EFUSE\_DEFAULT,}
+\DoxyCodeLine{\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+If you are compiling in C++, you cannot use the designated intializers so you must do\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{io_8h}{avr/io.h}}>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{FUSES\ =}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ LFUSE\_DEFAULT,\ \textcolor{comment}{//\ .low}}
+\DoxyCodeLine{\ \ \ \ (FUSE\_BOOTSZ0\ \&\ FUSE\_BOOTSZ1\ \&\ FUSE\_EESAVE\ \&\ FUSE\_SPIEN\ \&\ FUSE\_JTAGEN),\ \textcolor{comment}{//\ .high}}
+\DoxyCodeLine{\ \ \ \ EFUSE\_DEFAULT,\ \textcolor{comment}{//\ .extended}}
+\DoxyCodeLine{\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+However there are a number of caveats that you need to be aware of to use this API properly.
+
+Be sure to include \texorpdfstring{$<$}{<}\doxylink{io_8h}{avr/io.\+h}\texorpdfstring{$>$}{>} to get all of the definitions for the API. The FUSES macro defines a global variable to store the fuse data. This variable is assigned to its own linker section. Assign the desired fuse values immediately in the variable initialization.
+
+The .fuse section in the ELF file will get its values from the initial variable assignment ONLY. This means that you can NOT assign values to this variable in functions and the new values will not be put into the ELF .fuse section.
+
+The global variable is declared in the FUSES macro has two leading underscores, which means that it is reserved for the "{}implementation"{}, meaning the library, so it will not conflict with a user-\/named variable.
+
+You must initialize ALL fields in the \+\_\+\+\_\+fuse\+\_\+t structure. This is because the fuse bits in all bytes default to a logical 1, meaning unprogrammed. Normal uninitialized data defaults to all locgial zeros. So it is vital that all fuse bytes are initialized, even with default data. If they are not, then the fuse bits may not programmed to the desired settings.
+
+Be sure to have the -\/mmcu={\itshape device} flag in your compile command line and your linker command line to have the correct device selected and to have the correct I/O header file included when you include \texorpdfstring{$<$}{<}\doxylink{io_8h}{avr/io.\+h}\texorpdfstring{$>$}{>}.
+
+You can print out the contents of the .fuse section in the ELF file by using this command line\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{avr-\/objdump\ -\/s\ -\/j\ .fuse\ <ELF\ file>}
+
+\end{DoxyCode}
+ The section contents shows the address on the left, then the data going from lower address to a higher address, left to right. 

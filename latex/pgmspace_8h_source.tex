@@ -1,0 +1,1176 @@
+\doxysection{pgmspace.\+h}
+\hypertarget{pgmspace_8h_source}{}\label{pgmspace_8h_source}\index{/usr/avr/include/avr/pgmspace.h@{/usr/avr/include/avr/pgmspace.h}}
+\mbox{\hyperlink{pgmspace_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2002-\/2007\ \ Marek\ Michalkiewicz}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2006,\ Carlos\ Lamas}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2009-\/2010,\ Jan\ Waclawek}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00008\ \textcolor{comment}{}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00018\ \textcolor{comment}{}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ \ \ pgmspace.h}}
+\DoxyCodeLine{00035\ \textcolor{comment}{}}
+\DoxyCodeLine{00036\ \textcolor{comment}{\ \ \ Contributors:}}
+\DoxyCodeLine{00037\ \textcolor{comment}{\ \ \ \ \ Created\ by\ Marek\ Michalkiewicz\ <marekm@linux.org.pl>}}
+\DoxyCodeLine{00038\ \textcolor{comment}{\ \ \ \ \ Eric\ B.\ Weddington\ <eric@ecentral.com>}}
+\DoxyCodeLine{00039\ \textcolor{comment}{\ \ \ \ \ Wolfgang\ Haidinger\ <wh@vmars.tuwien.ac.at>\ (pgm\_read\_dword())}}
+\DoxyCodeLine{00040\ \textcolor{comment}{\ \ \ \ \ Ivanov\ Anton\ <anton@arc.com.ru>\ (pgm\_read\_float())}}
+\DoxyCodeLine{00041\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#ifndef\ \_\_PGMSPACE\_H\_}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#define\ \_\_PGMSPACE\_H\_\ 1}}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#ifndef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#define\ \_\_need\_size\_t}}
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{inttypes_8h}{inttypes.h}}>}}
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{io_8h}{avr/io.h}}>}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#ifndef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#ifndef\ \_\_ATTR\_CONST\_\_}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#define\ \_\_ATTR\_CONST\_\_\ \_\_attribute\_\_((\_\_const\_\_))}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#ifndef\ \_\_ATTR\_PROGMEM\_\_}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#define\ \_\_ATTR\_PROGMEM\_\_\ \_\_attribute\_\_((\_\_progmem\_\_))}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#ifndef\ \_\_ATTR\_PURE\_\_}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#define\ \_\_ATTR\_PURE\_\_\ \_\_attribute\_\_((\_\_pure\_\_))}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#ifndef\ \_\_ATTR\_ALWAYS\_INLINE\_\_}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#define\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \_\_inline\_\_\ \_\_attribute\_\_((\_\_always\_inline\_\_))}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\#define\ PROGMEM\ \_\_ATTR\_PROGMEM\_\_}}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ !\_\_DOXYGEN\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#define\ PROGMEM\_FAR\ \_\_attribute\_\_((\_\_section\_\_("{}.progmemx.data"{})))}}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#ifdef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#define\ PROGMEM\ \_\_attribute\_\_((\_\_progmem\_\_))}}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00141\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{char}\ pgm\_read\_char\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\_\_addr);}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00147\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ pgm\_read\_unsigned\_char\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ *\_\_addr);}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00153\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{char}\ pgm\_read\_signed\_char\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{char}\ *\_\_addr);}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00159\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ uint8\_t\ pgm\_read\_u8\ (\textcolor{keyword}{const}\ uint8\_t\ *\_\_addr);}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00165\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ int8\_t\ pgm\_read\_i8\ (\textcolor{keyword}{const}\ int8\_t\ *\_\_addr);}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00171\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{short}\ pgm\_read\_short\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{short}\ *\_\_addr);}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00177\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ pgm\_read\_unsigned\_short\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ *\_\_addr);}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00183\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ uint16\_t\ pgm\_read\_u16\ (\textcolor{keyword}{const}\ uint16\_t\ *\_\_addr);}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00189\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ int16\_t\ pgm\_read\_i16\ (\textcolor{keyword}{const}\ int16\_t\ *\_\_addr);}
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00195\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{int}\ pgm\_read\_int\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ *\_\_addr);}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00201\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{signed}\ pgm\_read\_signed\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{signed}\ *\_\_addr);}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00207\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{unsigned}\ pgm\_read\_unsigned\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ *\_\_addr);}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00213\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{int}\ pgm\_read\_signed\_int\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{int}\ *\_\_addr);}
+\DoxyCodeLine{00214\ }
+\DoxyCodeLine{00219\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ pgm\_read\_unsigned\_int\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ *\_\_addr);}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00225\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \_\_int24\ pgm\_read\_i24\ (\textcolor{keyword}{const}\ \_\_int24\ *\_\_addr);}
+\DoxyCodeLine{00226\ }
+\DoxyCodeLine{00231\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \_\_uint24\ pgm\_read\_u24\ (\textcolor{keyword}{const}\ \_\_uint24\ *\_\_addr);}
+\DoxyCodeLine{00232\ }
+\DoxyCodeLine{00237\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ uint32\_t\ pgm\_read\_u32\ (\textcolor{keyword}{const}\ uint32\_t\ *\_\_addr);}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00243\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ int32\_t\ pgm\_read\_i32\ (\textcolor{keyword}{const}\ int32\_t\ *\_\_addr);}
+\DoxyCodeLine{00244\ }
+\DoxyCodeLine{00249\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{long}\ pgm\_read\_long\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{long}\ *\_\_addr);}
+\DoxyCodeLine{00250\ }
+\DoxyCodeLine{00255\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ pgm\_read\_unsigned\_long\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ *\_\_addr);}
+\DoxyCodeLine{00256\ }
+\DoxyCodeLine{00261\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ pgm\_read\_long\_long\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ *\_\_addr);}
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00268\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ pgm\_read\_unsigned\_long\_long\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ *\_\_addr);}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00274\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ uint64\_t\ pgm\_read\_u64\ (\textcolor{keyword}{const}\ uint64\_t\ *\_\_addr);}
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00280\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ int64\_t\ pgm\_read\_i64\ (\textcolor{keyword}{const}\ int64\_t\ *\_\_addr);}
+\DoxyCodeLine{00281\ }
+\DoxyCodeLine{00286\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{float}\ pgm\_read\_float\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ *\_\_addr);}
+\DoxyCodeLine{00287\ }
+\DoxyCodeLine{00292\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{double}\ pgm\_read\_double\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ *\_\_addr);}
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00298\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ pgm\_read\_long\_double\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ *\_\_addr);}
+\DoxyCodeLine{00299\ }
+\DoxyCodeLine{00300\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ !DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00301\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_TINY\_\_)}}
+\DoxyCodeLine{00302\ \textcolor{comment}{/*\ For\ Reduced\ Tiny\ devices,\ avr-\/gcc\ adds\ 0x4000\ when\ it\ takes\ the\ address}}
+\DoxyCodeLine{00303\ \textcolor{comment}{\ \ \ of\ a\ PROGMEM\ object.\ \ This\ means\ we\ can\ use\ open\ coded\ C/C++\ to\ read}}
+\DoxyCodeLine{00304\ \textcolor{comment}{\ \ \ from\ progmem.\ \ This\ assumes\ we\ have}}
+\DoxyCodeLine{00305\ \textcolor{comment}{\ \ \ -\/\ GCC\ PR71948\ -\/\ Make\ progmem\ work\ on\ Reduced\ Tiny\ (GCC\ v7\ /\ 2016-\/08)\ \ */}}
+\DoxyCodeLine{00306\ \textcolor{preprocessor}{\#define\ \_\_LPM\_\_1(res,\ addr)\ \ res\ =\ *addr}}
+\DoxyCodeLine{00307\ \textcolor{preprocessor}{\#define\ \_\_LPM\_\_2(res,\ addr)\ \ res\ =\ *addr}}
+\DoxyCodeLine{00308\ \textcolor{preprocessor}{\#define\ \_\_LPM\_\_3(res,\ addr)\ \ res\ =\ *addr}}
+\DoxyCodeLine{00309\ \textcolor{preprocessor}{\#define\ \_\_LPM\_\_4(res,\ addr)\ \ res\ =\ *addr}}
+\DoxyCodeLine{00310\ \textcolor{preprocessor}{\#define\ \_\_LPM\_\_8(res,\ addr)\ \ res\ =\ *addr}}
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00312\ \textcolor{preprocessor}{\#elif\ defined(\_\_AVR\_HAVE\_LPMX\_\_)}}
+\DoxyCodeLine{00313\ \textcolor{preprocessor}{\#define\ \_\_LPM\_\_1(res,\ addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00314\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ ("{}lpm\ \%0,\%a1"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00315\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}=r"{}\ (res)\ :\ "{}z"{}\ (addr))}}
+\DoxyCodeLine{00316\ }
+\DoxyCodeLine{00317\ \textcolor{preprocessor}{\#define\ \_\_LPM\_\_2(res,\ addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00318\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ ("{}lpm\ \%A0,\%a1+"{}\ \ \ \ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00319\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \%B0,\%a1+"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00320\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}=r"{}\ (res),\ "{}+z"{}\ (addr))}}
+\DoxyCodeLine{00321\ }
+\DoxyCodeLine{00322\ \textcolor{preprocessor}{\#define\ \_\_LPM\_\_3(res,\ addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00323\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ ("{}lpm\ \%A0,\%a1+"{}\ \ \ \ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00324\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \%B0,\%a1+"{}\ \ \ \ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00325\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \%C0,\%a1+"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00326\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}=r"{}\ (res),\ "{}+z"{}\ (addr))}}
+\DoxyCodeLine{00327\ }
+\DoxyCodeLine{00328\ \textcolor{preprocessor}{\#define\ \_\_LPM\_\_4(res,\ addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00329\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ ("{}lpm\ \%A0,\%a1+"{}\ \ \ \ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00330\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \%B0,\%a1+"{}\ \ \ \ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00331\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \%C0,\%a1+"{}\ \ \ \ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00332\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \%D0,\%a1+"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00333\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}=r"{}\ (res),\ "{}+z"{}\ (addr))}}
+\DoxyCodeLine{00334\ }
+\DoxyCodeLine{00335\ \textcolor{preprocessor}{\#define\ \_\_LPM\_\_8(res,\ addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00336\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ ("{}lpm\ \%r0+0,\%a1+"{}\ \ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00337\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \%r0+1,\%a1+"{}\ \ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00338\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \%r0+2,\%a1+"{}\ \ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00339\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \%r0+3,\%a1+"{}\ \ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00340\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \%r0+4,\%a1+"{}\ \ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00341\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \%r0+5,\%a1+"{}\ \ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00342\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \%r0+6,\%a1+"{}\ \ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00343\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \%r0+7,\%a1+"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00344\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}=r"{}\ (res),\ "{}+z"{}\ (addr))}}
+\DoxyCodeLine{00345\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ Has\ no\ LPMx\ and\ no\ Reduced\ Tiny\ =>\ Has\ LPM.\ \ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00346\ \textcolor{preprocessor}{\#define\ \_\_LPM\_\_1(res,\ addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00347\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ ("{}lpm\ \$\ mov\ \%A0,r0"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00348\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}=r"{}\ (res)\ :\ "{}z"{}\ (addr)\ :\ "{}r0"{})}}
+\DoxyCodeLine{00349\ }
+\DoxyCodeLine{00350\ \textcolor{preprocessor}{\#define\ \_\_LPM\_\_2(res,\ addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00351\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ ("{}lpm\ \$\ mov\ \%A0,r0\ \$\ adiw\ \%1,1"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00352\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \$\ mov\ \%B0,r0"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00353\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}=r"{}\ (res),\ "{}+z"{}\ (addr)\ ::\ "{}r0"{})}}
+\DoxyCodeLine{00354\ }
+\DoxyCodeLine{00355\ \textcolor{preprocessor}{\#define\ \_\_LPM\_\_3(res,\ addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00356\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ ("{}lpm\ \$\ mov\ \%A0,r0\ \$\ adiw\ \%1,1"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00357\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \$\ mov\ \%B0,r0\ \$\ adiw\ \%1,1"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00358\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \$\ mov\ \%C0,r0"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00359\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}=r"{}\ (res),\ "{}+z"{}\ (addr)\ ::\ "{}r0"{})}}
+\DoxyCodeLine{00360\ }
+\DoxyCodeLine{00361\ \textcolor{preprocessor}{\#define\ \_\_LPM\_\_4(res,\ addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00362\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ ("{}lpm\ \$\ mov\ \%A0,r0\ \$\ adiw\ \%1,1"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00363\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \$\ mov\ \%B0,r0\ \$\ adiw\ \%1,1"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00364\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \$\ mov\ \%C0,r0\ \$\ adiw\ \%1,1"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00365\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \$\ mov\ \%D0,r0"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00366\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}=r"{}\ (res),\ "{}+z"{}\ (addr)\ ::\ "{}r0"{})}}
+\DoxyCodeLine{00367\ }
+\DoxyCodeLine{00368\ \textcolor{preprocessor}{\#define\ \_\_LPM\_\_8(res,\ addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00369\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ ("{}lpm\ \$\ mov\ \%r0+0,r0\ \$\ adiw\ \%1,1"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00370\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \$\ mov\ \%r0+1,r0\ \$\ adiw\ \%1,1"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00371\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \$\ mov\ \%r0+2,r0\ \$\ adiw\ \%1,1"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00372\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \$\ mov\ \%r0+3,r0\ \$\ adiw\ \%1,1"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00373\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \$\ mov\ \%r0+4,r0\ \$\ adiw\ \%1,1"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00374\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \$\ mov\ \%r0+5,r0\ \$\ adiw\ \%1,1"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00375\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \$\ mov\ \%r0+6,r0\ \$\ adiw\ \%1,1"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \(\backslash\)}}
+\DoxyCodeLine{00376\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}lpm\ \$\ mov\ \%r0+7,r0"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00377\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}=r"{}\ (res),\ "{}+z"{}\ (addr)\ ::\ "{}r0"{})}}
+\DoxyCodeLine{00378\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ LPM\ cases\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00379\ }
+\DoxyCodeLine{00380\ \textcolor{preprocessor}{\#define\ \_Avrlibc\_Def\_Pgm\_1(Name,\ Typ)\ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00381\ \textcolor{preprocessor}{\ \ static\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00382\ \textcolor{preprocessor}{\ \ Typ\ pgm\_read\_\#\#Name\ (const\ Typ\ *\_\_addr)\ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00383\ \textcolor{preprocessor}{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00384\ \textcolor{preprocessor}{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00385\ \textcolor{preprocessor}{\ \ \ \ \_\_LPM\_\_1\ (\_\_res,\ \_\_addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00386\ \textcolor{preprocessor}{\ \ \ \ return\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00387\ \textcolor{preprocessor}{\ \ \}}}
+\DoxyCodeLine{00388\ }
+\DoxyCodeLine{00389\ \textcolor{preprocessor}{\#define\ \_Avrlibc\_Def\_Pgm\_2(Name,\ Typ)\ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00390\ \textcolor{preprocessor}{\ \ static\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00391\ \textcolor{preprocessor}{\ \ Typ\ pgm\_read\_\#\#Name\ (const\ Typ\ *\_\_addr)\ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00392\ \textcolor{preprocessor}{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00393\ \textcolor{preprocessor}{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00394\ \textcolor{preprocessor}{\ \ \ \ \_\_LPM\_\_2\ (\_\_res,\ \_\_addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00395\ \textcolor{preprocessor}{\ \ \ \ return\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00396\ \textcolor{preprocessor}{\ \ \}}}
+\DoxyCodeLine{00397\ }
+\DoxyCodeLine{00398\ \textcolor{preprocessor}{\#define\ \_Avrlibc\_Def\_Pgm\_3(Name,\ Typ)\ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00399\ \textcolor{preprocessor}{\ \ static\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00400\ \textcolor{preprocessor}{\ \ Typ\ pgm\_read\_\#\#Name\ (const\ Typ\ *\_\_addr)\ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00401\ \textcolor{preprocessor}{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00402\ \textcolor{preprocessor}{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00403\ \textcolor{preprocessor}{\ \ \ \ \_\_LPM\_\_3\ (\_\_res,\ \_\_addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00404\ \textcolor{preprocessor}{\ \ \ \ return\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00405\ \textcolor{preprocessor}{\ \ \}}}
+\DoxyCodeLine{00406\ }
+\DoxyCodeLine{00407\ \textcolor{preprocessor}{\#define\ \_Avrlibc\_Def\_Pgm\_4(Name,\ Typ)\ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00408\ \textcolor{preprocessor}{\ \ static\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00409\ \textcolor{preprocessor}{\ \ Typ\ pgm\_read\_\#\#Name\ (const\ Typ\ *\_\_addr)\ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00410\ \textcolor{preprocessor}{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00411\ \textcolor{preprocessor}{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00412\ \textcolor{preprocessor}{\ \ \ \ \_\_LPM\_\_4\ (\_\_res,\ \_\_addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00413\ \textcolor{preprocessor}{\ \ \ \ return\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00414\ \textcolor{preprocessor}{\ \ \}}}
+\DoxyCodeLine{00415\ }
+\DoxyCodeLine{00416\ \textcolor{preprocessor}{\#define\ \_Avrlibc\_Def\_Pgm\_8(Name,\ Typ)\ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00417\ \textcolor{preprocessor}{\ \ static\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00418\ \textcolor{preprocessor}{\ \ Typ\ pgm\_read\_\#\#Name\ (const\ Typ\ *\_\_addr)\ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00419\ \textcolor{preprocessor}{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00420\ \textcolor{preprocessor}{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00421\ \textcolor{preprocessor}{\ \ \ \ \_\_LPM\_\_8\ (\_\_res,\ \_\_addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00422\ \textcolor{preprocessor}{\ \ \ \ return\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00423\ \textcolor{preprocessor}{\ \ \}}}
+\DoxyCodeLine{00424\ }
+\DoxyCodeLine{00425\ \_Avrlibc\_Def\_Pgm\_1\ (\textcolor{keywordtype}{char},\ \textcolor{keywordtype}{char})}
+\DoxyCodeLine{00426\ \_Avrlibc\_Def\_Pgm\_1\ (unsigned\_char,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char})}
+\DoxyCodeLine{00427\ \_Avrlibc\_Def\_Pgm\_1\ (signed\_char,\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{char})}
+\DoxyCodeLine{00428\ \_Avrlibc\_Def\_Pgm\_1\ (u8,\ uint8\_t)}
+\DoxyCodeLine{00429\ \_Avrlibc\_Def\_Pgm\_1\ (i8,\ int8\_t)}
+\DoxyCodeLine{00430\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_INT\_\_\ ==\ 1}}
+\DoxyCodeLine{00431\ \_Avrlibc\_Def\_Pgm\_1\ (\textcolor{keywordtype}{int},\ \textcolor{keywordtype}{int})}
+\DoxyCodeLine{00432\ \_Avrlibc\_Def\_Pgm\_1\ (\textcolor{keywordtype}{signed},\ \textcolor{keywordtype}{signed})}
+\DoxyCodeLine{00433\ \_Avrlibc\_Def\_Pgm\_1\ (\textcolor{keywordtype}{unsigned},\ \textcolor{keywordtype}{unsigned})}
+\DoxyCodeLine{00434\ \_Avrlibc\_Def\_Pgm\_1\ (signed\_int,\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{int})}
+\DoxyCodeLine{00435\ \_Avrlibc\_Def\_Pgm\_1\ (unsigned\_int,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int})}
+\DoxyCodeLine{00436\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00437\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_SHORT\_\_\ ==\ 1}}
+\DoxyCodeLine{00438\ \_Avrlibc\_Def\_Pgm\_1\ (\textcolor{keywordtype}{short},\ \textcolor{keywordtype}{short})}
+\DoxyCodeLine{00439\ \_Avrlibc\_Def\_Pgm\_1\ (unsigned\_short,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short})}
+\DoxyCodeLine{00440\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00441\ }
+\DoxyCodeLine{00442\ \_Avrlibc\_Def\_Pgm\_2\ (u16,\ uint16\_t)}
+\DoxyCodeLine{00443\ \_Avrlibc\_Def\_Pgm\_2\ (i16,\ int16\_t)}
+\DoxyCodeLine{00444\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_INT\_\_\ ==\ 2}}
+\DoxyCodeLine{00445\ \_Avrlibc\_Def\_Pgm\_2\ (\textcolor{keywordtype}{int},\ \textcolor{keywordtype}{int})}
+\DoxyCodeLine{00446\ \_Avrlibc\_Def\_Pgm\_2\ (\textcolor{keywordtype}{signed},\ \textcolor{keywordtype}{signed})}
+\DoxyCodeLine{00447\ \_Avrlibc\_Def\_Pgm\_2\ (\textcolor{keywordtype}{unsigned},\ \textcolor{keywordtype}{unsigned})}
+\DoxyCodeLine{00448\ \_Avrlibc\_Def\_Pgm\_2\ (signed\_int,\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{int})}
+\DoxyCodeLine{00449\ \_Avrlibc\_Def\_Pgm\_2\ (unsigned\_int,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int})}
+\DoxyCodeLine{00450\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00451\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_SHORT\_\_\ ==\ 2}}
+\DoxyCodeLine{00452\ \_Avrlibc\_Def\_Pgm\_2\ (\textcolor{keywordtype}{short},\ \textcolor{keywordtype}{short})}
+\DoxyCodeLine{00453\ \_Avrlibc\_Def\_Pgm\_2\ (unsigned\_short,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short})}
+\DoxyCodeLine{00454\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00455\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_LONG\_\_\ ==\ 2}}
+\DoxyCodeLine{00456\ \_Avrlibc\_Def\_Pgm\_2\ (\textcolor{keywordtype}{long},\ \textcolor{keywordtype}{long})}
+\DoxyCodeLine{00457\ \_Avrlibc\_Def\_Pgm\_2\ (unsigned\_long,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long})}
+\DoxyCodeLine{00458\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00459\ }
+\DoxyCodeLine{00460\ \textcolor{preprocessor}{\#if\ defined(\_\_INT24\_MAX\_\_)}}
+\DoxyCodeLine{00461\ \_Avrlibc\_Def\_Pgm\_3\ (i24,\ \_\_int24)}
+\DoxyCodeLine{00462\ \_Avrlibc\_Def\_Pgm\_3\ (u24,\ \_\_uint24)}
+\DoxyCodeLine{00463\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ Have\ \_\_int24\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00464\ }
+\DoxyCodeLine{00465\ \_Avrlibc\_Def\_Pgm\_4\ (u32,\ uint32\_t)}
+\DoxyCodeLine{00466\ \_Avrlibc\_Def\_Pgm\_4\ (i32,\ int32\_t)}
+\DoxyCodeLine{00467\ \_Avrlibc\_Def\_Pgm\_4\ (\textcolor{keywordtype}{float},\ \textcolor{keywordtype}{float})}
+\DoxyCodeLine{00468\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_LONG\_\_\ ==\ 4}}
+\DoxyCodeLine{00469\ \_Avrlibc\_Def\_Pgm\_4\ (\textcolor{keywordtype}{long},\ \textcolor{keywordtype}{long})}
+\DoxyCodeLine{00470\ \_Avrlibc\_Def\_Pgm\_4\ (unsigned\_long,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long})}
+\DoxyCodeLine{00471\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00472\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_LONG\_LONG\_\_\ ==\ 4}}
+\DoxyCodeLine{00473\ \_Avrlibc\_Def\_Pgm\_4\ (long\_long,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long})}
+\DoxyCodeLine{00474\ \_Avrlibc\_Def\_Pgm\_4\ (unsigned\_long\_long,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long})}
+\DoxyCodeLine{00475\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00476\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_DOUBLE\_\_\ ==\ 4}}
+\DoxyCodeLine{00477\ \_Avrlibc\_Def\_Pgm\_4\ (\textcolor{keywordtype}{double},\ \textcolor{keywordtype}{double})}
+\DoxyCodeLine{00478\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00479\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_LONG\_DOUBLE\_\_\ ==\ 4}}
+\DoxyCodeLine{00480\ \_Avrlibc\_Def\_Pgm\_4\ (long\_double,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double})}
+\DoxyCodeLine{00481\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00482\ }
+\DoxyCodeLine{00483\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_LONG\_LONG\_\_\ ==\ 8}}
+\DoxyCodeLine{00484\ \_Avrlibc\_Def\_Pgm\_8\ (u64,\ uint64\_t)}
+\DoxyCodeLine{00485\ \_Avrlibc\_Def\_Pgm\_8\ (i64,\ int64\_t)}
+\DoxyCodeLine{00486\ \_Avrlibc\_Def\_Pgm\_8\ (long\_long,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long})}
+\DoxyCodeLine{00487\ \_Avrlibc\_Def\_Pgm\_8\ (unsigned\_long\_long,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long})}
+\DoxyCodeLine{00488\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00489\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_DOUBLE\_\_\ ==\ 8}}
+\DoxyCodeLine{00490\ \_Avrlibc\_Def\_Pgm\_8\ (\textcolor{keywordtype}{double},\ \textcolor{keywordtype}{double})}
+\DoxyCodeLine{00491\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00492\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_LONG\_DOUBLE\_\_\ ==\ 8}}
+\DoxyCodeLine{00493\ \_Avrlibc\_Def\_Pgm\_8\ (long\_double,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double})}
+\DoxyCodeLine{00494\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00495\ }
+\DoxyCodeLine{00496\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00497\ }
+\DoxyCodeLine{00498\ \textcolor{preprocessor}{\#ifdef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{00499\ }
+\DoxyCodeLine{00504\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{char}\ pgm\_read\_char\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00505\ }
+\DoxyCodeLine{00510\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ pgm\_read\_unsigned\_char\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00511\ }
+\DoxyCodeLine{00516\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{char}\ pgm\_read\_signed\_char\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00517\ }
+\DoxyCodeLine{00522\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ uint8\_t\ pgm\_read\_u8\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00523\ }
+\DoxyCodeLine{00528\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ int8\_t\ pgm\_read\_i8\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00529\ }
+\DoxyCodeLine{00534\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{short}\ pgm\_read\_short\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00535\ }
+\DoxyCodeLine{00540\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ pgm\_read\_unsigned\_short\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00541\ }
+\DoxyCodeLine{00546\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ uint16\_t\ pgm\_read\_u16\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00547\ }
+\DoxyCodeLine{00552\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ int16\_t\ pgm\_read\_i16\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00553\ }
+\DoxyCodeLine{00558\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{int}\ pgm\_read\_int\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00559\ }
+\DoxyCodeLine{00564\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{unsigned}\ pgm\_read\_unsigned\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00565\ }
+\DoxyCodeLine{00570\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ pgm\_read\_unsigned\_int\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00571\ }
+\DoxyCodeLine{00576\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{signed}\ pgm\_read\_signed\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00577\ }
+\DoxyCodeLine{00582\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{int}\ pgm\_read\_signed\_int\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00583\ }
+\DoxyCodeLine{00588\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{long}\ pgm\_read\_long\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00589\ }
+\DoxyCodeLine{00594\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ pgm\_read\_unsigned\_long\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00595\ }
+\DoxyCodeLine{00600\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \_\_int24\ pgm\_read\_i24\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00601\ }
+\DoxyCodeLine{00606\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \_\_uint24\ pgm\_read\_u24\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00607\ }
+\DoxyCodeLine{00612\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ uint32\_t\ pgm\_read\_u32\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00613\ }
+\DoxyCodeLine{00618\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ int32\_t\ pgm\_read\_i32\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00619\ }
+\DoxyCodeLine{00624\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ pgm\_read\_long\_long\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00625\ }
+\DoxyCodeLine{00630\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ pgm\_read\_unsigned\_long\_long\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00631\ }
+\DoxyCodeLine{00636\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ uint64\_t\ pgm\_read\_u64\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00637\ }
+\DoxyCodeLine{00642\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ int64\_t\ pgm\_read\_i64\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00643\ }
+\DoxyCodeLine{00648\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{float}\ pgm\_read\_float\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00649\ }
+\DoxyCodeLine{00654\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{double}\ pgm\_read\_double\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00655\ }
+\DoxyCodeLine{00660\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ pgm\_read\_long\_double\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr);}
+\DoxyCodeLine{00661\ }
+\DoxyCodeLine{00662\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ !DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00663\ }
+\DoxyCodeLine{00664\ \textcolor{preprocessor}{\#if\ defined(\_\_AVR\_HAVE\_ELPMX\_\_)}}
+\DoxyCodeLine{00665\ }
+\DoxyCodeLine{00666\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_HAVE\_RAMPD\_\_}}
+\DoxyCodeLine{00667\ \textcolor{comment}{/*\ For\ devices\ with\ EBI,\ reset\ RAMPZ\ to\ zero\ after.\ \ */}}
+\DoxyCodeLine{00668\ \textcolor{preprocessor}{\#define\ \_\_pgm\_clr\_RAMPZ\_\ "{}\(\backslash\)n\(\backslash\)t"{}\ "{}out\ \ \%i2,\_\_zero\_reg\_\_"{}}}
+\DoxyCodeLine{00669\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00670\ \textcolor{comment}{/*\ Devices\ without\ EBI:\ no\ need\ to\ reset\ RAMPZ.\ \ */}}
+\DoxyCodeLine{00671\ \textcolor{preprocessor}{\#define\ \_\_pgm\_clr\_RAMPZ\_\ }\textcolor{comment}{/*\ empty\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00672\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00673\ }
+\DoxyCodeLine{00674\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_\_1(res,\ addr,\ T)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00675\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ ("{}movw\ r30,\%1"{}\ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00676\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}out\ \ \%i2,\%C1"{}\ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00677\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%A0,Z"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00678\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_pgm\_clr\_RAMPZ\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00679\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}=r"{}\ (res)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00680\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}r"{}\ (addr),\ "{}n"{}\ (\&\ RAMPZ)\ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00681\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}r30"{},\ "{}r31"{})}}
+\DoxyCodeLine{00682\ }
+\DoxyCodeLine{00683\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_\_2(res,\ addr,\ T)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00684\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ ("{}movw\ r30,\%1"{}\ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00685\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}out\ \ \%i2,\%C1"{}\ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00686\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%A0,Z+"{}\ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00687\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%B0,Z+"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00688\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_pgm\_clr\_RAMPZ\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00689\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}=r"{}\ (res)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00690\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}r"{}\ (addr),\ "{}n"{}\ (\&\ RAMPZ)\ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00691\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}r30"{},\ "{}r31"{})}}
+\DoxyCodeLine{00692\ }
+\DoxyCodeLine{00693\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_\_3(res,\ addr,\ T)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00694\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ ("{}movw\ r30,\%1"{}\ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00695\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}out\ \ \%i2,\%C1"{}\ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00696\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%A0,Z+"{}\ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00697\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%B0,Z+"{}\ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00698\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%C0,Z+"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00699\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_pgm\_clr\_RAMPZ\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00700\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}=r"{}\ (res)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00701\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}r"{}\ (addr),\ "{}n"{}\ (\&\ RAMPZ)\ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00702\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}r30"{},\ "{}r31"{})}}
+\DoxyCodeLine{00703\ }
+\DoxyCodeLine{00704\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_\_4(res,\ addr,\ T)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00705\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ ("{}movw\ r30,\%1"{}\ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00706\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}out\ \ \%i2,\%C1"{}\ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00707\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%A0,Z+"{}\ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00708\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%B0,Z+"{}\ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00709\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%C0,Z+"{}\ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00710\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%D0,Z+"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00711\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_pgm\_clr\_RAMPZ\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00712\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}=r"{}\ (res)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00713\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}r"{}\ (addr),\ "{}n"{}\ (\&\ RAMPZ)\ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00714\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}r30"{},\ "{}r31"{})}}
+\DoxyCodeLine{00715\ }
+\DoxyCodeLine{00716\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_\_8(res,\ addr,\ T)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00717\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ ("{}movw\ r30,\%1"{}\ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00718\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}out\ \ \%i2,\%C1"{}\ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00719\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%r0+0,Z+"{}\ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00720\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%r0+1,Z+"{}\ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00721\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%r0+2,Z+"{}\ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00722\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%r0+3,Z+"{}\ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00723\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%r0+4,Z+"{}\ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00724\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%r0+5,Z+"{}\ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00725\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%r0+6,Z+"{}\ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00726\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}elpm\ \%r0+7,Z+"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00727\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_pgm\_clr\_RAMPZ\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00728\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}=r"{}\ (res)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00729\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}r"{}\ (addr),\ "{}n"{}\ (\&\ RAMPZ)\ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00730\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}r30"{},\ "{}r31"{})}}
+\DoxyCodeLine{00731\ }
+\DoxyCodeLine{00732\ \textcolor{comment}{/*\ FIXME:\ AT43USB320\ does\ not\ have\ RAMPZ\ but\ supports\ (external)\ program}}
+\DoxyCodeLine{00733\ \textcolor{comment}{\ \ \ memory\ of\ 64\ KiW,\ at\ least\ that's\ what\ the\ comments\ in\ io43usb32x.h\ are}}
+\DoxyCodeLine{00734\ \textcolor{comment}{\ \ \ indicating.\ \ A\ solution\ would\ be\ to\ put\ the\ device\ in\ a\ different}}
+\DoxyCodeLine{00735\ \textcolor{comment}{\ \ \ multilib-\/set\ (see\ GCC\ PR78275),\ as\ io.h\ has\ \ "{}\#define\ FLASHEND\ 0x0FFFF"{}.}}
+\DoxyCodeLine{00736\ \textcolor{comment}{\ \ \ For\ now,\ just\ exclude\ AT43USB320\ from\ code\ that\ uses\ RAMPZ.\ Also\ note}}
+\DoxyCodeLine{00737\ \textcolor{comment}{\ \ \ that\ the\ manual\ asserts\ that\ the\ entire\ program\ memory\ can\ be\ accessed}}
+\DoxyCodeLine{00738\ \textcolor{comment}{\ \ \ by\ LPM,\ implying\ only\ 64\ KiB\ of\ program\ memory.\ \ */}}
+\DoxyCodeLine{00739\ \textcolor{preprocessor}{\#elif\ defined(\_\_AVR\_HAVE\_ELPM\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{00740\ \textcolor{preprocessor}{\ \ \ \ \ \ \&\&\ !defined(\_\_AVR\_AT43USB320\_\_)}}
+\DoxyCodeLine{00741\ \textcolor{comment}{/*\ The\ poor\ devices\ without\ ELPMx:\ Do\ 24-\/bit\ addresses\ by\ hand...\ */}}
+\DoxyCodeLine{00742\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_\_1(res,\ addr,\ T)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00743\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ ("{}mov\ r30,\%A1"{}\ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00744\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}mov\ r31,\%B1"{}\ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00745\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}out\ \%i2,\%C1\ \$\ elpm\ \$\ mov\ \%A0,r0"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00746\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}=r"{}\ (res)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00747\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}r"{}\ (addr),\ "{}n"{}\ (\&\ RAMPZ)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00748\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ "{}r30"{},\ "{}r31"{},\ "{}r0"{})}}
+\DoxyCodeLine{00749\ }
+\DoxyCodeLine{00750\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_\_2(res,\ addr,\ T)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00751\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00752\ \textcolor{preprocessor}{\ \ ("{}mov\ r30,\%A1"{}\ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00753\ \textcolor{preprocessor}{\ \ \ "{}mov\ r31,\%B1"{}\ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00754\ \textcolor{preprocessor}{\ \ \ "{}mov\ \%B0,\%C1"{}\ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00755\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%B0\ \$\ elpm\ \$\ mov\ \%A0,r0\ \$\ adiw\ r30,1\ \$\ adc\ \%B0,r1"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00756\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%B0\ \$\ elpm\ \$\ mov\ \%B0,r0"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00757\ \textcolor{preprocessor}{\ \ \ :\ "{}=r"{}\ (res)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00758\ \textcolor{preprocessor}{\ \ \ :\ "{}r"{}\ (addr),\ "{}n"{}\ (\&\ RAMPZ)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00759\ \textcolor{preprocessor}{\ \ \ :\ "{}r30"{},\ "{}r31"{},\ "{}r0"{})}}
+\DoxyCodeLine{00760\ }
+\DoxyCodeLine{00761\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_\_3(res,\ addr,\ T)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00762\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00763\ \textcolor{preprocessor}{\ \ ("{}mov\ r30,\%A1"{}\ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00764\ \textcolor{preprocessor}{\ \ \ "{}mov\ r31,\%B1"{}\ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00765\ \textcolor{preprocessor}{\ \ \ "{}mov\ \%C0,\%C1"{}\ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00766\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%C0\ \$\ elpm\ \$\ mov\ \%A0,r0\ \$\ adiw\ r30,1\ \$\ adc\ \%C0,r1"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00767\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%C0\ \$\ elpm\ \$\ mov\ \%B0,r0\ \$\ adiw\ r30,1\ \$\ adc\ \%C0,r1"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00768\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%C0\ \$\ elpm\ \$\ mov\ \%C0,r0"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00769\ \textcolor{preprocessor}{\ \ \ :\ "{}=r"{}\ (res)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00770\ \textcolor{preprocessor}{\ \ \ :\ "{}r"{}\ (addr),\ "{}n"{}\ (\&\ RAMPZ)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00771\ \textcolor{preprocessor}{\ \ \ :\ "{}r30"{},\ "{}r31"{},\ "{}r0"{})}}
+\DoxyCodeLine{00772\ }
+\DoxyCodeLine{00773\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_\_4(res,\ addr,\ T)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00774\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00775\ \textcolor{preprocessor}{\ \ ("{}mov\ r30,\%A1"{}\ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00776\ \textcolor{preprocessor}{\ \ \ "{}mov\ r31,\%B1"{}\ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00777\ \textcolor{preprocessor}{\ \ \ "{}mov\ \%D0,\%C1"{}\ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00778\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%D0\ \$\ elpm\ \$\ mov\ \%A0,r0\ \$\ adiw\ r30,1\ \$\ adc\ \%D0,r1"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00779\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%D0\ \$\ elpm\ \$\ mov\ \%B0,r0\ \$\ adiw\ r30,1\ \$\ adc\ \%D0,r1"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00780\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%D0\ \$\ elpm\ \$\ mov\ \%C0,r0\ \$\ adiw\ r30,1\ \$\ adc\ \%D0,r1"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00781\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%D0\ \$\ elpm\ \$\ mov\ \%D0,r0"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00782\ \textcolor{preprocessor}{\ \ \ :\ "{}=r"{}\ (res)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00783\ \textcolor{preprocessor}{\ \ \ :\ "{}r"{}\ (addr),\ "{}n"{}\ (\&\ RAMPZ)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00784\ \textcolor{preprocessor}{\ \ \ :\ "{}r30"{},\ "{}r31"{},\ "{}r0"{})}}
+\DoxyCodeLine{00785\ }
+\DoxyCodeLine{00786\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_\_8(res,\ addr,\ T)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00787\ \textcolor{preprocessor}{\ \ \_\_asm\ \_\_volatile\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00788\ \textcolor{preprocessor}{\ \ ("{}mov\ r30,\%A1"{}\ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00789\ \textcolor{preprocessor}{\ \ \ "{}mov\ r31,\%B1"{}\ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00790\ \textcolor{preprocessor}{\ \ \ "{}mov\ \%r0+7,\%C1"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00791\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%r0+7\ \$\ elpm\ \$\ mov\ \%r0+0,r0\ \$\ adiw\ r30,1\ \$\ adc\ \%r0+7,r1"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \(\backslash\)}}
+\DoxyCodeLine{00792\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%r0+7\ \$\ elpm\ \$\ mov\ \%r0+1,r0\ \$\ adiw\ r30,1\ \$\ adc\ \%r0+7,r1"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \(\backslash\)}}
+\DoxyCodeLine{00793\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%r0+7\ \$\ elpm\ \$\ mov\ \%r0+2,r0\ \$\ adiw\ r30,1\ \$\ adc\ \%r0+7,r1"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \(\backslash\)}}
+\DoxyCodeLine{00794\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%r0+7\ \$\ elpm\ \$\ mov\ \%r0+3,r0\ \$\ adiw\ r30,1\ \$\ adc\ \%r0+7,r1"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \(\backslash\)}}
+\DoxyCodeLine{00795\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%r0+7\ \$\ elpm\ \$\ mov\ \%r0+4,r0\ \$\ adiw\ r30,1\ \$\ adc\ \%r0+7,r1"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \(\backslash\)}}
+\DoxyCodeLine{00796\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%r0+7\ \$\ elpm\ \$\ mov\ \%r0+5,r0\ \$\ adiw\ r30,1\ \$\ adc\ \%r0+7,r1"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \(\backslash\)}}
+\DoxyCodeLine{00797\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%r0+7\ \$\ elpm\ \$\ mov\ \%r0+6,r0\ \$\ adiw\ r30,1\ \$\ adc\ \%r0+7,r1"{}\ "{}\(\backslash\)n\(\backslash\)t"{}\ \(\backslash\)}}
+\DoxyCodeLine{00798\ \textcolor{preprocessor}{\ \ \ "{}out\ \%i2,\%r0+7\ \$\ elpm\ \$\ mov\ \%r0+7,r0"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00799\ \textcolor{preprocessor}{\ \ \ :\ "{}=r"{}\ (res)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00800\ \textcolor{preprocessor}{\ \ \ :\ "{}r"{}\ (addr),\ "{}n"{}\ (\&\ RAMPZ)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00801\ \textcolor{preprocessor}{\ \ \ :\ "{}r30"{},\ "{}r31"{},\ "{}r0"{})}}
+\DoxyCodeLine{00802\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00803\ \textcolor{comment}{/*\ No\ ELPM:\ Fall\ back\ to\ \_\_LPM\_\_<N>.\ \ */}}
+\DoxyCodeLine{00804\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_\_1(r,a,T)\ const\ T\ *\_\_a\ =\ (const\ T*)(uint16\_t)\ a;\ \_\_LPM\_\_1(r,\_\_a)}}
+\DoxyCodeLine{00805\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_\_2(r,a,T)\ const\ T\ *\_\_a\ =\ (const\ T*)(uint16\_t)\ a;\ \_\_LPM\_\_2(r,\_\_a)}}
+\DoxyCodeLine{00806\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_\_3(r,a,T)\ const\ T\ *\_\_a\ =\ (const\ T*)(uint16\_t)\ a;\ \_\_LPM\_\_3(r,\_\_a)}}
+\DoxyCodeLine{00807\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_\_4(r,a,T)\ const\ T\ *\_\_a\ =\ (const\ T*)(uint16\_t)\ a;\ \_\_LPM\_\_4(r,\_\_a)}}
+\DoxyCodeLine{00808\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_\_8(r,a,T)\ const\ T\ *\_\_a\ =\ (const\ T*)(uint16\_t)\ a;\ \_\_LPM\_\_8(r,\_\_a)}}
+\DoxyCodeLine{00809\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ ELPM\ cases\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00810\ }
+\DoxyCodeLine{00811\ \textcolor{preprocessor}{\#define\ \_Avrlibc\_Def\_Pgm\_Far\_1(Name,\ Typ)\ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00812\ \textcolor{preprocessor}{\ \ static\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00813\ \textcolor{preprocessor}{\ \ Typ\ pgm\_read\_\#\#Name\#\#\_far\ (uint\_farptr\_t\ \_\_addr)\ \(\backslash\)}}
+\DoxyCodeLine{00814\ \textcolor{preprocessor}{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00815\ \textcolor{preprocessor}{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00816\ \textcolor{preprocessor}{\ \ \ \ \_\_ELPM\_\_1\ (\_\_res,\ \_\_addr,\ Typ);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00817\ \textcolor{preprocessor}{\ \ \ \ return\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00818\ \textcolor{preprocessor}{\ \ \}}}
+\DoxyCodeLine{00819\ }
+\DoxyCodeLine{00820\ \textcolor{preprocessor}{\#define\ \_Avrlibc\_Def\_Pgm\_Far\_2(Name,\ Typ)\ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00821\ \textcolor{preprocessor}{\ \ static\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00822\ \textcolor{preprocessor}{\ \ Typ\ pgm\_read\_\#\#Name\#\#\_far\ (uint\_farptr\_t\ \_\_addr)\ \(\backslash\)}}
+\DoxyCodeLine{00823\ \textcolor{preprocessor}{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00824\ \textcolor{preprocessor}{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00825\ \textcolor{preprocessor}{\ \ \ \ \_\_ELPM\_\_2\ (\_\_res,\ \_\_addr,\ Typ);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00826\ \textcolor{preprocessor}{\ \ \ \ return\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00827\ \textcolor{preprocessor}{\ \ \}}}
+\DoxyCodeLine{00828\ }
+\DoxyCodeLine{00829\ \textcolor{preprocessor}{\#define\ \_Avrlibc\_Def\_Pgm\_Far\_3(Name,\ Typ)\ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00830\ \textcolor{preprocessor}{\ \ static\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00831\ \textcolor{preprocessor}{\ \ Typ\ pgm\_read\_\#\#Name\#\#\_far\ (uint\_farptr\_t\ \_\_addr)\ \(\backslash\)}}
+\DoxyCodeLine{00832\ \textcolor{preprocessor}{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00833\ \textcolor{preprocessor}{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00834\ \textcolor{preprocessor}{\ \ \ \ \_\_ELPM\_\_3\ (\_\_res,\ \_\_addr,\ Typ);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00835\ \textcolor{preprocessor}{\ \ \ \ return\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00836\ \textcolor{preprocessor}{\ \ \}}}
+\DoxyCodeLine{00837\ }
+\DoxyCodeLine{00838\ \textcolor{preprocessor}{\#define\ \_Avrlibc\_Def\_Pgm\_Far\_4(Name,\ Typ)\ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00839\ \textcolor{preprocessor}{\ \ static\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00840\ \textcolor{preprocessor}{\ \ Typ\ pgm\_read\_\#\#Name\#\#\_far\ (uint\_farptr\_t\ \_\_addr)\ \(\backslash\)}}
+\DoxyCodeLine{00841\ \textcolor{preprocessor}{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00842\ \textcolor{preprocessor}{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00843\ \textcolor{preprocessor}{\ \ \ \ \_\_ELPM\_\_4\ (\_\_res,\ \_\_addr,\ Typ);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00844\ \textcolor{preprocessor}{\ \ \ \ return\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00845\ \textcolor{preprocessor}{\ \ \}}}
+\DoxyCodeLine{00846\ }
+\DoxyCodeLine{00847\ \textcolor{preprocessor}{\#define\ \_Avrlibc\_Def\_Pgm\_Far\_8(Name,\ Typ)\ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00848\ \textcolor{preprocessor}{\ \ static\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00849\ \textcolor{preprocessor}{\ \ Typ\ pgm\_read\_\#\#Name\#\#\_far\ (uint\_farptr\_t\ \_\_addr)\ \(\backslash\)}}
+\DoxyCodeLine{00850\ \textcolor{preprocessor}{\ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00851\ \textcolor{preprocessor}{\ \ \ \ Typ\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00852\ \textcolor{preprocessor}{\ \ \ \ \_\_ELPM\_\_8\ (\_\_res,\ \_\_addr,\ Typ);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00853\ \textcolor{preprocessor}{\ \ \ \ return\ \_\_res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00854\ \textcolor{preprocessor}{\ \ \}}}
+\DoxyCodeLine{00855\ }
+\DoxyCodeLine{00856\ \_Avrlibc\_Def\_Pgm\_Far\_1\ (\textcolor{keywordtype}{char},\ \textcolor{keywordtype}{char})}
+\DoxyCodeLine{00857\ \_Avrlibc\_Def\_Pgm\_Far\_1\ (unsigned\_char,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char})}
+\DoxyCodeLine{00858\ \_Avrlibc\_Def\_Pgm\_Far\_1\ (signed\_char,\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{char})}
+\DoxyCodeLine{00859\ \_Avrlibc\_Def\_Pgm\_Far\_1\ (u8,\ uint8\_t)}
+\DoxyCodeLine{00860\ \_Avrlibc\_Def\_Pgm\_Far\_1\ (i8,\ int8\_t)}
+\DoxyCodeLine{00861\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_INT\_\_\ ==\ 1}}
+\DoxyCodeLine{00862\ \_Avrlibc\_Def\_Pgm\_Far\_1\ (\textcolor{keywordtype}{int},\ \textcolor{keywordtype}{int})}
+\DoxyCodeLine{00863\ \_Avrlibc\_Def\_Pgm\_Far\_1\ (\textcolor{keywordtype}{unsigned},\ \textcolor{keywordtype}{unsigned})}
+\DoxyCodeLine{00864\ \_Avrlibc\_Def\_Pgm\_Far\_1\ (unsigned\_int,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int})}
+\DoxyCodeLine{00865\ \_Avrlibc\_Def\_Pgm\_Far\_1\ (\textcolor{keywordtype}{signed},\ \textcolor{keywordtype}{signed})}
+\DoxyCodeLine{00866\ \_Avrlibc\_Def\_Pgm\_Far\_1\ (signed\_int,\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{int})}
+\DoxyCodeLine{00867\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00868\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_SHORT\_\_\ ==\ 1}}
+\DoxyCodeLine{00869\ \_Avrlibc\_Def\_Pgm\_Far\_1\ (\textcolor{keywordtype}{short},\ \textcolor{keywordtype}{short})}
+\DoxyCodeLine{00870\ \_Avrlibc\_Def\_Pgm\_Far\_1\ (unsigned\_short,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short})}
+\DoxyCodeLine{00871\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00872\ }
+\DoxyCodeLine{00873\ \_Avrlibc\_Def\_Pgm\_Far\_2\ (u16,\ uint16\_t)}
+\DoxyCodeLine{00874\ \_Avrlibc\_Def\_Pgm\_Far\_2\ (i16,\ int16\_t)}
+\DoxyCodeLine{00875\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_INT\_\_\ ==\ 2}}
+\DoxyCodeLine{00876\ \_Avrlibc\_Def\_Pgm\_Far\_2\ (\textcolor{keywordtype}{int},\ \textcolor{keywordtype}{int})}
+\DoxyCodeLine{00877\ \_Avrlibc\_Def\_Pgm\_Far\_2\ (\textcolor{keywordtype}{unsigned},\ \textcolor{keywordtype}{unsigned})}
+\DoxyCodeLine{00878\ \_Avrlibc\_Def\_Pgm\_Far\_2\ (unsigned\_int,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int})}
+\DoxyCodeLine{00879\ \_Avrlibc\_Def\_Pgm\_Far\_2\ (\textcolor{keywordtype}{signed},\ \textcolor{keywordtype}{signed})}
+\DoxyCodeLine{00880\ \_Avrlibc\_Def\_Pgm\_Far\_2\ (signed\_int,\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{int})}
+\DoxyCodeLine{00881\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00882\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_SHORT\_\_\ ==\ 2}}
+\DoxyCodeLine{00883\ \_Avrlibc\_Def\_Pgm\_Far\_2\ (\textcolor{keywordtype}{short},\ \textcolor{keywordtype}{short})}
+\DoxyCodeLine{00884\ \_Avrlibc\_Def\_Pgm\_Far\_2\ (unsigned\_short,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short})}
+\DoxyCodeLine{00885\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00886\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_LONG\_\_\ ==\ 2}}
+\DoxyCodeLine{00887\ \_Avrlibc\_Def\_Pgm\_Far\_2\ (\textcolor{keywordtype}{long},\ \textcolor{keywordtype}{long})}
+\DoxyCodeLine{00888\ \_Avrlibc\_Def\_Pgm\_Far\_2\ (unsigned\_long,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long})}
+\DoxyCodeLine{00889\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00890\ }
+\DoxyCodeLine{00891\ \textcolor{preprocessor}{\#if\ defined(\_\_INT24\_MAX\_\_)}}
+\DoxyCodeLine{00892\ \_Avrlibc\_Def\_Pgm\_Far\_3\ (i24,\ \_\_int24)}
+\DoxyCodeLine{00893\ \_Avrlibc\_Def\_Pgm\_Far\_3\ (u24,\ \_\_uint24)}
+\DoxyCodeLine{00894\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ Have\ \_\_int24\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00895\ }
+\DoxyCodeLine{00896\ \_Avrlibc\_Def\_Pgm\_Far\_4\ (u32,\ uint32\_t)}
+\DoxyCodeLine{00897\ \_Avrlibc\_Def\_Pgm\_Far\_4\ (i32,\ int32\_t)}
+\DoxyCodeLine{00898\ \_Avrlibc\_Def\_Pgm\_Far\_4\ (\textcolor{keywordtype}{float},\ \textcolor{keywordtype}{float})}
+\DoxyCodeLine{00899\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_LONG\_\_\ ==\ 4}}
+\DoxyCodeLine{00900\ \_Avrlibc\_Def\_Pgm\_Far\_4\ (\textcolor{keywordtype}{long},\ \textcolor{keywordtype}{long})}
+\DoxyCodeLine{00901\ \_Avrlibc\_Def\_Pgm\_Far\_4\ (unsigned\_long,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long})}
+\DoxyCodeLine{00902\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00903\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_LONG\_LONG\_\_\ ==\ 4}}
+\DoxyCodeLine{00904\ \_Avrlibc\_Def\_Pgm\_Far\_4\ (long\_long,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long})}
+\DoxyCodeLine{00905\ \_Avrlibc\_Def\_Pgm\_Far\_4\ (unsigned\_long\_long,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long})}
+\DoxyCodeLine{00906\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00907\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_DOUBLE\_\_\ ==\ 4}}
+\DoxyCodeLine{00908\ \_Avrlibc\_Def\_Pgm\_Far\_4\ (\textcolor{keywordtype}{double},\ \textcolor{keywordtype}{double})}
+\DoxyCodeLine{00909\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00910\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_LONG\_DOUBLE\_\_\ ==\ 4}}
+\DoxyCodeLine{00911\ \_Avrlibc\_Def\_Pgm\_Far\_4\ (long\_double,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double})}
+\DoxyCodeLine{00912\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00913\ }
+\DoxyCodeLine{00914\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_LONG\_LONG\_\_\ ==\ 8}}
+\DoxyCodeLine{00915\ \_Avrlibc\_Def\_Pgm\_Far\_8\ (u64,\ uint64\_t)}
+\DoxyCodeLine{00916\ \_Avrlibc\_Def\_Pgm\_Far\_8\ (i64,\ int64\_t)}
+\DoxyCodeLine{00917\ \_Avrlibc\_Def\_Pgm\_Far\_8\ (long\_long,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long})}
+\DoxyCodeLine{00918\ \_Avrlibc\_Def\_Pgm\_Far\_8\ (unsigned\_long\_long,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long})}
+\DoxyCodeLine{00919\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00920\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_DOUBLE\_\_\ ==\ 8}}
+\DoxyCodeLine{00921\ \_Avrlibc\_Def\_Pgm\_Far\_8\ (\textcolor{keywordtype}{double},\ \textcolor{keywordtype}{double})}
+\DoxyCodeLine{00922\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00923\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_LONG\_DOUBLE\_\_\ ==\ 8}}
+\DoxyCodeLine{00924\ \_Avrlibc\_Def\_Pgm\_Far\_8\ (long\_double,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double})}
+\DoxyCodeLine{00925\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00926\ }
+\DoxyCodeLine{00927\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00928\ }
+\DoxyCodeLine{00929\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00930\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00931\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00932\ }
+\DoxyCodeLine{00933\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00934\ \textcolor{comment}{/*\ No\ documentation\ for\ the\ deprecated\ stuff.\ \ */}}
+\DoxyCodeLine{00935\ \textcolor{preprocessor}{\#elif\ defined(\_\_PROG\_TYPES\_COMPAT\_\_)\ \ }\textcolor{comment}{/*\ !DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00936\ }
+\DoxyCodeLine{00937\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{void}\ prog\_void\ \_\_attribute\_\_((\_\_progmem\_\_,\_\_deprecated\_\_(\textcolor{stringliteral}{"{}prog\_void\ type\ is\ deprecated."{}})));}
+\DoxyCodeLine{00938\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{char}\ prog\_char\ \_\_attribute\_\_((\_\_progmem\_\_,\_\_deprecated\_\_(\textcolor{stringliteral}{"{}prog\_char\ type\ is\ deprecated."{}})));}
+\DoxyCodeLine{00939\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ prog\_uchar\ \_\_attribute\_\_((\_\_progmem\_\_,\_\_deprecated\_\_(\textcolor{stringliteral}{"{}prog\_uchar\ type\ is\ deprecated."{}})));}
+\DoxyCodeLine{00940\ \textcolor{keyword}{typedef}\ int8\_t\ \ \ \ prog\_int8\_t\ \ \ \_\_attribute\_\_((\_\_progmem\_\_,\_\_deprecated\_\_(\textcolor{stringliteral}{"{}prog\_int8\_t\ type\ is\ deprecated."{}})));}
+\DoxyCodeLine{00941\ \textcolor{keyword}{typedef}\ uint8\_t\ \ \ prog\_uint8\_t\ \ \_\_attribute\_\_((\_\_progmem\_\_,\_\_deprecated\_\_(\textcolor{stringliteral}{"{}prog\_uint8\_t\ type\ is\ deprecated."{}})));}
+\DoxyCodeLine{00942\ \textcolor{keyword}{typedef}\ int16\_t\ \ \ prog\_int16\_t\ \ \_\_attribute\_\_((\_\_progmem\_\_,\_\_deprecated\_\_(\textcolor{stringliteral}{"{}prog\_int16\_t\ type\ is\ deprecated."{}})));}
+\DoxyCodeLine{00943\ \textcolor{keyword}{typedef}\ uint16\_t\ \ prog\_uint16\_t\ \_\_attribute\_\_((\_\_progmem\_\_,\_\_deprecated\_\_(\textcolor{stringliteral}{"{}prog\_uint16\_t\ type\ is\ deprecated."{}})));}
+\DoxyCodeLine{00944\ \textcolor{keyword}{typedef}\ int32\_t\ \ \ prog\_int32\_t\ \ \_\_attribute\_\_((\_\_progmem\_\_,\_\_deprecated\_\_(\textcolor{stringliteral}{"{}prog\_int32\_t\ type\ is\ deprecated."{}})));}
+\DoxyCodeLine{00945\ \textcolor{keyword}{typedef}\ uint32\_t\ \ prog\_uint32\_t\ \_\_attribute\_\_((\_\_progmem\_\_,\_\_deprecated\_\_(\textcolor{stringliteral}{"{}prog\_uint32\_t\ type\ is\ deprecated."{}})));}
+\DoxyCodeLine{00946\ \textcolor{preprocessor}{\#if\ !\_\_USING\_MINT8}}
+\DoxyCodeLine{00947\ \textcolor{keyword}{typedef}\ int64\_t\ \ \ prog\_int64\_t\ \ \_\_attribute\_\_((\_\_progmem\_\_,\_\_deprecated\_\_(\textcolor{stringliteral}{"{}prog\_int64\_t\ type\ is\ deprecated."{}})));}
+\DoxyCodeLine{00948\ \textcolor{keyword}{typedef}\ uint64\_t\ \ prog\_uint64\_t\ \_\_attribute\_\_((\_\_progmem\_\_,\_\_deprecated\_\_(\textcolor{stringliteral}{"{}prog\_uint64\_t\ type\ is\ deprecated."{}})));}
+\DoxyCodeLine{00949\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00950\ }
+\DoxyCodeLine{00951\ \textcolor{preprocessor}{\#ifndef\ PGM\_P}}
+\DoxyCodeLine{00952\ \textcolor{preprocessor}{\#define\ PGM\_P\ const\ prog\_char\ *}}
+\DoxyCodeLine{00953\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00954\ }
+\DoxyCodeLine{00955\ \textcolor{preprocessor}{\#ifndef\ PGM\_VOID\_P}}
+\DoxyCodeLine{00956\ \textcolor{preprocessor}{\#define\ PGM\_VOID\_P\ const\ prog\_void\ *}}
+\DoxyCodeLine{00957\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00958\ }
+\DoxyCodeLine{00959\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ !defined(\_\_DOXYGEN\_\_),\ !defined(\_\_PROG\_TYPES\_COMPAT\_\_)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00960\ }
+\DoxyCodeLine{00961\ \textcolor{preprocessor}{\#ifndef\ PGM\_P}}
+\DoxyCodeLine{00962\ \textcolor{preprocessor}{\#define\ PGM\_P\ const\ char\ *}}
+\DoxyCodeLine{00963\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00964\ }
+\DoxyCodeLine{00965\ \textcolor{preprocessor}{\#ifndef\ PGM\_VOID\_P}}
+\DoxyCodeLine{00966\ \textcolor{preprocessor}{\#define\ PGM\_VOID\_P\ const\ void\ *}}
+\DoxyCodeLine{00967\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00968\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ defined(\_\_DOXYGEN\_\_),\ defined(\_\_PROG\_TYPES\_COMPAT\_\_)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00969\ }
+\DoxyCodeLine{00970\ \textcolor{comment}{/*\ Although\ in\ C,\ we\ can\ get\ away\ with\ just\ using\ \_\_c,\ it\ does\ not\ work\ in}}
+\DoxyCodeLine{00971\ \textcolor{comment}{\ \ \ C++.\ We\ need\ to\ use\ \&\_\_c[0]\ to\ avoid\ the\ compiler\ puking.\ Dave\ Hylands}}
+\DoxyCodeLine{00972\ \textcolor{comment}{\ \ \ explaned\ it\ thusly,}}
+\DoxyCodeLine{00973\ \textcolor{comment}{}}
+\DoxyCodeLine{00974\ \textcolor{comment}{\ \ \ \ \ Let's\ suppose\ that\ we\ use\ PSTR("{}Test"{}).\ In\ this\ case,\ the\ type\ returned}}
+\DoxyCodeLine{00975\ \textcolor{comment}{\ \ \ \ \ by\ \_\_c\ is\ a\ prog\_char[5]\ and\ not\ a\ prog\_char\ *.\ While\ these\ are}}
+\DoxyCodeLine{00976\ \textcolor{comment}{\ \ \ \ \ compatible,\ they\ aren't\ the\ same\ thing\ (especially\ in\ C++).\ The\ type}}
+\DoxyCodeLine{00977\ \textcolor{comment}{\ \ \ \ \ returned\ by\ \&\_\_c[0]\ is\ a\ prog\_char\ *,\ which\ explains\ why\ it\ works}}
+\DoxyCodeLine{00978\ \textcolor{comment}{\ \ \ \ \ fine.\ */}}
+\DoxyCodeLine{00979\ }
+\DoxyCodeLine{00980\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00981\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00982\ \textcolor{comment}{\ *\ The\ \#define\ below\ is\ just\ a\ dummy\ that\ serves\ documentation}}
+\DoxyCodeLine{00983\ \textcolor{comment}{\ *\ purposes\ only.}}
+\DoxyCodeLine{00984\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00989\ \textcolor{preprocessor}{\#\ define\ PSTR(str)\ (\{\ static\ const\ PROGMEM\ char\ c[]\ =\ (str);\ \&c[0];\ \})}}
+\DoxyCodeLine{00990\ \textcolor{preprocessor}{\#else\ \ }\textcolor{comment}{/*\ !DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00991\ \textcolor{comment}{/*\ The\ real\ thing.\ */}}
+\DoxyCodeLine{00992\ \textcolor{preprocessor}{\#\ define\ PSTR(s)\ (\_\_extension\_\_(\{static\ const\ char\ \_\_c[]\ PROGMEM\ =\ (s);\ \&\_\_c[0];\}))}}
+\DoxyCodeLine{00993\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00994\ }
+\DoxyCodeLine{00995\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01001\ \textcolor{preprocessor}{\#\ define\ PSTR\_FAR(str)\ (\{\ static\ const\ PROGMEM\_FAR\ char\ c[]\ =\ (str);\ pgm\_get\_far\_address(c[0]);\ \})}}
+\DoxyCodeLine{01002\ \textcolor{preprocessor}{\#else\ \ }\textcolor{comment}{/*\ !DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01003\ \textcolor{comment}{/*\ The\ real\ thing.\ */}}
+\DoxyCodeLine{01004\ \textcolor{preprocessor}{\#\ define\ PSTR\_FAR(s)\ (\_\_extension\_\_(\{static\ const\ char\ \_\_c[]\ PROGMEM\_FAR\ =\ (s);\ pgm\_get\_far\_address(\_\_c[0]);\}))}}
+\DoxyCodeLine{01005\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01006\ }
+\DoxyCodeLine{01007\ \textcolor{preprocessor}{\#ifndef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{01008\ }
+\DoxyCodeLine{01009\ \textcolor{comment}{/*\ These\ are\ used\ down\ the\ line\ for\ pgm\_read\_byte[\_near]\ etc.\ */}}
+\DoxyCodeLine{01010\ }
+\DoxyCodeLine{01011\ \textcolor{preprocessor}{\#if\ defined\ (\_\_AVR\_TINY\_\_)}}
+\DoxyCodeLine{01012\ \textcolor{comment}{/*\ Attribute\ \_\_progmem\_\_\ on\ Reduced\ Tiny\ works\ different\ than\ for}}
+\DoxyCodeLine{01013\ \textcolor{comment}{\ \ \ all\ the\ other\ devices:\ \ When\ taking\ the\ address\ of\ a\ symbol\ that's}}
+\DoxyCodeLine{01014\ \textcolor{comment}{\ \ \ attributed\ as\ progmem,\ then\ the\ compiler\ adds\ an\ offset\ of\ 0x4000}}
+\DoxyCodeLine{01015\ \textcolor{comment}{\ \ \ to\ the\ value\ of\ the\ symbol.\ \ This\ means\ that\ accessing\ data\ in}}
+\DoxyCodeLine{01016\ \textcolor{comment}{\ \ \ progmem\ can\ be\ performed\ by\ vanilla\ C/C++\ code.\ \ This\ requires}}
+\DoxyCodeLine{01017\ \textcolor{comment}{\ \ \ -\/\ GCC\ PR71948\ -\/\ Make\ progmem\ work\ on\ Reduced\ Tiny\ (GCC\ v7\ /\ 2016-\/08)\ \ */}}
+\DoxyCodeLine{01018\ \textcolor{preprocessor}{\#define\ \_\_LPM(addr)\ \ \ \ \ \ \ \ \ (*\ (const\ uint8\_t*)(addr))}}
+\DoxyCodeLine{01019\ \textcolor{preprocessor}{\#define\ \_\_LPM\_word(addr)\ \ \ \ (*\ (const\ uint16\_t*)(addr))}}
+\DoxyCodeLine{01020\ \textcolor{preprocessor}{\#define\ \_\_LPM\_dword(addr)\ \ \ (*\ (const\ uint32\_t*)(addr))}}
+\DoxyCodeLine{01021\ \textcolor{preprocessor}{\#\ \ if\ \_\_SIZEOF\_LONG\_LONG\_\_\ ==\ 8}}
+\DoxyCodeLine{01022\ \textcolor{preprocessor}{\#\ \ define\ \_\_LPM\_qword(addr)\ \ \ (*\ (const\ uint64\_t*)(addr))}}
+\DoxyCodeLine{01023\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{01024\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{01025\ \textcolor{preprocessor}{\#define\ \_\_LPM(addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01026\ \textcolor{preprocessor}{\ \ (\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01027\ \textcolor{preprocessor}{\ \ \ \ \ \ uint16\_t\ \_\_addr16\ =\ (uint16\_t)\ (addr);\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01028\ \textcolor{preprocessor}{\ \ \ \ \ \ uint8\_t\ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01029\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_LPM\_\_1\ (\_\_result,\ \_\_addr16);\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01030\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01031\ \textcolor{preprocessor}{\}))}}
+\DoxyCodeLine{01032\ }
+\DoxyCodeLine{01033\ \textcolor{preprocessor}{\#define\ \_\_LPM\_word(addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01034\ \textcolor{preprocessor}{\ \ (\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01035\ \textcolor{preprocessor}{\ \ \ \ \ \ uint16\_t\ \_\_addr16\ =\ (uint16\_t)\ (addr);\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01036\ \textcolor{preprocessor}{\ \ \ \ \ \ uint16\_t\ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01037\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_LPM\_\_2\ (\_\_result,\ \_\_addr16);\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01038\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01039\ \textcolor{preprocessor}{\}))}}
+\DoxyCodeLine{01040\ }
+\DoxyCodeLine{01041\ \textcolor{preprocessor}{\#define\ \_\_LPM\_dword(addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01042\ \textcolor{preprocessor}{\ \ (\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01043\ \textcolor{preprocessor}{\ \ \ \ \ \ uint16\_t\ \_\_addr16\ =\ (uint16\_t)\ (addr);\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01044\ \textcolor{preprocessor}{\ \ \ \ \ \ uint32\_t\ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01045\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_LPM\_\_4\ (\_\_result,\ \_\_addr16);\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01046\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01047\ \textcolor{preprocessor}{\}))}}
+\DoxyCodeLine{01048\ }
+\DoxyCodeLine{01049\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_LONG\_LONG\_\_\ ==\ 8}}
+\DoxyCodeLine{01050\ \textcolor{preprocessor}{\#define\ \_\_LPM\_qword(addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01051\ \textcolor{preprocessor}{\ \ (\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01052\ \textcolor{preprocessor}{\ \ \ \ \ \ uint16\_t\ \_\_addr16\ =\ (uint16\_t)\ (addr);\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01053\ \textcolor{preprocessor}{\ \ \ \ \ \ uint64\_t\ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01054\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_LPM\_\_8\ (\_\_result,\ \_\_addr16);\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01055\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01056\ \textcolor{preprocessor}{\}))}}
+\DoxyCodeLine{01057\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01058\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ AVR\_TINY\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01059\ }
+\DoxyCodeLine{01060\ }
+\DoxyCodeLine{01061\ \textcolor{preprocessor}{\#define\ \_\_ELPM(addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01062\ \textcolor{preprocessor}{\ \ (\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01063\ \textcolor{preprocessor}{\ \ \ \ \ \ uint\_farptr\_t\ \_\_addr32\ =\ (addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01064\ \textcolor{preprocessor}{\ \ \ \ \ \ uint8\_t\ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01065\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_ELPM\_\_1\ (\_\_result,\ \_\_addr32,\ uint8\_t);\ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01066\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01067\ \textcolor{preprocessor}{\}))}}
+\DoxyCodeLine{01068\ }
+\DoxyCodeLine{01069\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_word(addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01070\ \textcolor{preprocessor}{\ \ (\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01071\ \textcolor{preprocessor}{\ \ \ \ \ \ uint\_farptr\_t\ \_\_addr32\ =\ (addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01072\ \textcolor{preprocessor}{\ \ \ \ \ \ uint16\_t\ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01073\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_ELPM\_\_2\ (\_\_result,\ \_\_addr32,\ uint16\_t);\ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01074\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01075\ \textcolor{preprocessor}{\}))}}
+\DoxyCodeLine{01076\ }
+\DoxyCodeLine{01077\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_dword(addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01078\ \textcolor{preprocessor}{\ \ (\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01079\ \textcolor{preprocessor}{\ \ \ \ \ \ uint\_farptr\_t\ \_\_addr32\ =\ (addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01080\ \textcolor{preprocessor}{\ \ \ \ \ \ uint32\_t\ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01081\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_ELPM\_\_4\ (\_\_result,\ \_\_addr32,\ uint32\_t);\ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01082\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01083\ \textcolor{preprocessor}{\}))}}
+\DoxyCodeLine{01084\ }
+\DoxyCodeLine{01085\ \textcolor{preprocessor}{\#if\ \_\_SIZEOF\_LONG\_LONG\_\_\ ==\ 8}}
+\DoxyCodeLine{01086\ \textcolor{preprocessor}{\#define\ \_\_ELPM\_qword(addr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01087\ \textcolor{preprocessor}{\ \ (\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01088\ \textcolor{preprocessor}{\ \ \ \ \ \ uint\_farptr\_t\ \_\_addr32\ =\ (addr);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01089\ \textcolor{preprocessor}{\ \ \ \ \ \ uint64\_t\ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01090\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_ELPM\_\_8\ (\_\_result,\ \_\_addr32,\ uint64\_t);\ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01091\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_result;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01092\ \textcolor{preprocessor}{\}))}}
+\DoxyCodeLine{01093\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01094\ }
+\DoxyCodeLine{01095\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ !\_\_DOXYGEN\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01096\ }
+\DoxyCodeLine{01100\ }
+\DoxyCodeLine{01101\ \textcolor{preprocessor}{\#define\ pgm\_read\_byte\_near(\_\_addr)\ \_\_LPM\ ((uint16\_t)(\_\_addr))}}
+\DoxyCodeLine{01102\ }
+\DoxyCodeLine{01106\ }
+\DoxyCodeLine{01107\ \textcolor{preprocessor}{\#define\ pgm\_read\_word\_near(\_\_addr)\ \_\_LPM\_word\ ((uint16\_t)(\_\_addr))}}
+\DoxyCodeLine{01108\ }
+\DoxyCodeLine{01113\ }
+\DoxyCodeLine{01114\ \textcolor{preprocessor}{\#define\ pgm\_read\_dword\_near(\_\_addr)\ \(\backslash\)}}
+\DoxyCodeLine{01115\ \textcolor{preprocessor}{\ \ \ \ \_\_LPM\_dword\ ((uint16\_t)(\_\_addr))}}
+\DoxyCodeLine{01116\ }
+\DoxyCodeLine{01121\ }
+\DoxyCodeLine{01122\ \textcolor{preprocessor}{\#define\ pgm\_read\_qword\_near(\_\_addr)\ \_\_LPM\_qword\ ((uint16\_t)(\_\_addr))}}
+\DoxyCodeLine{01123\ }
+\DoxyCodeLine{01127\ }
+\DoxyCodeLine{01128\ \textcolor{preprocessor}{\#define\ pgm\_read\_float\_near(addr)\ \ pgm\_read\_float\ (addr)}}
+\DoxyCodeLine{01129\ }
+\DoxyCodeLine{01133\ }
+\DoxyCodeLine{01134\ \textcolor{preprocessor}{\#define\ pgm\_read\_ptr\_near(\_\_addr)\ \(\backslash\)}}
+\DoxyCodeLine{01135\ \textcolor{preprocessor}{\ \ \ \ ((void*)\ \_\_LPM\_word\ ((uint16\_t)(\_\_addr)))}}
+\DoxyCodeLine{01136\ }
+\DoxyCodeLine{01140\ }
+\DoxyCodeLine{01141\ \textcolor{preprocessor}{\#define\ pgm\_read\_byte\_far(\_\_addr)\ \ \_\_ELPM\ (\_\_addr)}}
+\DoxyCodeLine{01142\ }
+\DoxyCodeLine{01146\ }
+\DoxyCodeLine{01147\ \textcolor{preprocessor}{\#define\ pgm\_read\_word\_far(\_\_addr)\ \ \_\_ELPM\_word\ (\_\_addr)}}
+\DoxyCodeLine{01148\ }
+\DoxyCodeLine{01153\ }
+\DoxyCodeLine{01154\ \textcolor{preprocessor}{\#define\ pgm\_read\_dword\_far(\_\_addr)\ \_\_ELPM\_dword\ (\_\_addr)}}
+\DoxyCodeLine{01155\ }
+\DoxyCodeLine{01160\ }
+\DoxyCodeLine{01161\ \textcolor{preprocessor}{\#define\ pgm\_read\_qword\_far(\_\_addr)\ \_\_ELPM\_qword\ (\_\_addr)}}
+\DoxyCodeLine{01162\ }
+\DoxyCodeLine{01166\ }
+\DoxyCodeLine{01167\ \textcolor{preprocessor}{\#define\ pgm\_read\_ptr\_far(\_\_addr)\ ((void*)\ \_\_ELPM\_word\ (\_\_addr))}}
+\DoxyCodeLine{01168\ }
+\DoxyCodeLine{01172\ }
+\DoxyCodeLine{01173\ \textcolor{preprocessor}{\#define\ pgm\_read\_byte(\_\_addr)\ \ \ \ pgm\_read\_byte\_near(\_\_addr)}}
+\DoxyCodeLine{01174\ }
+\DoxyCodeLine{01178\ }
+\DoxyCodeLine{01179\ \textcolor{preprocessor}{\#define\ pgm\_read\_word(\_\_addr)\ \ \ \ pgm\_read\_word\_near(\_\_addr)}}
+\DoxyCodeLine{01180\ }
+\DoxyCodeLine{01185\ }
+\DoxyCodeLine{01186\ \textcolor{preprocessor}{\#define\ pgm\_read\_dword(\_\_addr)\ \ \ pgm\_read\_dword\_near(\_\_addr)}}
+\DoxyCodeLine{01187\ }
+\DoxyCodeLine{01192\ }
+\DoxyCodeLine{01193\ \textcolor{preprocessor}{\#define\ pgm\_read\_qword(\_\_addr)\ \ \ pgm\_read\_qword\_near(\_\_addr)}}
+\DoxyCodeLine{01194\ }
+\DoxyCodeLine{01198\ }
+\DoxyCodeLine{01199\ \textcolor{preprocessor}{\#define\ pgm\_read\_ptr(\_\_addr)\ \ \ \ \ pgm\_read\_ptr\_near(\_\_addr)}}
+\DoxyCodeLine{01200\ }
+\DoxyCodeLine{01233\ \textcolor{preprocessor}{\#ifdef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{01234\ \textcolor{preprocessor}{\#define\ pgm\_get\_far\_address(var)}}
+\DoxyCodeLine{01235\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{01236\ \textcolor{preprocessor}{\#ifndef\ \_\_AVR\_TINY\_\_}}
+\DoxyCodeLine{01237\ \textcolor{preprocessor}{\#define\ pgm\_get\_far\_address(var)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01238\ \textcolor{preprocessor}{(\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01239\ \textcolor{preprocessor}{\ \ \ \ uint\_farptr\_t\ \_\_tmp;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01240\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01241\ \textcolor{preprocessor}{\ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01242\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ "{}ldi\ \ \ \ \%A0,\ lo8(\%1)"{}\ \ \ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01243\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ "{}ldi\ \ \ \ \%B0,\ hi8(\%1)"{}\ \ \ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01244\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ "{}ldi\ \ \ \ \%C0,\ hh8(\%1)"{}\ \ \ \ \ \ \ \ \ \ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01245\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ "{}clr\ \ \ \ \%D0"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01246\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ :\ \ \ "{}=d"{}\ (\_\_tmp)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01247\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ :\ \ \ "{}i"{}\ \ (\&(var))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01248\ \textcolor{preprocessor}{\ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01249\ \textcolor{preprocessor}{\ \ \ \ \_\_tmp;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01250\ \textcolor{preprocessor}{\}))}}
+\DoxyCodeLine{01251\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{01252\ \textcolor{comment}{/*\ The\ working\ of\ the\ pgm\_read\_far()\ functions\ and\ macros\ is\ such}}
+\DoxyCodeLine{01253\ \textcolor{comment}{\ \ \ that\ they\ decay\ to\ pgm\_read()\ for\ devices\ without\ ELPM.}}
+\DoxyCodeLine{01254\ \textcolor{comment}{\ \ \ Since\ GCC\ v7\ PR71948,\ the\ compiler\ adds\ an\ offset\ of\ 0x4000\ on}}
+\DoxyCodeLine{01255\ \textcolor{comment}{\ \ \ Reduced\ Tiny\ when\ it\ takes\ the\ address\ of\ an\ object\ in\ PROGMEM,}}
+\DoxyCodeLine{01256\ \textcolor{comment}{\ \ \ which\ means\ we\ have\ to\ add\ 0x4000\ here,\ too.\ \ */}}
+\DoxyCodeLine{01257\ \textcolor{preprocessor}{\#define\ pgm\_get\_far\_address(var)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01258\ \textcolor{preprocessor}{(\_\_extension\_\_(\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01259\ \textcolor{preprocessor}{\ \ \ \ uint\_farptr\_t\ \_\_tmp;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01260\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01261\ \textcolor{preprocessor}{\ \ \ \ \_\_asm\_\_\ \_\_volatile\_\_\ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01262\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ "{}ldi\ \ \ \ \%A0,\ lo8(0x4000+(\%1))"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01263\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ "{}ldi\ \ \ \ \%B0,\ hi8(0x4000+(\%1))"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01264\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ "{}ldi\ \ \ \ \%C0,\ hh8(0x4000+(\%1))"{}\ \ "{}\(\backslash\)n\(\backslash\)t"{}\ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01265\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ "{}clr\ \ \ \ \%D0"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01266\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ :\ \ \ "{}=d"{}\ (\_\_tmp)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01267\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ :\ \ \ "{}i"{}\ \ (\&(var))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01268\ \textcolor{preprocessor}{\ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01269\ \textcolor{preprocessor}{\ \ \ \ \_\_tmp;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{01270\ \textcolor{preprocessor}{\}))}}
+\DoxyCodeLine{01271\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ AVR\ TINY\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01272\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01273\ }
+\DoxyCodeLine{01274\ }
+\DoxyCodeLine{01287\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\ \mbox{\hyperlink{group__avr__pgmspace_ga4738653f8e09ba93ceeaa5eaf2dd7e07}{memchr\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keywordtype}{int}\ \_\_val,\ \textcolor{keywordtype}{size\_t}\ \_\_len)\ \_\_ATTR\_CONST\_\_;}
+\DoxyCodeLine{01288\ }
+\DoxyCodeLine{01301\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__pgmspace_gab1b0b56685303c2452e98914e7e5d6d0}{memcmp\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keywordtype}{size\_t})\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{01302\ }
+\DoxyCodeLine{01308\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{group__avr__pgmspace_ga469016cff9c68b19838ad26e099b0fc3}{memccpy\_P}}(\textcolor{keywordtype}{void}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keywordtype}{int}\ \_\_val,\ \textcolor{keywordtype}{size\_t});}
+\DoxyCodeLine{01309\ }
+\DoxyCodeLine{01317\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{group__avr__pgmspace_gad92fa2ebe26e65fa424051047d21a0eb}{memcpy\_P}}(\textcolor{keywordtype}{void}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keywordtype}{size\_t});}
+\DoxyCodeLine{01318\ }
+\DoxyCodeLine{01324\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{group__avr__pgmspace_gaee844cc0ac8f736e6599dbaae1fba328}{memmem\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keywordtype}{size\_t},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keywordtype}{size\_t})\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{01325\ }
+\DoxyCodeLine{01336\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\ \mbox{\hyperlink{group__avr__pgmspace_ga36f01133bf4041927eafc20fc9ae5883}{memrchr\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keywordtype}{int}\ \_\_val,\ \textcolor{keywordtype}{size\_t}\ \_\_len)\ \_\_ATTR\_CONST\_\_;}
+\DoxyCodeLine{01337\ }
+\DoxyCodeLine{01346\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__pgmspace_ga5c1bae2b20f7d5ec00411c6378b8ed70}{strcat\_P}}(\textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *);}
+\DoxyCodeLine{01347\ }
+\DoxyCodeLine{01362\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ \mbox{\hyperlink{group__avr__pgmspace_gad40721417fe4ed5db866811ba544a153}{strchr\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{int}\ \_\_val)\ \_\_ATTR\_CONST\_\_;}
+\DoxyCodeLine{01363\ }
+\DoxyCodeLine{01374\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ \mbox{\hyperlink{group__avr__pgmspace_ga36ebbec7c4ff58994f532fad01833e92}{strchrnul\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{int}\ \_\_val)\ \_\_ATTR\_CONST\_\_;}
+\DoxyCodeLine{01375\ }
+\DoxyCodeLine{01387\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__pgmspace_gab0c75b8cce460448b747c29231da847c}{strcmp\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{01388\ }
+\DoxyCodeLine{01397\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__pgmspace_ga5749897c91c479d02054fc02128de482}{strcpy\_P}}(\textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *);}
+\DoxyCodeLine{01398\ }
+\DoxyCodeLine{01414\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__pgmspace_ga4b2a918fb5938763024b3818ee89fbef}{strcasecmp\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{01415\ }
+\DoxyCodeLine{01421\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__pgmspace_gabf84fa847bf164ae7eee355a808e76fb}{strcasestr\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{01422\ }
+\DoxyCodeLine{01434\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__avr__pgmspace_ga8afa4577f8ce7241a948af61e6991c67}{strcspn\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\_\_s,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ \_\_reject)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{01435\ }
+\DoxyCodeLine{01450\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__avr__pgmspace_ga85328d5e578db3c60f9753cb1769dc96}{strlcat\_P}}\ (\textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{size\_t}\ );}
+\DoxyCodeLine{01451\ }
+\DoxyCodeLine{01463\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__avr__pgmspace_gab95a4e6a4b527ee389c72bdabb991e08}{strlcpy\_P}}\ (\textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{size\_t}\ );}
+\DoxyCodeLine{01464\ }
+\DoxyCodeLine{01475\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__avr__pgmspace_gae49af6f37458622ef579ded4149076fb}{strnlen\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{size\_t})\ \_\_ATTR\_CONST\_\_;\ \textcolor{comment}{/*\ program\ memory\ can't\ change\ */}}
+\DoxyCodeLine{01476\ }
+\DoxyCodeLine{01486\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__pgmspace_ga3139220accf77b43102c23b58d249ee9}{strncmp\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{size\_t})\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{01487\ }
+\DoxyCodeLine{01505\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__pgmspace_ga7a9100487dc0a7e5c501966c94e0ecdb}{strncasecmp\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{size\_t})\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{01506\ }
+\DoxyCodeLine{01516\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__pgmspace_ga8641381919448f62d9caa5bd81b84fbf}{strncat\_P}}(\textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{size\_t});}
+\DoxyCodeLine{01517\ }
+\DoxyCodeLine{01530\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__pgmspace_ga1ed6a0ea90901b8ee8478b86d1b1c99a}{strncpy\_P}}(\textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{size\_t});}
+\DoxyCodeLine{01531\ }
+\DoxyCodeLine{01545\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__pgmspace_gaf5e195114dcded1be939a278122fa91f}{strpbrk\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\_\_s,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ \_\_accept)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{01546\ }
+\DoxyCodeLine{01556\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ \mbox{\hyperlink{group__avr__pgmspace_gaca68c29f5e1de8e20ac22708ddd9574d}{strrchr\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{int}\ \_\_val)\ \_\_ATTR\_CONST\_\_;}
+\DoxyCodeLine{01557\ }
+\DoxyCodeLine{01576\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__pgmspace_ga150a5b9ebbf493789834679bdc734857}{strsep\_P}}(\textcolor{keywordtype}{char}\ **\_\_sp,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ \_\_delim);}
+\DoxyCodeLine{01577\ }
+\DoxyCodeLine{01589\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__avr__pgmspace_ga9813accb359f237457b8dc97763ccc9f}{strspn\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\_\_s,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ \_\_accept)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{01590\ }
+\DoxyCodeLine{01603\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__pgmspace_gaa0f5fff512c8e23adc06844aa73c557b}{strstr\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{01604\ }
+\DoxyCodeLine{01625\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__pgmspace_ga9c3f78c82b898b95834b7f1d695eb95e}{strtok\_P}}(\textcolor{keywordtype}{char}\ *\_\_s,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ \_\_delim);}
+\DoxyCodeLine{01626\ }
+\DoxyCodeLine{01645\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__pgmspace_ga48e69ae320350218ad89b18f01df120d}{strtok\_rP}}(\textcolor{keywordtype}{char}\ *\_\_s,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ \_\_delim,\ \textcolor{keywordtype}{char}\ **\_\_last);}
+\DoxyCodeLine{01646\ }
+\DoxyCodeLine{01658\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__avr__pgmspace_ga81b51d7846b5afc721c9415fae4aa37a}{strlen\_PF}}(\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ src)\ \_\_ATTR\_CONST\_\_;\ \textcolor{comment}{/*\ program\ memory\ can't\ change\ */}}
+\DoxyCodeLine{01659\ }
+\DoxyCodeLine{01674\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__avr__pgmspace_gad41f841e17b0f0af09b3fdb3f0e2fac9}{strnlen\_PF}}(\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ src,\ \textcolor{keywordtype}{size\_t}\ len)\ \_\_ATTR\_CONST\_\_;\ \textcolor{comment}{/*\ program\ memory\ can't\ change\ */}}
+\DoxyCodeLine{01675\ }
+\DoxyCodeLine{01689\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{group__avr__pgmspace_ga13cc6cd0692aeccaac2789350a16412b}{memcpy\_PF}}(\textcolor{keywordtype}{void}\ *dest,\ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ src,\ \textcolor{keywordtype}{size\_t}\ len);}
+\DoxyCodeLine{01690\ }
+\DoxyCodeLine{01704\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__pgmspace_gacd5af73767ca6defbec02736072dfb30}{strcpy\_PF}}(\textcolor{keywordtype}{char}\ *dest,\ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ src);}
+\DoxyCodeLine{01705\ }
+\DoxyCodeLine{01724\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__pgmspace_ga4ae01ef4b7da280c394f6d2ca37597b8}{strncpy\_PF}}(\textcolor{keywordtype}{char}\ *dest,\ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ src,\ \textcolor{keywordtype}{size\_t}\ len);}
+\DoxyCodeLine{01725\ }
+\DoxyCodeLine{01740\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__pgmspace_ga9530b4f628b49635c4085c269da8867a}{strcat\_PF}}(\textcolor{keywordtype}{char}\ *dest,\ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ src);}
+\DoxyCodeLine{01741\ }
+\DoxyCodeLine{01761\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__avr__pgmspace_gaf632b479b04d0c98caf94de85dc11f3e}{strlcat\_PF}}(\textcolor{keywordtype}{char}\ *dst,\ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ src,\ \textcolor{keywordtype}{size\_t}\ siz);}
+\DoxyCodeLine{01762\ }
+\DoxyCodeLine{01778\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__pgmspace_ga903fbfd9dcf93630e7a5da710d170da0}{strncat\_PF}}(\textcolor{keywordtype}{char}\ *dest,\ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ src,\ \textcolor{keywordtype}{size\_t}\ len);}
+\DoxyCodeLine{01779\ }
+\DoxyCodeLine{01794\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__pgmspace_gad34d5b7d040fcb97939e939f19d88a5f}{strcmp\_PF}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *s1,\ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ s2)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{01795\ }
+\DoxyCodeLine{01811\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__pgmspace_ga31c3d78d72e8dc80e192d4bd6a65529e}{strncmp\_PF}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *s1,\ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ s2,\ \textcolor{keywordtype}{size\_t}\ n)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{01812\ }
+\DoxyCodeLine{01827\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__pgmspace_ga319ec42a66ba8333213fa10dbe06a606}{strcasecmp\_PF}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *s1,\ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ s2)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{01828\ }
+\DoxyCodeLine{01845\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__pgmspace_ga086db857a2372e4c84cc16204ac5292c}{strncasecmp\_PF}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *s1,\ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ s2,\ \textcolor{keywordtype}{size\_t}\ n)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{01846\ }
+\DoxyCodeLine{01862\ \textcolor{keyword}{extern}\ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \mbox{\hyperlink{group__avr__pgmspace_ga5abb7394b94bfb5f0882516a61886ba6}{strchr\_PF}}(\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}},\ \textcolor{keywordtype}{int}\ \_\_val)\ \_\_ATTR\_CONST\_\_;}
+\DoxyCodeLine{01863\ }
+\DoxyCodeLine{01878\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__pgmspace_ga0786ca7dc919f41f4586689aa77b04ef}{strstr\_PF}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *s1,\ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ s2);}
+\DoxyCodeLine{01879\ }
+\DoxyCodeLine{01890\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__avr__pgmspace_ga6674a08f95d5daedce3079b96be63008}{strlcpy\_PF}}(\textcolor{keywordtype}{char}\ *dst,\ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ src,\ \textcolor{keywordtype}{size\_t}\ siz);}
+\DoxyCodeLine{01891\ }
+\DoxyCodeLine{01906\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__pgmspace_ga80332272d69f05daab5f177723380175}{memcmp\_PF}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}},\ \textcolor{keywordtype}{size\_t})\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{01907\ }
+\DoxyCodeLine{01908\ \textcolor{preprocessor}{\#ifdef\ \_\_DOXYGEN\_\_}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01923\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{size\_t}\ strlen\_P(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ s);}
+\DoxyCodeLine{01924\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ !DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01925\ }
+\DoxyCodeLine{01926\ \textcolor{preprocessor}{\#ifdef\ \_\_AVR\_TINY\_\_}}
+\DoxyCodeLine{01927\ \textcolor{preprocessor}{\#define\ \_\_strlen\_P\ strlen}}
+\DoxyCodeLine{01928\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__avr__string_ga7fd4936b86eb6b87e98587044c562715}{strlen}}\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{01929\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{01930\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \_\_strlen\_P(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *)\ \_\_ATTR\_CONST\_\_;\ \ \textcolor{comment}{/*\ internal\ helper\ function\ */}}
+\DoxyCodeLine{01931\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01932\ }
+\DoxyCodeLine{01933\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{size\_t}\ strlen\_P(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ s);}
+\DoxyCodeLine{01934\ \textcolor{keywordtype}{size\_t}\ strlen\_P(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *s)}
+\DoxyCodeLine{01935\ \{}
+\DoxyCodeLine{01936\ \ \ \textcolor{keywordflow}{return}\ \_\_builtin\_constant\_p(\_\_builtin\_strlen(s))}
+\DoxyCodeLine{01937\ \ \ \ \ \ ?\ \_\_builtin\_strlen(s)\ :\ \_\_strlen\_P(s);}
+\DoxyCodeLine{01938\ \}}
+\DoxyCodeLine{01939\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01940\ }
+\DoxyCodeLine{01941\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{01942\ \}\ \textcolor{comment}{//\ extern\ "{}C"{}}}
+\DoxyCodeLine{01943\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01944\ }
+\DoxyCodeLine{01945\ \textcolor{preprocessor}{\#if\ defined(\_\_cplusplus)\ \&\&\ defined(\_\_pgm\_read\_template\_\_)}}
+\DoxyCodeLine{01946\ }
+\DoxyCodeLine{01947\ \textcolor{comment}{/*\ Caveat:\ When\ this\ file\ is\ found\ via\ -\/isystem\ <path>,\ then\ some\ older}}
+\DoxyCodeLine{01948\ \textcolor{comment}{\ \ \ avr-\/g++\ versions\ come\ up\ with}}
+\DoxyCodeLine{01949\ \textcolor{comment}{}}
+\DoxyCodeLine{01950\ \textcolor{comment}{\ \ \ \ \ \ \ error:\ template\ with\ C\ linkage}}
+\DoxyCodeLine{01951\ \textcolor{comment}{}}
+\DoxyCodeLine{01952\ \textcolor{comment}{\ \ \ because\ the\ target\ description\ did\ not\ define\ NO\_IMPLICIT\_EXTERN\_C.\ \ */}}
+\DoxyCodeLine{01953\ }
+\DoxyCodeLine{01954\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ \_\_T,\ \textcolor{keywordtype}{size\_t}>}
+\DoxyCodeLine{01955\ \textcolor{keyword}{struct\ }\_\_pgm\_read\_impl}
+\DoxyCodeLine{01956\ \{}
+\DoxyCodeLine{01957\ \ \ \textcolor{comment}{//\ A\ default\ implementaton\ for\ T's\ with\ a\ size\ not\ in\ \{\ 1,\ 2,\ 3,\ 4,\ 8\ \}.}}
+\DoxyCodeLine{01958\ \ \ \textcolor{comment}{//\ While\ this\ works,\ the\ performance\ is\ absolute\ scrap\ because\ GCC\ does}}
+\DoxyCodeLine{01959\ \ \ \textcolor{comment}{//\ not\ handle\ objects\ well\ that\ don't\ fit\ in\ a\ register\ (i.e.\ avr-\/gcc}}
+\DoxyCodeLine{01960\ \ \ \textcolor{comment}{//\ has\ no\ respective\ machine\_mode).}}
+\DoxyCodeLine{01961\ \ \ \_\_T\ operator()\ (\textcolor{keyword}{const}\ \_\_T\ *\_\_addr)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{01962\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{01963\ \ \ \ \ \_\_T\ \_\_res;}
+\DoxyCodeLine{01964\ \ \ \ \ \mbox{\hyperlink{group__avr__pgmspace_gad92fa2ebe26e65fa424051047d21a0eb}{memcpy\_P}}\ (\&\_\_res,\ \_\_addr,\ \textcolor{keyword}{sizeof}(\_\_T));}
+\DoxyCodeLine{01965\ \ \ \ \ \textcolor{keywordflow}{return}\ \_\_res;}
+\DoxyCodeLine{01966\ \ \ \}}
+\DoxyCodeLine{01967\ \};}
+\DoxyCodeLine{01968\ }
+\DoxyCodeLine{01969\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ \_\_T>}
+\DoxyCodeLine{01970\ \textcolor{keyword}{struct\ }\_\_pgm\_read\_impl<\_\_T,\ 1>}
+\DoxyCodeLine{01971\ \{}
+\DoxyCodeLine{01972\ \ \ \_\_T\ operator()\ (\textcolor{keyword}{const}\ \_\_T\ *\_\_addr)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{01973\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{01974\ \ \ \ \ \_\_T\ \_\_res;\ \_\_LPM\_\_1\ (\_\_res,\ \_\_addr);\ \textcolor{keywordflow}{return}\ \_\_res;}
+\DoxyCodeLine{01975\ \ \ \}}
+\DoxyCodeLine{01976\ \};}
+\DoxyCodeLine{01977\ }
+\DoxyCodeLine{01978\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ \_\_T>}
+\DoxyCodeLine{01979\ \textcolor{keyword}{struct\ }\_\_pgm\_read\_impl<\_\_T,\ 2>}
+\DoxyCodeLine{01980\ \{}
+\DoxyCodeLine{01981\ \ \ \_\_T\ operator()\ (\textcolor{keyword}{const}\ \_\_T\ *\_\_addr)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{01982\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{01983\ \ \ \ \ \_\_T\ \_\_res;\ \_\_LPM\_\_2\ (\_\_res,\ \_\_addr);\ \textcolor{keywordflow}{return}\ \_\_res;}
+\DoxyCodeLine{01984\ \ \ \}}
+\DoxyCodeLine{01985\ \};}
+\DoxyCodeLine{01986\ }
+\DoxyCodeLine{01987\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ \_\_T>}
+\DoxyCodeLine{01988\ \textcolor{keyword}{struct\ }\_\_pgm\_read\_impl<\_\_T,\ 3>}
+\DoxyCodeLine{01989\ \{}
+\DoxyCodeLine{01990\ \ \ \_\_T\ operator()\ (\textcolor{keyword}{const}\ \_\_T\ *\_\_addr)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{01991\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{01992\ \ \ \ \ \_\_T\ \_\_res;\ \_\_LPM\_\_3\ (\_\_res,\ \_\_addr);\ \textcolor{keywordflow}{return}\ \_\_res;}
+\DoxyCodeLine{01993\ \ \ \}}
+\DoxyCodeLine{01994\ \};}
+\DoxyCodeLine{01995\ }
+\DoxyCodeLine{01996\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ \_\_T>}
+\DoxyCodeLine{01997\ \textcolor{keyword}{struct\ }\_\_pgm\_read\_impl<\_\_T,\ 4>}
+\DoxyCodeLine{01998\ \{}
+\DoxyCodeLine{01999\ \ \ \_\_T\ operator()\ (\textcolor{keyword}{const}\ \_\_T\ *\_\_addr)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{02000\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{02001\ \ \ \ \ \_\_T\ \_\_res;\ \_\_LPM\_\_4\ (\_\_res,\ \_\_addr);\ \textcolor{keywordflow}{return}\ \_\_res;}
+\DoxyCodeLine{02002\ \ \ \}}
+\DoxyCodeLine{02003\ \};}
+\DoxyCodeLine{02004\ }
+\DoxyCodeLine{02005\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ \_\_T>}
+\DoxyCodeLine{02006\ \textcolor{keyword}{struct\ }\_\_pgm\_read\_impl<\_\_T,\ 8>}
+\DoxyCodeLine{02007\ \{}
+\DoxyCodeLine{02008\ \ \ \_\_T\ operator()\ (\textcolor{keyword}{const}\ \_\_T\ *\_\_addr)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{02009\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{02010\ \ \ \ \ \_\_T\ \_\_res;\ \_\_LPM\_\_8\ (\_\_res,\ \_\_addr);\ \textcolor{keywordflow}{return}\ \_\_res;}
+\DoxyCodeLine{02011\ \ \ \}}
+\DoxyCodeLine{02012\ \};}
+\DoxyCodeLine{02013\ }
+\DoxyCodeLine{02014\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ \_\_T>}
+\DoxyCodeLine{02015\ \_\_T\ pgm\_read\ (\textcolor{keyword}{const}\ \_\_T\ *\_\_addr)}
+\DoxyCodeLine{02016\ \{}
+\DoxyCodeLine{02017\ \ \ \textcolor{keywordflow}{return}\ \_\_pgm\_read\_impl<\_\_T,\ sizeof(\_\_T)>()\ (\_\_addr);}
+\DoxyCodeLine{02018\ \}}
+\DoxyCodeLine{02019\ }
+\DoxyCodeLine{02021\ }
+\DoxyCodeLine{02022\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ \_\_T,\ \textcolor{keywordtype}{size\_t}>}
+\DoxyCodeLine{02023\ \textcolor{keyword}{struct\ }\_\_pgm\_read\_far\_impl}
+\DoxyCodeLine{02024\ \{}
+\DoxyCodeLine{02025\ \ \ \textcolor{comment}{//\ A\ default\ implementaton\ for\ T's\ with\ a\ size\ not\ in\ \{\ 1,\ 2,\ 3,\ 4,\ 8\ \}.}}
+\DoxyCodeLine{02026\ \ \ \textcolor{comment}{//\ While\ this\ works,\ the\ performance\ is\ absolute\ scrap\ because\ GCC\ does}}
+\DoxyCodeLine{02027\ \ \ \textcolor{comment}{//\ not\ handle\ objects\ well\ that\ don't\ fit\ in\ a\ register\ (i.e.\ avr-\/gcc}}
+\DoxyCodeLine{02028\ \ \ \textcolor{comment}{//\ has\ no\ respective\ machine\_mode).}}
+\DoxyCodeLine{02029\ \ \ \_\_T\ operator()\ (\textcolor{keyword}{const}\ \_\_T\ *\_\_addr)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{02030\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{02031\ \ \ \ \ \_\_T\ \_\_res;}
+\DoxyCodeLine{02032\ \ \ \ \ \mbox{\hyperlink{group__avr__pgmspace_ga13cc6cd0692aeccaac2789350a16412b}{memcpy\_PF}}\ (\&\_\_res,\ \_\_addr,\ \textcolor{keyword}{sizeof}(\_\_T));}
+\DoxyCodeLine{02033\ \ \ \ \ \textcolor{keywordflow}{return}\ \_\_res;}
+\DoxyCodeLine{02034\ \ \ \}}
+\DoxyCodeLine{02035\ \};}
+\DoxyCodeLine{02036\ }
+\DoxyCodeLine{02037\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ \_\_T>}
+\DoxyCodeLine{02038\ \textcolor{keyword}{struct\ }\_\_pgm\_read\_far\_impl<\_\_T,\ 1>}
+\DoxyCodeLine{02039\ \{}
+\DoxyCodeLine{02040\ \ \ \_\_T\ operator()\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{02041\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{02042\ \ \ \ \ \_\_T\ \_\_res;\ \_\_ELPM\_\_1\ (\_\_res,\ \_\_addr,\ \_\_T);\ \textcolor{keywordflow}{return}\ \_\_res;}
+\DoxyCodeLine{02043\ \ \ \}}
+\DoxyCodeLine{02044\ \};}
+\DoxyCodeLine{02045\ }
+\DoxyCodeLine{02046\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ \_\_T>}
+\DoxyCodeLine{02047\ \textcolor{keyword}{struct\ }\_\_pgm\_read\_far\_impl<\_\_T,\ 2>}
+\DoxyCodeLine{02048\ \{}
+\DoxyCodeLine{02049\ \ \ \_\_T\ operator()\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{02050\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{02051\ \ \ \ \ \_\_T\ \_\_res;\ \_\_ELPM\_\_2\ (\_\_res,\ \_\_addr,\ \_\_T);\ \textcolor{keywordflow}{return}\ \_\_res;}
+\DoxyCodeLine{02052\ \ \ \}}
+\DoxyCodeLine{02053\ \};}
+\DoxyCodeLine{02054\ }
+\DoxyCodeLine{02055\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ \_\_T>}
+\DoxyCodeLine{02056\ \textcolor{keyword}{struct\ }\_\_pgm\_read\_far\_impl<\_\_T,\ 3>}
+\DoxyCodeLine{02057\ \{}
+\DoxyCodeLine{02058\ \ \ \_\_T\ operator()\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{02059\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{02060\ \ \ \ \ \_\_T\ \_\_res;\ \_\_ELPM\_\_3\ (\_\_res,\ \_\_addr,\ \_\_T);\ \textcolor{keywordflow}{return}\ \_\_res;}
+\DoxyCodeLine{02061\ \ \ \}}
+\DoxyCodeLine{02062\ \};}
+\DoxyCodeLine{02063\ }
+\DoxyCodeLine{02064\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ \_\_T>}
+\DoxyCodeLine{02065\ \textcolor{keyword}{struct\ }\_\_pgm\_read\_far\_impl<\_\_T,\ 4>}
+\DoxyCodeLine{02066\ \{}
+\DoxyCodeLine{02067\ \ \ \_\_T\ operator()\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{02068\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{02069\ \ \ \ \ \_\_T\ \_\_res;\ \_\_ELPM\_\_4\ (\_\_res,\ \_\_addr,\ \_\_T);\ \textcolor{keywordflow}{return}\ \_\_res;}
+\DoxyCodeLine{02070\ \ \ \}}
+\DoxyCodeLine{02071\ \};}
+\DoxyCodeLine{02072\ }
+\DoxyCodeLine{02073\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ \_\_T>}
+\DoxyCodeLine{02074\ \textcolor{keyword}{struct\ }\_\_pgm\_read\_far\_impl<\_\_T,\ 8>}
+\DoxyCodeLine{02075\ \{}
+\DoxyCodeLine{02076\ \ \ \_\_T\ operator()\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{02077\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{02078\ \ \ \ \ \_\_T\ \_\_res;\ \_\_ELPM\_\_8\ (\_\_res,\ \_\_addr,\ \_\_T);\ \textcolor{keywordflow}{return}\ \_\_res;}
+\DoxyCodeLine{02079\ \ \ \}}
+\DoxyCodeLine{02080\ \};}
+\DoxyCodeLine{02081\ }
+\DoxyCodeLine{02082\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ \_\_T>}
+\DoxyCodeLine{02083\ \_\_T\ pgm\_read\_far\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ \_\_addr)}
+\DoxyCodeLine{02084\ \{}
+\DoxyCodeLine{02085\ \ \ \textcolor{keywordflow}{return}\ \_\_pgm\_read\_far\_impl<\_\_T,\ sizeof(\_\_T)>()\ (\_\_addr);}
+\DoxyCodeLine{02086\ \}}
+\DoxyCodeLine{02087\ }
+\DoxyCodeLine{02088\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ C++\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{02089\ }
+\DoxyCodeLine{02090\ \textcolor{preprocessor}{\#ifdef\ \_\_DOXYGEN\_\_}\textcolor{preprocessor}{}}
+\DoxyCodeLine{02098\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{02099\ T\ pgm\_read<T>\ (\textcolor{keyword}{const}\ T\ *addr);}
+\DoxyCodeLine{02100\ }
+\DoxyCodeLine{02108\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{02109\ T\ pgm\_read\_far<T>\ (\mbox{\hyperlink{group__avr__inttypes_ga72b6692e3f3123903c1a0d9a960c59b1}{uint\_farptr\_t}}\ addr);}
+\DoxyCodeLine{02110\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{02111\ }
+\DoxyCodeLine{02112\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_\_PGMSPACE\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

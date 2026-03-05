@@ -1,0 +1,47 @@
+\doxysection{\texorpdfstring{$<$}{<}util/crc16.\+h\texorpdfstring{$>$}{>}\+: CRC Computations }
+\hypertarget{group__util__crc}{}\label{group__util__crc}\index{$<$util/crc16.h$>$: CRC Computations@{$<$util/crc16.h$>$: CRC Computations}}
+
+
+\doxysubsection{Detailed Description}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{util_2crc16_8h}{util/crc16.h}}>}}
+
+\end{DoxyCode}
+
+
+This header file provides a optimized inline functions for calculating cyclic redundancy checks (CRC) using common polynomials.
+
+\begin{DoxyParagraph}{References\+:}
+
+\end{DoxyParagraph}
+\begin{DoxyParagraph}{}
+
+\end{DoxyParagraph}
+See the Dallas Semiconductor app note 27 for 8051 assembler example and general CRC optimization suggestions. The table on the last page of the app note is the key to understanding these implementations.
+
+\begin{DoxyParagraph}{}
+
+\end{DoxyParagraph}
+Jack Crenshaw\textquotesingle{}s "{}\+Implementing CRCs"{} article in the January 1992 isue of {\itshape Embedded} {\itshape Systems} {\itshape Programming}. This may be difficult to find, but it explains CRC\textquotesingle{}s in very clear and concise terms. Well worth the effort to obtain a copy.
+
+A typical application would look like\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{//\ Dallas\ iButton\ test\ vector.}}
+\DoxyCodeLine{uint8\_t\ serno[]\ =\ \{\ 0x02,\ 0x1c,\ 0xb8,\ 0x01,\ 0,\ 0,\ 0,\ 0xa2\ \};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}}
+\DoxyCodeLine{checkcrc\ (\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ uint8\_t\ crc\ =\ 0,\ i;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{for}\ (i\ =\ 0;\ i\ <\ \textcolor{keyword}{sizeof}\ serno\ /\ \textcolor{keyword}{sizeof}\ serno[0];\ i++)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ crc\ =\ \_crc\_ibutton\_update\ (crc,\ serno[i]);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ crc;\ \textcolor{comment}{//\ must\ be\ 0}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+ 

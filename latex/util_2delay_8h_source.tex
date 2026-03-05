@@ -1,0 +1,168 @@
+\doxysection{delay.\+h}
+\hypertarget{util_2delay_8h_source}{}\label{util_2delay_8h_source}\index{/usr/avr/include/util/delay.h@{/usr/avr/include/util/delay.h}}
+\mbox{\hyperlink{util_2delay_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2002,\ Marek\ Michalkiewicz}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2004,2005,2007\ Joerg\ Wunsch}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ Copyright\ (c)\ 2007\ \ Florin-\/Viorel\ Petrov}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00008\ \textcolor{comment}{}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00016\ \textcolor{comment}{}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00020\ \textcolor{comment}{}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#ifndef\ \_UTIL\_DELAY\_H\_}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ \_UTIL\_DELAY\_H\_\ 1}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#ifndef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#\ \ ifndef\ \_\_HAS\_DELAY\_CYCLES}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_HAS\_DELAY\_CYCLES\ 1}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#\ \ ifndef\ \_\_ATTR\_ALWAYS\_INLINE\_\_}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \_\_inline\_\_\ \_\_attribute\_\_((\_\_always\_inline\_\_))}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ \_\_DOXYGEN\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{stdint_8h}{stdint.h}}>}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{delay__basic_8h}{util/delay\_basic.h}}>}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#ifndef\ F\_CPU}}
+\DoxyCodeLine{00090\ \textcolor{comment}{/*\ prevent\ compiler\ error\ by\ supplying\ a\ default\ */}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#\ warning\ "{}F\_CPU\ not\ defined\ for\ <util/delay.h>"{}}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\#\ define\ F\_CPU\ 1000000UL}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#ifndef\ \_\_OPTIMIZE\_\_}}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#\ warning\ "{}Compiler\ optimizations\ disabled;\ functions\ from\ <util/delay.h>\ won't\ work\ as\ designed"{}}}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00151\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{void}\ \_delay\_ms(\textcolor{keywordtype}{double}\ \_\_ms);}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00153\ \textcolor{keywordtype}{void}}
+\DoxyCodeLine{00154\ \_delay\_ms(\textcolor{keywordtype}{double}\ \_\_ms)}
+\DoxyCodeLine{00155\ \{}
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keywordtype}{double}\ \_\_tmp\ ;}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#if\ \_\_HAS\_DELAY\_CYCLES\ \&\&\ defined(\_\_OPTIMIZE\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\ \ \&\&\ !defined(\_\_DELAY\_BACKWARD\_COMPATIBLE\_\_)}}
+\DoxyCodeLine{00159\ \ \ \ \ uint32\_t\ \_\_ticks\_dc;}
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ \_\_builtin\_avr\_delay\_cycles(uint32\_t);}
+\DoxyCodeLine{00161\ \ \ \ \ \_\_tmp\ =\ ((\mbox{\hyperlink{group__util__delay_ga43bafb28b29491ec7f871319b5a3b2f8}{F\_CPU}})\ /\ 1e3)\ *\ \_\_ms;}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\ \ \ \ \#if\ defined(\_\_DELAY\_ROUND\_DOWN\_\_)}}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \_\_ticks\_dc\ =\ (uint32\_t)\_\_builtin\_fabs(\_\_tmp);}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\ \ \ \ \#elif\ defined(\_\_DELAY\_ROUND\_CLOSEST\_\_)}}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \_\_ticks\_dc\ =\ (uint32\_t)(\_\_builtin\_fabs(\_\_tmp)+0.5);}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ \textcolor{preprocessor}{\ \ \ \ \#else}}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \textcolor{comment}{//round\ up\ by\ default}}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \_\_ticks\_dc\ =\ (uint32\_t)(\_\_builtin\_ceil(\_\_builtin\_fabs(\_\_tmp)));}
+\DoxyCodeLine{00172\ \textcolor{preprocessor}{\ \ \ \ \#endif}}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00174\ \ \ \ \ \_\_builtin\_avr\_delay\_cycles(\_\_ticks\_dc);}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00177\ \ \ \ \ uint16\_t\ \_\_ticks;}
+\DoxyCodeLine{00178\ \ \ \ \ \_\_tmp\ =\ ((\mbox{\hyperlink{group__util__delay_ga43bafb28b29491ec7f871319b5a3b2f8}{F\_CPU}})\ /\ 4e3)\ *\ \_\_ms;}
+\DoxyCodeLine{00179\ \ \ \ \ \textcolor{keywordflow}{if}\ (\_\_tmp\ <\ 1.0)}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \_\_ticks\ =\ 1;}
+\DoxyCodeLine{00181\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\_\_tmp\ >\ 65535)}
+\DoxyCodeLine{00182\ \ \ \ \ \{}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \_\_ticks\ =\ requested\ delay\ in\ 1/10\ ms}}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \_\_ticks\ =\ (uint16\_t)\ (\_\_ms\ *\ 10.0);}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}(\_\_ticks)}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ wait\ 1/10\ ms}}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ \_delay\_loop\_2(((\mbox{\hyperlink{group__util__delay_ga43bafb28b29491ec7f871319b5a3b2f8}{F\_CPU}})\ /\ 4e3)\ /\ 10);}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_ticks\ -\/-\/;}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00192\ \ \ \ \ \}}
+\DoxyCodeLine{00193\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \_\_ticks\ =\ (uint16\_t)\_\_tmp;}
+\DoxyCodeLine{00195\ \ \ \ \ \_delay\_loop\_2(\_\_ticks);}
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00197\ \}}
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00234\ \textcolor{keyword}{static}\ \_\_ATTR\_ALWAYS\_INLINE\_\_\ \textcolor{keywordtype}{void}\ \_delay\_us(\textcolor{keywordtype}{double}\ \_\_us);}
+\DoxyCodeLine{00235\ }
+\DoxyCodeLine{00236\ \textcolor{keywordtype}{void}}
+\DoxyCodeLine{00237\ \_delay\_us(\textcolor{keywordtype}{double}\ \_\_us)}
+\DoxyCodeLine{00238\ \{}
+\DoxyCodeLine{00239\ \ \ \ \ \textcolor{keywordtype}{double}\ \_\_tmp\ ;}
+\DoxyCodeLine{00240\ \textcolor{preprocessor}{\#if\ \_\_HAS\_DELAY\_CYCLES\ \&\&\ defined(\_\_OPTIMIZE\_\_)\ \(\backslash\)}}
+\DoxyCodeLine{00241\ \textcolor{preprocessor}{\ \ \&\&\ !defined(\_\_DELAY\_BACKWARD\_COMPATIBLE\_\_)}}
+\DoxyCodeLine{00242\ \ \ \ \ uint32\_t\ \_\_ticks\_dc;}
+\DoxyCodeLine{00243\ \ \ \ \ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ \_\_builtin\_avr\_delay\_cycles(uint32\_t);}
+\DoxyCodeLine{00244\ \ \ \ \ \_\_tmp\ =\ ((\mbox{\hyperlink{group__util__delay_ga43bafb28b29491ec7f871319b5a3b2f8}{F\_CPU}})\ /\ 1e6)\ *\ \_\_us;}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00246\ \textcolor{preprocessor}{\ \ \ \ \#if\ defined(\_\_DELAY\_ROUND\_DOWN\_\_)}}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \_\_ticks\_dc\ =\ (uint32\_t)\_\_builtin\_fabs(\_\_tmp);}
+\DoxyCodeLine{00248\ }
+\DoxyCodeLine{00249\ \textcolor{preprocessor}{\ \ \ \ \#elif\ defined(\_\_DELAY\_ROUND\_CLOSEST\_\_)}}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \_\_ticks\_dc\ =\ (uint32\_t)(\_\_builtin\_fabs(\_\_tmp)+0.5);}
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00252\ \textcolor{preprocessor}{\ \ \ \ \#else}}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \textcolor{comment}{//round\ up\ by\ default}}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \_\_ticks\_dc\ =\ (uint32\_t)(\_\_builtin\_ceil(\_\_builtin\_fabs(\_\_tmp)));}
+\DoxyCodeLine{00255\ \textcolor{preprocessor}{\ \ \ \ \#endif}}
+\DoxyCodeLine{00256\ }
+\DoxyCodeLine{00257\ \ \ \ \ \_\_builtin\_avr\_delay\_cycles(\_\_ticks\_dc);}
+\DoxyCodeLine{00258\ }
+\DoxyCodeLine{00259\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00260\ \ \ \ \ uint8\_t\ \_\_ticks;}
+\DoxyCodeLine{00261\ \ \ \ \ \textcolor{keywordtype}{double}\ \_\_tmp2\ ;}
+\DoxyCodeLine{00262\ \ \ \ \ \_\_tmp\ =\ ((\mbox{\hyperlink{group__util__delay_ga43bafb28b29491ec7f871319b5a3b2f8}{F\_CPU}})\ /\ 3e6)\ *\ \_\_us;}
+\DoxyCodeLine{00263\ \ \ \ \ \_\_tmp2\ =\ ((\mbox{\hyperlink{group__util__delay_ga43bafb28b29491ec7f871319b5a3b2f8}{F\_CPU}})\ /\ 4e6)\ *\ \_\_us;}
+\DoxyCodeLine{00264\ \ \ \ \ \textcolor{keywordflow}{if}\ (\_\_tmp\ <\ 1.0)}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \_\_ticks\ =\ 1;}
+\DoxyCodeLine{00266\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\_\_tmp2\ >\ 65535)}
+\DoxyCodeLine{00267\ \ \ \ \ \{}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \_delay\_ms(\_\_us\ /\ 1000.0);}
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00270\ \ \ \ \ \}}
+\DoxyCodeLine{00271\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\_\_tmp\ >\ 255)}
+\DoxyCodeLine{00272\ \ \ \ \ \{}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ uint16\_t\ \_\_ticks=(uint16\_t)\_\_tmp2;}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \_delay\_loop\_2(\_\_ticks);}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00276\ \ \ \ \ \}}
+\DoxyCodeLine{00277\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \_\_ticks\ =\ (uint8\_t)\_\_tmp;}
+\DoxyCodeLine{00279\ \ \ \ \ \_delay\_loop\_1(\_\_ticks);}
+\DoxyCodeLine{00280\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00281\ \}}
+\DoxyCodeLine{00282\ }
+\DoxyCodeLine{00283\ }
+\DoxyCodeLine{00284\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_UTIL\_DELAY\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

@@ -1,0 +1,701 @@
+\doxysection{\texorpdfstring{$<$}{<}string.\+h\texorpdfstring{$>$}{>}\+: Strings }
+\hypertarget{group__avr__string}{}\label{group__avr__string}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__avr__string_gaedb0e7bb7333d6122472acddb5df20ac}{\+\_\+\+FFS}}(x)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{group__avr__string_ga17c230c50ba7d3fdfff29b595d1b4e94}{ffs}} (int \+\_\+\+\_\+val) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em This function finds the first (least significant) bit set in the input value. \end{DoxyCompactList}\item 
+\Hypertarget{group__avr__string_gac38f0f9838649d68a73ae95de3de4c10}\label{group__avr__string_gac38f0f9838649d68a73ae95de3de4c10} 
+int {\bfseries ffsl} (long \+\_\+\+\_\+val) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Same as \doxylink{group__avr__string_ga17c230c50ba7d3fdfff29b595d1b4e94}{ffs()}, for an argument of type long. \end{DoxyCompactList}\item 
+\Hypertarget{group__avr__string_ga4164f7e8da43de7106deda36c2e7ea17}\label{group__avr__string_ga4164f7e8da43de7106deda36c2e7ea17} 
+\+\_\+\+\_\+extension\+\_\+\+\_\+ int {\bfseries ffsll} (long long \+\_\+\+\_\+val) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Same as \doxylink{group__avr__string_ga17c230c50ba7d3fdfff29b595d1b4e94}{ffs()}, for an argument of type {\ttfamily long long}. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga8f2913a691990ae107e9687b8949b553}{memccpy}} (void \texorpdfstring{$\ast$}{*}, const void \texorpdfstring{$\ast$}{*}, int, size\+\_\+t)
+\begin{DoxyCompactList}\small\item\em Copy memory area. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga8d270897496bfff9daf51edd64d712d0}{memchr}} (const void \texorpdfstring{$\ast$}{*}, int, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Scan memory for a character. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__string_ga4cd54dc9109f0d3da49d9c35e6441b61}{memcmp}} (const void \texorpdfstring{$\ast$}{*}, const void \texorpdfstring{$\ast$}{*}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare memory areas. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga5f60008005ea7557430149926cf583d7}{memcpy}} (void \texorpdfstring{$\ast$}{*}, const void \texorpdfstring{$\ast$}{*}, size\+\_\+t)
+\begin{DoxyCompactList}\small\item\em Copy a memory area. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga1c22a39c9d936f18aa0764e331e3cddc}{memmem}} (const void \texorpdfstring{$\ast$}{*}, size\+\_\+t, const void \texorpdfstring{$\ast$}{*}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga8efa99bafd35937d045832774bf57486}{memmove}} (void \texorpdfstring{$\ast$}{*}, const void \texorpdfstring{$\ast$}{*}, size\+\_\+t)
+\begin{DoxyCompactList}\small\item\em Copy memory area. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga9ce73bf9cc6fe7fc3dc88b3dce7ed33f}{memrchr}} (const void \texorpdfstring{$\ast$}{*}, int, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga8f49550cc1e16fff2d707f91667eb80c}{memset}} (void \texorpdfstring{$\ast$}{*}, int, size\+\_\+t)
+\begin{DoxyCompactList}\small\item\em Fill memory with a constant byte. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga1fd2a6e188f02599e5eeb17519f67f3e}{strcat}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*})
+\begin{DoxyCompactList}\small\item\em Concatenate two strings. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga4a03589020c79fa0b93673634bef711b}{strchr}} (const char \texorpdfstring{$\ast$}{*}, int) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Locate character in string. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga5f625e090454a8cfbbfaafba26b5bf3b}{strchrnul}} (const char \texorpdfstring{$\ast$}{*}, int) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+int \mbox{\hyperlink{group__avr__string_ga46f3cbd2de457c0fb340a1f379fc33ba}{strcmp}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare two strings. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga54e4f23104fa6f722f9459d2673a1eba}{strcpy}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*})
+\begin{DoxyCompactList}\small\item\em Copy a string. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__string_gaea3f5ad280b6d689b5f9937ef6f0d805}{strcasecmp}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare two strings ignoring case. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_gae240697c78aee7b9c47cb2c9452526ea}{strcasestr}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__string_ga53e212c1732d63bc80f649e542aff120}{strcspn}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+reject) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga8569f20e38a030b5a28fd951abec2c9b}{strdup}} (const char \texorpdfstring{$\ast$}{*}s1)
+\begin{DoxyCompactList}\small\item\em Duplicate a string. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_gae1dd96623292aa543d16c28d1b6ce211}{strndup}} (const char \texorpdfstring{$\ast$}{*}s, size\+\_\+t n)
+\begin{DoxyCompactList}\small\item\em Duplicate a string. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__string_ga63e609bfa0d354dcd7e35b297c2e6fdd}{strlcat}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t)
+\begin{DoxyCompactList}\small\item\em Concatenate two strings. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__string_ga64bc119cf084d1ecfd95098994597f12}{strlcpy}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t)
+\begin{DoxyCompactList}\small\item\em Copy a string. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__string_ga7fd4936b86eb6b87e98587044c562715}{strlen}} (const char \texorpdfstring{$\ast$}{*}) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Calculate the length of a string. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga119342b34031ba4ee28f4e38a22c5f0d}{strlwr}} (char \texorpdfstring{$\ast$}{*})
+\begin{DoxyCompactList}\small\item\em Convert a string to lower case. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_gafa4a8701698b766f40180c735726cfe7}{strncat}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t)
+\begin{DoxyCompactList}\small\item\em Concatenate two strings. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__string_ga36cc0ab27fbcc70615214170ae79fbf7}{strncmp}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare two strings. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga81577c743915e4fb8759ef9081f10838}{strncpy}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t)
+\begin{DoxyCompactList}\small\item\em Copy a string. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__avr__string_ga60b6f90e97d0574c5f5725d9db15cd9d}{strncasecmp}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Compare two strings ignoring case. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__string_ga3d3e512a095039a7e2f86859537d761b}{strnlen}} (const char \texorpdfstring{$\ast$}{*}, size\+\_\+t) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Determine the length of a fixed-\/size string. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga386481b53df5f2437a1da78b400b6440}{strpbrk}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+accept) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga84c8b3489ec089d8be4c30f42104828b}{strrchr}} (const char \texorpdfstring{$\ast$}{*}, int) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Locate character in string. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_gacfdb3ab0c1f988f86d04d706d8e0ce3f}{strrev}} (char \texorpdfstring{$\ast$}{*})
+\begin{DoxyCompactList}\small\item\em Reverse a string. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_gaff88adec2ad0446259766197ec3863de}{strsep}} (char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*})
+\begin{DoxyCompactList}\small\item\em Parse a string into tokens. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__string_gacbc51d76d5f8f4cacf27238494d866d8}{strspn}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+accept) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga6a441da9211eb85881d99c60b1003552}{strstr}} (const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Locate a substring. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_ga6ace85338eafe22a0ff52c00eb9779b8}{strtok}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*})
+\begin{DoxyCompactList}\small\item\em Parses the string s into tokens. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_gac0dbc25e8b202114031a4aa2a7c5177b}{strtok\+\_\+r}} (char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*})
+\begin{DoxyCompactList}\small\item\em Parses string into tokens. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__string_gaa50fa5cd42285f7c3980a3b0eafe77b5}{strupr}} (char \texorpdfstring{$\ast$}{*})
+\begin{DoxyCompactList}\small\item\em Convert a string to upper case. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{string_8h}{string.h}}>}\ }
+
+\end{DoxyCode}
+
+
+The string functions perform string operations on {\ttfamily NULL} terminated strings.
+
+\begin{DoxyNote}{Note}
+If the strings you are working on resident in program space (flash), you will need to use the string functions described in \doxylink{group__avr__pgmspace}{\texorpdfstring{$<$}{<}avr/pgmspace.\+h\texorpdfstring{$>$}{>}\+: Program Space Utilities}. 
+\end{DoxyNote}
+
+
+\label{doc-define-members}
+\Hypertarget{group__avr__string_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{group__avr__string_gaedb0e7bb7333d6122472acddb5df20ac}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!\_FFS@{\_FFS}}
+\index{\_FFS@{\_FFS}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{\_FFS}{\_FFS}}
+{\footnotesize\ttfamily \label{group__avr__string_gaedb0e7bb7333d6122472acddb5df20ac} 
+\#define \+\_\+\+FFS(\begin{DoxyParamCaption}\item[{}]{x}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ (1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ +\ (((x)\ \&\ 1)\ ==\ 0)\ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ +\ (((x)\ \&\ 3)\ ==\ 0)\ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ +\ (((x)\ \&\ 7)\ ==\ 0)\ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ +\ (((x)\ \&\ 017)\ ==\ 0)\ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ +\ (((x)\ \&\ 037)\ ==\ 0)\ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ +\ (((x)\ \&\ 077)\ ==\ 0)\ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ +\ (((x)\ \&\ 0177)\ ==\ 0)\ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ +\ (((x)\ \&\ 0377)\ ==\ 0)\ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ +\ (((x)\ \&\ 0777)\ ==\ 0)\ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ +\ (((x)\ \&\ 01777)\ ==\ 0)\ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ +\ (((x)\ \&\ 03777)\ ==\ 0)\ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ +\ (((x)\ \&\ 07777)\ ==\ 0)\ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ +\ (((x)\ \&\ 017777)\ ==\ 0)\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ +\ (((x)\ \&\ 037777)\ ==\ 0)\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ +\ (((x)\ \&\ 077777)\ ==\ 0)\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ -\/\ (((x)\ \&\ 0177777)\ ==\ 0)\ *\ 16)}
+
+\end{DoxyCode}
+This macro finds the first (least significant) bit set in the input value.
+
+This macro is very similar to the function \doxylink{group__avr__string_ga17c230c50ba7d3fdfff29b595d1b4e94}{ffs()} except that it evaluates its argument at compile-\/time, so it should only be applied to compile-\/time constant expressions where it will reduce to a constant itself. Application of this macro to expressions that are not constant at compile-\/time is not recommended, and might result in a huge amount of code generated.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_gaedb0e7bb7333d6122472acddb5df20ac}{\+\_\+\+FFS()} macro returns the position of the first (least significant) bit set in the word val, or 0 if no bits are set. The least significant bit is position 1. Only 16 bits of argument are evaluted. 
+\end{DoxyReturn}
+
+
+\label{doc-func-members}
+\Hypertarget{group__avr__string_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group__avr__string_ga17c230c50ba7d3fdfff29b595d1b4e94}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!ffs@{ffs}}
+\index{ffs@{ffs}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{ffs()}{ffs()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga17c230c50ba7d3fdfff29b595d1b4e94} 
+int ffs (\begin{DoxyParamCaption}\item[{int}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+This function finds the first (least significant) bit set in the input value. 
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga17c230c50ba7d3fdfff29b595d1b4e94}{ffs()} function returns the position of the first (least significant) bit set in the word {\ttfamily val}, or 0 if no bits are set. The least significant bit is position 1.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+For expressions that are constant at compile time, consider using the \doxylink{group__avr__string_gaedb0e7bb7333d6122472acddb5df20ac}{\+\_\+\+FFS} macro instead. 
+\end{DoxyNote}
+\Hypertarget{group__avr__string_ga8f2913a691990ae107e9687b8949b553}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!memccpy@{memccpy}}
+\index{memccpy@{memccpy}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{memccpy()}{memccpy()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga8f2913a691990ae107e9687b8949b553} 
+void \texorpdfstring{$\ast$}{*} memccpy (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{int}]{val}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Copy memory area. 
+
+The \doxylink{group__avr__string_ga8f2913a691990ae107e9687b8949b553}{memccpy()} function copies no more than {\ttfamily len} bytes from memory area {\ttfamily src} to memory area {\ttfamily dest}, stopping when the character {\ttfamily val} is found.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga8f2913a691990ae107e9687b8949b553}{memccpy()} function returns a pointer to the next character in {\ttfamily dest} after {\ttfamily val}, or {\ttfamily NULL} if {\ttfamily val} was not found in the first {\ttfamily len} characters of {\ttfamily src}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga8d270897496bfff9daf51edd64d712d0}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!memchr@{memchr}}
+\index{memchr@{memchr}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{memchr()}{memchr()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga8d270897496bfff9daf51edd64d712d0} 
+void \texorpdfstring{$\ast$}{*} memchr (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{int}]{val}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Scan memory for a character. 
+
+The \doxylink{group__avr__string_ga8d270897496bfff9daf51edd64d712d0}{memchr()} function scans the first len bytes of the memory area pointed to by src for the character val. The first byte to match val (interpreted as an unsigned character) stops the operation.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga8d270897496bfff9daf51edd64d712d0}{memchr()} function returns a pointer to the matching byte or NULL if the character does not occur in the given memory area. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga4cd54dc9109f0d3da49d9c35e6441b61}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!memcmp@{memcmp}}
+\index{memcmp@{memcmp}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{memcmp()}{memcmp()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga4cd54dc9109f0d3da49d9c35e6441b61} 
+int memcmp (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{s2}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Compare memory areas. 
+
+The \doxylink{group__avr__string_ga4cd54dc9109f0d3da49d9c35e6441b61}{memcmp()} function compares the first len bytes of the memory areas s1 and s2. The comparision is performed using unsigned char operations.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga4cd54dc9109f0d3da49d9c35e6441b61}{memcmp()} function returns an integer less than, equal to, or greater than zero if the first len bytes of s1 is found, respectively, to be less than, to match, or be greater than the first len bytes of s2.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Be sure to store the result in a 16 bit variable since you may get incorrect results if you use an unsigned char or char due to truncation.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+This function is not -\/mint8 compatible, although if you only care about testing for equality, this function should be safe to use. 
+\end{DoxyWarning}
+\Hypertarget{group__avr__string_ga5f60008005ea7557430149926cf583d7}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!memcpy@{memcpy}}
+\index{memcpy@{memcpy}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{memcpy()}{memcpy()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga5f60008005ea7557430149926cf583d7} 
+void \texorpdfstring{$\ast$}{*} memcpy (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Copy a memory area. 
+
+The \doxylink{group__avr__string_ga5f60008005ea7557430149926cf583d7}{memcpy()} function copies len bytes from memory area src to memory area dest. The memory areas may not overlap. Use \doxylink{group__avr__string_ga8efa99bafd35937d045832774bf57486}{memmove()} if the memory areas do overlap.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga5f60008005ea7557430149926cf583d7}{memcpy()} function returns a pointer to dest. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga1c22a39c9d936f18aa0764e331e3cddc}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!memmem@{memmem}}
+\index{memmem@{memmem}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{memmem()}{memmem()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga1c22a39c9d936f18aa0764e331e3cddc} 
+void \texorpdfstring{$\ast$}{*} memmem (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{size\+\_\+t}]{len1}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{s2}{, }\item[{size\+\_\+t}]{len2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__string_ga1c22a39c9d936f18aa0764e331e3cddc}{memmem()} function finds the start of the first occurrence of the substring {\ttfamily s2} of length {\ttfamily len2} in the memory area {\ttfamily s1} of length {\ttfamily len1}.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga1c22a39c9d936f18aa0764e331e3cddc}{memmem()} function returns a pointer to the beginning of the substring, or {\ttfamily NULL} if the substring is not found. If {\ttfamily len2} is zero, the function returns {\ttfamily s1}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga8efa99bafd35937d045832774bf57486}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!memmove@{memmove}}
+\index{memmove@{memmove}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{memmove()}{memmove()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga8efa99bafd35937d045832774bf57486} 
+void \texorpdfstring{$\ast$}{*} memmove (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Copy memory area. 
+
+The \doxylink{group__avr__string_ga8efa99bafd35937d045832774bf57486}{memmove()} function copies len bytes from memory area src to memory area dest. The memory areas may overlap.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga8efa99bafd35937d045832774bf57486}{memmove()} function returns a pointer to dest. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga9ce73bf9cc6fe7fc3dc88b3dce7ed33f}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!memrchr@{memrchr}}
+\index{memrchr@{memrchr}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{memrchr()}{memrchr()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga9ce73bf9cc6fe7fc3dc88b3dce7ed33f} 
+void \texorpdfstring{$\ast$}{*} memrchr (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{int}]{val}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__string_ga9ce73bf9cc6fe7fc3dc88b3dce7ed33f}{memrchr()} function is like the \doxylink{group__avr__string_ga8d270897496bfff9daf51edd64d712d0}{memchr()} function, except that it searches backwards from the end of the {\ttfamily len} bytes pointed to by {\ttfamily src} instead of forwards from the front. (Glibc, GNU extension.)
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga9ce73bf9cc6fe7fc3dc88b3dce7ed33f}{memrchr()} function returns a pointer to the matching byte or {\ttfamily NULL} if the character does not occur in the given memory area. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga8f49550cc1e16fff2d707f91667eb80c}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!memset@{memset}}
+\index{memset@{memset}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{memset()}{memset()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga8f49550cc1e16fff2d707f91667eb80c} 
+void \texorpdfstring{$\ast$}{*} memset (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{int}]{val}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Fill memory with a constant byte. 
+
+The \doxylink{group__avr__string_ga8f49550cc1e16fff2d707f91667eb80c}{memset()} function fills the first len bytes of the memory area pointed to by dest with the constant byte val.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga8f49550cc1e16fff2d707f91667eb80c}{memset()} function returns a pointer to the memory area dest. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_gaea3f5ad280b6d689b5f9937ef6f0d805}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strcasecmp@{strcasecmp}}
+\index{strcasecmp@{strcasecmp}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strcasecmp()}{strcasecmp()}}
+{\footnotesize\ttfamily \label{group__avr__string_gaea3f5ad280b6d689b5f9937ef6f0d805} 
+int strcasecmp (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{s2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Compare two strings ignoring case. 
+
+The \doxylink{group__avr__string_gaea3f5ad280b6d689b5f9937ef6f0d805}{strcasecmp()} function compares the two strings {\ttfamily s1} and {\ttfamily s2}, ignoring the case of the characters.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_gaea3f5ad280b6d689b5f9937ef6f0d805}{strcasecmp()} function returns an integer less than, equal to, or greater than zero if {\ttfamily s1} is found, respectively, to be less than, to match, or be greater than {\ttfamily s2}. A consequence of the ordering used by \doxylink{group__avr__string_gaea3f5ad280b6d689b5f9937ef6f0d805}{strcasecmp()} is that if {\ttfamily s1} is an initial substring of {\ttfamily s2}, then {\ttfamily s1} is considered to be "{}less than"{} {\ttfamily s2}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_gae240697c78aee7b9c47cb2c9452526ea}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strcasestr@{strcasestr}}
+\index{strcasestr@{strcasestr}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strcasestr()}{strcasestr()}}
+{\footnotesize\ttfamily \label{group__avr__string_gae240697c78aee7b9c47cb2c9452526ea} 
+char \texorpdfstring{$\ast$}{*} strcasestr (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{s2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__string_gae240697c78aee7b9c47cb2c9452526ea}{strcasestr()} function finds the first occurrence of the substring {\ttfamily s2} in the string {\ttfamily s1}. This is like \doxylink{group__avr__string_ga6a441da9211eb85881d99c60b1003552}{strstr()}, except that it ignores case of alphabetic symbols in searching for the substring. (Glibc, GNU extension.)
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_gae240697c78aee7b9c47cb2c9452526ea}{strcasestr()} function returns a pointer to the beginning of the substring, or {\ttfamily NULL} if the substring is not found. If {\ttfamily s2} points to a string of zero length, the function returns {\ttfamily s1}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga1fd2a6e188f02599e5eeb17519f67f3e}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strcat@{strcat}}
+\index{strcat@{strcat}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strcat()}{strcat()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga1fd2a6e188f02599e5eeb17519f67f3e} 
+char \texorpdfstring{$\ast$}{*} strcat (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Concatenate two strings. 
+
+The \doxylink{group__avr__string_ga1fd2a6e188f02599e5eeb17519f67f3e}{strcat()} function appends the src string to the dest string overwriting the \textquotesingle{}\textbackslash{}0\textquotesingle{} character at the end of dest, and then adds a terminating \textquotesingle{}\textbackslash{}0\textquotesingle{} character. The strings may not overlap, and the dest string must have enough space for the result.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga1fd2a6e188f02599e5eeb17519f67f3e}{strcat()} function returns a pointer to the resulting string dest. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga4a03589020c79fa0b93673634bef711b}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strchr@{strchr}}
+\index{strchr@{strchr}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strchr()}{strchr()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga4a03589020c79fa0b93673634bef711b} 
+char \texorpdfstring{$\ast$}{*} strchr (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{int}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Locate character in string. 
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga4a03589020c79fa0b93673634bef711b}{strchr()} function returns a pointer to the first occurrence of the character {\ttfamily val} in the string {\ttfamily src}, or {\ttfamily NULL} if the character is not found. ~\newline
+~\newline
+ Here "{}character"{} means "{}byte"{} -- these functions do not work with wide or multi-\/byte characters. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga5f625e090454a8cfbbfaafba26b5bf3b}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strchrnul@{strchrnul}}
+\index{strchrnul@{strchrnul}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strchrnul()}{strchrnul()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga5f625e090454a8cfbbfaafba26b5bf3b} 
+char \texorpdfstring{$\ast$}{*} strchrnul (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{int}]{c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__string_ga5f625e090454a8cfbbfaafba26b5bf3b}{strchrnul()} function is like \doxylink{group__avr__string_ga4a03589020c79fa0b93673634bef711b}{strchr()} except that if {\ttfamily c} is not found in {\ttfamily s}, then it returns a pointer to the null byte at the end of {\ttfamily s}, rather than {\ttfamily NULL}. (Glibc, GNU extension.)
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga5f625e090454a8cfbbfaafba26b5bf3b}{strchrnul()} function returns a pointer to the matched character, or a pointer to the null byte at the end of {\ttfamily s} (i.\+e., {\ttfamily s+strlen}(s)) if the character is not found. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga46f3cbd2de457c0fb340a1f379fc33ba}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strcmp@{strcmp}}
+\index{strcmp@{strcmp}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strcmp()}{strcmp()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga46f3cbd2de457c0fb340a1f379fc33ba} 
+int strcmp (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{s2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Compare two strings. 
+
+The \doxylink{group__avr__string_ga46f3cbd2de457c0fb340a1f379fc33ba}{strcmp()} function compares the two strings {\ttfamily s1} and {\ttfamily s2}.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga46f3cbd2de457c0fb340a1f379fc33ba}{strcmp()} function returns an integer less than, equal to, or greater than zero if {\ttfamily s1} is found, respectively, to be less than, to match, or be greater than {\ttfamily s2}. A consequence of the ordering used by \doxylink{group__avr__string_ga46f3cbd2de457c0fb340a1f379fc33ba}{strcmp()} is that if {\ttfamily s1} is an initial substring of {\ttfamily s2}, then {\ttfamily s1} is considered to be "{}less than"{} {\ttfamily s2}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga54e4f23104fa6f722f9459d2673a1eba}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strcpy@{strcpy}}
+\index{strcpy@{strcpy}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strcpy()}{strcpy()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga54e4f23104fa6f722f9459d2673a1eba} 
+char \texorpdfstring{$\ast$}{*} strcpy (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Copy a string. 
+
+The \doxylink{group__avr__string_ga54e4f23104fa6f722f9459d2673a1eba}{strcpy()} function copies the string pointed to by src (including the terminating \textquotesingle{}\textbackslash{}0\textquotesingle{} character) to the array pointed to by dest. The strings may not overlap, and the destination string dest must be large enough to receive the copy.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga54e4f23104fa6f722f9459d2673a1eba}{strcpy()} function returns a pointer to the destination string dest.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+If the destination string of a \doxylink{group__avr__string_ga54e4f23104fa6f722f9459d2673a1eba}{strcpy()} is not large enough (that is, if the programmer was stupid/lazy, and failed to check the size before copying) then anything might happen. Overflowing fixed length strings is a favourite cracker technique. 
+\end{DoxyNote}
+\Hypertarget{group__avr__string_ga53e212c1732d63bc80f649e542aff120}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strcspn@{strcspn}}
+\index{strcspn@{strcspn}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strcspn()}{strcspn()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga53e212c1732d63bc80f649e542aff120} 
+size\+\_\+t strcspn (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{reject}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__string_ga53e212c1732d63bc80f649e542aff120}{strcspn()} function calculates the length of the initial segment of {\ttfamily s} which consists entirely of characters not in {\ttfamily reject}.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga53e212c1732d63bc80f649e542aff120}{strcspn()} function returns the number of characters in the initial segment of {\ttfamily s} which are not in the string {\ttfamily reject}. The terminating zero is not considered as a part of string. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga8569f20e38a030b5a28fd951abec2c9b}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strdup@{strdup}}
+\index{strdup@{strdup}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strdup()}{strdup()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga8569f20e38a030b5a28fd951abec2c9b} 
+char \texorpdfstring{$\ast$}{*} strdup (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Duplicate a string. 
+
+The \doxylink{group__avr__string_ga8569f20e38a030b5a28fd951abec2c9b}{strdup()} function allocates memory and copies into it the string addressed by {\ttfamily s1}, including the terminating null character.
+
+\begin{DoxyWarning}{Warning}
+The \doxylink{group__avr__string_ga8569f20e38a030b5a28fd951abec2c9b}{strdup()} function calls \doxylink{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8}{malloc()} to allocate the memory for the duplicated string! The user is responsible for freeing the memory by calling \doxylink{group__avr__stdlib_gafb8699abb1f51d920a176e695ff3be8a}{free()}.
+\end{DoxyWarning}
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga8569f20e38a030b5a28fd951abec2c9b}{strdup()} function returns a pointer to the resulting string dest. If \doxylink{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8}{malloc()} cannot allocate enough storage for the string, \doxylink{group__avr__string_ga8569f20e38a030b5a28fd951abec2c9b}{strdup()} will return {\ttfamily NULL}.
+\end{DoxyReturn}
+\begin{DoxyWarning}{Warning}
+Be sure to check the return value of the \doxylink{group__avr__string_ga8569f20e38a030b5a28fd951abec2c9b}{strdup()} function to make sure that the function has succeeded in allocating the memory! 
+\end{DoxyWarning}
+\Hypertarget{group__avr__string_ga63e609bfa0d354dcd7e35b297c2e6fdd}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strlcat@{strlcat}}
+\index{strlcat@{strlcat}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strlcat()}{strlcat()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga63e609bfa0d354dcd7e35b297c2e6fdd} 
+size\+\_\+t strlcat (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dst}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{size\+\_\+t}]{siz}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Concatenate two strings. 
+
+Appends {\ttfamily src} to string {\ttfamily dst} of size {\ttfamily siz} (unlike \doxylink{group__avr__string_gafa4a8701698b766f40180c735726cfe7}{strncat()}, {\ttfamily siz} is the full size of {\ttfamily dst}, not space left). At most {\ttfamily siz-\/1} characters will be copied. Always {\ttfamily \textquotesingle{}\textbackslash{}0\textquotesingle{}} terminated (unless {\ttfamily siz} \texorpdfstring{$<$}{<}= {\ttfamily strlen(dst)}).
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga63e609bfa0d354dcd7e35b297c2e6fdd}{strlcat()} function returns strlen(src) + MIN(siz, strlen(initial dst)). If retval \texorpdfstring{$>$}{>}= siz, truncation occurred. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga64bc119cf084d1ecfd95098994597f12}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strlcpy@{strlcpy}}
+\index{strlcpy@{strlcpy}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strlcpy()}{strlcpy()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga64bc119cf084d1ecfd95098994597f12} 
+size\+\_\+t strlcpy (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dst}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{size\+\_\+t}]{siz}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Copy a string. 
+
+Copy {\ttfamily src} to string {\ttfamily dst} of size {\ttfamily siz}. At most {\ttfamily siz-\/1} characters will be copied. Always \textquotesingle{}\textbackslash{}0\textquotesingle{} terminated (unless {\ttfamily siz} == 0).
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga64bc119cf084d1ecfd95098994597f12}{strlcpy()} function returns strlen(src). If retval \texorpdfstring{$>$}{>}= siz, truncation occurred. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga7fd4936b86eb6b87e98587044c562715}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strlen@{strlen}}
+\index{strlen@{strlen}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strlen()}{strlen()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga7fd4936b86eb6b87e98587044c562715} 
+size\+\_\+t strlen (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Calculate the length of a string. 
+
+The \doxylink{group__avr__string_ga7fd4936b86eb6b87e98587044c562715}{strlen()} function calculates the length of the string {\ttfamily src}, not including the terminating \textquotesingle{}\textbackslash{}0\textquotesingle{} character.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga7fd4936b86eb6b87e98587044c562715}{strlen()} function returns the number of characters in {\ttfamily src}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga119342b34031ba4ee28f4e38a22c5f0d}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strlwr@{strlwr}}
+\index{strlwr@{strlwr}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strlwr()}{strlwr()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga119342b34031ba4ee28f4e38a22c5f0d} 
+char \texorpdfstring{$\ast$}{*} strlwr (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{s}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Convert a string to lower case. 
+
+The \doxylink{group__avr__string_ga119342b34031ba4ee28f4e38a22c5f0d}{strlwr()} function will convert a string to lower case. Only the upper case alphabetic characters \mbox{[}A .. Z\mbox{]} are converted. Non-\/alphabetic characters will not be changed.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga119342b34031ba4ee28f4e38a22c5f0d}{strlwr()} function returns a pointer to the converted string. Conversion is perfomed in-\/place. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga60b6f90e97d0574c5f5725d9db15cd9d}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strncasecmp@{strncasecmp}}
+\index{strncasecmp@{strncasecmp}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strncasecmp()}{strncasecmp()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga60b6f90e97d0574c5f5725d9db15cd9d} 
+int strncasecmp (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{s2}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Compare two strings ignoring case. 
+
+The \doxylink{group__avr__string_ga60b6f90e97d0574c5f5725d9db15cd9d}{strncasecmp()} function is similar to \doxylink{group__avr__string_gaea3f5ad280b6d689b5f9937ef6f0d805}{strcasecmp()}, except it only compares the first {\ttfamily len} characters of {\ttfamily s1}.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga60b6f90e97d0574c5f5725d9db15cd9d}{strncasecmp()} function returns an integer less than, equal to, or greater than zero if {\ttfamily s1} (or the first {\ttfamily len} bytes thereof) is found, respectively, to be less than, to match, or be greater than {\ttfamily s2}. A consequence of the ordering used by \doxylink{group__avr__string_ga60b6f90e97d0574c5f5725d9db15cd9d}{strncasecmp()} is that if {\ttfamily s1} is an initial substring of {\ttfamily s2}, then {\ttfamily s1} is considered to be "{}less than"{} {\ttfamily s2}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_gafa4a8701698b766f40180c735726cfe7}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strncat@{strncat}}
+\index{strncat@{strncat}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strncat()}{strncat()}}
+{\footnotesize\ttfamily \label{group__avr__string_gafa4a8701698b766f40180c735726cfe7} 
+char \texorpdfstring{$\ast$}{*} strncat (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Concatenate two strings. 
+
+The \doxylink{group__avr__string_gafa4a8701698b766f40180c735726cfe7}{strncat()} function is similar to \doxylink{group__avr__string_ga1fd2a6e188f02599e5eeb17519f67f3e}{strcat()}, except that only the first {\ttfamily len} characters of {\ttfamily src} are appended to {\ttfamily dest}.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_gafa4a8701698b766f40180c735726cfe7}{strncat()} function returns a pointer to the resulting string {\ttfamily dest}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga36cc0ab27fbcc70615214170ae79fbf7}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strncmp@{strncmp}}
+\index{strncmp@{strncmp}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strncmp()}{strncmp()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga36cc0ab27fbcc70615214170ae79fbf7} 
+int strncmp (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{s2}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Compare two strings. 
+
+The \doxylink{group__avr__string_ga36cc0ab27fbcc70615214170ae79fbf7}{strncmp()} function is similar to \doxylink{group__avr__string_ga46f3cbd2de457c0fb340a1f379fc33ba}{strcmp()}, except it only compares the first (at most) {\ttfamily len} characters of {\ttfamily s1} and {\ttfamily s2}.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga36cc0ab27fbcc70615214170ae79fbf7}{strncmp()} function returns an integer less than, equal to, or greater than zero if {\ttfamily s1} (or the first {\ttfamily len} bytes thereof) is found, respectively, to be less than, to match, or be greater than {\ttfamily s2}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga81577c743915e4fb8759ef9081f10838}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strncpy@{strncpy}}
+\index{strncpy@{strncpy}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strncpy()}{strncpy()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga81577c743915e4fb8759ef9081f10838} 
+char \texorpdfstring{$\ast$}{*} strncpy (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Copy a string. 
+
+The \doxylink{group__avr__string_ga81577c743915e4fb8759ef9081f10838}{strncpy()} function is similar to \doxylink{group__avr__string_ga54e4f23104fa6f722f9459d2673a1eba}{strcpy()}, except that not more than {\ttfamily len} bytes of {\ttfamily src} are copied. Thus, if there is no null byte among the first {\ttfamily len} bytes of {\ttfamily src}, the result will not be null-\/terminated.
+
+In the case where the length of {\ttfamily src} is less than that of {\ttfamily len}, the remainder of {\ttfamily dest} will be padded with nulls ({\ttfamily \textquotesingle{}\textbackslash{}0\textquotesingle{}}).
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga81577c743915e4fb8759ef9081f10838}{strncpy()} function returns a pointer to the destination string {\ttfamily dest}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_gae1dd96623292aa543d16c28d1b6ce211}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strndup@{strndup}}
+\index{strndup@{strndup}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strndup()}{strndup()}}
+{\footnotesize\ttfamily \label{group__avr__string_gae1dd96623292aa543d16c28d1b6ce211} 
+char \texorpdfstring{$\ast$}{*} strndup (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Duplicate a string. 
+
+The \doxylink{group__avr__string_gae1dd96623292aa543d16c28d1b6ce211}{strndup()} function is similar to \doxylink{group__avr__string_ga8569f20e38a030b5a28fd951abec2c9b}{strdup()}, but copies at most {\ttfamily len} bytes. If {\ttfamily s} is longer than {\ttfamily len}, only {\ttfamily len} bytes are copied, and a terminating null byte ({\ttfamily \textquotesingle{}\textbackslash{}0\textquotesingle{}}) is added.
+
+Memory for the new string is obtained with \doxylink{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8}{malloc()}, and can be freed with \doxylink{group__avr__stdlib_gafb8699abb1f51d920a176e695ff3be8a}{free()}.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_gae1dd96623292aa543d16c28d1b6ce211}{strndup()} function returns the location of the newly malloc\textquotesingle{}ed memory, or {\ttfamily NULL} if the allocation failed. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga3d3e512a095039a7e2f86859537d761b}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strnlen@{strnlen}}
+\index{strnlen@{strnlen}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strnlen()}{strnlen()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga3d3e512a095039a7e2f86859537d761b} 
+size\+\_\+t strnlen (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Determine the length of a fixed-\/size string. 
+
+The \doxylink{group__avr__string_ga3d3e512a095039a7e2f86859537d761b}{strnlen()} function returns the number of characters in the string pointed to by {\ttfamily src}, not including the terminating \textquotesingle{}\textbackslash{}0\textquotesingle{} character, but at most {\ttfamily len}. In doing this, \doxylink{group__avr__string_ga3d3e512a095039a7e2f86859537d761b}{strnlen()} looks only at the first {\ttfamily len} characters at {\ttfamily src} and never beyond {\ttfamily src} + {\ttfamily len}.
+
+\begin{DoxyReturn}{Returns}
+The strnlen function returns strlen(src), if that is less than {\ttfamily len}, or {\ttfamily len} if there is no \textquotesingle{}\textbackslash{}0\textquotesingle{} character among the first {\ttfamily len} characters pointed to by {\ttfamily src}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga386481b53df5f2437a1da78b400b6440}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strpbrk@{strpbrk}}
+\index{strpbrk@{strpbrk}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strpbrk()}{strpbrk()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga386481b53df5f2437a1da78b400b6440} 
+char \texorpdfstring{$\ast$}{*} strpbrk (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{accept}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__string_ga386481b53df5f2437a1da78b400b6440}{strpbrk()} function locates the first occurrence in the string {\ttfamily s} of any of the characters in the string {\ttfamily accept}.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga386481b53df5f2437a1da78b400b6440}{strpbrk()} function returns a pointer to the character in {\ttfamily s} that matches one of the characters in {\ttfamily accept}, or {\ttfamily NULL} if no such character is found. The terminating zero is not considered as a part of string\+: if one or both args are empty, the result will be {\ttfamily NULL}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga84c8b3489ec089d8be4c30f42104828b}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strrchr@{strrchr}}
+\index{strrchr@{strrchr}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strrchr()}{strrchr()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga84c8b3489ec089d8be4c30f42104828b} 
+char \texorpdfstring{$\ast$}{*} strrchr (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{int}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Locate character in string. 
+
+The \doxylink{group__avr__string_ga84c8b3489ec089d8be4c30f42104828b}{strrchr()} function returns a pointer to the last occurrence of the character val in the string src.
+
+Here "{}character"{} means "{}byte"{} -- these functions do not work with wide or multi-\/byte characters.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga84c8b3489ec089d8be4c30f42104828b}{strrchr()} function returns a pointer to the matched character or {\ttfamily NULL} if the character is not found. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_gacfdb3ab0c1f988f86d04d706d8e0ce3f}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strrev@{strrev}}
+\index{strrev@{strrev}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strrev()}{strrev()}}
+{\footnotesize\ttfamily \label{group__avr__string_gacfdb3ab0c1f988f86d04d706d8e0ce3f} 
+char \texorpdfstring{$\ast$}{*} strrev (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{s}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Reverse a string. 
+
+The \doxylink{group__avr__string_gacfdb3ab0c1f988f86d04d706d8e0ce3f}{strrev()} function reverses the order of the string.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_gacfdb3ab0c1f988f86d04d706d8e0ce3f}{strrev()} function returns a pointer to the beginning of the reversed string. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_gaff88adec2ad0446259766197ec3863de}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strsep@{strsep}}
+\index{strsep@{strsep}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strsep()}{strsep()}}
+{\footnotesize\ttfamily \label{group__avr__string_gaff88adec2ad0446259766197ec3863de} 
+char \texorpdfstring{$\ast$}{*} strsep (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{sp}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{delim}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Parse a string into tokens. 
+
+The \doxylink{group__avr__string_gaff88adec2ad0446259766197ec3863de}{strsep()} function locates, in the string referenced by {\ttfamily \texorpdfstring{$\ast$}{*}sp}, the first occurrence of any character in the string {\ttfamily delim} (or the terminating \textquotesingle{}\textbackslash{}0\textquotesingle{} character) and replaces it with a \textquotesingle{}\textbackslash{}0\textquotesingle{}. The location of the next character after the delimiter character (or {\ttfamily NULL}, if the end of the string was reached) is stored in {\ttfamily \texorpdfstring{$\ast$}{*}sp}. An \`{}`empty'\textquotesingle{} field, i.\+e. one caused by two adjacent delimiter characters, can be detected by comparing the location referenced by the pointer returned in {\ttfamily \texorpdfstring{$\ast$}{*}sp} to \textquotesingle{}\textbackslash{}0\textquotesingle{}.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_gaff88adec2ad0446259766197ec3863de}{strsep()} function returns a pointer to the original value of {\ttfamily \texorpdfstring{$\ast$}{*}sp}. If {\ttfamily \texorpdfstring{$\ast$}{*}sp} is initially {\ttfamily NULL}, \doxylink{group__avr__string_gaff88adec2ad0446259766197ec3863de}{strsep()} returns {\ttfamily NULL}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_gacbc51d76d5f8f4cacf27238494d866d8}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strspn@{strspn}}
+\index{strspn@{strspn}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strspn()}{strspn()}}
+{\footnotesize\ttfamily \label{group__avr__string_gacbc51d76d5f8f4cacf27238494d866d8} 
+size\+\_\+t strspn (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{accept}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__string_gacbc51d76d5f8f4cacf27238494d866d8}{strspn()} function calculates the length of the initial segment of {\ttfamily s} which consists entirely of characters in {\ttfamily accept}.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_gacbc51d76d5f8f4cacf27238494d866d8}{strspn()} function returns the number of characters in the initial segment of {\ttfamily s} which consist only of characters from {\ttfamily accept}. The terminating zero is not considered as a part of string. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga6a441da9211eb85881d99c60b1003552}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strstr@{strstr}}
+\index{strstr@{strstr}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strstr()}{strstr()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga6a441da9211eb85881d99c60b1003552} 
+char \texorpdfstring{$\ast$}{*} strstr (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{s2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Locate a substring. 
+
+The \doxylink{group__avr__string_ga6a441da9211eb85881d99c60b1003552}{strstr()} function finds the first occurrence of the substring {\ttfamily s2} in the string {\ttfamily s1}. The terminating \textquotesingle{}\textbackslash{}0\textquotesingle{} characters are not compared.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga6a441da9211eb85881d99c60b1003552}{strstr()} function returns a pointer to the beginning of the substring, or {\ttfamily NULL} if the substring is not found. If {\ttfamily s2} points to a string of zero length, the function returns {\ttfamily s1}. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_ga6ace85338eafe22a0ff52c00eb9779b8}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strtok@{strtok}}
+\index{strtok@{strtok}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strtok()}{strtok()}}
+{\footnotesize\ttfamily \label{group__avr__string_ga6ace85338eafe22a0ff52c00eb9779b8} 
+char \texorpdfstring{$\ast$}{*} strtok (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{delim}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Parses the string s into tokens. 
+
+strtok parses the string s into tokens. The first call to strtok should have s as its first argument. Subsequent calls should have the first argument set to {\ttfamily NULL}. If a token ends with a delimiter, this delimiting character is overwritten with a \textquotesingle{}\textbackslash{}0\textquotesingle{} and a pointer to the next character is saved for the next call to strtok. The delimiter string delim may be different for each call.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_ga6ace85338eafe22a0ff52c00eb9779b8}{strtok()} function returns a pointer to the next token or {\ttfamily NULL} when no more tokens are found.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+\doxylink{group__avr__string_ga6ace85338eafe22a0ff52c00eb9779b8}{strtok()} is NOT reentrant. For a reentrant version of this function see {\ttfamily \doxylink{group__avr__string_gac0dbc25e8b202114031a4aa2a7c5177b}{strtok\+\_\+r()}}. 
+\end{DoxyNote}
+\Hypertarget{group__avr__string_gac0dbc25e8b202114031a4aa2a7c5177b}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strtok\_r@{strtok\_r}}
+\index{strtok\_r@{strtok\_r}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strtok\_r()}{strtok\_r()}}
+{\footnotesize\ttfamily \label{group__avr__string_gac0dbc25e8b202114031a4aa2a7c5177b} 
+char \texorpdfstring{$\ast$}{*} strtok\+\_\+r (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{string}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{delim}{, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{last}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Parses string into tokens. 
+
+strtok\+\_\+r parses string into tokens. The first call to strtok\+\_\+r should have string as its first argument. Subsequent calls should have the first argument set to {\ttfamily NULL}. If a token ends with a delimiter, this delimiting character is overwritten with a \textquotesingle{}\textbackslash{}0\textquotesingle{} and a pointer to the next character is saved for the next call to strtok\+\_\+r. The delimiter string {\ttfamily delim} may be different for each call. {\ttfamily last} is a user allocated char\texorpdfstring{$\ast$}{*} pointer. It must be the same while parsing the same string. strtok\+\_\+r is a reentrant version of \doxylink{group__avr__string_ga6ace85338eafe22a0ff52c00eb9779b8}{strtok()}.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_gac0dbc25e8b202114031a4aa2a7c5177b}{strtok\+\_\+r()} function returns a pointer to the next token or {\ttfamily NULL} when no more tokens are found. 
+\end{DoxyReturn}
+\Hypertarget{group__avr__string_gaa50fa5cd42285f7c3980a3b0eafe77b5}\index{$<$string.h$>$: Strings@{$<$string.h$>$: Strings}!strupr@{strupr}}
+\index{strupr@{strupr}!$<$string.h$>$: Strings@{$<$string.h$>$: Strings}}
+\doxysubsubsection{\texorpdfstring{strupr()}{strupr()}}
+{\footnotesize\ttfamily \label{group__avr__string_gaa50fa5cd42285f7c3980a3b0eafe77b5} 
+char \texorpdfstring{$\ast$}{*} strupr (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{s}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Convert a string to upper case. 
+
+The \doxylink{group__avr__string_gaa50fa5cd42285f7c3980a3b0eafe77b5}{strupr()} function will convert a string to upper case. Only the lower case alphabetic characters \mbox{[}a .. z\mbox{]} are converted. Non-\/alphabetic characters will not be changed.
+
+\begin{DoxyReturn}{Returns}
+The \doxylink{group__avr__string_gaa50fa5cd42285f7c3980a3b0eafe77b5}{strupr()} function returns a pointer to the converted string. The pointer is the same as that passed in since the operation is perform in place. 
+\end{DoxyReturn}

@@ -1,0 +1,182 @@
+\doxysection{string.\+h}
+\hypertarget{string_8h_source}{}\label{string_8h_source}\index{/usr/avr/include/string.h@{/usr/avr/include/string.h}}
+\mbox{\hyperlink{string_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2002,2007\ Marek\ Michalkiewicz}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00018\ \textcolor{comment}{}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ \ \ string.h}}
+\DoxyCodeLine{00035\ \textcolor{comment}{}}
+\DoxyCodeLine{00036\ \textcolor{comment}{\ \ \ Contributors:}}
+\DoxyCodeLine{00037\ \textcolor{comment}{\ \ \ \ \ Created\ by\ Marek\ Michalkiewicz\ <marekm@linux.org.pl>}}
+\DoxyCodeLine{00038\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#ifndef\ \_STRING\_H\_}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ \_STRING\_H\_\ 1}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#ifndef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#define\ \_\_need\_NULL}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ \_\_need\_size\_t}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#ifndef\ \_\_ATTR\_PURE\_\_}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#define\ \_\_ATTR\_PURE\_\_\ \_\_attribute\_\_((\_\_pure\_\_))}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#ifndef\ \_\_ATTR\_CONST\_\_}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#\ define\ \_\_ATTR\_CONST\_\_\ \_\_attribute\_\_((\_\_const\_\_))}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ !\_\_DOXYGEN\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00058\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#if\ defined(\_\_DOXYGEN\_\_)}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#define\ \_FFS(x)}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#else\ \ }\textcolor{comment}{/*\ !DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#define\ \_FFS(x)\ \(\backslash\)}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\ \ \ \ (1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\ \ \ \ \ +\ (((x)\ \&\ 1)\ ==\ 0)\ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\ \ \ \ \ +\ (((x)\ \&\ 3)\ ==\ 0)\ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\ \ \ \ \ +\ (((x)\ \&\ 7)\ ==\ 0)\ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\ \ \ \ \ +\ (((x)\ \&\ 017)\ ==\ 0)\ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\ \ \ \ \ +\ (((x)\ \&\ 037)\ ==\ 0)\ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\ \ \ \ \ +\ (((x)\ \&\ 077)\ ==\ 0)\ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\ \ \ \ \ +\ (((x)\ \&\ 0177)\ ==\ 0)\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\ \ \ \ \ +\ (((x)\ \&\ 0377)\ ==\ 0)\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\ \ \ \ \ +\ (((x)\ \&\ 0777)\ ==\ 0)\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\ \ \ \ \ +\ (((x)\ \&\ 01777)\ ==\ 0)\ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\ \ \ \ \ +\ (((x)\ \&\ 03777)\ ==\ 0)\ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\ \ \ \ \ +\ (((x)\ \&\ 07777)\ ==\ 0)\ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\ \ \ \ \ +\ (((x)\ \&\ 017777)\ ==\ 0)\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\ \ \ \ \ +\ (((x)\ \&\ 037777)\ ==\ 0)\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\ \ \ \ \ +\ (((x)\ \&\ 077777)\ ==\ 0)\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\ \ \ \ \ -\/\ (((x)\ \&\ 0177777)\ ==\ 0)\ *\ 16)}}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DOXYGEN\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00125\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__string_ga17c230c50ba7d3fdfff29b595d1b4e94}{ffs}}(\textcolor{keywordtype}{int}\ \_\_val)\ \_\_ATTR\_CONST\_\_;}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00131\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__string_gac38f0f9838649d68a73ae95de3de4c10}{ffsl}}(\textcolor{keywordtype}{long}\ \_\_val)\ \_\_ATTR\_CONST\_\_;}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00137\ \_\_extension\_\_\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__string_ga4164f7e8da43de7106deda36c2e7ea17}{ffsll}}(\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \_\_val)\ \_\_ATTR\_CONST\_\_;}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00150\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{group__avr__string_ga8f2913a691990ae107e9687b8949b553}{memccpy}}(\textcolor{keywordtype}{void}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keywordtype}{int},\ \textcolor{keywordtype}{size\_t});}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00162\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{group__avr__string_ga8d270897496bfff9daf51edd64d712d0}{memchr}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keywordtype}{int},\ \textcolor{keywordtype}{size\_t})\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00180\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__string_ga4cd54dc9109f0d3da49d9c35e6441b61}{memcmp}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keywordtype}{size\_t})\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00191\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{group__avr__string_ga5f60008005ea7557430149926cf583d7}{memcpy}}(\textcolor{keywordtype}{void}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keywordtype}{size\_t});}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00203\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{group__avr__string_ga1c22a39c9d936f18aa0764e331e3cddc}{memmem}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keywordtype}{size\_t},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keywordtype}{size\_t})\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00213\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{group__avr__string_ga8efa99bafd35937d045832774bf57486}{memmove}}(\textcolor{keywordtype}{void}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keywordtype}{size\_t});}
+\DoxyCodeLine{00214\ }
+\DoxyCodeLine{00225\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{group__avr__string_ga9ce73bf9cc6fe7fc3dc88b3dce7ed33f}{memrchr}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *,\ \textcolor{keywordtype}{int},\ \textcolor{keywordtype}{size\_t})\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00226\ }
+\DoxyCodeLine{00235\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{group__avr__string_ga8f49550cc1e16fff2d707f91667eb80c}{memset}}(\textcolor{keywordtype}{void}\ *,\ \textcolor{keywordtype}{int},\ \textcolor{keywordtype}{size\_t});}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00248\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_ga1fd2a6e188f02599e5eeb17519f67f3e}{strcat}}(\textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *);}
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00260\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_ga4a03589020c79fa0b93673634bef711b}{strchr}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{int})\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00261\ }
+\DoxyCodeLine{00272\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_ga5f625e090454a8cfbbfaafba26b5bf3b}{strchrnul}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{int})\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00273\ }
+\DoxyCodeLine{00285\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__string_ga46f3cbd2de457c0fb340a1f379fc33ba}{strcmp}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00286\ }
+\DoxyCodeLine{00303\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_ga54e4f23104fa6f722f9459d2673a1eba}{strcpy}}(\textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *);}
+\DoxyCodeLine{00304\ }
+\DoxyCodeLine{00318\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__string_gaea3f5ad280b6d689b5f9937ef6f0d805}{strcasecmp}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00319\ }
+\DoxyCodeLine{00331\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_gae240697c78aee7b9c47cb2c9452526ea}{strcasestr}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00332\ }
+\DoxyCodeLine{00342\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__avr__string_ga53e212c1732d63bc80f649e542aff120}{strcspn}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\_\_s,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\_\_reject)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00343\ }
+\DoxyCodeLine{00362\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_ga8569f20e38a030b5a28fd951abec2c9b}{strdup}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *s1);}
+\DoxyCodeLine{00363\ }
+\DoxyCodeLine{00378\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_gae1dd96623292aa543d16c28d1b6ce211}{strndup}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *s,\ \textcolor{keywordtype}{size\_t}\ n);}
+\DoxyCodeLine{00379\ }
+\DoxyCodeLine{00391\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__avr__string_ga63e609bfa0d354dcd7e35b297c2e6fdd}{strlcat}}(\textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{size\_t});}
+\DoxyCodeLine{00392\ }
+\DoxyCodeLine{00402\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__avr__string_ga64bc119cf084d1ecfd95098994597f12}{strlcpy}}(\textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{size\_t});}
+\DoxyCodeLine{00403\ }
+\DoxyCodeLine{00413\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__avr__string_ga7fd4936b86eb6b87e98587044c562715}{strlen}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00414\ }
+\DoxyCodeLine{00425\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_ga119342b34031ba4ee28f4e38a22c5f0d}{strlwr}}(\textcolor{keywordtype}{char}\ *);}
+\DoxyCodeLine{00426\ }
+\DoxyCodeLine{00436\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_gafa4a8701698b766f40180c735726cfe7}{strncat}}(\textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{size\_t});}
+\DoxyCodeLine{00437\ }
+\DoxyCodeLine{00448\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__string_ga36cc0ab27fbcc70615214170ae79fbf7}{strncmp}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{size\_t})\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00449\ }
+\DoxyCodeLine{00463\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_ga81577c743915e4fb8759ef9081f10838}{strncpy}}(\textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{size\_t});}
+\DoxyCodeLine{00464\ }
+\DoxyCodeLine{00478\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__string_ga60b6f90e97d0574c5f5725d9db15cd9d}{strncasecmp}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{size\_t})\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00479\ }
+\DoxyCodeLine{00492\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__avr__string_ga3d3e512a095039a7e2f86859537d761b}{strnlen}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{size\_t})\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00493\ }
+\DoxyCodeLine{00505\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_ga386481b53df5f2437a1da78b400b6440}{strpbrk}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\_\_s,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\_\_accept)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00506\ }
+\DoxyCodeLine{00519\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_ga84c8b3489ec089d8be4c30f42104828b}{strrchr}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{int})\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00520\ }
+\DoxyCodeLine{00529\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_gacfdb3ab0c1f988f86d04d706d8e0ce3f}{strrev}}(\textcolor{keywordtype}{char}\ *);}
+\DoxyCodeLine{00530\ }
+\DoxyCodeLine{00547\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_gaff88adec2ad0446259766197ec3863de}{strsep}}(\textcolor{keywordtype}{char}\ **,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *);}
+\DoxyCodeLine{00548\ }
+\DoxyCodeLine{00558\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__avr__string_gacbc51d76d5f8f4cacf27238494d866d8}{strspn}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\_\_s,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\_\_accept)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00559\ }
+\DoxyCodeLine{00571\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_ga6a441da9211eb85881d99c60b1003552}{strstr}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *)\ \_\_ATTR\_PURE\_\_;}
+\DoxyCodeLine{00572\ }
+\DoxyCodeLine{00590\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_ga6ace85338eafe22a0ff52c00eb9779b8}{strtok}}(\textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *);}
+\DoxyCodeLine{00591\ }
+\DoxyCodeLine{00607\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_gac0dbc25e8b202114031a4aa2a7c5177b}{strtok\_r}}(\textcolor{keywordtype}{char}\ *,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{keywordtype}{char}\ **);}
+\DoxyCodeLine{00608\ }
+\DoxyCodeLine{00620\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{group__avr__string_gaa50fa5cd42285f7c3980a3b0eafe77b5}{strupr}}(\textcolor{keywordtype}{char}\ *);}
+\DoxyCodeLine{00621\ }
+\DoxyCodeLine{00622\ \textcolor{preprocessor}{\#ifndef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{00623\ \textcolor{comment}{/*\ libstdc++\ compatibility,\ dummy\ declarations\ */}}
+\DoxyCodeLine{00624\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ strcoll(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *s1,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *s2);}
+\DoxyCodeLine{00625\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{char}\ *strerror(\textcolor{keywordtype}{int}\ errnum);}
+\DoxyCodeLine{00626\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{size\_t}\ strxfrm(\textcolor{keywordtype}{char}\ *dest,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *src,\ \textcolor{keywordtype}{size\_t}\ n);}
+\DoxyCodeLine{00627\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ !\_\_DOXYGEN\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00628\ }
+\DoxyCodeLine{00629\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00630\ \}}
+\DoxyCodeLine{00631\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00632\ }
+\DoxyCodeLine{00633\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_STRING\_H\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00634\ }
+
+\end{DoxyCode}

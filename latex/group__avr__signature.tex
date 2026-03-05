@@ -1,0 +1,26 @@
+\doxysection{\texorpdfstring{$<$}{<}avr/signature.\+h\texorpdfstring{$>$}{>}\+: Signature Support }
+\hypertarget{group__avr__signature}{}\label{group__avr__signature}\index{$<$avr/signature.h$>$: Signature Support@{$<$avr/signature.h$>$: Signature Support}}
+\begin{DoxyParagraph}{Introduction}
+
+\end{DoxyParagraph}
+The \texorpdfstring{$<$}{<}\doxylink{signature_8h}{avr/signature.\+h}\texorpdfstring{$>$}{>} header file allows the user to automatically and easily include the device\textquotesingle{}s signature data in a special section of the final linked ELF file.
+
+This value can then be used by programming software to compare the on-\/device signature with the signature recorded in the ELF file to look for a match before programming the device.
+
+\begin{DoxyParagraph}{API Usage Example}
+
+\end{DoxyParagraph}
+Usage is very simple; just include the header file\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{signature_8h}{avr/signature.h}}>}}
+
+\end{DoxyCode}
+
+
+This will declare a constant unsigned char array and it is initialized with the three signature bytes, MSB first, that are defined in the device I/O header file. This array is then placed in the .signature section in the resulting linked ELF file.
+
+The three signature bytes that are used to initialize the array are these defined macros in the device I/O header file, from MSB to LSB\+: SIGNATURE\+\_\+2, SIGNATURE\+\_\+1, SIGNATURE\+\_\+0.
+
+This header file should only be included once in an application. 

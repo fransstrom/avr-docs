@@ -1,0 +1,29 @@
+\doxysection{/usr/avr/include/setjmp.h File Reference}
+\hypertarget{setjmp_8h}{}\label{setjmp_8h}\index{/usr/avr/include/setjmp.h@{/usr/avr/include/setjmp.h}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct__jmp__buf}{\+\_\+jmp\+\_\+buf}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{setjmp_8h_af6f91e0473c7c9b8a7bceb6d35a1d56d}\label{setjmp_8h_af6f91e0473c7c9b8a7bceb6d35a1d56d} 
+\#define {\bfseries \+\_\+\+JBLEN}~23
+\item 
+\Hypertarget{setjmp_8h_a0d7688dfc56810a4fee42056e35f131b}\label{setjmp_8h_a0d7688dfc56810a4fee42056e35f131b} 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+NORETURN\+\_\+\+\_\+}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+noreturn\+\_\+\+\_\+))
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{setjmp_8h_a6ad3a8b568b1645f7d156a23c2d93000}\label{setjmp_8h_a6ad3a8b568b1645f7d156a23c2d93000} 
+typedef struct \mbox{\hyperlink{struct__jmp__buf}{\+\_\+jmp\+\_\+buf}} {\bfseries jmp\+\_\+buf}\mbox{[}1\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{group__setjmp_ga2687c5ef7a3f376db90908999a9a7fc6}{setjmp}} (jmp\+\_\+buf \+\_\+\+\_\+jmpb)
+\begin{DoxyCompactList}\small\item\em Save stack context for non-\/local goto. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__setjmp_ga87f44eafaab5ec0ef8f5a11a8b853acf}{longjmp}} (jmp\+\_\+buf \+\_\+\+\_\+jmpb, int \+\_\+\+\_\+ret) \+\_\+\+\_\+\+ATTR\+\_\+\+NORETURN\+\_\+\+\_\+
+\begin{DoxyCompactList}\small\item\em Non-\/local jump to a saved stack context. \end{DoxyCompactList}\end{DoxyCompactItemize}

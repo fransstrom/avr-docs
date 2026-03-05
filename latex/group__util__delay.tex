@@ -1,0 +1,45 @@
+\doxysection{\texorpdfstring{$<$}{<}util/delay.\+h\texorpdfstring{$>$}{>}\+: Convenience functions for busy-\/wait delay loops }
+\hypertarget{group__util__delay}{}\label{group__util__delay}\index{$<$util/delay.h$>$: Convenience functions for busy-\/wait delay loops@{$<$util/delay.h$>$: Convenience functions for busy-\/wait delay loops}}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__util__delay_ga43bafb28b29491ec7f871319b5a3b2f8}{F\+\_\+\+CPU}}~1000000\+UL
+\begin{DoxyCompactList}\small\item\em CPU frequency in Hz. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ F\_CPU\ 1000000UL\ \ }\textcolor{comment}{//\ 1\ MHz}}
+\DoxyCodeLine{\textcolor{comment}{//\#define\ F\_CPU\ 14.7456e6}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{util_2delay_8h}{util/delay.h}}>}}
+
+\end{DoxyCode}
+
+
+\begin{DoxyNote}{Note}
+As an alternative method, it is possible to pass the F\+\_\+\+CPU macro down to the compiler from the Makefile. Obviously, in that case, no {\ttfamily \#define} statement should be used.
+\end{DoxyNote}
+The functions in this header file are wrappers around the basic busy-\/wait functions from {\ttfamily \texorpdfstring{$<$}{<}\doxylink{delay__basic_8h}{util/delay\+\_\+basic.\+h}\texorpdfstring{$>$}{>}}. They are meant as convenience functions where actual time values can be specified rather than a number of cycles to wait for. The idea behind is that compile-\/time constant expressions will be eliminated by compiler optimization so floating-\/point expressions can be used to calculate the number of delay cycles needed based on the CPU frequency passed by the macro F\+\_\+\+CPU.
+
+\begin{DoxyNote}{Note}
+In order for these functions to work as intended, compiler optimizations {\itshape must} be enabled, and the delay time {\itshape must} be an expression that is a known constant at compile-\/time. If these requirements are not met, the resulting delay will be much longer (and basically unpredictable), and applications that otherwise do not use floating-\/point calculations will experience severe code bloat by the floating-\/point library routines linked into the application.
+\end{DoxyNote}
+The functions available allow the specification of microsecond, and millisecond delays directly, using the application-\/supplied macro F\+\_\+\+CPU as the CPU clock frequency (in Hertz). 
+
+\label{doc-define-members}
+\Hypertarget{group__util__delay_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{group__util__delay_ga43bafb28b29491ec7f871319b5a3b2f8}\index{$<$util/delay.h$>$: Convenience functions for busy-\/wait delay loops@{$<$util/delay.h$>$: Convenience functions for busy-\/wait delay loops}!F\_CPU@{F\_CPU}}
+\index{F\_CPU@{F\_CPU}!$<$util/delay.h$>$: Convenience functions for busy-\/wait delay loops@{$<$util/delay.h$>$: Convenience functions for busy-\/wait delay loops}}
+\doxysubsubsection{\texorpdfstring{F\_CPU}{F\_CPU}}
+{\footnotesize\ttfamily \label{group__util__delay_ga43bafb28b29491ec7f871319b5a3b2f8} 
+\#define F\+\_\+\+CPU~1000000\+UL}
+
+
+
+CPU frequency in Hz. 
+
+The macro F\+\_\+\+CPU specifies the CPU frequency to be considered by the delay macros. This macro is normally supplied by the environment (e.\+g. from within a project header, or the project\textquotesingle{}s Makefile). The value 1 MHz here is only provided as a "{}vanilla"{} fallback if no such user-\/provided definition could be found.
+
+In terms of the delay functions, the CPU frequency can be given as a floating-\/point constant (e.\+g. 3.\+6864e6 for 3.\+6864 MHz). However, the macros in \texorpdfstring{$<$}{<}\doxylink{setbaud_8h}{util/setbaud.\+h}\texorpdfstring{$>$}{>} require it to be an integer value. 

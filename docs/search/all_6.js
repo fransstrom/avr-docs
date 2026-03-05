@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['dac_5fstruct_0',['DAC_struct',['../structDAC__struct.html',1,'']]],
+  ['day_1',['day',['../structweek__date.html#af5099315e3a2e5afb43701de953d712e',1,'week_date']]],
+  ['daylight_20saving_20function_20for_20the_20european_20union_2',['&amp;lt;util/eu_dst.h&amp;gt;: Daylight Saving function for the European Union.',['../group__eu__dst.html',1,'']]],
+  ['daylight_20saving_20function_20for_20the_20usa_3',['&amp;lt;util/usa_dst.h&amp;gt;: Daylight Saving function for the USA.',['../group__usa__dst.html',1,'']]],
+  ['daylight_5fseconds_4',['daylight_seconds',['../group__avr__time.html#ga71762e360eaab527a334d9114f68aa21',1,'time.h']]],
+  ['definitions_5',['definitions',['../group__avr__io.html',1,'&lt;avr/io.h&gt;: AVR device-specific IO definitions'],['../group__util__twi.html',1,'&lt;util/twi.h&gt;: TWI bit mask definitions']]],
+  ['delay_20loops_6',['delay loops',['../group__util__delay.html',1,'&lt;util/delay.h&gt;: Convenience functions for busy-wait delay loops'],['../group__util__delay__basic.html',1,'&lt;util/delay_basic.h&gt;: Basic busy-wait delay loops']]],
+  ['delay_2eh_7',['delay.h',['../util_2delay_8h.html',1,'']]],
+  ['delay_5fbasic_2eh_8',['delay_basic.h',['../delay__basic_8h.html',1,'']]],
+  ['deprecated_20items_9',['&amp;lt;compat/deprecated.h&amp;gt;: Deprecated items',['../group__deprecated__items.html',1,'']]],
+  ['deprecated_20list_10',['Deprecated List',['../deprecated.html',1,'']]],
+  ['device_20specific_20io_20definitions_11',['&amp;lt;avr/io.h&amp;gt;: AVR device-specific IO definitions',['../group__avr__io.html',1,'']]],
+  ['dfll_5fstruct_12',['DFLL_struct',['../structDFLL__struct.html',1,'']]],
+  ['diagnostics_13',['&amp;lt;assert.h&amp;gt;: Diagnostics',['../group__avr__assert.html',1,'']]],
+  ['difftime_14',['difftime',['../group__avr__time.html#ga1732c46d47837951d399755899af5240',1,'time.h']]],
+  ['div_15',['div',['../group__avr__stdlib.html#ga63314983c7ee996c09f9e521eda5d399',1,'stdlib.h']]],
+  ['div_5ft_16',['div_t',['../structdiv__t.html',1,'']]],
+  ['dma_5fch_5fstruct_17',['DMA_CH_struct',['../structDMA__CH__struct.html',1,'']]],
+  ['dma_5fstruct_18',['DMA_struct',['../structDMA__struct.html',1,'']]],
+  ['dtostr_5falways_5fsign_19',['DTOSTR_ALWAYS_SIGN',['../group__avr__stdlib.html#ga815d0d26e215d9b78af1cb2288d22361',1,'stdlib.h']]],
+  ['dtostr_5fplus_5fsign_20',['DTOSTR_PLUS_SIGN',['../group__avr__stdlib.html#ga268774f80047812307365f3113109767',1,'stdlib.h']]],
+  ['dtostr_5fuppercase_21',['DTOSTR_UPPERCASE',['../group__avr__stdlib.html#ga125348f1e1fed1793426f4c4dc6fb2f7',1,'stdlib.h']]],
+  ['dtostre_22',['dtostre',['../group__avr__stdlib.html#ga3f07a282f28b2754b0e1d23679fc92c5',1,'stdlib.h']]],
+  ['dtostrf_23',['dtostrf',['../group__avr__stdlib.html#ga7c4fb1dcdd7424b5fb1ad197a9ac2992',1,'stdlib.h']]]
+];

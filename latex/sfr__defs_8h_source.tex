@@ -1,0 +1,152 @@
+\doxysection{sfr\+\_\+defs.\+h}
+\hypertarget{sfr__defs_8h_source}{}\label{sfr__defs_8h_source}\index{/usr/avr/include/avr/sfr\_defs.h@{/usr/avr/include/avr/sfr\_defs.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2002,\ Marek\ Michalkiewicz\ <marekm@amelek.gda.pl>}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00018\ \textcolor{comment}{}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ \ */}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{comment}{/*\ avr/sfr\_defs.h\ -\/\ macros\ for\ accessing\ AVR\ special\ function\ registers\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#ifndef\ \_AVR\_SFR\_DEFS\_H\_}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ \_AVR\_SFR\_DEFS\_H\_\ 1}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#ifdef\ \_\_ASSEMBLER\_\_}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#define\ \_SFR\_ASM\_COMPAT\ 1}}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#elif\ !defined(\_SFR\_ASM\_COMPAT)}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#define\ \_SFR\_ASM\_COMPAT\ 0}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#ifndef\ \_\_ASSEMBLER\_\_}}
+\DoxyCodeLine{00125\ \textcolor{comment}{/*\ These\ only\ work\ in\ C\ programs.\ \ */}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{inttypes_8h}{inttypes.h}}>}}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#define\ \_MMIO\_BYTE(mem\_addr)\ (*(volatile\ uint8\_t\ *)(mem\_addr))}}
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#define\ \_MMIO\_WORD(mem\_addr)\ (*(volatile\ uint16\_t\ *)(mem\_addr))}}
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#define\ \_MMIO\_DWORD(mem\_addr)\ (*(volatile\ uint32\_t\ *)(mem\_addr))}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#if\ \_SFR\_ASM\_COMPAT}}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#ifndef\ \_\_SFR\_OFFSET}}
+\DoxyCodeLine{00136\ \textcolor{comment}{/*\ Define\ as\ 0\ before\ including\ this\ file\ for\ compatibility\ with\ old\ asm}}
+\DoxyCodeLine{00137\ \textcolor{comment}{\ \ \ sources\ that\ don't\ subtract\ \_\_SFR\_OFFSET\ from\ symbolic\ I/O\ addresses.\ \ */}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#\ \ if\ \_\_AVR\_ARCH\_\_\ >=\ 100}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_SFR\_OFFSET\ 0x00}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#\ \ else}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_SFR\_OFFSET\ 0x20}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#if\ (\_\_SFR\_OFFSET\ !=\ 0)\ \&\&\ (\_\_SFR\_OFFSET\ !=\ 0x20)}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#error\ "{}\_\_SFR\_OFFSET\ must\ be\ 0\ or\ 0x20"{}}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#define\ \_SFR\_MEM8(mem\_addr)\ (mem\_addr)}}
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#define\ \_SFR\_MEM16(mem\_addr)\ (mem\_addr)}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\#define\ \_SFR\_MEM32(mem\_addr)\ (mem\_addr)}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\#define\ \_SFR\_IO8(io\_addr)\ ((io\_addr)\ +\ \_\_SFR\_OFFSET)}}
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#define\ \_SFR\_IO16(io\_addr)\ ((io\_addr)\ +\ \_\_SFR\_OFFSET)}}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#define\ \_SFR\_IO\_ADDR(sfr)\ ((sfr)\ -\/\ \_\_SFR\_OFFSET)}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#define\ \_SFR\_MEM\_ADDR(sfr)\ (sfr)}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#define\ \_SFR\_IO\_REG\_P(sfr)\ ((sfr)\ <\ 0x40\ +\ \_\_SFR\_OFFSET)}}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#if\ (\_\_SFR\_OFFSET\ ==\ 0x20)}}
+\DoxyCodeLine{00160\ \textcolor{comment}{/*\ No\ need\ to\ use\ ?:\ operator,\ so\ works\ in\ assembler\ too.\ \ */}}
+\DoxyCodeLine{00161\ \textcolor{preprocessor}{\#define\ \_SFR\_ADDR(sfr)\ \_SFR\_MEM\_ADDR(sfr)}}
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#elif\ !defined(\_\_ASSEMBLER\_\_)}}
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\#define\ \_SFR\_ADDR(sfr)\ (\_SFR\_IO\_REG\_P(sfr)\ ?\ (\_SFR\_IO\_ADDR(sfr)\ +\ 0x20)\ :\ \_SFR\_MEM\_ADDR(sfr))}}
+\DoxyCodeLine{00164\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\#else\ \ }\textcolor{comment}{/*\ !\_SFR\_ASM\_COMPAT\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#ifndef\ \_\_SFR\_OFFSET}}
+\DoxyCodeLine{00169\ \textcolor{preprocessor}{\#\ \ if\ \_\_AVR\_ARCH\_\_\ >=\ 100}}
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_SFR\_OFFSET\ 0x00}}
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#\ \ else}}
+\DoxyCodeLine{00172\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_SFR\_OFFSET\ 0x20}}
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\#define\ \_SFR\_MEM8(mem\_addr)\ \_MMIO\_BYTE(mem\_addr)}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#define\ \_SFR\_MEM16(mem\_addr)\ \_MMIO\_WORD(mem\_addr)}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#define\ \_SFR\_MEM32(mem\_addr)\ \_MMIO\_DWORD(mem\_addr)}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#define\ \_SFR\_IO8(io\_addr)\ \_MMIO\_BYTE((io\_addr)\ +\ \_\_SFR\_OFFSET)}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#define\ \_SFR\_IO16(io\_addr)\ \_MMIO\_WORD((io\_addr)\ +\ \_\_SFR\_OFFSET)}}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#define\ \_SFR\_MEM\_ADDR(sfr)\ ((uint16\_t)\ \&(sfr))}}
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#define\ \_SFR\_IO\_ADDR(sfr)\ (\_SFR\_MEM\_ADDR(sfr)\ -\/\ \_\_SFR\_OFFSET)}}
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\#define\ \_SFR\_IO\_REG\_P(sfr)\ (\_SFR\_MEM\_ADDR(sfr)\ <\ 0x40\ +\ \_\_SFR\_OFFSET)}}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#define\ \_SFR\_ADDR(sfr)\ \_SFR\_MEM\_ADDR(sfr)}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ !\_SFR\_ASM\_COMPAT\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#define\ \_SFR\_BYTE(sfr)\ \_MMIO\_BYTE(\_SFR\_ADDR(sfr))}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\#define\ \_SFR\_WORD(sfr)\ \_MMIO\_WORD(\_SFR\_ADDR(sfr))}}
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\#define\ \_SFR\_DWORD(sfr)\ \_MMIO\_DWORD(\_SFR\_ADDR(sfr))}}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00207\ \ \ \ \ }
+\DoxyCodeLine{00208\ \textcolor{preprocessor}{\#define\ \_BV(bit)\ (1\ <<\ (bit))}}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00211\ }
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\#ifndef\ \_VECTOR}}
+\DoxyCodeLine{00213\ \textcolor{preprocessor}{\#define\ \_VECTOR(N)\ \_\_vector\_\ \#\#\ N}}
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00215\ }
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\#ifndef\ \_\_ASSEMBLER\_\_}}
+\DoxyCodeLine{00217\ }
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00233\ }
+\DoxyCodeLine{00234\ \textcolor{preprocessor}{\#define\ bit\_is\_set(sfr,\ bit)\ (\_SFR\_BYTE(sfr)\ \&\ \_BV(bit))}}
+\DoxyCodeLine{00235\ }
+\DoxyCodeLine{00244\ }
+\DoxyCodeLine{00245\ \textcolor{preprocessor}{\#define\ bit\_is\_clear(sfr,\ bit)\ (!(\_SFR\_BYTE(sfr)\ \&\ \_BV(bit)))}}
+\DoxyCodeLine{00246\ }
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00254\ \textcolor{preprocessor}{\#define\ loop\_until\_bit\_is\_set(sfr,\ bit)\ do\ \{\ \}\ while\ (bit\_is\_clear(sfr,\ bit))}}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00263\ \textcolor{preprocessor}{\#define\ loop\_until\_bit\_is\_clear(sfr,\ bit)\ do\ \{\ \}\ while\ (bit\_is\_set(sfr,\ bit))}}
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00266\ }
+\DoxyCodeLine{00267\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ !\_\_ASSEMBLER\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00268\ }
+\DoxyCodeLine{00269\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ \_SFR\_DEFS\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

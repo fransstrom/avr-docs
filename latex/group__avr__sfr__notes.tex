@@ -1,0 +1,60 @@
+\doxysection{Additional notes from \texorpdfstring{$<$}{<}avr/sfr\+\_\+defs.\+h\texorpdfstring{$>$}{>} }
+\hypertarget{group__avr__sfr__notes}{}\label{group__avr__sfr__notes}\index{Additional notes from $<$avr/sfr\_defs.h$>$@{Additional notes from $<$avr/sfr\_defs.h$>$}}
+The {\ttfamily \texorpdfstring{$<$}{<}\doxylink{sfr__defs_8h_source}{avr/sfr\+\_\+defs.\+h}\texorpdfstring{$>$}{>}} file is included by all of the {\ttfamily \texorpdfstring{$<$}{<}avr/io\+XXXX.\+h\texorpdfstring{$>$}{>}} files, which use macros defined here to make the special function register definitions look like C variables or simple constants, depending on the {\ttfamily \+\_\+\+SFR\+\_\+\+ASM\+\_\+\+COMPAT} define. Some examples from {\ttfamily \texorpdfstring{$<$}{<}\doxylink{iocanxx_8h_source}{avr/iocanxx.\+h}\texorpdfstring{$>$}{>}} to show how to define such macros\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ PORTA\ \ \ \_SFR\_IO8(0x02)}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ EEAR\ \ \ \ \_SFR\_IO16(0x21)}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ UDR0\ \ \ \ \_SFR\_MEM8(0xC6)}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TCNT3\ \ \ \_SFR\_MEM16(0x94)}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ CANIDT\ \ \_SFR\_MEM32(0xF0)}}
+
+\end{DoxyCode}
+
+
+If {\ttfamily \+\_\+\+SFR\+\_\+\+ASM\+\_\+\+COMPAT} is not defined, C programs can use names like {\ttfamily PORTA} directly in C expressions (also on the left side of assignment operators) and GCC will do the right thing (use short I/O instructions if possible). The {\ttfamily \+\_\+\+\_\+\+SFR\+\_\+\+OFFSET} definition is not used in any way in this case.
+
+Define {\ttfamily \+\_\+\+SFR\+\_\+\+ASM\+\_\+\+COMPAT} as 1 to make these names work as simple constants (addresses of the I/O registers). This is necessary when included in preprocessed assembler (\texorpdfstring{$\ast$}{*}.S) source files, so it is done automatically if {\ttfamily \+\_\+\+\_\+\+ASSEMBLER\+\_\+\+\_\+} is defined. By default, all addresses are defined as if they were memory addresses (used in {\ttfamily lds/sts} instructions). To use these addresses in {\ttfamily in/out} instructions, you must subtract 0x20 from them.
+
+For more backwards compatibility, insert the following at the start of your old assembler source file\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ \_\_SFR\_OFFSET\ 0}}
+
+\end{DoxyCode}
+
+
+This automatically subtracts 0x20 from I/O space addresses, but it\textquotesingle{}s a hack, so it is recommended to change your source\+: wrap such addresses in macros defined here, as shown below. After this is done, the {\ttfamily \+\_\+\+\_\+\+SFR\+\_\+\+OFFSET} definition is no longer necessary and can be removed.
+
+Real example -\/ this code could be used in a boot loader that is portable between devices with {\ttfamily SPMCR} at different addresses.
+
+\begin{DoxyVerb}<avr/iom163.h>: #define SPMCR _SFR_IO8(0x37)
+<avr/iom128.h>: #define SPMCR _SFR_MEM8(0x68)
+\end{DoxyVerb}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#if\ \_SFR\_IO\_REG\_P(SPMCR)}}
+\DoxyCodeLine{\ \ \ \ out\ \_SFR\_IO\_ADDR(SPMCR),\ r24}
+\DoxyCodeLine{\textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{\ \ \ \ sts\ \_SFR\_MEM\_ADDR(SPMCR),\ r24}
+\DoxyCodeLine{\textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}
+
+
+You can use the {\ttfamily in/out/cbi/sbi/sbic/sbis} instructions, without the {\ttfamily \+\_\+\+SFR\+\_\+\+IO\+\_\+\+REG\+\_\+P} test, if you know that the register is in the I/O space (as with {\ttfamily SREG}, for example). If it isn\textquotesingle{}t, the assembler will complain (I/O address out of range 0...0x3f), so this should be fairly safe.
+
+If you do not define {\ttfamily \+\_\+\+\_\+\+SFR\+\_\+\+OFFSET} (so it will be 0x20 by default), all special register addresses are defined as memory addresses (so {\ttfamily SREG} is 0x5f), and (if code size and speed are not important, and you don\textquotesingle{}t like the ugly \#if above) you can always use lds/sts to access them. But, this will not work if {\ttfamily \+\_\+\+\_\+\+SFR\+\_\+\+OFFSET} != 0x20, so use a different macro (defined only if {\ttfamily \+\_\+\+\_\+\+SFR\+\_\+\+OFFSET} == 0x20) for safety\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sts\ \_SFR\_ADDR(SPMCR),\ r24}
+
+\end{DoxyCode}
+
+
+In C programs, all 3 combinations of {\ttfamily \+\_\+\+SFR\+\_\+\+ASM\+\_\+\+COMPAT} and {\ttfamily \+\_\+\+\_\+\+SFR\+\_\+\+OFFSET} are supported -\/ the {\ttfamily \+\_\+\+SFR\+\_\+\+ADDR(\+SPMCR)} macro can be used to get the address of the {\ttfamily SPMCR} register (0x57 or 0x68 depending on device). 

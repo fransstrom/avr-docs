@@ -1,0 +1,50 @@
+\doxysection{\texorpdfstring{$<$}{<}assert.\+h\texorpdfstring{$>$}{>}\+: Diagnostics }
+\hypertarget{group__avr__assert}{}\label{group__avr__assert}\index{$<$assert.h$>$: Diagnostics@{$<$assert.h$>$: Diagnostics}}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__avr__assert_gad6d5aaa966ca7424f7cb9bd01f2c838b}{assert}}(e)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__avr__assert_ga1f7427826c2188a9ddeb16df2d25737b}\label{group__avr__assert_ga1f7427826c2188a9ddeb16df2d25737b} 
+void {\bfseries \+\_\+\+\_\+assert} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+func, const char \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{struct____file}{\+\_\+\+\_\+file}}, int \+\_\+\+\_\+lineno, const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+sexp)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{assert_8h}{assert.h}}>}\ }
+
+\end{DoxyCode}
+
+
+This header file defines a debugging aid.
+
+As there is no standard error output stream available for many applications using this library, the generation of a printable error message is not enabled by default. These messages will only be generated if the application defines the macro
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_ASSERT\_USE\_STDERR\ }
+
+\end{DoxyCode}
+
+
+before including the {\ttfamily \texorpdfstring{$<$}{<}\doxylink{assert_8h}{assert.\+h}\texorpdfstring{$>$}{>}} header file. By default, only \doxylink{group__avr__stdlib_ga63e28bec3592384b44606f011634c5a8}{abort()} will be called to halt the application. 
+
+\label{doc-define-members}
+\Hypertarget{group__avr__assert_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{group__avr__assert_gad6d5aaa966ca7424f7cb9bd01f2c838b}\index{$<$assert.h$>$: Diagnostics@{$<$assert.h$>$: Diagnostics}!assert@{assert}}
+\index{assert@{assert}!$<$assert.h$>$: Diagnostics@{$<$assert.h$>$: Diagnostics}}
+\doxysubsubsection{\texorpdfstring{assert}{assert}}
+{\footnotesize\ttfamily \label{group__avr__assert_gad6d5aaa966ca7424f7cb9bd01f2c838b} 
+\#define assert(\begin{DoxyParamCaption}\item[{}]{e}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((e)\ ?\ (void)0\ :\ \mbox{\hyperlink{group__avr__stdlib_ga63e28bec3592384b44606f011634c5a8}{abort}}())}
+
+\end{DoxyCode}

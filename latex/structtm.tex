@@ -1,0 +1,100 @@
+\doxysection{tm Struct Reference}
+\hypertarget{structtm}{}\label{structtm}\index{tm@{tm}}
+
+
+{\ttfamily \#include $<$time.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int8\+\_\+t \mbox{\hyperlink{structtm_ade8f02c5eb80f4d4d1ccf49fb2fcfb3d}{tm\+\_\+sec}}
+\item 
+int8\+\_\+t \mbox{\hyperlink{structtm_ad4d915eb54b73168ff88c571dd694b58}{tm\+\_\+min}}
+\item 
+int8\+\_\+t \mbox{\hyperlink{structtm_abf64a483b8212f2b39af13c6dd34d9aa}{tm\+\_\+hour}}
+\item 
+int8\+\_\+t \mbox{\hyperlink{structtm_a1e7dd5d99e96bf4f4020533f31d682db}{tm\+\_\+mday}}
+\item 
+int8\+\_\+t \mbox{\hyperlink{structtm_a1af9e9e3a8549405149f606b3816e326}{tm\+\_\+wday}}
+\item 
+int8\+\_\+t \mbox{\hyperlink{structtm_a2374030ea1f1258af15511202b0b4573}{tm\+\_\+mon}}
+\item 
+int16\+\_\+t \mbox{\hyperlink{structtm_a933e733942822b2def4aa966ee811293}{tm\+\_\+year}}
+\item 
+int16\+\_\+t \mbox{\hyperlink{structtm_afb378252c915ea4bcf888ff2c5c7f05c}{tm\+\_\+yday}}
+\item 
+int16\+\_\+t \mbox{\hyperlink{structtm_a80da4505676f51d0c484412698284ae0}{tm\+\_\+isdst}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+The tm structure contains a representation of time \textquotesingle{}broken down\textquotesingle{} into components of the Gregorian calendar.
+
+The value of tm\+\_\+isdst is zero if Daylight Saving Time is not in effect, and is negative if the information is not available.
+
+When Daylight Saving Time is in effect, the value represents the number of seconds the clock is advanced.
+
+See the \doxylink{group__avr__time_ga3b0c7666163850cc95f0f231f388eb2c}{set\+\_\+dst()} function for more information about Daylight Saving. 
+
+\label{doc-variable-members}
+\Hypertarget{structtm_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structtm_abf64a483b8212f2b39af13c6dd34d9aa}\index{tm@{tm}!tm\_hour@{tm\_hour}}
+\index{tm\_hour@{tm\_hour}!tm@{tm}}
+\doxysubsubsection{\texorpdfstring{tm\_hour}{tm\_hour}}
+{\footnotesize\ttfamily \label{structtm_abf64a483b8212f2b39af13c6dd34d9aa} 
+int8\+\_\+t tm\+::tm\+\_\+hour}
+
+hours since midnight -\/ \mbox{[} 0 to 23 \mbox{]} \Hypertarget{structtm_a80da4505676f51d0c484412698284ae0}\index{tm@{tm}!tm\_isdst@{tm\_isdst}}
+\index{tm\_isdst@{tm\_isdst}!tm@{tm}}
+\doxysubsubsection{\texorpdfstring{tm\_isdst}{tm\_isdst}}
+{\footnotesize\ttfamily \label{structtm_a80da4505676f51d0c484412698284ae0} 
+int16\+\_\+t tm\+::tm\+\_\+isdst}
+
+Daylight Saving Time flag \Hypertarget{structtm_a1e7dd5d99e96bf4f4020533f31d682db}\index{tm@{tm}!tm\_mday@{tm\_mday}}
+\index{tm\_mday@{tm\_mday}!tm@{tm}}
+\doxysubsubsection{\texorpdfstring{tm\_mday}{tm\_mday}}
+{\footnotesize\ttfamily \label{structtm_a1e7dd5d99e96bf4f4020533f31d682db} 
+int8\+\_\+t tm\+::tm\+\_\+mday}
+
+day of the month -\/ \mbox{[} 1 to 31 \mbox{]} \Hypertarget{structtm_ad4d915eb54b73168ff88c571dd694b58}\index{tm@{tm}!tm\_min@{tm\_min}}
+\index{tm\_min@{tm\_min}!tm@{tm}}
+\doxysubsubsection{\texorpdfstring{tm\_min}{tm\_min}}
+{\footnotesize\ttfamily \label{structtm_ad4d915eb54b73168ff88c571dd694b58} 
+int8\+\_\+t tm\+::tm\+\_\+min}
+
+minutes after the hour -\/ \mbox{[} 0 to 59 \mbox{]} \Hypertarget{structtm_a2374030ea1f1258af15511202b0b4573}\index{tm@{tm}!tm\_mon@{tm\_mon}}
+\index{tm\_mon@{tm\_mon}!tm@{tm}}
+\doxysubsubsection{\texorpdfstring{tm\_mon}{tm\_mon}}
+{\footnotesize\ttfamily \label{structtm_a2374030ea1f1258af15511202b0b4573} 
+int8\+\_\+t tm\+::tm\+\_\+mon}
+
+months since January -\/ \mbox{[} 0 to 11 \mbox{]} \Hypertarget{structtm_ade8f02c5eb80f4d4d1ccf49fb2fcfb3d}\index{tm@{tm}!tm\_sec@{tm\_sec}}
+\index{tm\_sec@{tm\_sec}!tm@{tm}}
+\doxysubsubsection{\texorpdfstring{tm\_sec}{tm\_sec}}
+{\footnotesize\ttfamily \label{structtm_ade8f02c5eb80f4d4d1ccf49fb2fcfb3d} 
+int8\+\_\+t tm\+::tm\+\_\+sec}
+
+seconds after the minute -\/ \mbox{[} 0 to 59 \mbox{]} \Hypertarget{structtm_a1af9e9e3a8549405149f606b3816e326}\index{tm@{tm}!tm\_wday@{tm\_wday}}
+\index{tm\_wday@{tm\_wday}!tm@{tm}}
+\doxysubsubsection{\texorpdfstring{tm\_wday}{tm\_wday}}
+{\footnotesize\ttfamily \label{structtm_a1af9e9e3a8549405149f606b3816e326} 
+int8\+\_\+t tm\+::tm\+\_\+wday}
+
+days since Sunday -\/ \mbox{[} 0 to 6 \mbox{]} \Hypertarget{structtm_afb378252c915ea4bcf888ff2c5c7f05c}\index{tm@{tm}!tm\_yday@{tm\_yday}}
+\index{tm\_yday@{tm\_yday}!tm@{tm}}
+\doxysubsubsection{\texorpdfstring{tm\_yday}{tm\_yday}}
+{\footnotesize\ttfamily \label{structtm_afb378252c915ea4bcf888ff2c5c7f05c} 
+int16\+\_\+t tm\+::tm\+\_\+yday}
+
+days since January 1 -\/ \mbox{[} 0 to 365 \mbox{]} \Hypertarget{structtm_a933e733942822b2def4aa966ee811293}\index{tm@{tm}!tm\_year@{tm\_year}}
+\index{tm\_year@{tm\_year}!tm@{tm}}
+\doxysubsubsection{\texorpdfstring{tm\_year}{tm\_year}}
+{\footnotesize\ttfamily \label{structtm_a933e733942822b2def4aa966ee811293} 
+int16\+\_\+t tm\+::tm\+\_\+year}
+
+years since 1900 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/usr/avr/include/\mbox{\hyperlink{time_8h}{time.\+h}}\end{DoxyCompactItemize}

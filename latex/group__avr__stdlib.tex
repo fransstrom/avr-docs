@@ -1,0 +1,614 @@
+\doxysection{\texorpdfstring{$<$}{<}stdlib.\+h\texorpdfstring{$>$}{>}\+: General utilities }
+\hypertarget{group__avr__stdlib}{}\label{group__avr__stdlib}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structdiv__t}{div\+\_\+t}}
+\item 
+struct \mbox{\hyperlink{structldiv__t}{ldiv\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__avr__stdlib_ga87f6b1b3880d945610873b9da382e5d4}\label{group__avr__stdlib_ga87f6b1b3880d945610873b9da382e5d4} 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+const\+\_\+\+\_\+))
+\item 
+\Hypertarget{group__avr__stdlib_ga27614117ee5b05d8b991bcfeda0cfcc5}\label{group__avr__stdlib_ga27614117ee5b05d8b991bcfeda0cfcc5} 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+MALLOC\+\_\+\+\_\+}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+malloc\+\_\+\+\_\+))
+\item 
+\Hypertarget{group__avr__stdlib_ga0d7688dfc56810a4fee42056e35f131b}\label{group__avr__stdlib_ga0d7688dfc56810a4fee42056e35f131b} 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+NORETURN\+\_\+\+\_\+}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+noreturn\+\_\+\+\_\+))
+\item 
+\Hypertarget{group__avr__stdlib_ga536d41f7767c0a501c4f9aa625ef0c58}\label{group__avr__stdlib_ga536d41f7767c0a501c4f9aa625ef0c58} 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+pure\+\_\+\+\_\+))
+\item 
+\Hypertarget{group__avr__stdlib_ga422aaaa51081869a5b29bfc69f3e3178}\label{group__avr__stdlib_ga422aaaa51081869a5b29bfc69f3e3178} 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+GNU\+\_\+\+INLINE\+\_\+\+\_\+}
+\item 
+\Hypertarget{group__avr__stdlib_gaa2e262db3b41cc60589e8534be717cb2}\label{group__avr__stdlib_gaa2e262db3b41cc60589e8534be717cb2} 
+\#define {\bfseries \+\_\+\+\_\+\+ATTR\+\_\+\+ALWAYS\+\_\+\+INLINE\+\_\+\+\_\+}~\+\_\+\+\_\+inline\+\_\+\+\_\+ \+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+always\+\_\+inline\+\_\+\+\_\+))
+\item 
+\#define \mbox{\hyperlink{group__avr__stdlib_ga690f251553b39fd4f31894826141b61a}{RAND\+\_\+\+MAX}}~0x7\+FFF
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga35e28bfcc8d641e0eebd66f4dc559a3f}{\+\_\+\+\_\+compar\+\_\+fn\+\_\+t}}) (const void \texorpdfstring{$\ast$}{*}, const void \texorpdfstring{$\ast$}{*})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{group__avr__stdlib_ga63e28bec3592384b44606f011634c5a8}{abort}} (void) \+\_\+\+\_\+\+ATTR\+\_\+\+NORETURN\+\_\+\+\_\+
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_gaf6f6b867ea6ce0dc4de2b01e949ac3d5}{bsearch}} (const void \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+key, const void \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+base, size\+\_\+t \+\_\+\+\_\+nmemb, size\+\_\+t \+\_\+\+\_\+size, int(\texorpdfstring{$\ast$}{*}\+\_\+\+\_\+compar)(const void \texorpdfstring{$\ast$}{*}, const void \texorpdfstring{$\ast$}{*}))
+\item 
+\mbox{\hyperlink{structdiv__t}{div\+\_\+t}} \mbox{\hyperlink{group__avr__stdlib_ga63314983c7ee996c09f9e521eda5d399}{div}} (int \+\_\+\+\_\+num, int \+\_\+\+\_\+denom) \+\_\+\+\_\+asm\+\_\+\+\_\+("{}\+\_\+\+\_\+divmodhi4"{}) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\item 
+\mbox{\hyperlink{structldiv__t}{ldiv\+\_\+t}} \mbox{\hyperlink{group__avr__stdlib_ga51399546cb1492103d553abf43ff6bd6}{ldiv}} (long \+\_\+\+\_\+num, long \+\_\+\+\_\+denom) \+\_\+\+\_\+asm\+\_\+\+\_\+("{}\+\_\+\+\_\+divmodsi4"{}) \+\_\+\+\_\+\+ATTR\+\_\+\+CONST\+\_\+\+\_\+
+\item 
+void \mbox{\hyperlink{group__avr__stdlib_gafd4bf2faec43342e7ad3d2ab37bac1fe}{qsort}} (void \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+base, size\+\_\+t \+\_\+\+\_\+nmemb, size\+\_\+t \+\_\+\+\_\+size, \mbox{\hyperlink{group__avr__stdlib_ga35e28bfcc8d641e0eebd66f4dc559a3f}{\+\_\+\+\_\+compar\+\_\+fn\+\_\+t}} \+\_\+\+\_\+compar)
+\item 
+long \mbox{\hyperlink{group__avr__stdlib_gaf8ce3b8dae3d45c34c3b172de503f7b3}{strtol}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+nptr, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\+\_\+\+\_\+endptr, int \+\_\+\+\_\+base)
+\item 
+unsigned long \mbox{\hyperlink{group__avr__stdlib_gaea44aa48bda8261f794dcb2d1e7ab2b2}{strtoul}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+nptr, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\+\_\+\+\_\+endptr, int \+\_\+\+\_\+base)
+\item 
+long \mbox{\hyperlink{group__avr__stdlib_ga764de49bd918caf24ce1caf3a10b3823}{atol}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+int \mbox{\hyperlink{group__avr__stdlib_ga3a1fe00c1327bbabc76688a7a1d73370}{atoi}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s) \+\_\+\+\_\+\+ATTR\+\_\+\+PURE\+\_\+\+\_\+
+\item 
+void \mbox{\hyperlink{group__avr__stdlib_ga137096a48cc0c731052cadfb69c39b34}{exit}} (int \+\_\+\+\_\+status) \+\_\+\+\_\+\+ATTR\+\_\+\+NORETURN\+\_\+\+\_\+
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8}{malloc}} (size\+\_\+t \+\_\+\+\_\+size) \+\_\+\+\_\+\+ATTR\+\_\+\+MALLOC\+\_\+\+\_\+
+\item 
+void \mbox{\hyperlink{group__avr__stdlib_gafb8699abb1f51d920a176e695ff3be8a}{free}} (void \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+ptr)
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_gae790b88051861a89ba5f4a458922fc02}{calloc}} (size\+\_\+t \+\_\+\+\_\+nele, size\+\_\+t \+\_\+\+\_\+size) \+\_\+\+\_\+\+ATTR\+\_\+\+MALLOC\+\_\+\+\_\+
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga4f1abeeee826968fbe32221e055a975e}{realloc}} (void \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+ptr, size\+\_\+t \+\_\+\+\_\+size) \+\_\+\+\_\+\+ATTR\+\_\+\+MALLOC\+\_\+\+\_\+
+\item 
+\Hypertarget{group__avr__stdlib_ga699a1d102f9ea32765752559f978a590}\label{group__avr__stdlib_ga699a1d102f9ea32765752559f978a590} 
+float {\bfseries strtof} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+nptr, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\+\_\+\+\_\+endptr)
+\item 
+double \mbox{\hyperlink{group__avr__stdlib_ga5ee4d110a3bb55d2eadda05e3ebedf8a}{strtod}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+nptr, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\+\_\+\+\_\+endptr)
+\item 
+long double \mbox{\hyperlink{group__avr__stdlib_ga61043ae34c33c61780a2d9c52f065782}{strtold}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+nptr, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\+\_\+\+\_\+endptr)
+\item 
+int \mbox{\hyperlink{group__avr__stdlib_ga7fd89c82095df80e5e12d6b2834a2acc}{atexit}} (void(\texorpdfstring{$\ast$}{*}func)(void))
+\item 
+float \mbox{\hyperlink{group__avr__stdlib_gae4ac57d05ab8e485c697da461745fb64}{atoff}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+nptr)
+\item 
+double \mbox{\hyperlink{group__avr__stdlib_ga689c9d3c4c04463aa31d329937789d06}{atof}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+nptr)
+\item 
+long double \mbox{\hyperlink{group__avr__stdlib_ga2c75fbb14d85d07354609ac96d7aa7d3}{atofl}} (const char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+nptr)
+\item 
+int \mbox{\hyperlink{group__avr__stdlib_gae23144bcbb8e3742b00eb687c36654d1}{rand}} (void)
+\item 
+void \mbox{\hyperlink{group__avr__stdlib_gacceff9dc95bb3c5562dc9e61fc3d9075}{srand}} (unsigned int \+\_\+\+\_\+seed)
+\item 
+int \mbox{\hyperlink{group__avr__stdlib_gaf5085001be836a0f2a5d3269a7c9fd04}{rand\+\_\+r}} (unsigned long \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+ctx)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+size\+\_\+t \mbox{\hyperlink{group__avr__stdlib_gaffadd67736fd340e893fb22c207de597}{\+\_\+\+\_\+malloc\+\_\+margin}}
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga9310042b3956282440c091d20cb98c5f}{\+\_\+\+\_\+malloc\+\_\+heap\+\_\+start}}
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga4d7b1bf0f75d529cc75229a266132115}{\+\_\+\+\_\+malloc\+\_\+heap\+\_\+end}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Non-\/standard (i.\+e. non-\/\+ISO C) functions.}
+\begin{DoxyCompactItemize}
+\item 
+\+\_\+\+\_\+inline\+\_\+\+\_\+ \+\_\+\+\_\+\+ATTR\+\_\+\+GNU\+\_\+\+INLINE\+\_\+\+\_\+ char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga33fd8ed85bcc53e8519e9b2f7c9cfbee}{ltoa}} (long \+\_\+\+\_\+val, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, int \+\_\+\+\_\+radix)
+\begin{DoxyCompactList}\small\item\em Convert a long integer to a string. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+inline\+\_\+\+\_\+ \+\_\+\+\_\+\+ATTR\+\_\+\+GNU\+\_\+\+INLINE\+\_\+\+\_\+ char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_gaa02734f086363e58f248dc849b6657b1}{utoa}} (unsigned int \+\_\+\+\_\+val, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, int \+\_\+\+\_\+radix)
+\begin{DoxyCompactList}\small\item\em Convert an unsigned integer to a string. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+inline\+\_\+\+\_\+ \+\_\+\+\_\+\+ATTR\+\_\+\+GNU\+\_\+\+INLINE\+\_\+\+\_\+ char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga3d5d535720639cf3e50cb3984a3cb7db}{ultoa}} (unsigned long \+\_\+\+\_\+val, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, int \+\_\+\+\_\+radix)
+\begin{DoxyCompactList}\small\item\em Convert an unsigned long integer to a string. \end{DoxyCompactList}\item 
+long \mbox{\hyperlink{group__avr__stdlib_ga114aeb1751119382aaf3340355b22cfd}{random}} (void)
+\item 
+void \mbox{\hyperlink{group__avr__stdlib_ga4fca27496ca29c0a723d197696641eff}{srandom}} (unsigned long \+\_\+\+\_\+seed)
+\item 
+long \mbox{\hyperlink{group__avr__stdlib_gaa99a0733f06d2b9960a1401c2721af1e}{random\+\_\+r}} (unsigned long \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+ctx)
+\item 
+\+\_\+\+\_\+inline\+\_\+\+\_\+ \+\_\+\+\_\+\+ATTR\+\_\+\+GNU\+\_\+\+INLINE\+\_\+\+\_\+ char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_gab019c39ef8d7b5e34e663f86b5c8f85b}{itoa}} (int \+\_\+\+\_\+val, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, int \+\_\+\+\_\+radix)
+\begin{DoxyCompactList}\small\item\em Convert an integer to a string. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__avr__stdlib_ga3bd31f0d9a9127548b734e7ca03cc6df}{RANDOM\+\_\+\+MAX}}~0x7\+FFFFFFF
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Conversion functions for double arguments.}
+\begin{DoxyCompactItemize}
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga0ae16bbdf51c0be563cfff9d6c05d8f1}{ftostre}} (float \+\_\+\+\_\+val, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, unsigned char \+\_\+\+\_\+prec, unsigned char \+\_\+\+\_\+flags)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga3f07a282f28b2754b0e1d23679fc92c5}{dtostre}} (double \+\_\+\+\_\+val, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, unsigned char \+\_\+\+\_\+prec, unsigned char \+\_\+\+\_\+flags)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga8741c23a75d598221ca983f7599bce0f}{ldtostre}} (long double \+\_\+\+\_\+val, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s, unsigned char \+\_\+\+\_\+prec, unsigned char \+\_\+\+\_\+flags)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_gadc15e117d82b6b613b2d3874d5ad951b}{ftostrf}} (float \+\_\+\+\_\+val, signed char \+\_\+\+\_\+width, unsigned char \+\_\+\+\_\+prec, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga7c4fb1dcdd7424b5fb1ad197a9ac2992}{dtostrf}} (double \+\_\+\+\_\+val, signed char \+\_\+\+\_\+width, unsigned char \+\_\+\+\_\+prec, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__avr__stdlib_ga0b8b4fe3639157dbb90ea78d480b01fb}{ldtostrf}} (long double \+\_\+\+\_\+val, signed char \+\_\+\+\_\+width, unsigned char \+\_\+\+\_\+prec, char \texorpdfstring{$\ast$}{*}\+\_\+\+\_\+s)
+\item 
+\#define \mbox{\hyperlink{group__avr__stdlib_ga815d0d26e215d9b78af1cb2288d22361}{DTOSTR\+\_\+\+ALWAYS\+\_\+\+SIGN}}~0x01        /\texorpdfstring{$\ast$}{*} put \textquotesingle{}+\textquotesingle{} or \textquotesingle{} \textquotesingle{} for positives \texorpdfstring{$\ast$}{*}/
+\item 
+\#define \mbox{\hyperlink{group__avr__stdlib_ga268774f80047812307365f3113109767}{DTOSTR\+\_\+\+PLUS\+\_\+\+SIGN}}~0x02        /\texorpdfstring{$\ast$}{*} put \textquotesingle{}+\textquotesingle{} rather than \textquotesingle{} \textquotesingle{} \texorpdfstring{$\ast$}{*}/
+\item 
+\#define \mbox{\hyperlink{group__avr__stdlib_ga125348f1e1fed1793426f4c4dc6fb2f7}{DTOSTR\+\_\+\+UPPERCASE}}~0x04        /\texorpdfstring{$\ast$}{*} put \textquotesingle{}E\textquotesingle{} rather \textquotesingle{}e\textquotesingle{} \texorpdfstring{$\ast$}{*}/
+\item 
+\#define \mbox{\hyperlink{group__avr__stdlib_ga687984f47d8cce148d1b914d2b79612a}{EXIT\+\_\+\+SUCCESS}}~0
+\item 
+\#define \mbox{\hyperlink{group__avr__stdlib_ga73efe787c131b385070f25d18b7c9aa4}{EXIT\+\_\+\+FAILURE}}~1
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{stdlib_8h}{stdlib.h}}>}\ }
+
+\end{DoxyCode}
+
+
+This file declares some basic C macros and functions as defined by the ISO standard, plus some AVR-\/specific extensions. 
+
+\label{doc-define-members}
+\Hypertarget{group__avr__stdlib_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{group__avr__stdlib_ga815d0d26e215d9b78af1cb2288d22361}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!DTOSTR\_ALWAYS\_SIGN@{DTOSTR\_ALWAYS\_SIGN}}
+\index{DTOSTR\_ALWAYS\_SIGN@{DTOSTR\_ALWAYS\_SIGN}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{DTOSTR\_ALWAYS\_SIGN}{DTOSTR\_ALWAYS\_SIGN}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga815d0d26e215d9b78af1cb2288d22361} 
+\#define DTOSTR\+\_\+\+ALWAYS\+\_\+\+SIGN~0x01        /\texorpdfstring{$\ast$}{*} put \textquotesingle{}+\textquotesingle{} or \textquotesingle{} \textquotesingle{} for positives \texorpdfstring{$\ast$}{*}/}
+
+Bit value that can be passed in {\ttfamily flags} to \doxylink{group__avr__stdlib_ga0ae16bbdf51c0be563cfff9d6c05d8f1}{ftostre()}, \doxylink{group__avr__stdlib_ga3f07a282f28b2754b0e1d23679fc92c5}{dtostre()} and \doxylink{group__avr__stdlib_ga8741c23a75d598221ca983f7599bce0f}{ldtostre()}. \Hypertarget{group__avr__stdlib_ga268774f80047812307365f3113109767}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!DTOSTR\_PLUS\_SIGN@{DTOSTR\_PLUS\_SIGN}}
+\index{DTOSTR\_PLUS\_SIGN@{DTOSTR\_PLUS\_SIGN}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{DTOSTR\_PLUS\_SIGN}{DTOSTR\_PLUS\_SIGN}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga268774f80047812307365f3113109767} 
+\#define DTOSTR\+\_\+\+PLUS\+\_\+\+SIGN~0x02        /\texorpdfstring{$\ast$}{*} put \textquotesingle{}+\textquotesingle{} rather than \textquotesingle{} \textquotesingle{} \texorpdfstring{$\ast$}{*}/}
+
+Bit value that can be passed in {\ttfamily flags} to \doxylink{group__avr__stdlib_ga0ae16bbdf51c0be563cfff9d6c05d8f1}{ftostre()}, \doxylink{group__avr__stdlib_ga3f07a282f28b2754b0e1d23679fc92c5}{dtostre()} and \doxylink{group__avr__stdlib_ga8741c23a75d598221ca983f7599bce0f}{ldtostre()}. \Hypertarget{group__avr__stdlib_ga125348f1e1fed1793426f4c4dc6fb2f7}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!DTOSTR\_UPPERCASE@{DTOSTR\_UPPERCASE}}
+\index{DTOSTR\_UPPERCASE@{DTOSTR\_UPPERCASE}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{DTOSTR\_UPPERCASE}{DTOSTR\_UPPERCASE}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga125348f1e1fed1793426f4c4dc6fb2f7} 
+\#define DTOSTR\+\_\+\+UPPERCASE~0x04        /\texorpdfstring{$\ast$}{*} put \textquotesingle{}E\textquotesingle{} rather \textquotesingle{}e\textquotesingle{} \texorpdfstring{$\ast$}{*}/}
+
+Bit value that can be passed in {\ttfamily flags} to \doxylink{group__avr__stdlib_ga0ae16bbdf51c0be563cfff9d6c05d8f1}{ftostre()}, \doxylink{group__avr__stdlib_ga3f07a282f28b2754b0e1d23679fc92c5}{dtostre()} and \doxylink{group__avr__stdlib_ga8741c23a75d598221ca983f7599bce0f}{ldtostre()}. \Hypertarget{group__avr__stdlib_ga73efe787c131b385070f25d18b7c9aa4}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!EXIT\_FAILURE@{EXIT\_FAILURE}}
+\index{EXIT\_FAILURE@{EXIT\_FAILURE}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{EXIT\_FAILURE}{EXIT\_FAILURE}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga73efe787c131b385070f25d18b7c9aa4} 
+\#define EXIT\+\_\+\+FAILURE~1}
+
+Unsuccessful termination for \doxylink{group__avr__stdlib_ga137096a48cc0c731052cadfb69c39b34}{exit()}; evaluates to a non-\/zero value. \Hypertarget{group__avr__stdlib_ga687984f47d8cce148d1b914d2b79612a}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!EXIT\_SUCCESS@{EXIT\_SUCCESS}}
+\index{EXIT\_SUCCESS@{EXIT\_SUCCESS}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{EXIT\_SUCCESS}{EXIT\_SUCCESS}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga687984f47d8cce148d1b914d2b79612a} 
+\#define EXIT\+\_\+\+SUCCESS~0}
+
+Successful termination for \doxylink{group__avr__stdlib_ga137096a48cc0c731052cadfb69c39b34}{exit()}; evaluates to 0. \Hypertarget{group__avr__stdlib_ga690f251553b39fd4f31894826141b61a}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!RAND\_MAX@{RAND\_MAX}}
+\index{RAND\_MAX@{RAND\_MAX}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{RAND\_MAX}{RAND\_MAX}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga690f251553b39fd4f31894826141b61a} 
+\#define RAND\+\_\+\+MAX~0x7\+FFF}
+
+Highest number that can be generated by \doxylink{group__avr__stdlib_gae23144bcbb8e3742b00eb687c36654d1}{rand()}. \Hypertarget{group__avr__stdlib_ga3bd31f0d9a9127548b734e7ca03cc6df}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!RANDOM\_MAX@{RANDOM\_MAX}}
+\index{RANDOM\_MAX@{RANDOM\_MAX}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{RANDOM\_MAX}{RANDOM\_MAX}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga3bd31f0d9a9127548b734e7ca03cc6df} 
+\#define RANDOM\+\_\+\+MAX~0x7\+FFFFFFF}
+
+Highest number that can be generated by \doxylink{group__avr__stdlib_ga114aeb1751119382aaf3340355b22cfd}{random()}. 
+
+\label{doc-typedef-members}
+\Hypertarget{group__avr__stdlib_doc-typedef-members}
+\doxysubsection{Typedef Documentation}
+\Hypertarget{group__avr__stdlib_ga35e28bfcc8d641e0eebd66f4dc559a3f}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!\_\_compar\_fn\_t@{\_\_compar\_fn\_t}}
+\index{\_\_compar\_fn\_t@{\_\_compar\_fn\_t}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{\_\_compar\_fn\_t}{\_\_compar\_fn\_t}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga35e28bfcc8d641e0eebd66f4dc559a3f} 
+typedef int(\texorpdfstring{$\ast$}{*} \+\_\+\+\_\+compar\+\_\+fn\+\_\+t) (const void \texorpdfstring{$\ast$}{*}, const void \texorpdfstring{$\ast$}{*})}
+
+Comparision function type for \doxylink{group__avr__stdlib_gafd4bf2faec43342e7ad3d2ab37bac1fe}{qsort()}, just for convenience. 
+
+\label{doc-func-members}
+\Hypertarget{group__avr__stdlib_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group__avr__stdlib_ga63e28bec3592384b44606f011634c5a8}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!abort@{abort}}
+\index{abort@{abort}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{abort()}{abort()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga63e28bec3592384b44606f011634c5a8} 
+void abort (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga63e28bec3592384b44606f011634c5a8}{abort()} function causes abnormal program termination to occur. This realization disables interrupts and jumps to \+\_\+exit() function with argument equal to 1. In the limited AVR environment, execution is effectively halted by entering an infinite loop. \Hypertarget{group__avr__stdlib_ga7fd89c82095df80e5e12d6b2834a2acc}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!atexit@{atexit}}
+\index{atexit@{atexit}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{atexit()}{atexit()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga7fd89c82095df80e5e12d6b2834a2acc} 
+int atexit (\begin{DoxyParamCaption}\item[{void(\texorpdfstring{$\ast$}{*}}]{func~}{)(void)}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga7fd89c82095df80e5e12d6b2834a2acc}{atexit()} function registers function {\itshape func} to be run as part of the {\ttfamily \doxylink{group__avr__stdlib_ga137096a48cc0c731052cadfb69c39b34}{exit()}} function during .fini8. \doxylink{group__avr__stdlib_ga7fd89c82095df80e5e12d6b2834a2acc}{atexit()} calls \doxylink{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8}{malloc()}. \Hypertarget{group__avr__stdlib_ga689c9d3c4c04463aa31d329937789d06}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!atof@{atof}}
+\index{atof@{atof}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{atof()}{atof()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga689c9d3c4c04463aa31d329937789d06} 
+double atof (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{nptr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga689c9d3c4c04463aa31d329937789d06}{atof()} function converts the initial portion of the string pointed to by {\itshape nptr} to {\ttfamily double} representation.
+
+It is equivalent to calling 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__stdlib_ga5ee4d110a3bb55d2eadda05e3ebedf8a}{strtod}}(nptr,\ (\textcolor{keywordtype}{char}**)\ 0);\ }
+
+\end{DoxyCode}
+ \Hypertarget{group__avr__stdlib_gae4ac57d05ab8e485c697da461745fb64}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!atoff@{atoff}}
+\index{atoff@{atoff}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{atoff()}{atoff()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_gae4ac57d05ab8e485c697da461745fb64} 
+float atoff (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{nptr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_gae4ac57d05ab8e485c697da461745fb64}{atoff()} function converts the initial portion of the string pointed to by {\itshape nptr} to {\ttfamily float} representation.
+
+It is equivalent to calling 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{strtof(nptr,\ (\textcolor{keywordtype}{char}**)\ 0);\ }
+
+\end{DoxyCode}
+ \Hypertarget{group__avr__stdlib_ga2c75fbb14d85d07354609ac96d7aa7d3}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!atofl@{atofl}}
+\index{atofl@{atofl}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{atofl()}{atofl()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga2c75fbb14d85d07354609ac96d7aa7d3} 
+long double atofl (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{nptr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga2c75fbb14d85d07354609ac96d7aa7d3}{atofl()} function converts the initial portion of the string pointed to by {\itshape nptr} to {\ttfamily long} {\ttfamily double} representation.
+
+It is equivalent to calling 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{group__avr__stdlib_ga61043ae34c33c61780a2d9c52f065782}{strtold}}(nptr,\ (\textcolor{keywordtype}{char}**)\ 0);\ }
+
+\end{DoxyCode}
+ \Hypertarget{group__avr__stdlib_ga3a1fe00c1327bbabc76688a7a1d73370}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!atoi@{atoi}}
+\index{atoi@{atoi}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{atoi()}{atoi()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga3a1fe00c1327bbabc76688a7a1d73370} 
+int atoi (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+s}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga3a1fe00c1327bbabc76688a7a1d73370}{atoi()} function converts the initial portion of the string pointed to by {\ttfamily s} to integer representation. In contrast to \begin{DoxyVerb}\code (int)strtol(s, (char **)NULL, 10); \endcode
+\end{DoxyVerb}
+
+
+this function does not detect overflow ({\ttfamily errno} is not changed and the result value is not predictable), uses smaller memory (flash and stack) and works more quickly. \Hypertarget{group__avr__stdlib_ga764de49bd918caf24ce1caf3a10b3823}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!atol@{atol}}
+\index{atol@{atol}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{atol()}{atol()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga764de49bd918caf24ce1caf3a10b3823} 
+long atol (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+s}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga764de49bd918caf24ce1caf3a10b3823}{atol()} function converts the initial portion of the string pointed to by {\ttfamily s} to long integer representation. In contrast to \begin{DoxyVerb}\code strtol(s, (char **)NULL, 10); \endcode
+\end{DoxyVerb}
+
+
+this function does not detect overflow ({\ttfamily errno} is not changed and the result value is not predictable), uses smaller memory (flash and stack) and works more quickly. \Hypertarget{group__avr__stdlib_gaf6f6b867ea6ce0dc4de2b01e949ac3d5}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!bsearch@{bsearch}}
+\index{bsearch@{bsearch}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{bsearch()}{bsearch()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_gaf6f6b867ea6ce0dc4de2b01e949ac3d5} 
+void \texorpdfstring{$\ast$}{*} bsearch (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+key}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+base}{, }\item[{size\+\_\+t}]{\+\_\+\+\_\+nmemb}{, }\item[{size\+\_\+t}]{\+\_\+\+\_\+size}{, }\item[{int(\texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+compar~}{)(const void \texorpdfstring{$\ast$}{*}, const void \texorpdfstring{$\ast$}{*})}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_gaf6f6b867ea6ce0dc4de2b01e949ac3d5}{bsearch()} function searches an array of {\ttfamily nmemb} objects, the initial member of which is pointed to by {\ttfamily base}, for a member that matches the object pointed to by {\ttfamily key}. The size of each member of the array is specified by {\ttfamily size}.
+
+The contents of the array should be in ascending sorted order according to the comparison function referenced by {\ttfamily compar}. The {\ttfamily compar} routine is expected to have two arguments which point to the key object and to an array member, in that order, and should return an integer less than, equal to, or greater than zero if the key object is found, respectively, to be less than, to match, or be greater than the array member.
+
+The \doxylink{group__avr__stdlib_gaf6f6b867ea6ce0dc4de2b01e949ac3d5}{bsearch()} function returns a pointer to a matching member of the array, or a null pointer if no match is found. If two members compare as equal, which member is matched is unspecified. \Hypertarget{group__avr__stdlib_gae790b88051861a89ba5f4a458922fc02}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!calloc@{calloc}}
+\index{calloc@{calloc}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{calloc()}{calloc()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_gae790b88051861a89ba5f4a458922fc02} 
+void \texorpdfstring{$\ast$}{*} calloc (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{\+\_\+\+\_\+nele}{, }\item[{size\+\_\+t}]{\+\_\+\+\_\+size}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Allocate {\ttfamily nele} elements of {\ttfamily size} each. Identical to calling {\ttfamily \doxylink{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8}{malloc()}} using {\ttfamily nele \texorpdfstring{$\ast$}{*} size} as argument, except the allocated memory will be cleared to zero. \Hypertarget{group__avr__stdlib_ga63314983c7ee996c09f9e521eda5d399}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!div@{div}}
+\index{div@{div}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{div()}{div()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga63314983c7ee996c09f9e521eda5d399} 
+\mbox{\hyperlink{structdiv__t}{div\+\_\+t}} div (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+num}{, }\item[{int}]{\+\_\+\+\_\+denom}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga63314983c7ee996c09f9e521eda5d399}{div()} function computes the value {\ttfamily num/denom} and returns the quotient and remainder in a structure named {\ttfamily \doxylink{structdiv__t}{div\+\_\+t}} that contains two int members named {\ttfamily quot} and {\ttfamily rem}. \Hypertarget{group__avr__stdlib_ga3f07a282f28b2754b0e1d23679fc92c5}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!dtostre@{dtostre}}
+\index{dtostre@{dtostre}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{dtostre()}{dtostre()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga3f07a282f28b2754b0e1d23679fc92c5} 
+char \texorpdfstring{$\ast$}{*} dtostre (\begin{DoxyParamCaption}\item[{double}]{\+\_\+\+\_\+val}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+s}{, }\item[{unsigned char}]{\+\_\+\+\_\+prec}{, }\item[{unsigned char}]{\+\_\+\+\_\+flags}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga3f07a282f28b2754b0e1d23679fc92c5}{dtostre()} function is similar to the \doxylink{group__avr__stdlib_ga0ae16bbdf51c0be563cfff9d6c05d8f1}{ftostre()} function, except that it converts a {\ttfamily double} value instead of a {\ttfamily float} value.
+
+\doxylink{group__avr__stdlib_ga3f07a282f28b2754b0e1d23679fc92c5}{dtostre()} is currently only supported when {\ttfamily double} is a 32-\/bit type. \Hypertarget{group__avr__stdlib_ga7c4fb1dcdd7424b5fb1ad197a9ac2992}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!dtostrf@{dtostrf}}
+\index{dtostrf@{dtostrf}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{dtostrf()}{dtostrf()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga7c4fb1dcdd7424b5fb1ad197a9ac2992} 
+char \texorpdfstring{$\ast$}{*} dtostrf (\begin{DoxyParamCaption}\item[{double}]{\+\_\+\+\_\+val}{, }\item[{signed char}]{\+\_\+\+\_\+width}{, }\item[{unsigned char}]{\+\_\+\+\_\+prec}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+s}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga7c4fb1dcdd7424b5fb1ad197a9ac2992}{dtostrf()} function is similar to the \doxylink{group__avr__stdlib_gadc15e117d82b6b613b2d3874d5ad951b}{ftostrf()} function, except that converts a {\ttfamily double} value instead of a {\ttfamily float} value.
+
+\doxylink{group__avr__stdlib_ga8741c23a75d598221ca983f7599bce0f}{ldtostre()} is currently only supported when {\ttfamily double} is a 32-\/bit type. \Hypertarget{group__avr__stdlib_ga137096a48cc0c731052cadfb69c39b34}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!exit@{exit}}
+\index{exit@{exit}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{exit()}{exit()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga137096a48cc0c731052cadfb69c39b34} 
+void exit (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+status}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga137096a48cc0c731052cadfb69c39b34}{exit()} function terminates the application. Since there is no environment to return to, {\ttfamily status} is ignored, and code execution will eventually reach an infinite loop, thereby effectively halting all code processing. Before entering the infinite loop, interrupts are globally disabled.
+
+Global destructors will be called before halting execution, see the .fini sections. \Hypertarget{group__avr__stdlib_gafb8699abb1f51d920a176e695ff3be8a}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!free@{free}}
+\index{free@{free}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{free()}{free()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_gafb8699abb1f51d920a176e695ff3be8a} 
+void free (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+ptr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_gafb8699abb1f51d920a176e695ff3be8a}{free()} function causes the allocated memory referenced by {\ttfamily ptr} to be made available for future allocations. If {\ttfamily ptr} is NULL, no action occurs. \Hypertarget{group__avr__stdlib_ga0ae16bbdf51c0be563cfff9d6c05d8f1}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!ftostre@{ftostre}}
+\index{ftostre@{ftostre}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{ftostre()}{ftostre()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga0ae16bbdf51c0be563cfff9d6c05d8f1} 
+char \texorpdfstring{$\ast$}{*} ftostre (\begin{DoxyParamCaption}\item[{float}]{\+\_\+\+\_\+val}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+s}{, }\item[{unsigned char}]{\+\_\+\+\_\+prec}{, }\item[{unsigned char}]{\+\_\+\+\_\+flags}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga0ae16bbdf51c0be563cfff9d6c05d8f1}{ftostre()} function converts the {\ttfamily float} value passed in {\ttfamily val} into an ASCII representation that will be stored under {\ttfamily s}. The caller is responsible for providing sufficient storage in {\ttfamily s}.
+
+Conversion is done in the format {\ttfamily "{}\mbox{[}-\/\mbox{]}d.\+ddde{$\pm$}dd"{}} where there is one digit before the decimal-\/point character and the number of digits after it is equal to the precision {\ttfamily prec}; if the precision is zero, no decimal-\/point character appears. If {\ttfamily flags} has the \doxylink{group__avr__stdlib_ga125348f1e1fed1793426f4c4dc6fb2f7}{DTOSTR\+\_\+\+UPPERCASE} bit set, the letter {\ttfamily \textquotesingle{}E\textquotesingle{}} (rather than {\ttfamily \textquotesingle{}e\textquotesingle{}} ) will be used to introduce the exponent. The exponent always contains two digits; if the value is zero, the exponent is {\ttfamily "{}00"{}}.
+
+If {\ttfamily flags} has the \doxylink{group__avr__stdlib_ga815d0d26e215d9b78af1cb2288d22361}{DTOSTR\+\_\+\+ALWAYS\+\_\+\+SIGN} bit set, a space character will be placed into the leading position for positive numbers.
+
+If {\ttfamily flags} has the \doxylink{group__avr__stdlib_ga268774f80047812307365f3113109767}{DTOSTR\+\_\+\+PLUS\+\_\+\+SIGN} bit set, a plus sign will be used instead of a space character in this case.
+
+The \doxylink{group__avr__stdlib_ga0ae16bbdf51c0be563cfff9d6c05d8f1}{ftostre()} function returns the pointer to the converted string {\ttfamily s}. \Hypertarget{group__avr__stdlib_gadc15e117d82b6b613b2d3874d5ad951b}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!ftostrf@{ftostrf}}
+\index{ftostrf@{ftostrf}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{ftostrf()}{ftostrf()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_gadc15e117d82b6b613b2d3874d5ad951b} 
+char \texorpdfstring{$\ast$}{*} ftostrf (\begin{DoxyParamCaption}\item[{float}]{\+\_\+\+\_\+val}{, }\item[{signed char}]{\+\_\+\+\_\+width}{, }\item[{unsigned char}]{\+\_\+\+\_\+prec}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+s}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_gadc15e117d82b6b613b2d3874d5ad951b}{ftostrf()} function converts the {\ttfamily float} value passed in {\ttfamily val} into an ASCII representationthat will be stored in {\ttfamily s}. The caller is responsible for providing sufficient storage in {\ttfamily s}.
+
+Conversion is done in the format {\ttfamily "{}\mbox{[}-\/\mbox{]}d.\+ddd"{}}. The minimum field width of the output string (including the possible {\ttfamily \textquotesingle{}}.\textquotesingle{} and the possible sign for negative values) is given in {\ttfamily width}, and {\ttfamily prec} determines the number of digits after the decimal sign. {\ttfamily width} is signed value, negative for left adjustment.
+
+The \doxylink{group__avr__stdlib_gadc15e117d82b6b613b2d3874d5ad951b}{ftostrf()} function returns the pointer to the converted string {\ttfamily s}. \Hypertarget{group__avr__stdlib_gab019c39ef8d7b5e34e663f86b5c8f85b}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!itoa@{itoa}}
+\index{itoa@{itoa}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{itoa()}{itoa()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_gab019c39ef8d7b5e34e663f86b5c8f85b} 
+\+\_\+\+\_\+inline\+\_\+\+\_\+ \+\_\+\+\_\+\+ATTR\+\_\+\+GNU\+\_\+\+INLINE\+\_\+\+\_\+ char \texorpdfstring{$\ast$}{*} itoa (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+val}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+s}{, }\item[{int}]{\+\_\+\+\_\+radix}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Convert an integer to a string. 
+
+The function \doxylink{group__avr__stdlib_gab019c39ef8d7b5e34e663f86b5c8f85b}{itoa()} converts the integer value from {\ttfamily val} into an ASCII representation that will be stored under {\ttfamily s}. The caller is responsible for providing sufficient storage in {\ttfamily s}.
+
+\begin{DoxyNote}{Note}
+The minimal size of the buffer {\ttfamily s} depends on the choice of radix. For example, if the radix is 2 (binary), you need to supply a buffer with a minimal length of 8 \texorpdfstring{$\ast$}{*} sizeof (int) + 1 characters, i.\+e. one character for each bit plus one for the string terminator. Using a larger radix will require a smaller minimal buffer size.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+If the buffer is too small, you risk a buffer overflow.
+\end{DoxyWarning}
+Conversion is done using the {\ttfamily radix} as base, which may be a number between 2 (binary conversion) and up to 36. If {\ttfamily radix} is greater than 10, the next digit after {\ttfamily \textquotesingle{}9\textquotesingle{}} will be the letter {\ttfamily \textquotesingle{}a\textquotesingle{}}.
+
+If radix is 10 and val is negative, a minus sign will be prepended.
+
+The \doxylink{group__avr__stdlib_gab019c39ef8d7b5e34e663f86b5c8f85b}{itoa()} function returns the pointer passed as {\ttfamily s}. \Hypertarget{group__avr__stdlib_ga51399546cb1492103d553abf43ff6bd6}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!ldiv@{ldiv}}
+\index{ldiv@{ldiv}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{ldiv()}{ldiv()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga51399546cb1492103d553abf43ff6bd6} 
+\mbox{\hyperlink{structldiv__t}{ldiv\+\_\+t}} ldiv (\begin{DoxyParamCaption}\item[{long}]{\+\_\+\+\_\+num}{, }\item[{long}]{\+\_\+\+\_\+denom}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga51399546cb1492103d553abf43ff6bd6}{ldiv()} function computes the value {\ttfamily num/denom} and returns the quotient and remainder in a structure named {\ttfamily \doxylink{structldiv__t}{ldiv\+\_\+t}} that contains two long integer members named {\ttfamily quot} and {\ttfamily rem}. \Hypertarget{group__avr__stdlib_ga8741c23a75d598221ca983f7599bce0f}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!ldtostre@{ldtostre}}
+\index{ldtostre@{ldtostre}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{ldtostre()}{ldtostre()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga8741c23a75d598221ca983f7599bce0f} 
+char \texorpdfstring{$\ast$}{*} ldtostre (\begin{DoxyParamCaption}\item[{long double}]{\+\_\+\+\_\+val}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+s}{, }\item[{unsigned char}]{\+\_\+\+\_\+prec}{, }\item[{unsigned char}]{\+\_\+\+\_\+flags}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga8741c23a75d598221ca983f7599bce0f}{ldtostre()} function is similar to the \doxylink{group__avr__stdlib_ga0ae16bbdf51c0be563cfff9d6c05d8f1}{ftostre()} function, except that it converts a {\ttfamily long} {\ttfamily double} value instead of a {\ttfamily float} value.
+
+\doxylink{group__avr__stdlib_ga8741c23a75d598221ca983f7599bce0f}{ldtostre()} is currently only supported when {\ttfamily long} {\ttfamily double} is a 32-\/bit type. \Hypertarget{group__avr__stdlib_ga0b8b4fe3639157dbb90ea78d480b01fb}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!ldtostrf@{ldtostrf}}
+\index{ldtostrf@{ldtostrf}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{ldtostrf()}{ldtostrf()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga0b8b4fe3639157dbb90ea78d480b01fb} 
+char \texorpdfstring{$\ast$}{*} ldtostrf (\begin{DoxyParamCaption}\item[{long double}]{\+\_\+\+\_\+val}{, }\item[{signed char}]{\+\_\+\+\_\+width}{, }\item[{unsigned char}]{\+\_\+\+\_\+prec}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+s}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga0b8b4fe3639157dbb90ea78d480b01fb}{ldtostrf()} function is similar to the \doxylink{group__avr__stdlib_gadc15e117d82b6b613b2d3874d5ad951b}{ftostrf()} function, except that converts a {\ttfamily long} {\ttfamily double} value instead of a {\ttfamily float} value.
+
+\doxylink{group__avr__stdlib_ga8741c23a75d598221ca983f7599bce0f}{ldtostre()} is currently only supported when {\ttfamily long} {\ttfamily double} is a 32-\/bit type. \Hypertarget{group__avr__stdlib_ga33fd8ed85bcc53e8519e9b2f7c9cfbee}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!ltoa@{ltoa}}
+\index{ltoa@{ltoa}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{ltoa()}{ltoa()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga33fd8ed85bcc53e8519e9b2f7c9cfbee} 
+\+\_\+\+\_\+inline\+\_\+\+\_\+ \+\_\+\+\_\+\+ATTR\+\_\+\+GNU\+\_\+\+INLINE\+\_\+\+\_\+ char \texorpdfstring{$\ast$}{*} ltoa (\begin{DoxyParamCaption}\item[{long}]{\+\_\+\+\_\+val}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+s}{, }\item[{int}]{\+\_\+\+\_\+radix}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Convert a long integer to a string. 
+
+The function \doxylink{group__avr__stdlib_ga33fd8ed85bcc53e8519e9b2f7c9cfbee}{ltoa()} converts the long integer value from {\ttfamily val} into an ASCII representation that will be stored under {\ttfamily s}. The caller is responsible for providing sufficient storage in {\ttfamily s}.
+
+\begin{DoxyNote}{Note}
+The minimal size of the buffer {\ttfamily s} depends on the choice of radix. For example, if the radix is 2 (binary), you need to supply a buffer with a minimal length of 8 \texorpdfstring{$\ast$}{*} sizeof (long int) + 1 characters, i.\+e. one character for each bit plus one for the string terminator. Using a larger radix will require a smaller minimal buffer size.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+If the buffer is too small, you risk a buffer overflow.
+\end{DoxyWarning}
+Conversion is done using the {\ttfamily radix} as base, which may be a number between 2 (binary conversion) and up to 36. If {\ttfamily radix} is greater than 10, the next digit after {\ttfamily \textquotesingle{}9\textquotesingle{}} will be the letter {\ttfamily \textquotesingle{}a\textquotesingle{}}.
+
+If radix is 10 and val is negative, a minus sign will be prepended.
+
+The \doxylink{group__avr__stdlib_ga33fd8ed85bcc53e8519e9b2f7c9cfbee}{ltoa()} function returns the pointer passed as {\ttfamily s}. \Hypertarget{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!malloc@{malloc}}
+\index{malloc@{malloc}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{malloc()}{malloc()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8} 
+void \texorpdfstring{$\ast$}{*} malloc (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{\+\_\+\+\_\+size}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8}{malloc()} function allocates {\ttfamily size} bytes of memory. If \doxylink{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8}{malloc()} fails, a NULL pointer is returned.
+
+Note that \doxylink{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8}{malloc()} does {\itshape not} initialize the returned memory to zero bytes.
+
+See the chapter about \doxylink{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8}{malloc() usage} for implementation details. \Hypertarget{group__avr__stdlib_gafd4bf2faec43342e7ad3d2ab37bac1fe}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!qsort@{qsort}}
+\index{qsort@{qsort}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{qsort()}{qsort()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_gafd4bf2faec43342e7ad3d2ab37bac1fe} 
+void qsort (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+base}{, }\item[{size\+\_\+t}]{\+\_\+\+\_\+nmemb}{, }\item[{size\+\_\+t}]{\+\_\+\+\_\+size}{, }\item[{\mbox{\hyperlink{group__avr__stdlib_ga35e28bfcc8d641e0eebd66f4dc559a3f}{\+\_\+\+\_\+compar\+\_\+fn\+\_\+t}}}]{\+\_\+\+\_\+compar}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_gafd4bf2faec43342e7ad3d2ab37bac1fe}{qsort()} function is a modified partition-\/exchange sort, or quicksort.
+
+The \doxylink{group__avr__stdlib_gafd4bf2faec43342e7ad3d2ab37bac1fe}{qsort()} function sorts an array of {\ttfamily nmemb} objects, the initial member of which is pointed to by {\ttfamily base}. The size of each object is specified by {\ttfamily size}. The contents of the array base are sorted in ascending order according to a comparison function pointed to by {\ttfamily compar}, which requires two arguments pointing to the objects being compared.
+
+The comparison function must return an integer less than, equal to, or greater than zero if the first argument is considered to be respectively less than, equal to, or greater than the second. \Hypertarget{group__avr__stdlib_gae23144bcbb8e3742b00eb687c36654d1}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!rand@{rand}}
+\index{rand@{rand}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{rand()}{rand()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_gae23144bcbb8e3742b00eb687c36654d1} 
+int rand (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_gae23144bcbb8e3742b00eb687c36654d1}{rand()} function computes a sequence of pseudo-\/random integers in the range of 0 to {\ttfamily RAND\+\_\+\+MAX} (as defined by the header file \texorpdfstring{$<$}{<}\doxylink{stdlib_8h}{stdlib.\+h}\texorpdfstring{$>$}{>}).
+
+The \doxylink{group__avr__stdlib_gacceff9dc95bb3c5562dc9e61fc3d9075}{srand()} function sets its argument {\ttfamily seed} as the seed for a new sequence of pseudo-\/random numbers to be returned by \doxylink{group__avr__stdlib_gae23144bcbb8e3742b00eb687c36654d1}{rand()}. These sequences are repeatable by calling \doxylink{group__avr__stdlib_gacceff9dc95bb3c5562dc9e61fc3d9075}{srand()} with the same seed value.
+
+If no seed value is provided, the functions are automatically seeded with a value of 1.
+
+In compliance with the C standard, these functions operate on {\ttfamily int} arguments. Since the underlying algorithm already uses 32-\/bit calculations, this causes a loss of precision. See {\ttfamily \doxylink{group__avr__stdlib_ga114aeb1751119382aaf3340355b22cfd}{random()}} for an alternate set of functions that retains full 32-\/bit precision. \Hypertarget{group__avr__stdlib_gaf5085001be836a0f2a5d3269a7c9fd04}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!rand\_r@{rand\_r}}
+\index{rand\_r@{rand\_r}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{rand\_r()}{rand\_r()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_gaf5085001be836a0f2a5d3269a7c9fd04} 
+int rand\+\_\+r (\begin{DoxyParamCaption}\item[{unsigned long \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+ctx}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Variant of \doxylink{group__avr__stdlib_gae23144bcbb8e3742b00eb687c36654d1}{rand()} that stores the context in the user-\/supplied variable located at {\ttfamily ctx} instead of a static library variable so the function becomes re-\/entrant. \Hypertarget{group__avr__stdlib_ga114aeb1751119382aaf3340355b22cfd}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!random@{random}}
+\index{random@{random}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{random()}{random()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga114aeb1751119382aaf3340355b22cfd} 
+long random (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga114aeb1751119382aaf3340355b22cfd}{random()} function computes a sequence of pseudo-\/random integers in the range of 0 to {\ttfamily RANDOM\+\_\+\+MAX} (as defined by the header file \texorpdfstring{$<$}{<}\doxylink{stdlib_8h}{stdlib.\+h}\texorpdfstring{$>$}{>}).
+
+The \doxylink{group__avr__stdlib_ga4fca27496ca29c0a723d197696641eff}{srandom()} function sets its argument {\ttfamily seed} as the seed for a new sequence of pseudo-\/random numbers to be returned by \doxylink{group__avr__stdlib_gae23144bcbb8e3742b00eb687c36654d1}{rand()}. These sequences are repeatable by calling \doxylink{group__avr__stdlib_ga4fca27496ca29c0a723d197696641eff}{srandom()} with the same seed value.
+
+If no seed value is provided, the functions are automatically seeded with a value of 1. \Hypertarget{group__avr__stdlib_gaa99a0733f06d2b9960a1401c2721af1e}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!random\_r@{random\_r}}
+\index{random\_r@{random\_r}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{random\_r()}{random\_r()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_gaa99a0733f06d2b9960a1401c2721af1e} 
+long random\+\_\+r (\begin{DoxyParamCaption}\item[{unsigned long \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+ctx}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Variant of \doxylink{group__avr__stdlib_ga114aeb1751119382aaf3340355b22cfd}{random()} that stores the context in the user-\/supplied variable located at {\ttfamily ctx} instead of a static library variable so the function becomes re-\/entrant. \Hypertarget{group__avr__stdlib_ga4f1abeeee826968fbe32221e055a975e}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!realloc@{realloc}}
+\index{realloc@{realloc}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{realloc()}{realloc()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga4f1abeeee826968fbe32221e055a975e} 
+void \texorpdfstring{$\ast$}{*} realloc (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+ptr}{, }\item[{size\+\_\+t}]{\+\_\+\+\_\+size}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga4f1abeeee826968fbe32221e055a975e}{realloc()} function tries to change the size of the region allocated at {\ttfamily ptr} to the new {\ttfamily size} value. It returns a pointer to the new region. The returned pointer might be the same as the old pointer, or a pointer to a completely different region.
+
+The contents of the returned region up to either the old or the new size value (whatever is less) will be identical to the contents of the old region, even in case a new region had to be allocated.
+
+It is acceptable to pass {\ttfamily ptr} as NULL, in which case \doxylink{group__avr__stdlib_ga4f1abeeee826968fbe32221e055a975e}{realloc()} will behave identical to \doxylink{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8}{malloc()}.
+
+If the new memory cannot be allocated, \doxylink{group__avr__stdlib_ga4f1abeeee826968fbe32221e055a975e}{realloc()} returns NULL, and the region at {\ttfamily ptr} will not be changed. \Hypertarget{group__avr__stdlib_gacceff9dc95bb3c5562dc9e61fc3d9075}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!srand@{srand}}
+\index{srand@{srand}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{srand()}{srand()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_gacceff9dc95bb3c5562dc9e61fc3d9075} 
+void srand (\begin{DoxyParamCaption}\item[{unsigned int}]{\+\_\+\+\_\+seed}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Pseudo-\/random number generator seeding; see \doxylink{group__avr__stdlib_gae23144bcbb8e3742b00eb687c36654d1}{rand()}. \Hypertarget{group__avr__stdlib_ga4fca27496ca29c0a723d197696641eff}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!srandom@{srandom}}
+\index{srandom@{srandom}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{srandom()}{srandom()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga4fca27496ca29c0a723d197696641eff} 
+void srandom (\begin{DoxyParamCaption}\item[{unsigned long}]{\+\_\+\+\_\+seed}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Pseudo-\/random number generator seeding; see \doxylink{group__avr__stdlib_ga114aeb1751119382aaf3340355b22cfd}{random()}. \Hypertarget{group__avr__stdlib_ga5ee4d110a3bb55d2eadda05e3ebedf8a}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!strtod@{strtod}}
+\index{strtod@{strtod}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{strtod()}{strtod()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga5ee4d110a3bb55d2eadda05e3ebedf8a} 
+double strtod (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+nptr}{, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+endptr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga5ee4d110a3bb55d2eadda05e3ebedf8a}{strtod()} function is similar to strtof(), except that the conversion result is of type {\ttfamily double} instead of {\ttfamily float}.
+
+\doxylink{group__avr__stdlib_ga5ee4d110a3bb55d2eadda05e3ebedf8a}{strtod()} is currently only supported when {\ttfamily double} is a 32-\/bit type. \Hypertarget{group__avr__stdlib_gaf8ce3b8dae3d45c34c3b172de503f7b3}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!strtol@{strtol}}
+\index{strtol@{strtol}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{strtol()}{strtol()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_gaf8ce3b8dae3d45c34c3b172de503f7b3} 
+long strtol (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+nptr}{, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+endptr}{, }\item[{int}]{\+\_\+\+\_\+base}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_gaf8ce3b8dae3d45c34c3b172de503f7b3}{strtol()} function converts the string in {\ttfamily nptr} to a long value. The conversion is done according to the given base, which must be between 2 and 36 inclusive, or be the special value 0.
+
+The string may begin with an arbitrary amount of white space (as determined by \doxylink{group__ctype_ga16e58710aba8108549a1a3c33691b24e}{isspace()}) followed by a single optional {\ttfamily \textquotesingle{}+\textquotesingle{}} or {\ttfamily \textquotesingle{}-\/\textquotesingle{}} sign. If {\ttfamily base} is zero or 16, the string may then include a {\ttfamily "{}0x"{}} prefix, and the number will be read in base 16; otherwise, a zero base is taken as 10 (decimal) unless the next character is {\ttfamily \textquotesingle{}0\textquotesingle{}}, in which case it is taken as 8 (octal).
+
+The remainder of the string is converted to a long value in the obvious manner, stopping at the first character which is not a valid digit in the given base. (In bases above 10, the letter {\ttfamily \textquotesingle{}A\textquotesingle{}} in either upper or lower case represents 10, {\ttfamily \textquotesingle{}B\textquotesingle{}} represents 11, and so forth, with {\ttfamily \textquotesingle{}Z\textquotesingle{}} representing 35.)
+
+If {\ttfamily endptr} is not NULL, \doxylink{group__avr__stdlib_gaf8ce3b8dae3d45c34c3b172de503f7b3}{strtol()} stores the address of the first invalid character in {\ttfamily \texorpdfstring{$\ast$}{*}endptr}. If there were no digits at all, however, \doxylink{group__avr__stdlib_gaf8ce3b8dae3d45c34c3b172de503f7b3}{strtol()} stores the original value of {\ttfamily nptr} in {\ttfamily endptr}. (Thus, if {\ttfamily \texorpdfstring{$\ast$}{*}nptr} is not {\ttfamily \textquotesingle{}\textbackslash{}0\textquotesingle{}} but {\ttfamily \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}endptr} is {\ttfamily \textquotesingle{}\textbackslash{}0\textquotesingle{}} on return, the entire string was valid.)
+
+The \doxylink{group__avr__stdlib_gaf8ce3b8dae3d45c34c3b172de503f7b3}{strtol()} function returns the result of the conversion, unless the value would underflow or overflow. If no conversion could be performed, 0 is returned. If an overflow or underflow occurs, {\ttfamily errno} is set to \doxylink{group__avr__errno}{ERANGE} and the function return value is clamped to {\ttfamily LONG\+\_\+\+MIN} or {\ttfamily LONG\+\_\+\+MAX}, respectively. \Hypertarget{group__avr__stdlib_ga61043ae34c33c61780a2d9c52f065782}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!strtold@{strtold}}
+\index{strtold@{strtold}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{strtold()}{strtold()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga61043ae34c33c61780a2d9c52f065782} 
+long double strtold (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+nptr}{, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+endptr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_ga61043ae34c33c61780a2d9c52f065782}{strtold()} function is similar to strtof(), except that the conversion result is of type {\ttfamily long} {\ttfamily double} instead of {\ttfamily float}.
+
+\doxylink{group__avr__stdlib_ga61043ae34c33c61780a2d9c52f065782}{strtold()} is currently only supported when {\ttfamily long} {\ttfamily double} is a 32-\/bit type. \Hypertarget{group__avr__stdlib_gaea44aa48bda8261f794dcb2d1e7ab2b2}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!strtoul@{strtoul}}
+\index{strtoul@{strtoul}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{strtoul()}{strtoul()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_gaea44aa48bda8261f794dcb2d1e7ab2b2} 
+unsigned long strtoul (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+nptr}{, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+endptr}{, }\item[{int}]{\+\_\+\+\_\+base}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+The \doxylink{group__avr__stdlib_gaea44aa48bda8261f794dcb2d1e7ab2b2}{strtoul()} function converts the string in {\ttfamily nptr} to an unsigned long value. The conversion is done according to the given base, which must be between 2 and 36 inclusive, or be the special value 0.
+
+The string may begin with an arbitrary amount of white space (as determined by \doxylink{group__ctype_ga16e58710aba8108549a1a3c33691b24e}{isspace()}) followed by a single optional {\ttfamily \textquotesingle{}+\textquotesingle{}} or {\ttfamily \textquotesingle{}-\/\textquotesingle{}} sign. If {\ttfamily base} is zero or 16, the string may then include a {\ttfamily "{}0x"{}} prefix, and the number will be read in base 16; otherwise, a zero base is taken as 10 (decimal) unless the next character is {\ttfamily \textquotesingle{}0\textquotesingle{}}, in which case it is taken as 8 (octal).
+
+The remainder of the string is converted to an unsigned long value in the obvious manner, stopping at the first character which is not a valid digit in the given base. (In bases above 10, the letter {\ttfamily \textquotesingle{}A\textquotesingle{}} in either upper or lower case represents 10, {\ttfamily \textquotesingle{}B\textquotesingle{}} represents 11, and so forth, with {\ttfamily \textquotesingle{}Z\textquotesingle{}} representing 35.)
+
+If {\ttfamily endptr} is not NULL, \doxylink{group__avr__stdlib_gaea44aa48bda8261f794dcb2d1e7ab2b2}{strtoul()} stores the address of the first invalid character in {\ttfamily \texorpdfstring{$\ast$}{*}endptr}. If there were no digits at all, however, \doxylink{group__avr__stdlib_gaea44aa48bda8261f794dcb2d1e7ab2b2}{strtoul()} stores the original value of {\ttfamily nptr} in {\ttfamily endptr}. (Thus, if {\ttfamily \texorpdfstring{$\ast$}{*}nptr} is not {\ttfamily \textquotesingle{}\textbackslash{}0\textquotesingle{}} but {\ttfamily \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}endptr} is {\ttfamily \textquotesingle{}\textbackslash{}0\textquotesingle{}} on return, the entire string was valid.)
+
+The \doxylink{group__avr__stdlib_gaea44aa48bda8261f794dcb2d1e7ab2b2}{strtoul()} function return either the result of the conversion or, if there was a leading minus sign, the negation of the result of the conversion, unless the original (non-\/negated) value would overflow; in the latter case, \doxylink{group__avr__stdlib_gaea44aa48bda8261f794dcb2d1e7ab2b2}{strtoul()} returns ULONG\+\_\+\+MAX, and {\ttfamily errno} is set to \doxylink{group__avr__errno}{ERANGE}. If no conversion could be performed, 0 is returned. \Hypertarget{group__avr__stdlib_ga3d5d535720639cf3e50cb3984a3cb7db}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!ultoa@{ultoa}}
+\index{ultoa@{ultoa}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{ultoa()}{ultoa()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga3d5d535720639cf3e50cb3984a3cb7db} 
+\+\_\+\+\_\+inline\+\_\+\+\_\+ \+\_\+\+\_\+\+ATTR\+\_\+\+GNU\+\_\+\+INLINE\+\_\+\+\_\+ char \texorpdfstring{$\ast$}{*} ultoa (\begin{DoxyParamCaption}\item[{unsigned long}]{\+\_\+\+\_\+val}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+s}{, }\item[{int}]{\+\_\+\+\_\+radix}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Convert an unsigned long integer to a string. 
+
+The function \doxylink{group__avr__stdlib_ga3d5d535720639cf3e50cb3984a3cb7db}{ultoa()} converts the unsigned long integer value from {\ttfamily val} into an ASCII representation that will be stored under {\ttfamily s}. The caller is responsible for providing sufficient storage in {\ttfamily s}.
+
+\begin{DoxyNote}{Note}
+The minimal size of the buffer {\ttfamily s} depends on the choice of radix. For example, if the radix is 2 (binary), you need to supply a buffer with a minimal length of 8 \texorpdfstring{$\ast$}{*} sizeof (unsigned long int) + 1 characters, i.\+e. one character for each bit plus one for the string terminator. Using a larger radix will require a smaller minimal buffer size.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+If the buffer is too small, you risk a buffer overflow.
+\end{DoxyWarning}
+Conversion is done using the {\ttfamily radix} as base, which may be a number between 2 (binary conversion) and up to 36. If {\ttfamily radix} is greater than 10, the next digit after {\ttfamily \textquotesingle{}9\textquotesingle{}} will be the letter {\ttfamily \textquotesingle{}a\textquotesingle{}}.
+
+The \doxylink{group__avr__stdlib_ga3d5d535720639cf3e50cb3984a3cb7db}{ultoa()} function returns the pointer passed as {\ttfamily s}. \Hypertarget{group__avr__stdlib_gaa02734f086363e58f248dc849b6657b1}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!utoa@{utoa}}
+\index{utoa@{utoa}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{utoa()}{utoa()}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_gaa02734f086363e58f248dc849b6657b1} 
+\+\_\+\+\_\+inline\+\_\+\+\_\+ \+\_\+\+\_\+\+ATTR\+\_\+\+GNU\+\_\+\+INLINE\+\_\+\+\_\+ char \texorpdfstring{$\ast$}{*} utoa (\begin{DoxyParamCaption}\item[{unsigned int}]{\+\_\+\+\_\+val}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{\+\_\+\+\_\+s}{, }\item[{int}]{\+\_\+\+\_\+radix}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Convert an unsigned integer to a string. 
+
+The function \doxylink{group__avr__stdlib_gaa02734f086363e58f248dc849b6657b1}{utoa()} converts the unsigned integer value from {\ttfamily val} into an ASCII representation that will be stored under {\ttfamily s}. The caller is responsible for providing sufficient storage in {\ttfamily s}.
+
+\begin{DoxyNote}{Note}
+The minimal size of the buffer {\ttfamily s} depends on the choice of radix. For example, if the radix is 2 (binary), you need to supply a buffer with a minimal length of 8 \texorpdfstring{$\ast$}{*} sizeof (unsigned int) + 1 characters, i.\+e. one character for each bit plus one for the string terminator. Using a larger radix will require a smaller minimal buffer size.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+If the buffer is too small, you risk a buffer overflow.
+\end{DoxyWarning}
+Conversion is done using the {\ttfamily radix} as base, which may be a number between 2 (binary conversion) and up to 36. If {\ttfamily radix} is greater than 10, the next digit after {\ttfamily \textquotesingle{}9\textquotesingle{}} will be the letter {\ttfamily \textquotesingle{}a\textquotesingle{}}.
+
+The \doxylink{group__avr__stdlib_gaa02734f086363e58f248dc849b6657b1}{utoa()} function returns the pointer passed as {\ttfamily s}. 
+
+\label{doc-var-members}
+\Hypertarget{group__avr__stdlib_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{group__avr__stdlib_ga4d7b1bf0f75d529cc75229a266132115}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!\_\_malloc\_heap\_end@{\_\_malloc\_heap\_end}}
+\index{\_\_malloc\_heap\_end@{\_\_malloc\_heap\_end}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{\_\_malloc\_heap\_end}{\_\_malloc\_heap\_end}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga4d7b1bf0f75d529cc75229a266132115} 
+char\texorpdfstring{$\ast$}{*} \+\_\+\+\_\+malloc\+\_\+heap\+\_\+end\hspace{0.3cm}{\ttfamily [extern]}}
+
+{\ttfamily \doxylink{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8}{malloc()}} tunable. \Hypertarget{group__avr__stdlib_ga9310042b3956282440c091d20cb98c5f}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!\_\_malloc\_heap\_start@{\_\_malloc\_heap\_start}}
+\index{\_\_malloc\_heap\_start@{\_\_malloc\_heap\_start}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{\_\_malloc\_heap\_start}{\_\_malloc\_heap\_start}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_ga9310042b3956282440c091d20cb98c5f} 
+char\texorpdfstring{$\ast$}{*} \+\_\+\+\_\+malloc\+\_\+heap\+\_\+start\hspace{0.3cm}{\ttfamily [extern]}}
+
+{\ttfamily \doxylink{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8}{malloc()}} tunable. \Hypertarget{group__avr__stdlib_gaffadd67736fd340e893fb22c207de597}\index{$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}!\_\_malloc\_margin@{\_\_malloc\_margin}}
+\index{\_\_malloc\_margin@{\_\_malloc\_margin}!$<$stdlib.h$>$: General utilities@{$<$stdlib.h$>$: General utilities}}
+\doxysubsubsection{\texorpdfstring{\_\_malloc\_margin}{\_\_malloc\_margin}}
+{\footnotesize\ttfamily \label{group__avr__stdlib_gaffadd67736fd340e893fb22c207de597} 
+size\+\_\+t \+\_\+\+\_\+malloc\+\_\+margin\hspace{0.3cm}{\ttfamily [extern]}}
+
+{\ttfamily \doxylink{group__avr__stdlib_ga90b65e3f8bc08971060c426a9091dca8}{malloc()}} tunable. 

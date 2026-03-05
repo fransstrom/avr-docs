@@ -1,0 +1,134 @@
+\doxysection{\texorpdfstring{$<$}{<}avr/wdt.\+h\texorpdfstring{$>$}{>}\+: Watchdog timer handling }
+\hypertarget{group__avr__watchdog}{}\label{group__avr__watchdog}\index{$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__avr__watchdog_ga9e52c54d10b6a6a7ce04aaaa4abea51f}{wdt\+\_\+reset}}()
+\item 
+\#define \mbox{\hyperlink{group__avr__watchdog_gad45893280f49113ffc2e67e1d741f29d}{WDTO\+\_\+15\+MS}}~0
+\item 
+\#define \mbox{\hyperlink{group__avr__watchdog_ga057dd21dc54e71de0e20d8bd5734915d}{WDTO\+\_\+30\+MS}}~1
+\item 
+\#define \mbox{\hyperlink{group__avr__watchdog_ga7a5b072c51c05a34cc38111f0e6724e5}{WDTO\+\_\+60\+MS}}~2
+\item 
+\#define \mbox{\hyperlink{group__avr__watchdog_ga7d028bcdb4a4103549fc6fb4ec07fbcd}{WDTO\+\_\+120\+MS}}~3
+\item 
+\#define \mbox{\hyperlink{group__avr__watchdog_ga66d5f50cc76b92c76900d77ef577d53e}{WDTO\+\_\+250\+MS}}~4
+\item 
+\#define \mbox{\hyperlink{group__avr__watchdog_gacf89fc5fb6c8aa9efaadb86872cfbcdf}{WDTO\+\_\+500\+MS}}~5
+\item 
+\#define \mbox{\hyperlink{group__avr__watchdog_ga36302e15f38a4eeb8a328724bb8165e9}{WDTO\+\_\+1S}}~6
+\item 
+\#define \mbox{\hyperlink{group__avr__watchdog_ga05fc682d276a36d8cc4e9178340ff004}{WDTO\+\_\+2S}}~7
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{wdt_8h}{avr/wdt.h}}>}\ }
+
+\end{DoxyCode}
+
+
+This header file declares the interface to some inline macros handling the watchdog timer present in many AVR devices. In order to prevent the watchdog timer configuration from being accidentally altered by a crashing application, a special timed sequence is required in order to change it. The macros within this header file handle the required sequence automatically before changing any value. Interrupts will be disabled during the manipulation.
+
+\begin{DoxyNote}{Note}
+Depending on the fuse configuration of the particular device, further restrictions might apply, in particular it might be disallowed to turn off the watchdog timer.
+\end{DoxyNote}
+Note that for newer devices (ATmega88 and newer, effectively any AVR that has the option to also generate interrupts), the watchdog timer remains active even after a system reset (except a power-\/on condition), using the fastest prescaler value (approximately 15 ms). It is therefore required to turn off the watchdog early during program startup, the datasheet recommends a sequence like the following\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{stdint_8h}{stdint.h}}>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{wdt_8h}{avr/wdt.h}}>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{uint8\_t\ mcusr\_mirror\ \_\_attribute\_\_\ ((section\ (\textcolor{stringliteral}{"{}.noinit"{}})));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\_\_attribute\_\_((used,\ unused,\ naked,\ section(\textcolor{stringliteral}{"{}.init3"{}})))}
+\DoxyCodeLine{static\ \textcolor{keywordtype}{void}\ get\_mcusr\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ get\_mcusr\ (\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ mcusr\_mirror\ =\ MCUSR;}
+\DoxyCodeLine{\ \ MCUSR\ =\ 0;}
+\DoxyCodeLine{\ \ wdt\_disable();}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+Saving the value of MCUSR in {\ttfamily mcusr\+\_\+mirror} is only needed if the application later wants to examine the reset source, but in particular, clearing the watchdog reset flag before disabling the watchdog is required, according to the datasheet. 
+
+\label{doc-define-members}
+\Hypertarget{group__avr__watchdog_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{group__avr__watchdog_ga9e52c54d10b6a6a7ce04aaaa4abea51f}\index{$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}!wdt\_reset@{wdt\_reset}}
+\index{wdt\_reset@{wdt\_reset}!$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}}
+\doxysubsubsection{\texorpdfstring{wdt\_reset}{wdt\_reset}}
+{\footnotesize\ttfamily \label{group__avr__watchdog_ga9e52c54d10b6a6a7ce04aaaa4abea51f} 
+\#define wdt\+\_\+reset(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_asm\_\_\ \_\_volatile\_\_\ (\textcolor{stringliteral}{"{}wdr"{}})}
+
+\end{DoxyCode}
+Reset the watchdog timer. When the watchdog timer is enabled, a call to this instruction is required before the timer expires, otherwise a watchdog-\/initiated device reset will occur. \Hypertarget{group__avr__watchdog_ga7d028bcdb4a4103549fc6fb4ec07fbcd}\index{$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}!WDTO\_120MS@{WDTO\_120MS}}
+\index{WDTO\_120MS@{WDTO\_120MS}!$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}}
+\doxysubsubsection{\texorpdfstring{WDTO\_120MS}{WDTO\_120MS}}
+{\footnotesize\ttfamily \label{group__avr__watchdog_ga7d028bcdb4a4103549fc6fb4ec07fbcd} 
+\#define WDTO\+\_\+120\+MS~3}
+
+See {\ttfamily WDTO\+\_\+15\+MS} \Hypertarget{group__avr__watchdog_gad45893280f49113ffc2e67e1d741f29d}\index{$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}!WDTO\_15MS@{WDTO\_15MS}}
+\index{WDTO\_15MS@{WDTO\_15MS}!$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}}
+\doxysubsubsection{\texorpdfstring{WDTO\_15MS}{WDTO\_15MS}}
+{\footnotesize\ttfamily \label{group__avr__watchdog_gad45893280f49113ffc2e67e1d741f29d} 
+\#define WDTO\+\_\+15\+MS~0}
+
+Symbolic constants for the watchdog timeout. Since the watchdog timer is based on a free-\/running RC oscillator, the times are approximate only and apply to a supply voltage of 5 V. At lower supply voltages, the times will increase. For older devices, the times will be as large as three times when operating at Vcc = 3 V, while the newer devices (e. g. ATmega128, ATmega8) only experience a negligible change.
+
+Possible timeout values are\+: 15 ms, 30 ms, 60 ms, 120 ms, 250 ms, 500 ms, 1 s, 2 s. (Some devices also allow for 4 s and 8 s.) Symbolic constants are formed by the prefix {\ttfamily WDTO\+\_\+}, followed by the time.
+
+Example that would select a watchdog timer expiry of approximately 500 ms\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{wdt\_enable(\mbox{\hyperlink{group__avr__watchdog_gacf89fc5fb6c8aa9efaadb86872cfbcdf}{WDTO\_500MS}});}
+
+\end{DoxyCode}
+ \Hypertarget{group__avr__watchdog_ga36302e15f38a4eeb8a328724bb8165e9}\index{$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}!WDTO\_1S@{WDTO\_1S}}
+\index{WDTO\_1S@{WDTO\_1S}!$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}}
+\doxysubsubsection{\texorpdfstring{WDTO\_1S}{WDTO\_1S}}
+{\footnotesize\ttfamily \label{group__avr__watchdog_ga36302e15f38a4eeb8a328724bb8165e9} 
+\#define WDTO\+\_\+1S~6}
+
+See {\ttfamily WDTO\+\_\+15\+MS} \Hypertarget{group__avr__watchdog_ga66d5f50cc76b92c76900d77ef577d53e}\index{$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}!WDTO\_250MS@{WDTO\_250MS}}
+\index{WDTO\_250MS@{WDTO\_250MS}!$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}}
+\doxysubsubsection{\texorpdfstring{WDTO\_250MS}{WDTO\_250MS}}
+{\footnotesize\ttfamily \label{group__avr__watchdog_ga66d5f50cc76b92c76900d77ef577d53e} 
+\#define WDTO\+\_\+250\+MS~4}
+
+See {\ttfamily WDTO\+\_\+15\+MS} \Hypertarget{group__avr__watchdog_ga05fc682d276a36d8cc4e9178340ff004}\index{$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}!WDTO\_2S@{WDTO\_2S}}
+\index{WDTO\_2S@{WDTO\_2S}!$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}}
+\doxysubsubsection{\texorpdfstring{WDTO\_2S}{WDTO\_2S}}
+{\footnotesize\ttfamily \label{group__avr__watchdog_ga05fc682d276a36d8cc4e9178340ff004} 
+\#define WDTO\+\_\+2S~7}
+
+See {\ttfamily WDTO\+\_\+15\+MS} \Hypertarget{group__avr__watchdog_ga057dd21dc54e71de0e20d8bd5734915d}\index{$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}!WDTO\_30MS@{WDTO\_30MS}}
+\index{WDTO\_30MS@{WDTO\_30MS}!$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}}
+\doxysubsubsection{\texorpdfstring{WDTO\_30MS}{WDTO\_30MS}}
+{\footnotesize\ttfamily \label{group__avr__watchdog_ga057dd21dc54e71de0e20d8bd5734915d} 
+\#define WDTO\+\_\+30\+MS~1}
+
+See {\ttfamily WDTO\+\_\+15\+MS} \Hypertarget{group__avr__watchdog_gacf89fc5fb6c8aa9efaadb86872cfbcdf}\index{$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}!WDTO\_500MS@{WDTO\_500MS}}
+\index{WDTO\_500MS@{WDTO\_500MS}!$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}}
+\doxysubsubsection{\texorpdfstring{WDTO\_500MS}{WDTO\_500MS}}
+{\footnotesize\ttfamily \label{group__avr__watchdog_gacf89fc5fb6c8aa9efaadb86872cfbcdf} 
+\#define WDTO\+\_\+500\+MS~5}
+
+See {\ttfamily WDTO\+\_\+15\+MS} \Hypertarget{group__avr__watchdog_ga7a5b072c51c05a34cc38111f0e6724e5}\index{$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}!WDTO\_60MS@{WDTO\_60MS}}
+\index{WDTO\_60MS@{WDTO\_60MS}!$<$avr/wdt.h$>$: Watchdog timer handling@{$<$avr/wdt.h$>$: Watchdog timer handling}}
+\doxysubsubsection{\texorpdfstring{WDTO\_60MS}{WDTO\_60MS}}
+{\footnotesize\ttfamily \label{group__avr__watchdog_ga7a5b072c51c05a34cc38111f0e6724e5} 
+\#define WDTO\+\_\+60\+MS~2}
+
+See {\ttfamily WDTO\+\_\+15\+MS} 

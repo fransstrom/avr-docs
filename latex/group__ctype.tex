@@ -1,0 +1,157 @@
+\doxysection{\texorpdfstring{$<$}{<}ctype.\+h\texorpdfstring{$>$}{>}\+: Character Operations }
+\hypertarget{group__ctype}{}\label{group__ctype}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection*{Character classification routines}
+These functions perform character classification. They return true or false status depending whether the character passed to the function falls into the function\textquotesingle{}s classification (i.\+e. \doxylink{group__ctype_ga49b21b266576c2490dab1e8f897c801a}{isdigit()} returns true if its argument is any value \textquotesingle{}0\textquotesingle{} though \textquotesingle{}9\textquotesingle{}, inclusive). If the input is not an unsigned char value, all of this function return false. \begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{group__ctype_gae62f8f9e20430c822d07697b277c5de7}{isalnum}} (int \+\_\+\+\_\+c)
+\item 
+int \mbox{\hyperlink{group__ctype_ga66e77eea7376ce0c1e00223f45d0aba9}{isalpha}} (int \+\_\+\+\_\+c)
+\item 
+int \mbox{\hyperlink{group__ctype_ga41f2d44607ddcc15266bd63cb8e563c4}{isascii}} (int \+\_\+\+\_\+c)
+\item 
+int \mbox{\hyperlink{group__ctype_gad1a49aed816573f1b5787176f5ec701e}{isblank}} (int \+\_\+\+\_\+c)
+\item 
+int \mbox{\hyperlink{group__ctype_ga659606df93739b0193c9e98df2953ae0}{iscntrl}} (int \+\_\+\+\_\+c)
+\item 
+int \mbox{\hyperlink{group__ctype_ga49b21b266576c2490dab1e8f897c801a}{isdigit}} (int \+\_\+\+\_\+c)
+\item 
+int \mbox{\hyperlink{group__ctype_gae89269f754744bbd5486788d06e0c7c9}{isgraph}} (int \+\_\+\+\_\+c)
+\item 
+int \mbox{\hyperlink{group__ctype_gae293e218972b626f6304aecbae044ef6}{islower}} (int \+\_\+\+\_\+c)
+\item 
+int \mbox{\hyperlink{group__ctype_gaa2ded03e3a0d8f5ef2a8df3e834e916d}{isprint}} (int \+\_\+\+\_\+c)
+\item 
+int \mbox{\hyperlink{group__ctype_gaa46e128f7550afb4f2cda133594cb4b6}{ispunct}} (int \+\_\+\+\_\+c)
+\item 
+int \mbox{\hyperlink{group__ctype_ga16e58710aba8108549a1a3c33691b24e}{isspace}} (int \+\_\+\+\_\+c)
+\item 
+int \mbox{\hyperlink{group__ctype_ga125dbbabac1caef46a0c6dad060a79d1}{isupper}} (int \+\_\+\+\_\+c)
+\item 
+int \mbox{\hyperlink{group__ctype_ga04826722a22243889683efde883e8ab3}{isxdigit}} (int \+\_\+\+\_\+c)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Character convertion routines}
+This realization permits all possible values of integer argument. The \doxylink{group__ctype_ga21d5ec3792b2704ecca5778b758dd91f}{toascii()} function clears all highest bits. The \doxylink{group__ctype_ga9ba1fce7148e9b63ca6296e02c79bedd}{tolower()} and \doxylink{group__ctype_ga924ed052807e23cfa160d5f171cf5e2a}{toupper()} functions return an input argument as is, if it is not an unsigned char value. \begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{group__ctype_ga21d5ec3792b2704ecca5778b758dd91f}{toascii}} (int \+\_\+\+\_\+c)
+\item 
+int \mbox{\hyperlink{group__ctype_ga9ba1fce7148e9b63ca6296e02c79bedd}{tolower}} (int \+\_\+\+\_\+c)
+\item 
+int \mbox{\hyperlink{group__ctype_ga924ed052807e23cfa160d5f171cf5e2a}{toupper}} (int \+\_\+\+\_\+c)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+These functions perform various operations on characters.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{ctype_8h}{ctype.h}}>}}
+
+\end{DoxyCode}
+ 
+
+\label{doc-func-members}
+\Hypertarget{group__ctype_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group__ctype_gae62f8f9e20430c822d07697b277c5de7}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}!isalnum@{isalnum}}
+\index{isalnum@{isalnum}!$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection{\texorpdfstring{isalnum()}{isalnum()}}
+{\footnotesize\ttfamily \label{group__ctype_gae62f8f9e20430c822d07697b277c5de7} 
+int isalnum (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Checks for an alphanumeric character. It is equivalent to {\ttfamily (isalpha(c) \texorpdfstring{$\vert$}{|}\texorpdfstring{$\vert$}{|} isdigit(c))}. \Hypertarget{group__ctype_ga66e77eea7376ce0c1e00223f45d0aba9}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}!isalpha@{isalpha}}
+\index{isalpha@{isalpha}!$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection{\texorpdfstring{isalpha()}{isalpha()}}
+{\footnotesize\ttfamily \label{group__ctype_ga66e77eea7376ce0c1e00223f45d0aba9} 
+int isalpha (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Checks for an alphabetic character. It is equivalent to {\ttfamily (isupper(c) \texorpdfstring{$\vert$}{|}\texorpdfstring{$\vert$}{|} islower(c))}. \Hypertarget{group__ctype_ga41f2d44607ddcc15266bd63cb8e563c4}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}!isascii@{isascii}}
+\index{isascii@{isascii}!$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection{\texorpdfstring{isascii()}{isascii()}}
+{\footnotesize\ttfamily \label{group__ctype_ga41f2d44607ddcc15266bd63cb8e563c4} 
+int isascii (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Checks whether {\ttfamily c} is a 7-\/bit unsigned char value that fits into the ASCII character set. \Hypertarget{group__ctype_gad1a49aed816573f1b5787176f5ec701e}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}!isblank@{isblank}}
+\index{isblank@{isblank}!$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection{\texorpdfstring{isblank()}{isblank()}}
+{\footnotesize\ttfamily \label{group__ctype_gad1a49aed816573f1b5787176f5ec701e} 
+int isblank (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Checks for a blank character, that is, a space or a tab. \Hypertarget{group__ctype_ga659606df93739b0193c9e98df2953ae0}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}!iscntrl@{iscntrl}}
+\index{iscntrl@{iscntrl}!$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection{\texorpdfstring{iscntrl()}{iscntrl()}}
+{\footnotesize\ttfamily \label{group__ctype_ga659606df93739b0193c9e98df2953ae0} 
+int iscntrl (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Checks for a control character. \Hypertarget{group__ctype_ga49b21b266576c2490dab1e8f897c801a}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}!isdigit@{isdigit}}
+\index{isdigit@{isdigit}!$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection{\texorpdfstring{isdigit()}{isdigit()}}
+{\footnotesize\ttfamily \label{group__ctype_ga49b21b266576c2490dab1e8f897c801a} 
+int isdigit (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Checks for a digit (0 through 9). \Hypertarget{group__ctype_gae89269f754744bbd5486788d06e0c7c9}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}!isgraph@{isgraph}}
+\index{isgraph@{isgraph}!$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection{\texorpdfstring{isgraph()}{isgraph()}}
+{\footnotesize\ttfamily \label{group__ctype_gae89269f754744bbd5486788d06e0c7c9} 
+int isgraph (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Checks for any printable character except space. \Hypertarget{group__ctype_gae293e218972b626f6304aecbae044ef6}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}!islower@{islower}}
+\index{islower@{islower}!$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection{\texorpdfstring{islower()}{islower()}}
+{\footnotesize\ttfamily \label{group__ctype_gae293e218972b626f6304aecbae044ef6} 
+int islower (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Checks for a lower-\/case character. \Hypertarget{group__ctype_gaa2ded03e3a0d8f5ef2a8df3e834e916d}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}!isprint@{isprint}}
+\index{isprint@{isprint}!$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection{\texorpdfstring{isprint()}{isprint()}}
+{\footnotesize\ttfamily \label{group__ctype_gaa2ded03e3a0d8f5ef2a8df3e834e916d} 
+int isprint (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Checks for any printable character including space. \Hypertarget{group__ctype_gaa46e128f7550afb4f2cda133594cb4b6}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}!ispunct@{ispunct}}
+\index{ispunct@{ispunct}!$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection{\texorpdfstring{ispunct()}{ispunct()}}
+{\footnotesize\ttfamily \label{group__ctype_gaa46e128f7550afb4f2cda133594cb4b6} 
+int ispunct (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Checks for any printable character which is not a space or an alphanumeric character. \Hypertarget{group__ctype_ga16e58710aba8108549a1a3c33691b24e}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}!isspace@{isspace}}
+\index{isspace@{isspace}!$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection{\texorpdfstring{isspace()}{isspace()}}
+{\footnotesize\ttfamily \label{group__ctype_ga16e58710aba8108549a1a3c33691b24e} 
+int isspace (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Checks for white-\/space characters. For the AVR-\/\+LibC library, these are\+: space, form-\/feed (\textquotesingle{}\textbackslash{}f\textquotesingle{}), newline (\textquotesingle{}\textbackslash{}n\textquotesingle{}), carriage return (\textquotesingle{}\textbackslash{}r\textquotesingle{}), horizontal tab (\textquotesingle{}\textbackslash{}t\textquotesingle{}), and vertical tab (\textquotesingle{}\textbackslash{}v\textquotesingle{}). \Hypertarget{group__ctype_ga125dbbabac1caef46a0c6dad060a79d1}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}!isupper@{isupper}}
+\index{isupper@{isupper}!$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection{\texorpdfstring{isupper()}{isupper()}}
+{\footnotesize\ttfamily \label{group__ctype_ga125dbbabac1caef46a0c6dad060a79d1} 
+int isupper (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Checks for an uppercase letter. \Hypertarget{group__ctype_ga04826722a22243889683efde883e8ab3}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}!isxdigit@{isxdigit}}
+\index{isxdigit@{isxdigit}!$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection{\texorpdfstring{isxdigit()}{isxdigit()}}
+{\footnotesize\ttfamily \label{group__ctype_ga04826722a22243889683efde883e8ab3} 
+int isxdigit (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Checks for a hexadecimal digits, i.\+e. one of 0 1 2 3 4 5 6 7 8 9 a b c d e f A B C D E F. \Hypertarget{group__ctype_ga21d5ec3792b2704ecca5778b758dd91f}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}!toascii@{toascii}}
+\index{toascii@{toascii}!$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection{\texorpdfstring{toascii()}{toascii()}}
+{\footnotesize\ttfamily \label{group__ctype_ga21d5ec3792b2704ecca5778b758dd91f} 
+int toascii (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Converts {\ttfamily c} to a 7-\/bit unsigned char value that fits into the ASCII character set, by clearing the high-\/order bits.
+
+\begin{DoxyWarning}{Warning}
+Many people will be unhappy if you use this function. This function will convert accented letters into random characters. 
+\end{DoxyWarning}
+\Hypertarget{group__ctype_ga9ba1fce7148e9b63ca6296e02c79bedd}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}!tolower@{tolower}}
+\index{tolower@{tolower}!$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection{\texorpdfstring{tolower()}{tolower()}}
+{\footnotesize\ttfamily \label{group__ctype_ga9ba1fce7148e9b63ca6296e02c79bedd} 
+int tolower (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Converts the letter {\ttfamily c} to lower case, if possible. \Hypertarget{group__ctype_ga924ed052807e23cfa160d5f171cf5e2a}\index{$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}!toupper@{toupper}}
+\index{toupper@{toupper}!$<$ctype.h$>$: Character Operations@{$<$ctype.h$>$: Character Operations}}
+\doxysubsubsection{\texorpdfstring{toupper()}{toupper()}}
+{\footnotesize\ttfamily \label{group__ctype_ga924ed052807e23cfa160d5f171cf5e2a} 
+int toupper (\begin{DoxyParamCaption}\item[{int}]{\+\_\+\+\_\+c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Converts the letter {\ttfamily c} to upper case, if possible. 

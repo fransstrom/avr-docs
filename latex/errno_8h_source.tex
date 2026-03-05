@@ -1,0 +1,131 @@
+\doxysection{errno.\+h}
+\hypertarget{errno_8h_source}{}\label{errno_8h_source}\index{/usr/avr/include/errno.h@{/usr/avr/include/errno.h}}
+\mbox{\hyperlink{errno_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2002,2007\ Marek\ Michalkiewicz}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ \ \ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ \ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ *\ Neither\ the\ name\ of\ the\ copyright\ holders\ nor\ the\ names\ of}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ \ \ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00018\ \textcolor{comment}{}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ POSSIBILITY\ OF\ SUCH\ DAMAGE.\ */}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{comment}{/*\ \$Id\$\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#ifndef\ \_\_ERRNO\_H\_}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ \_\_ERRNO\_H\_\ 1}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00047\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00062\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__avr__errno_gad65a8842cc674e3ddf69355898c0ecbf}{errno}};}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00065\ \}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#define\ EDOM\ \ \ \ \ \ \ 33}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ ERANGE\ \ \ \ \ 34}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#ifndef\ \_\_DOXYGEN\_\_}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \textcolor{comment}{/*\ ((((('E'-\/64)*26+('N'-\/64))*26+('O'-\/64))*26+('S'-\/64))*26+('Y'-\/64))*26+'S'-\/64\ */}}
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#define\ ENOSYS\ ((int)(66081697\ \&\ 0x7fff))}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \textcolor{comment}{/*\ (((('E'-\/64)*26+('I'-\/64))*26+('N'-\/64))*26+('T'-\/64))*26+('R'-\/64)\ */}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#define\ EINTR\ ((int)(2453066\ \&\ 0x7fff))}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#define\ E2BIG\ ENOERR}}
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#define\ EACCES\ ENOERR}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#define\ EADDRINUSE\ ENOERR}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#define\ EADDRNOTAVAIL\ ENOERR}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#define\ EAFNOSUPPORT\ ENOERR}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#define\ EAGAIN\ ENOERR}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#define\ EALREADY\ ENOERR}}
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#define\ EBADF\ ENOERR}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#define\ EBUSY\ ENOERR}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#define\ ECHILD\ ENOERR}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#define\ ECONNABORTED\ ENOERR}}
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#define\ ECONNREFUSED\ ENOERR}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#define\ ECONNRESET\ ENOERR}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#define\ EDEADLK\ ENOERR}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#define\ EDESTADDRREQ\ ENOERR}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#define\ EEXIST\ ENOERR}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#define\ EFAULT\ ENOERR}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#define\ EFBIG\ ENOERR}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#define\ EHOSTUNREACH\ ENOERR}}
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\#define\ EILSEQ\ ENOERR}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#define\ EINPROGRESS\ ENOERR}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#define\ EINVAL\ ENOERR}}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#define\ EIO\ ENOERR}}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#define\ EISCONN\ ENOERR}}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#define\ EISDIR\ ENOERR}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#define\ ELOOP\ ENOERR}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#define\ EMFILE\ ENOERR}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#define\ EMLINK\ ENOERR}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#define\ EMSGSIZE\ ENOERR}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#define\ ENAMETOOLONG\ ENOERR}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#define\ ENETDOWN\ ENOERR}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#define\ ENETRESET\ ENOERR}}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#define\ ENETUNREACH\ ENOERR}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#define\ ENFILE\ ENOERR}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#define\ ENOBUFS\ ENOERR}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#define\ ENODEV\ ENOERR}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#define\ ENOENT\ ENOERR}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#define\ ENOEXEC\ ENOERR}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#define\ ENOLCK\ ENOERR}}
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#define\ ENOMEM\ ENOERR}}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#define\ ENOMSG\ ENOERR}}
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#define\ ENOPROTOOPT\ ENOERR}}
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#define\ ENOSPC\ ENOERR}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#define\ ENOTCONN\ ENOERR}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#define\ ENOTDIR\ ENOERR}}
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#define\ ENOTEMPTY\ ENOERR}}
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#define\ ENOTSOCK\ ENOERR}}
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#define\ ENOTTY\ ENOERR}}
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#define\ ENXIO\ ENOERR}}
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\#define\ EOPNOTSUPP\ ENOERR}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#define\ EPERM\ ENOERR}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#define\ EPIPE\ ENOERR}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#define\ EPROTONOSUPPORT\ ENOERR}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#define\ EPROTOTYPE\ ENOERR}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#define\ EROFS\ ENOERR}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#define\ ESPIPE\ ENOERR}}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#define\ ESRCH\ ENOERR}}
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#define\ ETIMEDOUT\ ENOERR}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#define\ EWOULDBLOCK\ ENOERR}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#define\ EXDEV\ ENOERR}}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \textcolor{comment}{/*\ ((((('E'-\/64)*26+('N'-\/64))*26+('O'-\/64))*26+('E'-\/64))*26+('R'-\/64))*26+'R'-\/64\ */}}
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#define\ ENOERR\ ((int)(66072050\ \&\ 0xffff))}}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ !\_\_DOXYGEN\_\_\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

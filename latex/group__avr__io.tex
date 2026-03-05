@@ -1,0 +1,46 @@
+\doxysection{\texorpdfstring{$<$}{<}avr/io.\+h\texorpdfstring{$>$}{>}\+: AVR device-\/specific IO definitions }
+\hypertarget{group__avr__io}{}\label{group__avr__io}\index{$<$avr/io.h$>$: AVR device-\/specific IO definitions@{$<$avr/io.h$>$: AVR device-\/specific IO definitions}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{io_8h}{avr/io.h}}>}\ }
+
+\end{DoxyCode}
+
+
+This header file includes the apropriate IO definitions for the device that has been specified by the {\ttfamily -\/mmcu=} compiler command-\/line switch. This is done by diverting to the appropriate file {\ttfamily \texorpdfstring{$<$}{<}avr/io}{\itshape XXXX}{\ttfamily .h\texorpdfstring{$>$}{>}} which should never be included directly. Some register names common to all AVR devices are defined directly within {\ttfamily \texorpdfstring{$<$}{<}\doxylink{common_8h_source}{avr/common.\+h}\texorpdfstring{$>$}{>}}, which is included in {\ttfamily \texorpdfstring{$<$}{<}\doxylink{io_8h}{avr/io.\+h}\texorpdfstring{$>$}{>}}, but most of the details come from the respective include file.
+
+Note that this file always includes the following files\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <avr/sfr\_defs.h>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <avr/portpins.h>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <avr/common.h>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <avr/version.h>}}
+
+\end{DoxyCode}
+ See avr\+\_\+sfr for more details about that header file.
+
+Included are definitions of the IO register set and their respective bit values as specified in the Atmel documentation. Note that inconsistencies in naming conventions, so even identical functions sometimes get different names on different devices.
+
+Also included are the specific names useable for interrupt function definitions as documented here.
+
+Finally, the following macros are defined\+:
+
+
+\begin{DoxyItemize}
+\item {\bfseries{RAMEND}} ~\newline
+ The last on-\/chip RAM address. ~\newline
+
+\item {\bfseries{XRAMEND}} ~\newline
+ The last possible RAM location that is addressable. This is equal to RAMEND for devices that do not allow for external RAM. For devices that allow external RAM, this will be larger than RAMEND. ~\newline
+
+\item {\bfseries{E2\+END}} ~\newline
+ The last EEPROM address. ~\newline
+
+\item {\bfseries{FLASHEND}} ~\newline
+ The last byte address in the Flash program space. ~\newline
+
+\item {\bfseries{SPM\+\_\+\+PAGESIZE}} ~\newline
+ For devices with bootloader support, the flash pagesize (in bytes) to be used for the {\ttfamily SPM} instruction.
+\item {\bfseries{E2\+PAGESIZE}} ~\newline
+ The size of the EEPROM page. 
+\end{DoxyItemize}

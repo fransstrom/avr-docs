@@ -1,0 +1,178 @@
+\doxysection{/usr/avr/include/avr/interrupt.h File Reference}
+\hypertarget{interrupt_8h}{}\label{interrupt_8h}\index{/usr/avr/include/avr/interrupt.h@{/usr/avr/include/avr/interrupt.h}}
+{\ttfamily \#include $<$avr/io.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{interrupt_8h_afb45806c1c9e5a9574e690d5a23e5e35}{\+\_\+\+\_\+\+STRINGIFY}}(x)
+\end{DoxyCompactItemize}
+\begin{Indent}\textbf{ Global manipulation of the interrupt flag}\par
+{\em The global interrupt flag is maintained in the I bit of the status register (SREG).
+
+Handling interrupts frequently requires attention regarding atomic access to objects that could be altered by code running within an interrupt context, see \texorpdfstring{$<$}{<}\doxylink{atomic_8h}{util/atomic.\+h}\texorpdfstring{$>$}{>}.
+
+Frequently, interrupts are being disabled for periods of time in order to perform certain operations without being disturbed; see optim\+\_\+code\+\_\+reorder for things to be taken into account with respect to compiler optimizations. }\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{interrupt_8h_aad5ebd34cb344c26ac87594f79b06b73}{sei}}()
+\item 
+\#define \mbox{\hyperlink{interrupt_8h_a68c330e94fe121eba993e5a5973c3162}{cli}}()
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Macros for writing interrupt handler functions}\par
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{interrupt_8h_a65483663c17f94d50d9e24e277bd7bbb}\label{interrupt_8h_a65483663c17f94d50d9e24e277bd7bbb} 
+\#define {\bfseries \+\_\+\+\_\+\+INTR\+\_\+\+ATTRS}~\+\_\+\+\_\+used\+\_\+\+\_\+
+\item 
+\#define \mbox{\hyperlink{interrupt_8h_a9ac030fcaad1a4312563a31b5337172e}{ISR}}(vector, ...)
+\item 
+\#define \mbox{\hyperlink{interrupt_8h_a67cd0dea412157775c2f2a3ffe9fb8ff}{SIGNAL}}(vector)
+\item 
+\#define \mbox{\hyperlink{interrupt_8h_a751c22101f7e8f2fbe792c64a81f8dba}{EMPTY\+\_\+\+INTERRUPT}}(vector)
+\item 
+\#define \mbox{\hyperlink{interrupt_8h_adcb937fec55370cbf0c5b31d6d499ebe}{ISR\+\_\+\+ALIAS}}(vector,  tgt)
+\item 
+\#define \mbox{\hyperlink{interrupt_8h_a3b991e8168db8fc866e31f9a6d10533b}{reti}}()
+\item 
+\Hypertarget{interrupt_8h_a1f6459a85cda682b2163a20af03ac744}\label{interrupt_8h_a1f6459a85cda682b2163a20af03ac744} 
+\#define {\bfseries BADISR\+\_\+vect}~\+\_\+\+\_\+vector\+\_\+default
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ ISR attributes}\par
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{interrupt_8h_a5fc50a0507a58e16aca4c70345ddac6a}\label{interrupt_8h_a5fc50a0507a58e16aca4c70345ddac6a} 
+\#define {\bfseries ISR\+\_\+\+BLOCK}~/\texorpdfstring{$\ast$}{*} empty \texorpdfstring{$\ast$}{*}/
+\item 
+\Hypertarget{interrupt_8h_a44569cb914d2aaf8fbb436f8f7c4ca68}\label{interrupt_8h_a44569cb914d2aaf8fbb436f8f7c4ca68} 
+\#define {\bfseries ISR\+\_\+\+NOBLOCK}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+interrupt\+\_\+\+\_\+))
+\item 
+\Hypertarget{interrupt_8h_a8b4c7e44627db0a60d676213add42d64}\label{interrupt_8h_a8b4c7e44627db0a60d676213add42d64} 
+\#define {\bfseries ISR\+\_\+\+NAKED}~\+\_\+\+\_\+attribute\+\_\+\+\_\+((\+\_\+\+\_\+naked\+\_\+\+\_\+))
+\item 
+\Hypertarget{interrupt_8h_aa75cbdaaa58966d3f66128448ecfa083}\label{interrupt_8h_aa75cbdaaa58966d3f66128448ecfa083} 
+\#define {\bfseries ISR\+\_\+\+FLATTEN}~/\texorpdfstring{$\ast$}{*} empty \texorpdfstring{$\ast$}{*}/
+\item 
+\#define \mbox{\hyperlink{interrupt_8h_a0e57d3f41ea16c8f10afc92bf6a41ebd}{ISR\+\_\+\+ALIASOF}}(v)
+\end{DoxyCompactItemize}
+\end{Indent}
+
+
+\label{doc-define-members}
+\Hypertarget{interrupt_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{interrupt_8h_afb45806c1c9e5a9574e690d5a23e5e35}\index{interrupt.h@{interrupt.h}!\_\_STRINGIFY@{\_\_STRINGIFY}}
+\index{\_\_STRINGIFY@{\_\_STRINGIFY}!interrupt.h@{interrupt.h}}
+\doxysubsubsection{\texorpdfstring{\_\_STRINGIFY}{\_\_STRINGIFY}}
+{\footnotesize\ttfamily \label{interrupt_8h_afb45806c1c9e5a9574e690d5a23e5e35} 
+\#define \+\_\+\+\_\+\+STRINGIFY(\begin{DoxyParamCaption}\item[{}]{x}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#x}}
+
+\end{DoxyCode}
+\Hypertarget{interrupt_8h_a68c330e94fe121eba993e5a5973c3162}\index{interrupt.h@{interrupt.h}!cli@{cli}}
+\index{cli@{cli}!interrupt.h@{interrupt.h}}
+\doxysubsubsection{\texorpdfstring{cli}{cli}}
+{\footnotesize\ttfamily \label{interrupt_8h_a68c330e94fe121eba993e5a5973c3162} 
+\#define cli(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_asm\_\_\ \_\_volatile\_\_\ (\textcolor{stringliteral}{"{}cli"{}}\ :::\ \textcolor{stringliteral}{"{}memory"{}})}
+
+\end{DoxyCode}
+Disables all interrupts by clearing the global interrupt mask. This function actually compiles into a single line of assembly, so there is no function call overhead. However, the macro also implies a {\itshape memory barrier} which can cause additional loss of optimization.
+
+In order to implement atomic access to multi-\/byte objects, consider using the macros from \texorpdfstring{$<$}{<}\doxylink{atomic_8h}{util/atomic.\+h}\texorpdfstring{$>$}{>}, rather than implementing them manually with \doxylink{interrupt_8h_a68c330e94fe121eba993e5a5973c3162}{cli()} and \doxylink{interrupt_8h_aad5ebd34cb344c26ac87594f79b06b73}{sei()}. \Hypertarget{interrupt_8h_a751c22101f7e8f2fbe792c64a81f8dba}\index{interrupt.h@{interrupt.h}!EMPTY\_INTERRUPT@{EMPTY\_INTERRUPT}}
+\index{EMPTY\_INTERRUPT@{EMPTY\_INTERRUPT}!interrupt.h@{interrupt.h}}
+\doxysubsubsection{\texorpdfstring{EMPTY\_INTERRUPT}{EMPTY\_INTERRUPT}}
+{\footnotesize\ttfamily \label{interrupt_8h_a751c22101f7e8f2fbe792c64a81f8dba} 
+\#define EMPTY\+\_\+\+INTERRUPT(\begin{DoxyParamCaption}\item[{}]{vector}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{void}\ vector\ (\textcolor{keywordtype}{void})\ \_\_attribute\_\_\ ((\_\_signal\_\_,\_\_naked\_\_,\_\_INTR\_ATTRS));\ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{void}\ vector\ (\textcolor{keywordtype}{void})\ \{\ \_\_asm\_\_\ \_\_volatile\_\_\ (\textcolor{stringliteral}{"{}reti"{}}\ :::\ \textcolor{stringliteral}{"{}memory"{}});\ \}}
+
+\end{DoxyCode}
+\Hypertarget{interrupt_8h_a9ac030fcaad1a4312563a31b5337172e}\index{interrupt.h@{interrupt.h}!ISR@{ISR}}
+\index{ISR@{ISR}!interrupt.h@{interrupt.h}}
+\doxysubsubsection{\texorpdfstring{ISR}{ISR}}
+{\footnotesize\ttfamily \label{interrupt_8h_a9ac030fcaad1a4312563a31b5337172e} 
+\#define ISR(\begin{DoxyParamCaption}\item[{}]{vector}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{void}\ vector\ (\textcolor{keywordtype}{void})\ \_\_attribute\_\_\ ((\_\_signal\_\_,\_\_INTR\_ATTRS))\ \_\_VA\_ARGS\_\_;\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{void}\ vector\ (\textcolor{keywordtype}{void})}
+
+\end{DoxyCode}
+\Hypertarget{interrupt_8h_adcb937fec55370cbf0c5b31d6d499ebe}\index{interrupt.h@{interrupt.h}!ISR\_ALIAS@{ISR\_ALIAS}}
+\index{ISR\_ALIAS@{ISR\_ALIAS}!interrupt.h@{interrupt.h}}
+\doxysubsubsection{\texorpdfstring{ISR\_ALIAS}{ISR\_ALIAS}}
+{\footnotesize\ttfamily \label{interrupt_8h_adcb937fec55370cbf0c5b31d6d499ebe} 
+\#define ISR\+\_\+\+ALIAS(\begin{DoxyParamCaption}\item[{}]{vector}{, }\item[{}]{tgt}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{void}\ vector\ (\textcolor{keywordtype}{void})\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_\_attribute\_\_((\_\_signal\_\_,\ \_\_naked\_\_,\ \_\_INTR\_ATTRS));\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{void}\ vector\ (\textcolor{keywordtype}{void})\ \{\ \_\_asm\_\_\ \_\_volatile\_\_\ (\textcolor{stringliteral}{"{}\%\string~jmp\ "{}}\ \_\_STRINGIFY(tgt)\ ::);\ \}}
+
+\end{DoxyCode}
+\Hypertarget{interrupt_8h_a0e57d3f41ea16c8f10afc92bf6a41ebd}\index{interrupt.h@{interrupt.h}!ISR\_ALIASOF@{ISR\_ALIASOF}}
+\index{ISR\_ALIASOF@{ISR\_ALIASOF}!interrupt.h@{interrupt.h}}
+\doxysubsubsection{\texorpdfstring{ISR\_ALIASOF}{ISR\_ALIASOF}}
+{\footnotesize\ttfamily \label{interrupt_8h_a0e57d3f41ea16c8f10afc92bf6a41ebd} 
+\#define ISR\+\_\+\+ALIASOF(\begin{DoxyParamCaption}\item[{}]{v}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_attribute\_\_((\_\_alias\_\_(\_\_STRINGIFY(v))))}
+
+\end{DoxyCode}
+\Hypertarget{interrupt_8h_a3b991e8168db8fc866e31f9a6d10533b}\index{interrupt.h@{interrupt.h}!reti@{reti}}
+\index{reti@{reti}!interrupt.h@{interrupt.h}}
+\doxysubsubsection{\texorpdfstring{reti}{reti}}
+{\footnotesize\ttfamily \label{interrupt_8h_a3b991e8168db8fc866e31f9a6d10533b} 
+\#define reti(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_asm\_\_\ \_\_volatile\_\_\ (\textcolor{stringliteral}{"{}reti"{}}\ :::\ \textcolor{stringliteral}{"{}memory"{}})}
+
+\end{DoxyCode}
+Returns from an interrupt routine, enabling global interrupts. This should be the last command executed before leaving an \#\+ISR defined with the \#\+ISR\+\_\+\+NAKED attribute.
+
+This macro actually compiles into a single line of assembly, so there is no function call overhead.
+
+\begin{DoxyNote}{Note}
+According to the GCC documentation, the only code supported in naked functions is inline assembly. 
+\end{DoxyNote}
+\Hypertarget{interrupt_8h_aad5ebd34cb344c26ac87594f79b06b73}\index{interrupt.h@{interrupt.h}!sei@{sei}}
+\index{sei@{sei}!interrupt.h@{interrupt.h}}
+\doxysubsubsection{\texorpdfstring{sei}{sei}}
+{\footnotesize\ttfamily \label{interrupt_8h_aad5ebd34cb344c26ac87594f79b06b73} 
+\#define sei(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_asm\_\_\ \_\_volatile\_\_\ (\textcolor{stringliteral}{"{}sei"{}}\ :::\ \textcolor{stringliteral}{"{}memory"{}})}
+
+\end{DoxyCode}
+Enables interrupts by setting the global interrupt mask. This function actually compiles into a single line of assembly, so there is no function call overhead. However, the macro also implies a {\itshape memory barrier} which can cause additional loss of optimization.
+
+In order to implement atomic access to multi-\/byte objects, consider using the macros from \texorpdfstring{$<$}{<}\doxylink{atomic_8h}{util/atomic.\+h}\texorpdfstring{$>$}{>}, rather than implementing them manually with \doxylink{interrupt_8h_a68c330e94fe121eba993e5a5973c3162}{cli()} and \doxylink{interrupt_8h_aad5ebd34cb344c26ac87594f79b06b73}{sei()}. \Hypertarget{interrupt_8h_a67cd0dea412157775c2f2a3ffe9fb8ff}\index{interrupt.h@{interrupt.h}!SIGNAL@{SIGNAL}}
+\index{SIGNAL@{SIGNAL}!interrupt.h@{interrupt.h}}
+\doxysubsubsection{\texorpdfstring{SIGNAL}{SIGNAL}}
+{\footnotesize\ttfamily \label{interrupt_8h_a67cd0dea412157775c2f2a3ffe9fb8ff} 
+\#define SIGNAL(\begin{DoxyParamCaption}\item[{}]{vector}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{void}\ vector\ (\textcolor{keywordtype}{void})\ \_\_attribute\_\_\ ((\_\_signal\_\_,\ \_\_INTR\_ATTRS));\ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{void}\ vector\ (\textcolor{keywordtype}{void})}
+
+\end{DoxyCode}
